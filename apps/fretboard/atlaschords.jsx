@@ -5,8 +5,8 @@
 // (TC 25 Nov: as mocked). Shapes come from chordshapes.js; the tuning is an input.
 import React, { useState, useMemo, useEffect } from "../../core/react.js";
 import { THEME } from "../../core/theme.js";
-import { Seg, Track, SegCtl, Sel, Btn, Bar, Grp, LabelsGrp, ClearAll, ArrowBtn, PaneTabs, Icon, useMedia, PHONE_Q, CHORD_LABELS } from "../../core/ui.jsx";
-import { MARKERS, inlayAt, neckOf, neckCols, inRange, FULL_RANGE, labelPx } from "./guitar.js";
+import { Seg, Track, SegCtl, Sel, Btn, Bar, Grp, LabelsGrp, ClearAll, ArrowBtn, PaneTabs, Icon, useMedia, PHONE_Q, CHORD_LABELS, StrLab } from "../../core/ui.jsx";
+import { MARKERS, inlayAt, neckOf, neckCols, inRange, FULL_RANGE, labelPx, rangeOf } from "./guitar.js";
 import { POS_COLOR, POS_MAJOR, POS_MINOR, formFill, formName, voicingWins } from "./caged.js";
 import { TILE, ROOT, labOn } from "../../core/marker.js";
 import { chordQ } from "./url.js";
@@ -138,7 +138,7 @@ function VoicingNeck({ tuning, card, labelMode, range, size, hand }) {
   const rows = [];
   for (let s = 0; s < tuning.strings; s++) {
     const muted = card.frets[s] === null;
-    rows.push(<div key={"l" + s} className="slab flex items-center justify-center" style={{ height: cellH, color: muted ? THEME.muted : undefined }}>{tuning.labels[s]}{muted && lo > 0 && <span data-mute={s} aria-label="muted" style={{ marginLeft: 2 }}>×</span>}</div>);
+    rows.push(<div key={"l" + s} className="slab flex items-center justify-center" style={{ height: cellH, color: muted ? THEME.muted : undefined }}><StrLab n={s + 1} name={tuning.labels[s]} />{muted && lo > 0 && <span data-mute={s} aria-label="muted" style={{ marginLeft: 2 }}>×</span>}</div>);
     for (let f = lo; f <= hi; f++) {
       const pc = (tuning.open[s] + f) % 12, iv = (((pc - card.root) % 12) + 12) % 12, c = hit[s * 100 + f];
       let dot = null;
@@ -222,6 +222,12 @@ export function VoicingView({ tuning, cfg, at, setAt, globals, onAll, lead }) {
   }, [byType, cset]);
   // The voicing on the neck: the chosen one if the list holds it, else the first row.
   const onNeck = rows.find((c) => c.id === clit) || rows[0] || null;
+  // A link's voicing outside the screen's fit moves Frets to hold it (v0.60, item 100 a; main.jsx fitTo).
+  useEffect(() => {
+    if (!clit || !globals.fitTo || base.some((c) => c.id === clit)) return;
+    const card = voicingRows(tuning, croot, cq, rangeOf(tuning, FULL_RANGE)).find((c) => c.id === clit);
+    if (card) globals.fitTo(card.frets.filter((f) => f !== null && f > 0));
+  }, [clit]);
 
   // Paging (Build B's rule): a new list starts at its first page; the chosen row is always shown.
   const [shown, setShown] = useState(PAGE[view]);

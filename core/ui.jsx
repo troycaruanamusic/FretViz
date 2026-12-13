@@ -201,3 +201,9 @@ export function Dialog({ label, onClose, kind, children }) {
     </div>
   );
 }
+
+// A string's label on a neck (v0.60, audit item 103 a): its number (1 = high e), as the lists and filters name strings since
+// 29 Nov, and its open note in the muted color: "1 e". The mini necks on cards keep the letter alone (16 px column).
+export function StrLab({ n, name }) {
+  return <span className="strlab"><b>{n}</b><span>{name}</span></span>;
+}

@@ -58,6 +58,7 @@ Source: `docs/reviews/Function_Design_Audit.md` §5. All proposed; none accepted
 Also for the list review (items 6 and 72): the runs list's first column reads "Three strings" on 28 of 38 rows for C major pentatonic.
 
 ## 7. Curriculum and lessons: tentative notes (TC, Dec 2026)
+**Parked until after Beta testing (TC, 13 Dec 2026):** the lessons plan and the curriculum guide (HANDOFF §4, audit fixes block; item 156 for the link pilot).
 Logged as TC asked on 4 Dec, to inform later steps. **Everything here is tentative;** none of it is a decision. The decided curriculum items are HANDOFF §4 items 49–57, 62–66 and 86–89.
 - **Larger project:** possibly a Patreon channel with a laid-out guitar curriculum; the app as the expository device for parts of it. Aim: a subscriber base and recurring income (Patreon, the app or both; pricing open), business for one-on-one teaching, and a way in for beginners who do not know what to look for. Lessons in sequence, with any lesson open for touch-ups.
 - **Doubts to weigh first:** a crowded market; time, development and hosting costs; filming and editing as the real time sink. Idea: build over the winter, push from spring 2027.

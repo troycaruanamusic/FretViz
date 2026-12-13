@@ -20,7 +20,7 @@ import { storedHand, applyHand } from "../../core/hand.js";
 import { storedPalette, applyPalette } from "../../core/dots.js";
 import { registerOffline } from "../../core/offline.js";
 import { STANDARD } from "./tunings.js";
-import { rangeOf, storedNeckSize, saveNeckSize, screenView } from "./guitar.js";
+import { rangeOf, storedNeckSize, saveNeckSize, screenView, windowKey, FULL_RANGE } from "./guitar.js";
 import { stateToQuery, queryToState, URL_INIT, qualPatch } from "./url.js";
 import { chTon } from "./chordshapes.js";
 import { CH_FILTER_DEFAULT } from "./atlaschords.jsx";
@@ -63,18 +63,41 @@ function FretboardTrainer() {
   // The pane tab on a phone (design build, item 132 a: the tab's name · View): 1 the tab's own controls, 2 View.
   const [paneTab, setPaneTab] = useState(1);
   // Frets (Build C): the part of the neck shown on Scale and Chord, in the link. Neck size: per browser, as Theme (Settings).
-  // Phone fit (v0.51): a bare address opens Frets for the screen, and Neck size follows the screen until one is picked.
-  const [rangeKey, setRange] = useState(() => (BARE ? SCREEN.range : URL_INIT.top.range));
+  // Phone fit (v0.51): Frets for the screen, and Neck size follows the screen until one is picked. v0.60 (item 100 a): every
+  // address with no Frets value, links too (url.js FIT_RANGE).
+  const [rangeKey, setRangeRaw] = useState(URL_INIT.top.range);
+  // Opened to fit (item 100 a): while Frets is the screen's fit from the address, a Position, run or voicing the link names that
+  // lies outside it moves Frets to hold it, rather than being dropped: a window slides to it (centered); content wider than
+  // the window, or past fret 15 on 0–15, takes 0–15 or Full neck. Once, on open.
+  const fitOpen = React.useRef(!/[?&]range=/.test(location.search));
+  const setRange = (v) => { fitOpen.current = false; setRangeRaw(v); };
+  // It holds for what the address opens with only: the first tap or key ends it, so a later Key or Position change drops a
+  // Position outside Frets as before.
+  useEffect(() => {
+    const end = () => { fitOpen.current = false; };
+    window.addEventListener("pointerdown", end, { once: true, capture: true });
+    window.addEventListener("keydown", end, { once: true, capture: true });
+    return () => { window.removeEventListener("pointerdown", end, true); window.removeEventListener("keydown", end, true); };
+  }, []);
+  const fitTo = (frets) => {
+    if (!fitOpen.current || !frets.length) return false;
+    fitOpen.current = false;
+    const r = rangeOf(tuning, rangeKey), lo = Math.min(...frets), hi = Math.max(...frets), w = hi - lo + 1;
+    if (r.n && w <= r.n) setRangeRaw(windowKey(r.n, Math.max(0, Math.min(lo - Math.floor((r.n - w) / 2), r.top - r.n + 1))));
+    else setRangeRaw(hi <= 15 ? "0-15" : FULL_RANGE);
+    return true;
+  };
   const [neckSize, setNeckSizeRaw] = useState(() => storedNeckSize() || SCREEN.size);
   const setNeckSize = (v) => { saveNeckSize(v); setNeckSizeRaw(v); };
   const range = rangeOf(tuning, rangeKey);
   // Help (a page in place of the tab) or Saved (a sheet over it); null: neither.
   const [pane, setPane] = useState(null);
   const help = pane === "help";
-  // Phone on its side (v0.52, HANDOFF §4 item 7 a): the head and bar take most of a screen under 500 px tall, so a bare address
-  // scrolls the neck's block (summary line and neck) to the top once. A link, and every later visit to the tab, stay put.
+  // Phone on its side (v0.52, HANDOFF §4 item 7 a): the head and bar take most of a screen under 500 px tall, so the page
+  // scrolls the neck's block (readout and neck) to the top once on open: a bare address and, since v0.60 (item 100 a), a link.
+  // Every later visit to the tab stays put.
   useEffect(() => {
-    if (!BARE || SCREEN.kind !== "phone on its side") return undefined;
+    if (SCREEN.kind !== "phone on its side") return undefined;
     const id = requestAnimationFrame(() => { const b = document.querySelector(".boardwrap"); if (b) b.scrollIntoView({ block: "start" }); });
     return () => cancelAnimationFrame(id);
   }, []);
@@ -104,7 +127,9 @@ function FretboardTrainer() {
   // is, so the ruler, lists and cards keep the reader's colors.
   const [palette, setPaletteRaw] = useState(() => applyPalette(storedPalette(), false));
   const setPalette = (p) => setPaletteRaw(applyPalette(p));
-  const [cfg, setCfgRaw] = useState(URL_INIT.cfg);
+  // First run (v0.60, audit item 96 a, until Learn is built): a bare address opens Position 1 C lit, one shape in one color, in
+  // place of all five windows split. A link keeps its own Position (none when it has no pos).
+  const [cfg, setCfgRaw] = useState(BARE ? { ...URL_INIT.cfg, pos: 1 } : URL_INIT.cfg);
   // Every cfg change passes through normSpell, so a carried root letter is dropped when it no longer applies (Round 9).
   const setCfg = (f) => setCfgRaw((c) => normSpell(typeof f === "function" ? f(c) : f));
   // Harmony · Chords (the v0.41 Chords page; Chord → In key to v0.58): chosen degree, string set, inversion. Key lives in cfg.
@@ -129,7 +154,7 @@ function FretboardTrainer() {
   }, [page, cshow, hv, labelMode, isolate, ghost, dotColour, rangeKey, cfg, ch, md, at]);
   // The whole state at once, as a link reads it (Back and Forward, an Example, a saved view). The pane closes.
   const applyState = (st) => {
-    setPage(st.top.page); setCshow(st.top.cshow); setHv(st.top.hv); setLabelMode(st.top.labelMode); setIsolate(st.top.isolate); setGhost(st.top.ghost); setDotColour(st.top.dotColour); setMore(false); setRange(st.top.range);
+    setPage(st.top.page); setCshow(st.top.cshow); setHv(st.top.hv); setLabelMode(st.top.labelMode); setIsolate(st.top.isolate); setGhost(st.top.ghost); setDotColour(st.top.dotColour); setMore(false); setRangeRaw(st.top.range);
     setCfgRaw(st.cfg); setCh(st.ch); setMd(st.md); setAt(st.at); setPane(null);
   };
   const liveState = () => ({ top: { page, cshow, hv, labelMode, isolate, ghost, dotColour, more: false, range: rangeKey }, cfg, ch, md, at });
@@ -164,7 +189,7 @@ function FretboardTrainer() {
   // NNS labels (TC, 26 Nov) exist on Harmony · Chords only (Chord → In key to v0.58); every other neck reads a stored NNS as
   // Degrees / Intervals, and the setting comes back when Harmony · Chords is opened again.
   const lm = labelMode === "nns" && !(page === "harmony" && hv === "chords") ? "degree" : labelMode;
-  const globals = { labelMode: lm, isolate, ghost, dotColour, more, setLabelMode, setIsolate, setGhost, setDotColour, setMore, range, setRange, neckSize, hand, pane: paneTab, setPane: setPaneTab };
+  const globals = { labelMode: lm, isolate, ghost, dotColour, more, setLabelMode, setIsolate, setGhost, setDotColour, setMore, range, setRange, fitTo, neckSize, hand, pane: paneTab, setPane: setPaneTab };
   // Key and Major / Minor (state.js keyPatch): a carried root letter goes with another key (Round 9); the Chord tab's chord
   // follows the key only when it is picked from the key (In key degrees).
   // Build B: a chosen path belongs to its key and scale, and takes Position's place, so a Key, Major / Minor, Scale or Mode

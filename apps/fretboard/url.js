@@ -6,8 +6,13 @@ import { spellAt, normSpell } from "../../core/spelling.js";
 import { QUAL_COMMON, QUAL_MORE, QUAL_T } from "../../core/chords.js";
 import { NOTE_IN, noteTok, oneOf, intIn, listIn } from "../../core/link.js";
 import { CH_QUALS, CH_TYPE_KEYS, CH_FRETS, chIvs, chTon } from "./chordshapes.js";
-import { fretsIn, FULL_RANGE } from "./guitar.js";
+import { fretsIn, FULL_RANGE, screenView } from "./guitar.js";
 import { STANDARD } from "./tunings.js";
+
+// The Frets that fit this screen (v0.60, audit item 100 a): an address with no Frets value opens them, and the link leaves
+// Frets out while it equals them, so a shared link opens to fit each reader's screen. A Frets picked other than the fit is
+// written. Outside a browser (the build's link check) Full neck, as before.
+export const FIT_RANGE = typeof window !== "undefined" && typeof document !== "undefined" ? screenView(STANDARD).range : FULL_RANGE;
 import { emptyShape, shapeTok, shapeIn } from "./identify.js";
 import { PATH_DEFAULTS, pathStrOk } from "./pathlist.jsx";
 import { parentPatch } from "./state.js";
@@ -46,7 +51,7 @@ const URL_FIELDS = [
   ["other", "top", "ghost", false, () => "shown", (v) => (v === "shown" ? true : undefined)],
   ["dots", "top", "dotColour", "caged", String, oneOf("caged", "neutral")],
   // Frets (Build C): the part of the neck the Scale and Chord tabs show (Neck size is per browser, not here).
-  ["range", "top", "range", FULL_RANGE, String, fretsIn],
+  ["range", "top", "range", FIT_RANGE, String, fretsIn],
   ["deg", "ch", "deg", 0, (v) => String(v + 1), (v) => { const n = intIn(1, 7)(v); return n === undefined ? undefined : n - 1; }],
   ["set", "ch", "strSet", 0, (v) => STR_TOK[v], (v) => (STR_TOK.includes(v) ? STR_TOK.indexOf(v) : undefined)],
   ["inv", "ch", "inv", 0, String, intIn(0, 2)],
@@ -124,7 +129,7 @@ const URL_FIELDS = [
   ["view", "at", "pview", "rows", String, oneOf("rows", "cards")],
 ];
 const URL_DEFAULT = {
-  top: { page: "scale", cshow: "voicing", hv: "chords", labelMode: "degree", isolate: false, ghost: false, dotColour: "caged", more: false, range: FULL_RANGE },
+  top: { page: "scale", cshow: "voicing", hv: "chords", labelMode: "degree", isolate: false, ghost: false, dotColour: "caged", more: false, range: FIT_RANGE },
   cfg: { root: 0, tonality: "major", scope: "pentatonic", arp: "triad", pos: null, focus: [], keyRoot: 0, keyMode: "major", arpMode: "diatonic", diaLabel: "key", strGroup: null, mode: "ionian", keySpell: null },
   ch: { deg: 0, strSet: 0, inv: 0, sev: false, strSet7: 0, inv7: 0, drop3: false, strSet3: 0, inv3: 0, harm: false },
   md: { view: "notes", hit: null, lkRoot: "", lkMode: "", open: [] },

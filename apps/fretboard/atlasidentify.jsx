@@ -3,7 +3,7 @@
 // identify.js.
 import React, { useMemo, useEffect } from "../../core/react.js";
 import { THEME } from "../../core/theme.js";
-import { Btn, Bar, Grp, LabelsGrp, Icon, useMedia, PHONE_Q } from "../../core/ui.jsx";
+import { Btn, Bar, Grp, LabelsGrp, Icon, useMedia, PHONE_Q, StrLab } from "../../core/ui.jsx";
 import { CardGrid, AtlasCard } from "../../core/atlas.jsx";
 import { TILE, ROOT, labOn } from "../../core/marker.js";
 import { MARKERS, colPx, inlayAt } from "./guitar.js";
@@ -48,7 +48,7 @@ function TapBoard({ tuning, shape, setShape, dotOf }) {
     out.push(
       <button key={"b" + s} data-strbtn={s} onClick={() => strBtn(s)} aria-label={`String ${s + 1} ${tuning.labels[s]}, ${st}. Tap for ${v === null ? "open" : "muted"}`}
         className="itb-str" style={{ height: rowH }}>
-        <span>{tuning.labels[s]}</span>
+        <StrLab n={s + 1} name={tuning.labels[s]} />
         <span className="itb-badge" data-open={v === 0 ? "1" : undefined}>{v === null ? "×" : v === 0 ? "○" : v}</span>
       </button>
     );

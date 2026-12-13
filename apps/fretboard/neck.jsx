@@ -7,9 +7,9 @@ import { NOTES_SHARP, NOTES_FLAT, LETTERS } from "../../core/notes.js";
 import { DEG_LABEL, DEG_OVERRIDE, MODE_NAME, modeTitle, KEY_DEG, MODE_IV, MODE_Q, scaleCT, scopeIntervals } from "../../core/scales.js";
 import { accs, spellAt, keySpelling, autoLetter, neckLetter } from "../../core/spelling.js";
 import { QUAL_NAME } from "../../core/chords.js";
-import { Seg, Track, SegCtl, Btn, Bar, Grp, Sel, LabelsGrp, Chip, ClearAll, Toggle, ArrowBtn, Sheet, PaneTabs, Icon } from "../../core/ui.jsx";
+import { Seg, Track, SegCtl, Btn, Bar, Grp, Sel, LabelsGrp, Chip, ClearAll, Toggle, ArrowBtn, Sheet, PaneTabs, Icon, StrLab } from "../../core/ui.jsx";
 import { MARKERS, inlayAt, neckOf, neckCols, fretKind, windowKey, labelPx } from "./guitar.js";
-import { NEUTRAL_CT, NEUTRAL_OTHER, POS_COLOR, POS_TINT, HATCH, POS_MAJOR, POS_MINOR, CAGED_ANCHOR } from "./caged.js";
+import { NEUTRAL_CT, NEUTRAL_OTHER, POS_COLOR, POS_TINT, POS_MAJOR, POS_MINOR, CAGED_ANCHOR } from "./caged.js";
 import { TILE, ROOT, labOn } from "../../core/marker.js";
 import { isMirrored } from "../../core/hand.js";
 import { keyPatch } from "./state.js";
@@ -318,7 +318,13 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
   useEffect(() => { if (!interlock && activeFocus.length !== focus.length) update({ focus: activeFocus }); });
   // A Position none of whose copies lies inside the fret range is dropped (Build C), as Focus drops a degree.
   const posFits = (p) => range.full || winFits(tuning, root, scopeSet, p, FILL_LAYERS.includes(scope), range);
-  useEffect(() => { if (activePos && !posFits(activePos)) update({ pos: null }); });
+  // A Position outside Frets is dropped; a link's Position outside the screen's fit moves Frets to hold its lowest copy first
+  // (v0.60, item 100 a; main.jsx fitTo).
+  useEffect(() => {
+    if (!activePos || posFits(activePos)) return;
+    const cp = windowCopies(tuning, root, scopeSet, activePos, FILL_LAYERS.includes(scope)).find((c) => c.cells.every((x) => x.f >= 0));
+    if (!(cp && globals.fitTo && globals.fitTo(cp.cells.map((x) => x.f)))) update({ pos: null });
+  });
   const focusSet = new Set(activeFocus);
   const anyFocus = activeFocus.length > 0;
   // Highlight (v0.57, TC 30 Nov, HANDOFF §4 items 32–33): Tones and Focus merged into one choice, All · Chord tones · Pick.
@@ -430,15 +436,17 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
       }
       const fill = posFill || (isCT ? NEUTRAL_CT : NEUTRAL_OTHER);
       const sz = isRoot || isCT ? dotBig : dotBase;
-      // A nut substitute is hatched in its position colour; on a root the hatch runs through the centre and the ring.
+      // A nut substitute (a window note below the nut, played on the next lower string): v0.60 (audit item 104 a) a dashed ring
+      // in the text color just outside the tile, in place of the hatch (stripes 1.2–1.9 : 1 against their fill); an open square
+      // keeps its dashed edge, so "dashed" means "moved from below the nut" in both looks.
       const isSub = !interlock && subs !== null && subs.has(s * 100 + f);
-      const hatch = (c) => `repeating-linear-gradient(var(--d135), ${c} 0 3px, ${HATCH[activePos.letter]} 3px 6px)`;
       // Filtered-out notes are monochrome open squares, not faded tiles (DS-01): edge outline, muted label. The root keeps a
       // heavier outline; a nut substitute keeps a dashed one.
       const ring = (w) => `${w}px ${isSub ? "dashed" : "solid"} ${THEME.edge}`;
       const face = dim
         ? { background: "transparent", border: ring(isRoot ? 3 : 1.5), color: THEME.muted }
-        : { background: isSub ? hatch(fill) : fill, color: labOn(fill) };
+        : { background: fill, color: labOn(fill) };
+      const subRing = isSub && !dim ? <span className="subring" data-sub="1" aria-hidden="true" /> : null;
       // Build B: notes off the chosen path are open squares (mock-up call 3); since the labels round (TC 26 Nov, option A) they
       // keep their label in the muted colour, as every filtered-out note does. The step ‹ › stands on has an outer ring in the
       // text colour, a gap of the board's colour between (call 4). The tile keeps its own inset edge or frame.
@@ -462,9 +470,9 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
           {inlayAt(tuning.strings, s, f) && <span className="inlay" style={{ width: G.inlay, height: G.inlay }} />}
           <div className="absolute left-0 right-0" style={{ top: "50%", transform: "translateY(-50%)", height: tuning.gauges[s], background: THEME.edge }} />
           {inScope && (isRoot && !dim ? (
-            <button tabIndex={-1} disabled={interlock} data-root="1" data-step={stepOn ? "1" : undefined} className={"fdot mk " + ROOT + " relative flex items-center justify-center transition-all"} style={{ width: sz, height: sz, background: face.background, color: face.color, fontSize: fontPx, zIndex: 5, cursor: interlock ? "default" : "pointer", ...ringStyle }} title={title}>{lab}</button>
+            <button tabIndex={-1} disabled={interlock} data-root="1" data-step={stepOn ? "1" : undefined} className={"fdot mk " + ROOT + " relative flex items-center justify-center transition-all"} style={{ width: sz, height: sz, background: face.background, color: face.color, fontSize: fontPx, zIndex: 5, cursor: interlock ? "default" : "pointer", ...ringStyle }} title={title}>{lab}{subRing}</button>
           ) : (
-            <button tabIndex={-1} disabled={interlock} data-step={stepOn ? "1" : undefined} className={(dim ? "mk " : "fdot mk ") + TILE + " relative flex items-center justify-center transition-all"} style={{ width: sz, height: sz, fontSize: fontPx, fontWeight: isRoot || isCT ? 600 : 500, ...face, zIndex: stepOn ? 6 : isRoot ? 5 : isCT ? 3 : 2, cursor: interlock ? "default" : "pointer", ...ringStyle }} title={title}>{lab}</button>
+            <button tabIndex={-1} disabled={interlock} data-step={stepOn ? "1" : undefined} className={(dim ? "mk " : "fdot mk ") + TILE + " relative flex items-center justify-center transition-all"} style={{ width: sz, height: sz, fontSize: fontPx, fontWeight: isRoot || isCT ? 600 : 500, ...face, zIndex: stepOn ? 6 : isRoot ? 5 : isCT ? 3 : 2, cursor: interlock ? "default" : "pointer", ...ringStyle }} title={title}>{lab}{subRing}</button>
           ))}
           {/* Chromatic notes are bare labels with no circle, so a circle always means "in the set" (DS-06). */}
           {!inScope && ghost && (
@@ -475,7 +483,7 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
     }
     return (
       <div key={s} className="contents">
-        <div className="slab flex items-center justify-center" style={{ height: cellH }}>{tuning.labels[s]}</div>
+        <div className="slab flex items-center justify-center" style={{ height: cellH }} aria-label={`String ${s + 1} ${tuning.labels[s]}`}><StrLab n={s + 1} name={tuning.labels[s]} /></div>
         {cells}
       </div>
     );
@@ -513,9 +521,10 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
         <div />
         {/* Fret numbers: 12 px; marker frets in ink, the rest muted. */}
         {Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).map((f) => <div key={"n" + f} className={"fnum" + (MARKERS[f] ? " mark" : "")}>{f}</div>)}
-        {/* Position ruler (DS-03, A11y-W3): low-key gray where a position is not chosen; color for the chosen position and in
-            All (Round 6b), and for a chosen path's windows (Build B). */}
-        {rulerCells(tuning, ruler, lo, hi, (sp) => interlock || (activePos !== null && sp.p.num === activePos.num) || (path !== null && path.wins.includes(sp.p.num)))}
+        {/* Position ruler (DS-03, A11y-W3): color for the chosen position and in All (Round 6b), for a chosen path's windows
+            (Build B), and, since v0.60 (audit item 97 a), with no position chosen while the dots carry window colors, so the ruler
+            is the key to them; low-key gray otherwise (a position's other windows; Neutral dots). */}
+        {rulerCells(tuning, ruler, lo, hi, (sp) => interlock || (activePos !== null && sp.p.num === activePos.num) || (path !== null && path.wins.includes(sp.p.num)) || (activePos === null && path === null && caged))}
       </div>
     </div>
   );

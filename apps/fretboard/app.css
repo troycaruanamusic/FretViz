@@ -24,10 +24,13 @@
      bar. In key's strip: ‹ seven pick tiles ›. */
   .psteps,.strip{display:flex;align-items:center;gap:6px;margin-top:8px}
   .pstep-chips{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;padding:2px}
-  .pchip{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:none;min-width:44px;height:44px;padding:0 8px 4px;border-radius:8px;border:var(--ew) solid var(--edge);color:var(--text);white-space:nowrap}
+  .pchip{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:none;min-width:44px;height:44px;padding:0 8px 0 24px;border-radius:8px;border:var(--ew) solid var(--edge);color:var(--text);white-space:nowrap;overflow:hidden}
+  /* The window tab (v0.60, audit item 104 a): the swatch at the chip's start, 16 px, with the window's letter in the tile label
+     color; two letters stacked on a split. */
+  .pwin{position:absolute;inset-block:0;inset-inline-start:0;width:16px;background:var(--pos);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:600 12px/1 var(--fc);color:var(--ink)}
   .pchip b{font:600 14px/1 var(--fc)}
   .pchip small{font:500 11px/1 var(--fc);color:var(--muted)}
-  .pchip::after,.ptile[data-pos]::after{content:"";position:absolute;left:6px;right:6px;bottom:3px;height:3px;border-radius:2px;background:var(--pos)}
+  .ptile[data-pos]::after{content:"";position:absolute;left:6px;right:6px;bottom:3px;height:3px;border-radius:2px;background:var(--pos)}
   .pchip[aria-pressed="true"]{background:var(--sel);color:var(--on-sel);border-color:var(--sel)}
   .pchip[aria-pressed="true"] small{color:var(--on-sel)}
   .striptrack{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;min-width:0}
@@ -188,3 +191,18 @@
   .toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);min-height:44px;padding:6px 6px 6px 14px;border-radius:12px;background:var(--bg);border:var(--ew) solid var(--text);box-shadow:0 8px 24px var(--shadow);font:400 14px/1.4 var(--fs);color:var(--text)}
   .toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
   .toast[data-copied]{padding-right:14px}
+  /* String labels on a neck (v0.60, audit item 103 a): the number in the label's own color, the open note muted beside it. */
+  .strlab{display:inline-flex;align-items:baseline;gap:2px;white-space:nowrap}
+  .strlab b{font-weight:600}
+  .strlab span{color:var(--muted);font-weight:500}
+  /* A nut substitute (v0.60, audit item 104 a, in place of the hatch): a dashed ring in the text color 2 px outside the tile. */
+  .subring{position:absolute;inset:-4px;border:1.5px dashed var(--text);border-radius:24%;pointer-events:none}
+  /* Help sections (v0.60, audit item 104 a): a disclosure each; the heading is the 44 px tap target, the chevron turns on open. */
+  .hsec{border-bottom:var(--ew) solid var(--line)}
+  .hsec>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin:0;cursor:pointer}
+  .hsec>summary::-webkit-details-marker{display:none}
+  .hsec>summary:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+  .hchev{display:flex;transition:transform .15s}
+  .hsec[open]>summary .hchev{transform:rotate(180deg)}
+  .hsec[open]{padding-bottom:8px}
+  @media (prefers-reduced-motion:reduce){.hchev{transition:none}}

@@ -46,7 +46,12 @@ export function ScalePage({ tuning, cfg, update, globals, at, setAt }) {
   const { chosen, current } = data;
   // A path in the link that this scale and key do not have (a hand-edited link), or one outside the fret range (Build C), is
   // dropped, as Focus drops a degree.
-  React.useEffect(() => { if (at.pid && !chosen) setAt((a) => ({ ...a, pid: null, pstep: 0 })); });
+  // A link's run outside the screen's fit moves Frets to hold it before it would be dropped (v0.60, item 100 a; main.jsx fitTo).
+  React.useEffect(() => {
+    if (!at.pid || chosen) return;
+    if (data.chosen0 && globals.fitTo && globals.fitTo(data.chosen0.cells.map((c) => c.f))) return;
+    setAt((a) => ({ ...a, pid: null, pstep: 0 }));
+  });
   // A row: a window sets Position as the bar did (TC 25 Nov), All the five together; a path takes Position's place.
   // Choosing a Position clears the path (main.jsx).
   const pick = (r, scroll = false) => {

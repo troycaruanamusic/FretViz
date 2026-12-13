@@ -2,6 +2,13 @@
 
 One entry per round, newest first. Rounds before this file was created (v0.21 to v0.50) are recorded in the claude.ai Project "Guitar Fretboard Trainer App" (`claude/fretboard-trainer-*.md`) and in the pull requests.
 
+## v0.60 · Audit fixes (2026-12-13) — branch `audit-fixes-2026-12-13`, on PR #46's branch (v0.59) with PR #45 (favicon) merged in
+HANDOFF §4 item 150 a: audit items 95 b, 96 a, 97 a, 100 a, 103 a, 104 a; no new control. TC: 143–150 as recommended; stack, don't merge; lessons and curriculum parked until after Beta. Record `docs/reviews/Audit_Fixes_2026-12-13.md`; scripts, measures and boards in `docs/reviews/audit_fixes_2026-12-13/`.
+- First run (`guitar.js` `firstView`, `WIDE_W`; `main.jsx`): the bare address opens Position 1 C; a window 1,600 px wide or more, 0–15 at XL.
+- Links (`url.js` `FIT_RANGE`; `main.jsx` `fitTo`): no Frets value opens the screen's fit, and a link leaves Frets out while it equals the fit; a linked Position (`neck.jsx`), run (`scale.jsx`) or voicing (`atlaschords.jsx`) outside the fit moves Frets once, on open; a phone on its side scrolls a link to the neck.
+- Ruler (`neck.jsx`): spans in their window colors with no position and CAGED dots. String labels "1 e" on every neck (`core/ui.jsx` `StrLab`). Nut substitutes: dashed ring (`.subring`) in place of the hatch (`HATCH` retired). Step tiles: window tab with its letter (`.pwin`). Help in sections that open (`help.jsx` `Sec`).
+- Favicon (PR #45, item 151 a, renumbered from 143). Help copy, change list v0.60, BACKLOG, DEVICE_CHECKLIST D17–D24. Checks: behavior 63 / 63; 116 frames, no label wraps or cuts; 990 string labels inside their columns at XS–XL; tokens and `family_tests.py` unchanged. HANDOFF §4: 95 b, 96, 97, 100, 103, 104, 143–150 settled; new 152–156.
+
 ## v0.59 · Structural pass (2026-12-13) — branch `structural-pass-2026-12-13`, on `main` 354e713
 HANDOFF §4 item 91 a, step 1, on the v0.58 kit; no new control. TC's answers: 136–142 and 91 a as recommended; audit items 93–98, 100, 103, 104 as recommended (settled; 95–97, 100, 103, 104 not built here, item 150). Record `docs/reviews/Structural_Pass_2026-12-13.md`; scripts, measures and boards in `docs/reviews/structural_2026-12-13/`.
 - Tabs Scale · Chord · Chord finder · Harmony (`main.jsx` `TABS`; decisions 59, 80). Chord: Voicing · Arpeggio (`chord.jsx`; was All positions, 74); Pick by, the degree row and Numbers from cut (76). Harmony (`harmony.jsx`, new): Chords (In key moved, `chords.jsx`; caption Type; Arpeggio in the readout, `data-arp`) and Modes (`modes.jsx` on the shared Key, `parentOf`; Find a parent key moves the Key, `state.js` `parentPatch`; Labels Notes · Degrees). Views the first control of the pane; pane tabs Harmony · View. Chord finder renamed only.

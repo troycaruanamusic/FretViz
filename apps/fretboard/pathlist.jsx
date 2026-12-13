@@ -162,7 +162,7 @@ export function usePathRows(tuning, cfg, at, range) {
     const out = list.slice().sort((a, b) => (cmpKey(k(a), k(b)) || a.lo - b.lo || a.hi - b.hi || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)) * d);
     return at.pl === "pos" ? [allRow, ...out] : out;
   }, [list, at.psort, at.pdesc, at.pl, allRow]);
-  return { sc, names, title, posList, rows: sorted, runsCount: list.length, chosen, current, strF, spans, wins: positions.filter((r) => r.win).length, nps: positions.filter((r) => !r.win).length };
+  return { sc, names, title, posList, rows: sorted, runsCount: list.length, chosen, chosen0, current, strF, spans, wins: positions.filter((r) => r.win).length, nps: positions.filter((r) => !r.win).length };
 }
 
 // The steps of the current item: a path's notes, or the lowest copy of a window (gap fill included), low to high.
@@ -200,10 +200,19 @@ export function PathSteps({ tuning, data, at, setAt }) {
       <ArrowBtn icon="left" label="Previous note" onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} />
       <div className="pstep-chips" role="group" aria-label="Notes, low to high">
         {steps.map((c, i) => (
-          <button key={i} type="button" data-step={i} aria-pressed={i === step} onClick={() => setStep(i)} className="pchip" style={{ "--pos": current.win ? POS_COLOR[current.win.letter] : winFill(winsAt(names.root, posList, c.f)) }}
-            title={`${names.name((tuning.open[c.s] + c.f) % 12)} · string ${strNo(c.s)}, fret ${c.f}`}>
-            <b>{names.deg(c.iv)}</b><small>{names.name((tuning.open[c.s] + c.f) % 12)} {strNo(c.s)}·{c.f}</small>
-          </button>
+          // The window swatch carries its letter (v0.60, audit item 104 a: the swatch was the only thing naming the window): a tab
+          // at the chip's start in the window's color, the letter on it; two letters, stacked, where two windows share the note.
+          (() => {
+            const ws = current.win ? [current.win] : winsAt(names.root, posList, c.f).slice(0, 2);
+            const win = ws.map((p) => p.letter);
+            return (
+              <button key={i} type="button" data-step={i} aria-pressed={i === step} onClick={() => setStep(i)} className="pchip" style={{ "--pos": current.win ? POS_COLOR[current.win.letter] : winFill(ws) }}
+                title={`${names.name((tuning.open[c.s] + c.f) % 12)} · string ${strNo(c.s)}, fret ${c.f}${win.length ? ` · window ${win.join(" and ")}` : ""}`}>
+                <span className="pwin" aria-hidden="true">{win.map((l) => <span key={l}>{l}</span>)}</span>
+                <b>{names.deg(c.iv)}</b><small>{names.name((tuning.open[c.s] + c.f) % 12)} {strNo(c.s)}·{c.f}</small>
+              </button>
+            );
+          })()
         ))}
       </div>
       <ArrowBtn icon="right" label="Next note" onClick={() => setStep(Math.min(steps.length - 1, step + 1))} disabled={step >= steps.length - 1} />

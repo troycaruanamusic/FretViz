@@ -1,5 +1,15 @@
 # Fretboard Trainer · device checklist (v0.57; v0.58 lines first)
 
+## v0.60 audit fixes (13 Dec 2026): check these first
+D17. iPhone, the bare address (type it, no link): Position 1 C, one red shape; the ruler names 1 C in red; the readout reads Position 1 C with the note tiles under it; the neck stays pinned while the page scrolls.
+D18. A projector or a display 1,600 px wide or more, bare address, no Neck size picked before in that browser: frets 0–15 at XL; labels readable from the back of the room.
+D19. iPhone: a link copied on a laptop at Full neck opens in the 7-fret window. A link with Key A, Position 1: the window slides to frets 8–14 and keeps the Position.
+D20. iPhone on its side: a link opens scrolled to the neck.
+D21. Scale, Position Off, CAGED dots: every ruler span in its window color; Dot color Neutral: gray.
+D22. Every neck's string labels read 1 e … 6 E on one line, at XS and at XL.
+D23. iPad, Key A, Position 1: notes moved from below the nut have a dashed ring. A run that crosses windows: each note tile shows its window letter(s) on its color.
+D24. Help: sections closed except Examples; a heading opens one; Feedback · Privacy · Changes open theirs. The browser tab shows the split G·E icon.
+
 ## v0.59 structural pass (13 Dec 2026): check these first
 D11. Tabs on an iPhone: Scale · Chord · Chord finder · Harmony, each on one line, none cut.
 D12. Harmony · Chords: the strip and ‹ › step the chords; Sevenths shows Type (Drop 2 · Drop 3); Arpeggio on V opens Chord → Arpeggio on G7; Back returns.

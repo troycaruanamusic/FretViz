@@ -88,18 +88,22 @@ export function rangeOf(tuning, key) {
   const hi = key === "0-15" ? Math.min(15, tuning.frets) : tuning.frets;
   return { key: hi === tuning.frets ? FULL_RANGE : key, n: 0, lo: 0, hi, top: tuning.frets, full: hi === tuning.frets, label: `0–${hi}` };
 }
-// First run (v0.51, review §6.3): Frets and Neck size from the screen. Frets applies to a bare address only (a link keeps
-// its own, with no range read as Full neck); Neck size until one is picked (in Settings since v0.57). vw: the page width without a desktop
+// First run (v0.51, review §6.3): Frets and Neck size from the screen. Frets applies to every address with no Frets value
+// (v0.60, audit item 100 a: links too; to v0.59 a link with none read as Full neck); Neck size until one is picked (in Settings since v0.57). vw: the page width without a desktop
 // scroll bar; vh: the window height.
 // v0.57: the same physical sizes under the new names (the upright phone's S before v0.57 is M now).
 //   Upright phone (under 700 px wide, taller than wide): the 7-fret window 0–6 at M.
 //   Phone on its side (under 500 px tall): Full neck, else 0–15, at S; the six strings and fret numbers then fit the height.
 //   Anything else (tablet, laptop, projector): the first that fits the width of Full neck at L, Full neck at M, 0–15 at L,
 //   0–15 at M; else the 7-fret window at M.
+//   v0.60 (audit item 95 b, the interim for a room): a window 1,600 px wide or more (a projector or large display), 0–15 at XL.
+//   ww: the window's width (the scroll bar included), so the line sits at 1,600 px whatever the pointer.
 export const SHORT_H = 500;
-export function firstView(tuning, vw, vh) {
+export const WIDE_W = 1600;
+export function firstView(tuning, vw, vh, ww = vw) {
   const w7 = windowKey(7, 0);
   if (vw < 700 && vh >= vw) return { range: w7, size: "M", kind: "upright phone" };
+  if (ww >= WIDE_W && vh >= SHORT_H) return { range: "0-15", size: "XL", kind: "wide display" };
   const fits = ([key, size]) => { const r = rangeOf(tuning, key); return NECK_PAD + neckMinWidth(tuning, NECK[size], r.lo, r.hi) <= vw; };
   const short = vh < SHORT_H;
   const order = short ? [[FULL_RANGE, "S"], ["0-15", "S"], [w7, "S"]] : [[FULL_RANGE, "L"], [FULL_RANGE, "M"], ["0-15", "L"], ["0-15", "M"], [w7, "M"]];
@@ -110,7 +114,7 @@ export function firstView(tuning, vw, vh) {
 export function screenView(tuning) {
   try {
     const fine = window.matchMedia("(pointer: fine)").matches;
-    return firstView(tuning, document.documentElement.clientWidth - (fine ? 17 : 0), window.innerHeight);
+    return firstView(tuning, document.documentElement.clientWidth - (fine ? 17 : 0), window.innerHeight, window.innerWidth);
   } catch (e) { return { range: FULL_RANGE, size: "L", kind: "unknown" }; }
 }
 // Cells inside the range.

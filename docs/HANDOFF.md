@@ -2,7 +2,8 @@
 
 State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; round records up to Round G live in the claude.ai Project "Guitar Fretboard Trainer App" as `claude/fretboard-trainer-*.md`). Keep this file short; detail goes in the round record or the review it names.
 
-## 1. State (13 Dec 2026, the v0.59 structural pass)
+## 1. State (13 Dec 2026, the v0.60 audit fixes round)
+- 13 Dec 2026, **v0.60 · audit fixes** (item 150 a: 95 b, 96 a, 97 a, 100 a, 103 a, 104 a) and the favicon (item 151): PR into `main`, branch `audit-fixes-2026-12-13`, stacked on PR #46 (v0.59) with PR #45 merged in (TC: stack, don't merge). First run Position 1 C, 0–15 at XL from 1,600 px; links with no Frets fit the screen (a linked Position, run or voicing outside the fit moves Frets once, on open); ruler colored with CAGED dots; string labels "1 e"; dashed ring for nut substitutes; window letters on step tiles; Help in sections. Record `docs/reviews/Audit_Fixes_2026-12-13.md`. Device pass: not run (D17–D24 added).
 - 13 Dec 2026, **v0.59 · structural pass** (item 91 a, step 1): PR into `main`, branch `structural-pass-2026-12-13`, on `main` 354e713 (PRs #43 and #44 merged, v0.58). Tabs Scale · Chord · Chord finder · Harmony; Chord = Voicing · Arpeggio (Pick by, Numbers from cut); Harmony = Chords (In key moved, caption Type, Arpeggio button) · Modes (shared Key); every v0.41–v0.58 link and saved view opens where its view now lives (`linkcheck.js`, run by the build). No new control. Record `docs/reviews/Structural_Pass_2026-12-13.md`; scripts in `docs/reviews/structural_2026-12-13/`. Device pass: not run (lines D11–D16 added).
 - 13 Dec 2026, **v0.58 · design build** to the family spec and the 12 Dec conformity mock-up: PR into `main`, branch `design-build-2026-12-13`, stacked on PR #43 (docs; the PR shows #43's commits until #43 merges). Family tokens in all four themes, Fira Sans Condensed + Fira Sans and Family Signs self-hosted (`core/fonts/`), the control kit in `core/ui.jsx` (segmented, dropdown, toggle, edge-only buttons, round ‹ › and − + steppers, pick tiles, chips, sheet, drawn icons), the neck first and pinned with a readout under it, pane tabs on phones, lay B on laptops, Filter / Settings / Saved as sheets, ⋯ menu. On v0.57's tabs: the structural pass (item 91) is not built. Record `docs/reviews/Design_Build_2026-12-13.md` (measures, values, labels, device checks); scripts in `docs/reviews/design_build_2026-12-13/`. TC's answers this round: §4 conformity section. Device pass: not run.
 - `main` = 4632423 (v0.56 app; PR #38, Feedback / privacy, merged).
@@ -54,7 +55,7 @@ State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; 
 - Earlier decisions: the Project's round records.
 
 ## 4. Decisions needed (cumulative; answered items are removed, except 45–92, kept with their status at TC's request, 2 Dec; 93–106 added 5 Dec)
-Answered 13 Dec (TC, "all as recommended"): 136–142 a; 91 a (this pass is step 1); audit 93 (contexts confirmed; the lesson display, projector or TV, size and farthest seat, still to say), 94 (built in v0.58), 95 c, 96 a, 97 a, 98 a (= 141 a), 100 a, 103 a, 104 a. 95 b, 96, 97, 100, 103 and 104 are settled, not built (item 150).
+Answered 13 Dec (TC, "all as recommended"): 136–142 a; 91 a (this pass is step 1); audit 93 (contexts confirmed; the lesson display, projector or TV, size and farthest seat, still to say), 94 (built in v0.58), 95 c, 96 a, 97 a, 98 a (= 141 a), 100 a, 103 a, 104 a. 95 b, 96, 97, 100, 103 and 104 are settled and built in v0.60 (item 150 a).
 Answered 30 Nov and built in v0.57: 5 (a, Claude runs the screenshot check: next round), 10 (research; see below), 17 (b), 25 (address), 29–37. Superseded by the Settings menu: 11, 22–24.
 
 1. Round G calls 1–5, Round F calls 1–5, Round E calls 1–4 (Claude's calls in those round records): confirm, or name the ones to change.
@@ -136,16 +137,16 @@ All **Open**. Nothing here is built; layout items wait for the watch-first sessi
 
 93. The audit's assumed contexts (its §1): phone in the hand at 30–40 cm, or propped at 50–70 cm with hands on the guitar; tablet on a music stand; lessons on a projector or classroom display read from 3–7 m with the lights on; students know the open C A G E D shapes by name but not "Position 1 C". Confirm, or correct. Also: the display used in lessons (projector or TV, size, farthest seat).
 94. Neck first on phones (mock-up A: neck from 70 % to 31 % of the first screen, 19 to 13 controls above it): a) take it to the watch-first session as an option, build after (recommended; item 56 stands) · b) build before the session · c) not wanted. It moves three 30 Nov placements on phones only: the view's sentence goes under the neck; Dot color and the Frets menu go inside a Display button (the Frets stepper stays out). Say if any of the three must stay.
-95. Present, the neck sized for a room (mock-up B: marker labels from 6.4 to 18.9 arcminutes at 5 m on a 100-inch image): a) build Present as drawn, a head button (effort M) · b) interim only: first run at 1,600 px and wider picks XL and Frets 0–15 (effort S; about 7 arcminutes, not enough alone) · c) both, b first (recommended) · d) neither. Adds the wide end to item 8.
-96. First-run view (mock-up C), until Learn is built (item 51): a) Position 1 C lit (recommended) · b) Neutral dots, no position · c) as now, all five windows.
-97. Ruler with no position chosen: a) each span in its window color whenever the dots are colored (recommended; changes the 17 Nov "low-key when not selected" for that one state) · b) as now, gray.
+95. Present, the neck sized for a room (mock-up B: marker labels from 6.4 to 18.9 arcminutes at 5 m on a 100-inch image): a) build Present as drawn, a head button (effort M) · b) interim only: first run at 1,600 px and wider picks XL and Frets 0–15 (effort S; about 7 arcminutes, not enough alone) · c) both, b first (recommended) · d) neither. Adds the wide end to item 8. **95 b built in v0.60** (c: b first; Present, a, stays for a later round).
+96. First-run view (mock-up C), until Learn is built (item 51): a) Position 1 C lit (recommended) · b) Neutral dots, no position · c) as now, all five windows. **Settled a, built in v0.60.**
+97. Ruler with no position chosen: a) each span in its window color whenever the dots are colored (recommended; changes the 17 Nov "low-key when not selected" for that one state) · b) as now, gray. **Settled a, built in v0.60.**
 98. Marker labels half the marker (mock-up D: S 12, M 13, L 15, XL 17 px, one weight; XS stays 10 by the 30 Nov decision): a) yes (recommended) · b) no.
 99. **Answered by the combining pass, pending TC (item 110).** Type scale 12 · 14 · 16 · 20 and three weights (now 11 sizes, 29 size-and-weight pairs): a) set it in the combining pass for all four apps (recommended) · b) apply here first.
-100. Links: a) a link with no Frets value opens the Frets that fit the screen, and a phone on its side scrolls to the neck for links too (recommended; the lesson pilot sends links to phones, item 88) · b) as now.
+100. Links: a) a link with no Frets value opens the Frets that fit the screen, and a phone on its side scrolls to the neck for links too (recommended; the lesson pilot sends links to phones, item 88) · b) as now. **Settled a, built in v0.60** (with item 153).
 101. **Answered by the combining pass, pending TC (item 108).** Gold beside the CAGED colors (ΔE 7.6 gold–G in Dark, 6.4 gold–A in Stage, 7.4 gold–G in High contrast, typical vision): a) settle in the combining pass (recommended) · b) move this app's G toward yellow-green now · c) accept, as gold lives in the bar and CAGED on the neck.
 102. **Answered by the combining pass, pending TC (item 108).** Gold on High contrast's highlighted Modes tone (`--hot` is the Key gold in that theme): a) it loses gold, so gold means Key only as §3 says (recommended) · b) as now. The unused `.pyours` style (a gold tag) can go either way.
-103. String labels on the neck (lists use numbers; the neck shows e B G D A E; 29 Nov: numbers everywhere): a) number and letter (recommended) · b) number only · c) letters as now.
-104. Small fixes, one batch (effort S): narrow touch targets to 44 px wide; inlays to 3 : 1; hatch stripes to 3 : 1, or the hatch cut; the window's letter on the step-chip swatch; summary line and panel hint hidden while they repeat; Filter button reads "Filter"; Saved rows lead with the name; Help in sections; Identify's chord name larger; ▸ on Modes becomes ▾. a) all (recommended) · b) name the ones to drop. The runs list's first column goes to the list review (items 6 and 72).
+103. String labels on the neck (lists use numbers; the neck shows e B G D A E; 29 Nov: numbers everywhere): a) number and letter (recommended) · b) number only · c) letters as now. **Settled a, built in v0.60.**
+104. Small fixes, one batch (effort S): narrow touch targets to 44 px wide; inlays to 3 : 1; hatch stripes to 3 : 1, or the hatch cut; the window's letter on the step-chip swatch; summary line and panel hint hidden while they repeat; Filter button reads "Filter"; Saved rows lead with the name; Help in sections; Identify's chord name larger; ▸ on Modes becomes ▾. a) all (recommended) · b) name the ones to drop. The runs list's first column goes to the list review (items 6 and 72). **Settled a, built (v0.58 and v0.60).**
 105. Color-safe as the default: no change proposed. For the record: Standard pairs fall to ΔE 3.5–8.8 with simulated color-vision loss, Color-safe holds at 14.4–19.6; the 29 Nov decision (default unchanged) stands unless TC says otherwise. No answer needed.
 106. PR order: the audit's PR #41 is stacked on PR #40 (docs only). Merge #40 first (recommended), or merge the audit's PR alone, which brings #40's two commits with it.
 
@@ -191,7 +192,7 @@ New, all **Open** (recommended option first):
 151. Favicon (numbered 143 in PR #45, renumbered: 143 is the structural pass's): **a, settled (TC, 13 Dec)**: the G·E split marker (PR #45, branch `favicon-2026-12-13`). Not merged on its own: the next build round folds it in (branch from `favicon-2026-12-13`, or merge #45 into `main` first), so it ships with that wave. Board: `docs/reviews/favicon_2026-12-13/favicon-options.png`.
 
 ### Structural pass (13 Dec; record `docs/reviews/Structural_Pass_2026-12-13.md`)
-New, all **Open** (recommended option first):
+143–150: **Settled a** (TC, 13 Dec, all as recommended); 150 a built as v0.60.
 143. Harmony's first view until Intervals exists: a) Chords (built; Intervals becomes the first and opening view in its build, 78) · b) Modes.
 144. Chord finder: a) no pane tabs, its one row of controls as drawn 12 Dec (built) · b) Chord finder · View pane tabs (Labels alone in View; +52 px above its names).
 145. Harmony · Modes on a phone: a) pane tabs Harmony · View, the views control in the same place on both Harmony views (built; chart 57 px lower at 390) · b) no pane tabs, both groups shown, as v0.58's Modes.
@@ -202,9 +203,19 @@ New, all **Open** (recommended option first):
 150. The settled audit items 95 b, 96, 97, 100, 103, 104: a) one short round before Over (no new control; 96 and 100 change what the lesson-pilot links open) · b) with Over · c) after Harmony · Intervals.
 Still open from 3 Dec: 90 (calls 8 and 9 now built as drawn, 9 extended by 146).
 
+### Audit fixes round (13 Dec; record `docs/reviews/Audit_Fixes_2026-12-13.md`)
+Lessons plan and curriculum guide: **parked until after Beta testing** (TC, 13 Dec). Items 50–52, 66, 88 and 89 wait with them (88–89 per item 156).
+New, all **Open** (recommended option first):
+152. First run, Position 1 C with its row chosen (readout and step tiles under the neck, the pinned block 104 px taller on a phone): a) keep (built) · b) light Position 1 without choosing its row (a new state).
+153. A link's Position, run or voicing outside the screen's fit: a) Frets moves to hold it, once, on open (built) · b) drop it, as before.
+154. Nut substitutes: a) dashed ring outside the tile (built; 13.5–21 : 1) · b) stripes darkened to 3 : 1 against the fill (the label crosses dark stripes) · c) no cue (Help only).
+155. Card mini necks: a) letters only, as the 16 px column holds (built) · b) numbers only · c) number and letter, the column widened.
+156. With lessons and curriculum parked: a) the link pilot with the student (88, 89) is parked too · b) the pilot goes ahead; only the lesson plan, curriculum guide and Learn build are parked.
+
 Parked with no number: price model (item 3), the seven hands-on testers (item 4), fingering (BACKLOG §4). Still open from 30 Nov: the cut-off chord-spellings sentence (overlay review, 30 Nov).
 
 ## 5. Next
+13 Dec (v0.60): TC reviews the audit-fixes PR's Deploy Preview (merge order #46, #45, then this PR, or this PR alone, which brings both), runs D17–D24 (and D1–D16 if not yet run), answers 152–156. Then Over (91 a, step 2), then Harmony · Intervals (step 3). Lessons and curriculum wait until after Beta testing.
 13 Dec (v0.59): TC reviews the structural-pass PR's Deploy Preview, runs D11–D16 (and D1–D10 if not yet run), answers 143–150 (and the still-open 1, 3, 4, 8, 12, 13, 26–28, 38, 40–42, 72, 86–90, 92, the lesson display under 93). Then, by 150 a, a short round for 95 b, 96, 97, 100, 103, 104; then Over (91 a, step 2), then Harmony · Intervals (step 3).
 13 Dec (favicon): item 151 (143 in PR #45) = a. The next app round starts from `favicon-2026-12-13` (or with PR #45 merged into `main`) so favicon A ships with it; delete the B / C option SVGs only if TC asks.
 13 Dec: TC reviews the v0.58 PR's Deploy Preview (merge PR #43 first, or both together), runs the v0.58 device lines (D1–D10 in `docs/DEVICE_CHECKLIST.md`: Safari and Chrome on iPhone and iPad), and answers §4 items 136–142 and the still-open 93–98, 100, 103, 104 (and 72, 86–92). Then, by 137 a, the structural pass on the new kit, then Over, then Harmony · Intervals (91 a).

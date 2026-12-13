@@ -6,7 +6,7 @@ import { KEY_NAME } from "../../core/notes.js";
 import { DEG_LABEL, DEG_OVERRIDE, KEY_DEG, MODE_IV, KEY_DEG_HM } from "../../core/scales.js";
 import { accs, keySpelling, uniAcc, hmSpelling } from "../../core/spelling.js";
 import { DIATONIC, INV_NAME, INV_NAME7, CH_Q, DIATONIC7, DROP2, DROP3 } from "../../core/chords.js";
-import { Seg, Track, SegCtl, Btn, Bar, Grp, ArrowBtn, PaneTabs } from "../../core/ui.jsx";
+import { Seg, Track, SegCtl, Btn, Bar, Grp, ArrowBtn, PaneTabs, StrLab } from "../../core/ui.jsx";
 import { MARKERS, SET_NAME, inlayAt, neckOf, neckCols, labelPx } from "./guitar.js";
 import { POS_COLOR, formFill, formName } from "./caged.js";
 import { chordForms } from "./chordshapes.js";
@@ -215,7 +215,7 @@ export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabel
     }
     return (
       <div key={s} className="contents">
-        <div className="slab flex items-center justify-center" style={{ gridRow: s + 2, gridColumn: 1, height: cellH, color: onSet(s) ? THEME.text : undefined }}>{tuning.labels[s]}</div>
+        <div className="slab flex items-center justify-center" style={{ gridRow: s + 2, gridColumn: 1, height: cellH, color: onSet(s) ? THEME.text : undefined }}><StrLab n={s + 1} name={tuning.labels[s]} /></div>
         {cells}
       </div>
     );
