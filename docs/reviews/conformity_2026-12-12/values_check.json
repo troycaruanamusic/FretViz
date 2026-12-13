@@ -1,0 +1,139 @@
+{
+ "tokens": {
+  "light": {
+   "bg": "#F6F7F4",
+   "panel": "#ECEEE9",
+   "band": "#E2E7EA",
+   "rule": "#B4BDC3",
+   "edge": "#7B858B",
+   "gray": "#8B959B",
+   "ink": "#17212B",
+   "mute": "#55616B",
+   "focus": "#0072B2"
+  },
+  "dark": {
+   "bg": "#12181E",
+   "panel": "#1B232A",
+   "band": "#24303A",
+   "rule": "#3A464F",
+   "edge": "#6D7982",
+   "gray": "#7D8992",
+   "ink": "#E9EDEF",
+   "mute": "#9AA6AE",
+   "focus": "#1588C9"
+  }
+ },
+ "caged": {
+  "light/standard/after": {
+   "C": "#DC6A5F",
+   "A": "#D98A3A",
+   "G": "#BFA91E",
+   "E": "#6690D8",
+   "D": "#4FA864"
+  },
+  "light/cb/after": {
+   "C": "#E57697",
+   "A": "#FFC08B",
+   "G": "#9E9001",
+   "E": "#6B9CF9",
+   "D": "#6FDDDC"
+  },
+  "light/standard/before": {
+   "C": "#DC6A5F",
+   "A": "#D98A3A",
+   "G": "#BFA91E",
+   "E": "#6690D8",
+   "D": "#4FA864"
+  },
+  "light/cb/before": {
+   "C": "#E57697",
+   "A": "#FFC08B",
+   "G": "#9E9001",
+   "E": "#6B9CF9",
+   "D": "#6FDDDC"
+  },
+  "dark/standard/after": {
+   "C": "#E5766B",
+   "A": "#E9A15C",
+   "G": "#DDD05A",
+   "E": "#7FA8E6",
+   "D": "#7CC68D"
+  },
+  "dark/cb/after": {
+   "C": "#E57697",
+   "A": "#FFC08B",
+   "G": "#9E9001",
+   "E": "#6B9CF9",
+   "D": "#6FDDDC"
+  },
+  "dark/standard/before": {
+   "C": "#E5766B",
+   "A": "#E9A15C",
+   "G": "#DDD05A",
+   "E": "#7FA8E6",
+   "D": "#7CC68D"
+  },
+  "dark/cb/before": {
+   "C": "#E57697",
+   "A": "#FFC08B",
+   "G": "#9E9001",
+   "E": "#6B9CF9",
+   "D": "#6FDDDC"
+  }
+ },
+ "token_diffs": [],
+ "caged_low": {
+  "light/standard/after": {
+   "normal": 20.4,
+   "deutan": 3.5,
+   "protan": 7.1,
+   "tritan": 6.8
+  },
+  "light/cb/after": {
+   "normal": 26.9,
+   "deutan": 19.6,
+   "protan": 19.2,
+   "tritan": 14.5
+  },
+  "light/standard/before": {
+   "normal": 20.4,
+   "deutan": 3.5,
+   "protan": 7.1,
+   "tritan": 6.8
+  },
+  "light/cb/before": {
+   "normal": 26.9,
+   "deutan": 19.6,
+   "protan": 19.2,
+   "tritan": 14.5
+  },
+  "dark/standard/after": {
+   "normal": 21.6,
+   "deutan": 6.9,
+   "protan": 8.7,
+   "tritan": 9.3
+  },
+  "dark/cb/after": {
+   "normal": 26.9,
+   "deutan": 19.6,
+   "protan": 19.2,
+   "tritan": 14.5
+  },
+  "dark/standard/before": {
+   "normal": 21.6,
+   "deutan": 6.9,
+   "protan": 8.7,
+   "tritan": 9.3
+  },
+  "dark/cb/before": {
+   "normal": 26.9,
+   "deutan": 19.6,
+   "protan": 19.2,
+   "tritan": 14.5
+  }
+ },
+ "family_tests_stdout": "contrast rows 370 fails 5\n  FAIL ('chordcharts', 'contrast', 'Highlighter ring on the chord key', 1.6, 3.0)\n  FAIL ('fretboard', 'light', 'Lowest Standard marker against the board (panel)', 2.02, 3.0)\n  FAIL ('fretboard', 'contrast', 'Lowest Standard marker against the board (panel)', 1.73, 3.0)\n  FAIL ('fretboard', 'light', 'Lowest Color-safe marker against the board', 1.37, 3.0)\n  FAIL ('fretboard', 'contrast', 'Lowest Color-safe marker against the board', 1.6, 3.0)\n",
+ "family_tests_rc": 0,
+ "family_tests_lines_differing": [],
+ "family_tests_same_length": true
+}

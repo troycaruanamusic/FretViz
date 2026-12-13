@@ -6,7 +6,7 @@ Docs only (9 Dec 2026). **The canonical spec lives in the ChordCharts repo:** `d
 - Mock-up board (Scale at first run, phone, before · after · Chord Paths): `https://github.com/troycaruanamusic/ChordCharts/blob/r399-family-design-system/docs/family/mockups/board_fretboard.webp`.
 - The shared check to re-run after a restyle: `tools/family_color.py` and `tools/family_tests.py` in that folder; this repo's own audit scripts stay in `docs/reviews/function_design_audit/scripts/`.
 
-Labels as in the spec: **[F]** fact, **[I]** inference, **[O]** opinion. Nothing here is built, and every recorded decision in `docs/HANDOFF.md` §3 stands until TC answers HANDOFF §4 items 107–110.
+Labels as in the spec: **[F]** fact, **[I]** inference, **[O]** opinion. Nothing here is built. HANDOFF §4 items 107–110 were settled on 12 Dec (item 118 a); §3's "gold for Key and Major / Minor only" and the 29 Nov tab look are reversed by them for the design build.
 
 ## What the spec sets for this app, in short
 - **Neutrals:** paper `#F6F7F4` / ink `#17212B` (Light), `#12181E` / `#E9EDEF` (Dark); Stage and High contrast keep today's neutrals. The board = `panel`; fret wires and inlays = `edge`.
@@ -47,6 +47,9 @@ From the spec's section 4.
 | Marker labels tied to the marker; neck sizes XS–XL | The neck is read at a glance | Audit item 98, open |
 | 34 px controls with a fine pointer | The neck has to stay high on a laptop | [O] |
 | The neck drawing: board, nut, frets, inlays | The instrument | Values re-pointed to the family tokens (7.2) |
+
+## Layout mock-up (12 Dec)
+The structure drawn to this spec and Chord Paths' layout, with measures and the selector table: `docs/reviews/Conformity_Mockup_2026-12-12.md` (HANDOFF §4 items 120–134). Items 107–110 are settled (12 Dec, item 118 a).
 
 ## For the design build
 Order in the family: ChordCharts first, then Chord Paths, the steel app, then this app, after HANDOFF §4 items 93–104 are answered and the watch-first session (item 56). Prompt: the spec's section 11.
