@@ -187,6 +187,7 @@ Settled this round: 111–119 as recommended; 107–110 by 118 a (TC's 9 Dec "al
 132. Pane tab names: **a) the tab's name · View (Scale · View, Chord · View, Harmony · View), as Chord Paths' Chords · View** · b) Choose · View on every tab.
 133. Reverses: the view's sentence under the tab bar (TC 30 Nov) → under the readout, over the pane tabs: **a) yes (drawn; 0 px above the neck)** · b) keep it under the tabs (+40–60 px above the neck).
 134. Pilot links (curriculum outline, Unit 1): **a) Claude corrects them in the Project doc (labels=name, show=scale) before the pilot** · b) leave them.
+135. Netlify Deploy Previews for docs-only PRs (Fact: PR #43's commits carry `[skip netlify]`; Netlify built deploy-preview-43 anyway): **a) leave it, previews cost no credits** · b) `[skip netlify]` in future docs-only PR titles (a forum report, not checked).
 
 Still open and not decided here: 93–98, 100, 103, 104 (audit); 116's question, whether the watch-first session has happened; 72, 86–92; 1, 3, 4, 8, 12, 13, 15, 16, 26–28, 38–42.
 

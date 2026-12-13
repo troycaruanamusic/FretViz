@@ -170,6 +170,7 @@ New, all **Open** (recommended option first):
 132. Pane tab names: a) the tab's name · View (Scale · View, Chord · View, Harmony · View) · b) Choose · View on every tab.
 133. Reverses the 30 Nov "one sentence under the tab bar" → the sentence under the readout, over the pane tabs: a) yes (drawn) · b) keep it under the tabs (+40–60 px above the neck).
 134. Unit 1 pilot links (curriculum outline): they read `labels=notes` (the app reads `labels=name`) and leave out `show=scale`, so steps 2–4 of lesson 1.1 open C major pentatonic with degree labels: a) Claude corrects them in the Project doc before the pilot · b) leave them.
+135. Netlify Deploy Previews for docs-only PRs: every commit of PR #43 carried `[skip netlify]` and Netlify still built deploy-preview-43 (as for #41). Netlify's forum: the commit-message skip covers branch and production builds, not PR previews; a skip keyword in the PR title is reported to work (not checked here). a) leave it: previews cost no credits (ChordCharts note, TC 3 Dec) · b) Claude puts `[skip netlify]` in future docs-only PR titles and checks the result.
 
 Parked with no number: price model (item 3), the seven hands-on testers (item 4), fingering (BACKLOG §4). Still open from 30 Nov: the cut-off chord-spellings sentence (overlay review, 30 Nov).
 
