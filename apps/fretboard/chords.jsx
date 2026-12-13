@@ -5,12 +5,13 @@ import { KEY_NAME } from "../../core/notes.js";
 import { DEG_LABEL, DEG_OVERRIDE, KEY_DEG, MODE_IV, KEY_DEG_HM } from "../../core/scales.js";
 import { accs, keySpelling, uniAcc, hmSpelling } from "../../core/spelling.js";
 import { DIATONIC, INV_NAME, INV_NAME7, CH_Q, DIATONIC7, DROP2, DROP3 } from "../../core/chords.js";
-import { Seg, Track, Btn, Bar, Grp } from "../../core/ui.jsx";
-import { MARKERS, SET_NAME, inlayAt, neckOf, neckCols } from "./guitar.js";
+import { Seg, Track, SegCtl, Btn, Bar, Grp, ArrowBtn, PaneTabs } from "../../core/ui.jsx";
+import { MARKERS, SET_NAME, inlayAt, neckOf, neckCols, labelPx } from "./guitar.js";
 import { POS_COLOR, formFill, formName } from "./caged.js";
 import { chordForms } from "./chordshapes.js";
-import { TILE, ROOT, outlineMask } from "../../core/marker.js";
+import { TILE, ROOT, outlineMask, labOn } from "../../core/marker.js";
 import { SaveStar } from "./savestar.jsx";
+import { DESC } from "./desc.jsx";
 
 const SET_NAME7 = ["1–4", "2–5", "3–6"];
 const SET_NAME3 = ["5 3 2 1", "6 4 3 2"];
@@ -64,8 +65,9 @@ function seventhLadder(tuning, keyRoot, keyMode, g, inv, drop = 2, harm = false)
 const MINOR_Q = new Set(["min", "dim", "m7", "m7b5", "mmaj7", "dim7"]);
 // Characters after a name's break point in the strip (Round 10): C♯m | (maj7), G♭ | maj7♯5.
 const STRIP_BREAK = { mmaj7: 6, maj7s5: 6 };
-// The chord strip: numeral, name and CAGED form per chord, a radio group with ◀ ▶ either side. Arrow keys move and choose
-// inside it; on the page, ← and → step the chord when focus is not in another control group (Round 5).
+// The chord strip (design build: pick tiles with a ‹ › stepper, selector table): numeral, name and CAGED form per chord, the
+// form's color as a bar under it (split for two); the chosen chord lit. A radio group; arrow keys move and choose inside it; on
+// the page, ← and → step the chord when focus is not in another control group (Round 5). Pinned under the readout.
 function ChordStrip({ ladder, deg, setDeg, nameOf, forms }) {
   const ref = React.useRef(null);
   const step = (d) => setDeg((deg + d + 7) % 7);
@@ -80,29 +82,22 @@ function ChordStrip({ ladder, deg, setDeg, nameOf, forms }) {
   };
   return (
     <div className="strip">
-      <Btn onClick={() => step(-1)} aria-label="Previous chord">◀</Btn>
+      <ArrowBtn icon="left" label="Previous chord" onClick={() => step(-1)} />
       <div ref={ref} className="striptrack" role="radiogroup" aria-label="Chords in the key" onKeyDown={onKeyDown}>
         {ladder.map((c, k) => (
-          <button key={c.rn} role="radio" aria-checked={k === deg} tabIndex={k === deg ? 0 : -1} onClick={() => setDeg(k)} className="stripcell transition-colors"
-            aria-label={`${c.rn}, ${nameOf(c)}${forms[k].length ? ", " + formName(forms[k]) : ""}`}
-            style={{ background: k === deg ? THEME.ctlHover : "transparent", boxShadow: k === deg ? `0 0 0 1.5px ${THEME.text}` : "none", color: k === deg ? THEME.text : THEME.muted }}>
-            <span style={{ fontSize: 14, fontWeight: 700, color: THEME.text }}>{c.rn}</span>
-            {/* m(maj7) and maj7♯5 (Round 10) can be too wide for a phone cell: they may break before "(maj7)" or "maj7♯5",
-                as seventh frets break between pairs. */}
+          <button key={c.rn} type="button" role="radio" aria-checked={k === deg} tabIndex={k === deg ? 0 : -1} onClick={() => setDeg(k)} className="ptile stripcell"
+            aria-label={`${c.rn}, ${nameOf(c)}${forms[k].length ? ", " + formName(forms[k]) : ""}`} style={forms[k].length ? { "--pos": formUnderline(forms[k]) } : undefined} data-pos={forms[k].length ? "1" : undefined}>
+            <span className="snum">{c.rn}</span>
+            {/* m(maj7) and maj7♯5 (Round 10) can be too wide for a phone cell: they may break before "(maj7)" or "maj7♯5". */}
             {STRIP_BREAK[c.q] ? (() => {
               const n = nameOf(c), i = n.length - STRIP_BREAK[c.q];
-              return (
-                <span data-name style={{ fontSize: 12.5, fontWeight: k === deg ? 700 : 500, whiteSpace: "normal", textAlign: "center", lineHeight: 1.25 }}>
-                  <span style={{ whiteSpace: "nowrap" }}>{n.slice(0, i)}</span><wbr /><span style={{ whiteSpace: "nowrap" }}>{n.slice(i)}</span>
-                </span>
-              );
-            })() : <span style={{ fontSize: 12.5, fontWeight: k === deg ? 700 : 500 }}>{nameOf(c)}</span>}
-            {/* The shape's CAGED form, underlined in its colour (split for two); no form, no line. */}
-            <span data-form style={{ fontSize: 11, color: THEME.muted, minHeight: 15, lineHeight: "13px", paddingBottom: 2, backgroundImage: forms[k].length ? formUnderline(forms[k]) : "none", backgroundRepeat: "no-repeat", backgroundPosition: "bottom", backgroundSize: "100% 2px" }}>{formName(forms[k])}</span>
+              return <small data-name style={{ whiteSpace: "normal", textAlign: "center" }}><span style={{ whiteSpace: "nowrap" }}>{n.slice(0, i)}</span><wbr /><span style={{ whiteSpace: "nowrap" }}>{n.slice(i)}</span></small>;
+            })() : <small data-name>{nameOf(c)}</small>}
+            <small data-form className="sform">{formName(forms[k]) || "\u00a0"}</small>
           </button>
         ))}
       </div>
-      <Btn onClick={() => step(1)} aria-label="Next chord">▶</Btn>
+      <ArrowBtn icon="right" label="Next chord" onClick={() => step(1)} />
     </div>
   );
 }
@@ -111,7 +106,7 @@ const formUnderline = (fs) => (fs.length > 1 ? `linear-gradient(90deg, ${POS_COL
 
 // lead: the Chord tab's Show and the Key (Build A). Scale behind is cut (streamline cut 16, TC 25 Nov). tail: the bar's last
 // group (Neck size, Build C); size: the neck size.
-export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabelMode, lead = null, tail = null, size = "L", hand = "right" }) {
+export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabelMode, lead = null, tail = null, size = "L", hand = "right", globals = {} }) {
   const { keyRoot, keyMode } = cfg;
   const { deg, strSet, inv, sev, strSet7, inv7, drop3, strSet3, inv3, harm } = ch;
   // Triads, drop-2 and drop-3 sevenths each keep their own string set and inversion (Rounds 8 and 10).
@@ -176,7 +171,7 @@ export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabel
     return () => document.removeEventListener("keydown", onKey);
   }, []);
 
-  const G = neckOf(size), cellH = G.cellH, fontPx = G.font;
+  const G = neckOf(size), cellH = G.cellH, fontPx = labelPx(G);
   const COLS = neckCols(tuning, G);
   const renderRow = (s) => {
     const cells = [];
@@ -192,9 +187,9 @@ export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabel
         if (hit.k === deg) {
           // The chosen shape: filled in its CAGED form colour with ink labels; its root has the ink frame (Build A).
           dot = isRoot ? (
-            <div data-shape={hit.k} data-chosen="1" data-root="1" title={title} className={"fdot " + ROOT + " relative flex items-center justify-center"} style={{ width: G.tile, height: G.tile, background: fill, color: THEME.ink, fontSize: fontPx, fontWeight: 800, zIndex: 5 }}>{lab}</div>
+            <div data-shape={hit.k} data-chosen="1" data-root="1" title={title} className={"fdot mk " + ROOT + " relative flex items-center justify-center"} style={{ width: G.tile, height: G.tile, background: fill, color: labOn(fill), fontSize: fontPx, zIndex: 5 }}>{lab}</div>
           ) : (
-            <div data-shape={hit.k} data-chosen="1" title={title} className={"fdot " + TILE + " relative flex items-center justify-center"} style={{ width: G.tile, height: G.tile, background: fill, color: THEME.ink, fontSize: fontPx, fontWeight: 800, zIndex: 3 }}>{lab}</div>
+            <div data-shape={hit.k} data-chosen="1" title={title} className={"fdot mk " + TILE + " relative flex items-center justify-center"} style={{ width: G.tile, height: G.tile, background: fill, color: labOn(fill), fontSize: fontPx, zIndex: 3 }}>{lab}</div>
           );
         } else {
           // The other six: open squares outlined in their form colour; a root has the heavier outline. Since the labels round
@@ -203,7 +198,7 @@ export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabel
           dot = (
             <React.Fragment>
               <div data-shape={hit.k} data-root={isRoot ? "1" : undefined} title={title} className={TILE + " relative"} style={{ width: G.ladder, height: G.ladder, background: forms[hit.k].length ? fill : THEME.edge, zIndex: 2, ...outlineMask(isRoot ? 3.5 : 2) }} />
-              {lab && <span data-ladlab={hit.k} aria-hidden="true" className="absolute flex items-center justify-center" style={{ inset: 0, color: THEME.muted, fontSize: fontPx, fontWeight: isRoot ? 700 : 500, zIndex: 3, pointerEvents: "none" }}>{lab}</span>}
+              {lab && <span data-ladlab={hit.k} aria-hidden="true" className="absolute flex items-center justify-center mk" style={{ inset: 0, color: THEME.muted, fontSize: fontPx, fontWeight: isRoot ? 600 : 500, zIndex: 3, pointerEvents: "none" }}>{lab}</span>}
             </React.Fragment>
           );
         }
@@ -218,7 +213,7 @@ export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabel
     }
     return (
       <div key={s} className="contents">
-        <div className="flex items-center justify-center text-xs font-semibold" style={{ gridRow: s + 2, gridColumn: 1, height: cellH, color: onSet(s) ? THEME.text : THEME.muted }}>{tuning.labels[s]}</div>
+        <div className="slab flex items-center justify-center" style={{ gridRow: s + 2, gridColumn: 1, height: cellH, color: onSet(s) ? THEME.text : undefined }}>{tuning.labels[s]}</div>
         {cells}
       </div>
     );
@@ -228,50 +223,47 @@ export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabel
   const summary = `${keyName} ${hm ? "harmonic minor" : keyMode} · ${cur.rn} · ${accs(keySp[cur.root].name)} ${CH_Q[cur.q][0]} · ${d3 ? "drop 3, " : ""}strings ${(sev ? (d3 ? SET_NAME3 : SET_NAME7) : SET_NAME)[g]}, ${(sev ? INV_NAME7 : INV_NAME)[iv]}`;
   const opt = (k, v) => setCh((c) => ({ ...c, [k]: v }));
 
+  const pane = globals.pane || 1;
   return (
-    <div>
-      {/* The bar (Build A): Show and Key (lead), then the ladder's own controls. */}
-      <Bar>
-        {lead}
-        <Grp cap="Chords">
-          <Track label="Chords" cols={2}>{[[false,"Triads"],[true,"Sevenths"]].map(([v,l]) => <Seg key={l} active={sev === v} onClick={() => opt("sev", v)}>{l}</Seg>)}</Track>
-        </Grp>
-        {/* Round 10: Voicing (Drop 2 / Drop 3) and, in a minor key, Minor scale (Natural / Harmonic) for Sevenths only. */}
-        {sev && <Grp cap="Voicing">
-          <Track label="Voicing" cols={2}>{[[false,"Drop 2"],[true,"Drop 3"]].map(([v,l]) => <Seg key={l} active={drop3 === v} onClick={() => opt("drop3", v)}>{l}</Seg>)}</Track>
-        </Grp>}
-        {sev && keyMode === "minor" && <Grp cap="Minor scale">
-          <Track label="Minor scale" cols={2}>{[[false,"Natural"],[true,"Harmonic"]].map(([v,l]) => <Seg key={l} active={harm === v} onClick={() => opt("harm", v)}>{l}</Seg>)}</Track>
-        </Grp>}
-        <Grp cap="Strings">
-          <Track label="Strings" cols={sev ? (drop3 ? 2 : 3) : 4}>{(sev ? (drop3 ? SET_NAME3 : SET_NAME7) : SET_NAME).map((l, j) => <Seg key={l} active={g === j} onClick={() => opt(sev ? (drop3 ? "strSet3" : "strSet7") : "strSet", j)}>{l}</Seg>)}</Track>
-        </Grp>
-        <Grp cap="Inversion">
-          <Track label="Inversion" cols={sev ? 4 : 3}>{["Root", "1st", "2nd", "3rd"].slice(0, sev ? 4 : 3).map((l, i) => <Seg key={i} active={iv === i} onClick={() => opt(sev ? (drop3 ? "inv3" : "inv7") : "inv", i)}>{l}</Seg>)}</Track>
-        </Grp>
-      </Bar>
-      {tail && <Bar label="Display">{tail}</Bar>}
+    <div className="view" data-pane={pane}>
       <div className="boardwrap">
-        <div className="sumrow">
-          <span data-summary aria-live="polite" className="text-sm font-semibold text-body">{summary}</span>
-          <span className="sumstar"><SaveStar name={summary} /></span>
-        </div>
-        <div ref={scrollRef} className="neck overflow-x-auto pb-2 rounded-xl" style={{ background: THEME.panel2 }}>
-          <div className="grid p-3" style={{ gridTemplateColumns: COLS, width: "100%", minWidth: "min-content" }}>
-            {/* Roman numerals above the neck, each centred over its shape's frets; the chosen one in text colour. */}
+        <div ref={scrollRef} className="neck overflow-x-auto" style={{ background: THEME.panel2 }}>
+          <div className="grid ngrid" style={{ gridTemplateColumns: COLS, width: "100%", minWidth: "min-content" }}>
+            {/* Roman numerals above the neck, each centred over its shape's frets; the chosen one in ink. */}
             {ladder.map((c, k) => (
-              <div key={"rn" + c.rn} data-numeral={k} className="ltr flex items-end justify-center" style={{ gridRow: 1, gridColumn: `${Math.min(...c.frets) + 2} / ${Math.max(...c.frets) + 3}`, height: 22, paddingBottom: 2, fontSize: 12.5, fontWeight: 700, whiteSpace: "nowrap", color: k === deg ? THEME.text : THEME.muted }}>{c.rn}</div>
+              <div key={"rn" + c.rn} data-numeral={k} className={"ltr numeral" + (k === deg ? " on" : "")} style={{ gridRow: 1, gridColumn: `${Math.min(...c.frets) + 2} / ${Math.max(...c.frets) + 3}` }}>{c.rn}</div>
             ))}
             <div style={{ gridRow: 1, gridColumn: 1, height: 22 }} />
             {Array.from({ length: tuning.strings }, (_, s) => renderRow(s))}
-            {Array.from({ length: tuning.frets + 1 }, (_, f) => (
-              <div key={"n" + f} className="flex items-center justify-center text-xs" style={{ gridRow: tuning.strings + 2, gridColumn: f + 2, height: 24, color: MARKERS[f] ? THEME.text : THEME.muted, fontWeight: MARKERS[f] ? 700 : 400 }}>{f}</div>
-            ))}
+            {Array.from({ length: tuning.frets + 1 }, (_, f) => <div key={"n" + f} className={"fnum" + (MARKERS[f] ? " mark" : "")} style={{ gridRow: tuning.strings + 2, gridColumn: f + 2 }}>{f}</div>)}
           </div>
+        </div>
+        <div className="readout" data-readout>
+          <div className="rd-t">
+            <b className="rd-m" data-summary aria-live="polite">{cur.rn} · {accs(keySp[cur.root].name)} {CH_Q[cur.q][0]}</b>
+            <span className="rd-s" data-named>{`${keyName} ${hm ? "harmonic minor" : keyMode} · ${d3 ? "drop 3, " : ""}strings ${(sev ? (d3 ? SET_NAME3 : SET_NAME7) : SET_NAME)[g]}, ${(sev ? INV_NAME7 : INV_NAME)[iv]}`}</span>
+          </div>
+          <span className="rd-b"><SaveStar name={summary} /></span>
         </div>
         <ChordStrip ladder={ladder} deg={deg} setDeg={setDeg} nameOf={nameOf} forms={forms} />
       </div>
-
+      <div className="cw">
+        <div className="pane">
+          <p className="vdesc" data-desc="inkey">{DESC.inkey}</p>
+          <PaneTabs names={["Chord", "View"]} value={pane} onChange={globals.setPane || (() => {})} />
+        </div>
+        {/* The Chord pane (Build A): the Chord view and the Key (lead), then the ladder's own controls; View: Labels. */}
+        <Bar label="Choose" pane={1}>
+          {lead}
+          <Grp cap="Chords"><SegCtl label="Chords" items={[[false, "Triads"], [true, "Sevenths"]]} value={sev} onChange={(v) => opt("sev", v)} /></Grp>
+          {/* Round 10: Voicing (Drop 2 / Drop 3) and, in a minor key, Minor scale (Natural / Harmonic) for Sevenths only. */}
+          {sev && <Grp cap="Voicing"><SegCtl label="Voicing" items={[[false, "Drop 2"], [true, "Drop 3"]]} value={drop3} onChange={(v) => opt("drop3", v)} /></Grp>}
+          {sev && keyMode === "minor" && <Grp cap="Minor scale"><SegCtl label="Minor scale" items={[[false, "Natural"], [true, "Harmonic"]]} value={harm} onChange={(v) => opt("harm", v)} /></Grp>}
+          <Grp cap="Strings"><SegCtl label="Strings" items={(sev ? (drop3 ? SET_NAME3 : SET_NAME7) : SET_NAME).map((l, j) => [j, l])} value={g} onChange={(j) => opt(sev ? (drop3 ? "strSet3" : "strSet7") : "strSet", j)} /></Grp>
+          <Grp cap="Inversion"><SegCtl label="Inversion" items={["Root", "1st", "2nd", "3rd"].slice(0, sev ? 4 : 3).map((l, i) => [i, l])} value={iv} onChange={(i) => opt(sev ? (drop3 ? "inv3" : "inv7") : "inv", i)} /></Grp>
+        </Bar>
+        <Bar label="View" pane={2}>{tail}</Bar>
+      </div>
     </div>
   );
 }

@@ -5,14 +5,15 @@
 // (TC 25 Nov: as mocked). Shapes come from chordshapes.js; the tuning is an input.
 import React, { useState, useMemo, useEffect } from "../../core/react.js";
 import { THEME } from "../../core/theme.js";
-import { Seg, Track, Btn, Bar, Grp, LabelsGrp, ClearAll, useMedia, PHONE_Q, CHORD_LABELS } from "../../core/ui.jsx";
-import { MARKERS, inlayAt, neckOf, neckCols, inRange, FULL_RANGE } from "./guitar.js";
+import { Seg, Track, SegCtl, Sel, Btn, Bar, Grp, LabelsGrp, ClearAll, ArrowBtn, PaneTabs, Icon, useMedia, PHONE_Q, CHORD_LABELS } from "../../core/ui.jsx";
+import { MARKERS, inlayAt, neckOf, neckCols, inRange, FULL_RANGE, labelPx } from "./guitar.js";
 import { POS_COLOR, POS_MAJOR, POS_MINOR, formFill, formName, voicingWins } from "./caged.js";
-import { TILE, ROOT } from "../../core/marker.js";
+import { TILE, ROOT, labOn } from "../../core/marker.js";
 import { chordQ } from "./url.js";
 import { FretsGrp, rulerSpans, rulerCells } from "./neck.jsx";
 import { CH_TYPES, CH_TYPE_KEYS, INV_LABEL, chAvail, chIvs, chName, chTon, chordCards, strLabel, openRows } from "./chordshapes.js";
 import { SaveStar } from "./savestar.jsx";
+import { DESC } from "./desc.jsx";
 
 // The list's filters and their defaults, so Clear all and Identify's link agree. Type: All or one voicing type.
 export const CH_FILTER_DEFAULT = { ctype: "all", cinv: null, cset: null };
@@ -30,7 +31,7 @@ const FORM_ORD = { C: 1, A: 2, G: 3, E: 4, D: 5 };
 // shape leaves the string out, as at the big neck's nut.
 export function ChordNeck({ tuning, card, labelMode, lg, mutes = false }) {
   const { cells, start, cols } = card;
-  const rowH = lg ? 34 : 28, d1 = lg ? 26 : 22, fs = lg ? 12 : 11;
+  const rowH = lg ? 34 : 28, d1 = lg ? 26 : 22, fs = Math.round(d1 / 2);
   // Every shape in its CAGED form colour (Round 15), split where two forms hold it, neutral where none does.
   const col = formFill(card.forms);
   const hit = {};
@@ -38,7 +39,7 @@ export function ChordNeck({ tuning, card, labelMode, lg, mutes = false }) {
   const out = [];
   for (let s = 0; s < tuning.strings; s++) {
     const muted = mutes && card.frets[s] === null;
-    out.push(<span key={"l" + s} data-mute={muted ? s : undefined} className="mn-c" style={{ height: rowH, fontSize: 11, fontWeight: muted ? 700 : 600, color: muted ? THEME.muted : THEME.text }}>{muted ? "×" : tuning.labels[s]}</span>);
+    out.push(<span key={"l" + s} data-mute={muted ? s : undefined} className="mn-c slab" style={{ height: rowH, color: muted ? THEME.muted : THEME.text }}>{muted ? "×" : tuning.labels[s]}</span>);
     for (let f = start; f < start + cols; f++) {
       const c = hit[s * 100 + f];
       let dot = null;
@@ -47,8 +48,8 @@ export function ChordNeck({ tuning, card, labelMode, lg, mutes = false }) {
         const lab = labelMode === "name" ? card.name(pc) : labelMode === "degree" ? card.deg(c.iv) : "";
         const data = { "data-c": `${s}-${f}`, title: `${card.name(pc)} · ${card.deg(c.iv)}` };
         dot = isRoot
-          ? <span {...data} data-root="1" className={"mn-d fdot " + ROOT} style={{ width: d1, height: d1, background: col, color: THEME.ink, fontSize: fs, fontWeight: 800, zIndex: 5 }}>{lab}</span>
-          : <span {...data} className="mn-d fdot" style={{ width: d1, height: d1, background: col, color: THEME.ink, fontSize: fs, fontWeight: 800, zIndex: 3 }}>{lab}</span>;
+          ? <span {...data} data-root="1" className={"mn-d fdot mk " + ROOT} style={{ width: d1, height: d1, background: col, color: labOn(col), fontSize: fs, zIndex: 5 }}>{lab}</span>
+          : <span {...data} className="mn-d fdot mk tile" style={{ width: d1, height: d1, background: col, color: labOn(col), fontSize: fs, zIndex: 3 }}>{lab}</span>;
       }
       out.push(
         <span key={s + "-" + f} className="mn-c" style={{ height: rowH, borderInlineEnd: f === 0 ? `4px solid ${THEME.nut}` : `2px solid ${THEME.fret}`, background: f === 0 ? THEME.track : undefined }}>
@@ -60,7 +61,7 @@ export function ChordNeck({ tuning, card, labelMode, lg, mutes = false }) {
     }
   }
   out.push(<span key="n" />);
-  for (let f = start; f < start + cols; f++) out.push(<span key={"n" + f} className="mn-c" style={{ height: 16, fontSize: 11, color: MARKERS[f] ? THEME.text : THEME.muted, fontWeight: MARKERS[f] ? 700 : 400 }}>{f}</span>);
+  for (let f = start; f < start + cols; f++) out.push(<span key={"n" + f} className={"mn-c fnum" + (MARKERS[f] ? " mark" : "")} style={{ height: 16 }}>{f}</span>);
   return <span className="neck mneck" aria-hidden="true"><span className="mn-g" style={{ gridTemplateColumns: `16px repeat(${cols}, minmax(0, 1fr))` }}>{out}</span></span>;
 }
 // A card's head line (Round 15): the shape's tones, low string to high, as degrees or (Labels: Notes) note names.
@@ -118,7 +119,7 @@ function VoicingNeck({ tuning, card, labelMode, range, size, hand }) {
   const ton = chTon(card.q), posList = ton === "minor" ? POS_MINOR : POS_MAJOR;
   const ruler = useMemo(() => rulerSpans(posList, card.root, lo, hi), [posList, card.root, lo, hi]);
   const lit = useMemo(() => voicingWins(card.root, ton, card.cells), [card.id, card.root, card.q]);
-  const cellH = G.cellH, fontPx = G.font;
+  const cellH = G.cellH, fontPx = labelPx(G);
   const COLS = neckCols(tuning, G, lo, hi);
   const fill = formFill(card.forms), ivs = new Set(chIvs(card.q));
   const hit = {};
@@ -137,17 +138,17 @@ function VoicingNeck({ tuning, card, labelMode, range, size, hand }) {
   const rows = [];
   for (let s = 0; s < tuning.strings; s++) {
     const muted = card.frets[s] === null;
-    rows.push(<div key={"l" + s} className="flex items-center justify-center text-xs font-semibold" style={{ height: cellH, color: muted ? THEME.muted : THEME.text }}>{tuning.labels[s]}{muted && lo > 0 && <span data-mute={s} aria-label="muted" style={{ marginLeft: 2, fontWeight: 700 }}>×</span>}</div>);
+    rows.push(<div key={"l" + s} className="slab flex items-center justify-center" style={{ height: cellH, color: muted ? THEME.muted : undefined }}>{tuning.labels[s]}{muted && lo > 0 && <span data-mute={s} aria-label="muted" style={{ marginLeft: 2 }}>×</span>}</div>);
     for (let f = lo; f <= hi; f++) {
       const pc = (tuning.open[s] + f) % 12, iv = (((pc - card.root) % 12) + 12) % 12, c = hit[s * 100 + f];
       let dot = null;
       if (c) {
         const isRoot = c.iv === 0, title = `${card.name(pc)} · ${card.deg(c.iv)}`;
-        dot = <div data-v={`${s}-${f}`} data-root={isRoot ? "1" : undefined} title={title} className={"fdot " + (isRoot ? ROOT : TILE) + " relative flex items-center justify-center"} style={{ width: G.tile, height: G.tile, background: fill, color: THEME.ink, fontSize: fontPx, fontWeight: 800, zIndex: isRoot ? 5 : 3 }}>{lab(pc, c.iv)}</div>;
+        dot = <div data-v={`${s}-${f}`} data-root={isRoot ? "1" : undefined} title={title} className={"fdot mk " + (isRoot ? ROOT : TILE) + " relative flex items-center justify-center"} style={{ width: G.tile, height: G.tile, background: fill, color: labOn(fill), fontSize: fontPx, zIndex: isRoot ? 5 : 3 }}>{lab(pc, c.iv)}</div>;
       } else if (f === 0 && muted) {
-        dot = <div data-mute={s} aria-label="muted" className="relative" style={{ color: THEME.muted, fontSize: G.mute, fontWeight: 700, zIndex: 2 }}>×</div>;
+        dot = <div data-mute={s} aria-label="muted" className="relative mk" style={{ color: THEME.muted, fontSize: G.mute, zIndex: 2 }}>×</div>;
       } else if (ivs.has(iv)) {
-        dot = <div data-o={`${s}-${f}`} title={`${card.name(pc)} · ${card.deg(iv)}`} className={TILE + " relative flex items-center justify-center"} style={{ width: G.small, height: G.small, border: `${iv === 0 ? 3 : 1.5}px solid ${THEME.edge}`, color: THEME.muted, fontSize: fontPx, fontWeight: 500, zIndex: 2 }}>{lab(pc, iv)}</div>;
+        dot = <div data-o={`${s}-${f}`} title={`${card.name(pc)} · ${card.deg(iv)}`} className={TILE + " mk relative flex items-center justify-center"} style={{ width: G.small, height: G.small, border: `${iv === 0 ? 3 : 1.5}px solid ${THEME.edge}`, color: THEME.muted, fontSize: fontPx, fontWeight: 500, zIndex: 2 }}>{lab(pc, iv)}</div>;
       }
       rows.push(
         <div key={s + "-" + f} data-fret={s === 0 ? f : undefined} className="fc relative flex items-center justify-center" style={{ height: cellH, borderInlineEnd: f === 0 ? `5px solid ${THEME.nut}` : `2px solid ${THEME.fret}`, borderInlineStart: f === lo && lo > 0 ? `2px solid ${THEME.fret}` : undefined, background: f === 0 ? THEME.track : undefined }}>
@@ -159,13 +160,11 @@ function VoicingNeck({ tuning, card, labelMode, range, size, hand }) {
     }
   }
   return (
-    <div ref={scrollRef} data-voicing={card.id} className="neck overflow-x-auto pb-2 rounded-xl" style={{ background: THEME.panel2 }}>
-      <div className="grid p-3" style={{ gridTemplateColumns: COLS, width: "100%", minWidth: "min-content" }}>
+    <div ref={scrollRef} data-voicing={card.id} className="neck overflow-x-auto" style={{ background: THEME.panel2 }}>
+      <div className="grid ngrid" style={{ gridTemplateColumns: COLS, width: "100%", minWidth: "min-content" }}>
         {rows}
         <div />
-        {Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).map((f) => (
-          <div key={"n" + f} className="flex items-center justify-center text-xs" style={{ height: 24, color: MARKERS[f] ? THEME.text : THEME.muted, fontWeight: MARKERS[f] ? 700 : 400 }}>{f}</div>
-        ))}
+        {Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).map((f) => <div key={"n" + f} className={"fnum" + (MARKERS[f] ? " mark" : "")}>{f}</div>)}
         {rulerCells(tuning, ruler, lo, hi, (sp) => lit.includes(sp.p.num))}
       </div>
     </div>
@@ -175,37 +174,26 @@ function VoicingNeck({ tuning, card, labelMode, range, size, hand }) {
 // The form's swatch: its colour, split where two forms hold the shape.
 const Swatch = ({ forms }) => <span className="vsw" aria-hidden="true" style={{ background: formFill(forms) }} />;
 
-// The panel under the neck (mock-up): the voicing on the neck, ▲ ▼ through the list, All positions on the chord at the
-// voicing's window (the card link before Build C), and the chord's tones; a tone the voicing leaves out is open.
-function VoicingPanel({ card, rows, onPick, onAll }) {
+// The readout under the voicing's neck (design build; was the panel under the neck): the voicing and its type, inversion,
+// strings, frets and form; ‹ › through the list, All positions on the chord at the voicing's window, and ☆. The chord-tones
+// row is left out (TC 13 Dec, item 126 a): the title keeps "no 5th" and Labels: Notes names the tones on the neck.
+function VoicingPanel({ card, rows, onPick, onAll, nm }) {
+  if (!card) return <div className="readout solo" data-readout><div className="rd-t"><b className="rd-m" data-summary>{nm}</b><span className="rd-s">No voicing matches</span></div></div>;
   const idx = rows.findIndex((r) => r.id === card.id);
   const go = (d) => { if (!rows.length) return; const i = idx < 0 ? (d > 0 ? 0 : rows.length - 1) : Math.max(0, Math.min(rows.length - 1, idx + d)); onPick(rows[i]); };
-  const has = new Set(card.cells.map((c) => c.iv));
   const sub = [card.typeName, card.invName, `strings ${card.strTxt}`, card.sub, card.formTxt].filter(Boolean).join(" · ");
   return (
-    <div className="ppanel" data-vpanel>
-      <div className="ppanel-top">
-        <div className="ppanel-t">
-          <h2 data-vtitle className="ptitle text-sm font-bold text-body" style={{ margin: 0 }}>{card.nameTxt}{card.no5 ? " · no 5th" : ""}</h2>
-          <p data-vsub aria-live="polite" className="psub text-xs text-muted" style={{ margin: 0 }}>{sub}</p>
-        </div>
-        <div className="ppanel-b">
-          <Btn onClick={() => go(-1)} aria-label="Previous voicing" disabled={!rows.length}>▲</Btn>
-          <Btn onClick={() => go(1)} aria-label="Next voicing" disabled={!rows.length}>▼</Btn>
-          <Btn data-open={card.id} onClick={() => onAll(card)}>All positions</Btn>
-          <SaveStar name={[card.nameTxt + (card.no5 ? " no 5th" : ""), card.typeName, `strings ${card.strTxt}`].filter(Boolean).join(" · ")} />
-        </div>
+    <div className="readout" data-readout data-vpanel>
+      <div className="rd-t">
+        <b className="rd-m" data-summary data-vtitle>{card.nameTxt}{card.no5 ? " · no 5th" : ""}</b>
+        <span className="rd-s" data-vsub aria-live="polite">{sub}</span>
       </div>
-      <div className="vtones" role="list" aria-label="Chord tones">
-        {chIvs(card.q).map((iv) => {
-          const on = has.has(iv);
-          return (
-            <span key={iv} role="listitem" data-tone={iv} className={"vtone" + (on ? "" : " off")} title={on ? undefined : "Not in this voicing"}>
-              <b>{card.deg(iv)}</b><span>{card.name((card.root + iv) % 12)}</span>{!on && <span className="sr-only">, not in this voicing</span>}
-            </span>
-          );
-        })}
-      </div>
+      <span className="rd-b">
+        <ArrowBtn icon="left" label="Previous voicing" onClick={() => go(-1)} disabled={!rows.length || idx === 0} />
+        <ArrowBtn icon="right" label="Next voicing" onClick={() => go(1)} disabled={!rows.length || idx === rows.length - 1} />
+        <Btn quiet data-open={card.id} onClick={() => onAll(card)}>All positions</Btn>
+        <SaveStar name={[card.nameTxt + (card.no5 ? " no 5th" : ""), card.typeName, `strings ${card.strTxt}`].filter(Boolean).join(" · ")} />
+      </span>
     </div>
   );
 }
@@ -215,7 +203,6 @@ export function VoicingView({ tuning, cfg, at, setAt, globals, onAll, lead }) {
   const croot = cfg.root, cq = chordQ(cfg);
   const { labelMode, setLabelMode, range, neckSize, hand } = globals;
   const { cset, clit, cview: view, csort, cdesc } = at;
-  const phone = useMedia(PHONE_Q);
   const set = (p) => setAt((a) => ({ ...a, ...p }));
   const avail = chAvail(cq), n3 = chIvs(cq).length === 3;
   // A type the quality does not have (after a Quality change) goes back to All; a 3-note chord has no 3rd inversion.
@@ -254,14 +241,14 @@ export function VoicingView({ tuning, cfg, at, setAt, globals, onAll, lead }) {
   const nm = chName(croot, cq);
   const filtered = ctype !== "all" || cinv !== null || cset !== null;
   const clear = () => set({ ...CH_FILTER_DEFAULT });
-  const typeOpts = [["all", "All"], ...CH_TYPES.filter(([k]) => avail.includes(k)).map(([k, full, short]) => [k, phone ? short : full])];
+  const typeOpts = [["all", "All"], ...CH_TYPES.filter(([k]) => avail.includes(k)).map(([k, full]) => [k, full])];
   const invOpts = INV_SEG.filter(([v]) => !(v === 3 && n3));
   const isOn = (c) => onNeck !== null && c.id === onNeck.id;
   const head = (k, l) => {
     const on = csort === k;
     return (
       <th key={k} scope="col" aria-sort={on ? (cdesc ? "descending" : "ascending") : "none"}>
-        <button data-sort={k} onClick={() => set(on ? { cdesc: !cdesc } : { csort: k, cdesc: false })} className={"psort" + (on ? " on" : "")}>{l}{on ? (cdesc ? " ▼" : " ▲") : ""}</button>
+        <button data-sort={k} onClick={() => set(on ? { cdesc: !cdesc } : { csort: k, cdesc: false })} className={"psort" + (on ? " on" : "")}>{l}{on && <Icon name={cdesc ? "down" : "up"} size={14} />}</button>
       </th>
     );
   };
@@ -279,48 +266,45 @@ export function VoicingView({ tuning, cfg, at, setAt, globals, onAll, lead }) {
       : !filtered ? `No ${nm} voicing fits frets ${range.label}.`
         : `The filters leave none${range.full ? "" : ` inside frets ${range.label}`}.`;
 
+  const pane = globals.pane || 1;
   return (
-    <div>
-      <Bar label="Choose">{lead}</Bar>
-      <Bar label="Display">
-        <FretsGrp globals={globals} />
-        <LabelsGrp value={labelMode} set={setLabelMode} opts={CHORD_LABELS} />
-      </Bar>
+    <div className="view" data-pane={pane}>
       <div ref={boardRef} className="boardwrap">
-        <div className="sumrow">
-          <span data-summary className="text-sm font-semibold text-body">{onNeck ? nm : `${nm} · no voicing matches`}</span>
-        </div>
         {onNeck && <VoicingNeck tuning={tuning} card={onNeck} labelMode={labelMode} range={range} size={neckSize} hand={hand} />}
-        {onNeck && <VoicingPanel card={onNeck} rows={rows} onPick={(c) => pick(c)} onAll={onAll} />}
+        <VoicingPanel card={onNeck} rows={rows} onPick={(c) => pick(c)} onAll={onAll} nm={nm} />
       </div>
+      <div className="cw">
+        <div className="pane">
+          <p className="vdesc" data-desc="voicing">{DESC.voicing}</p>
+          <PaneTabs names={["Chord", "View"]} value={pane} onChange={globals.setPane} />
+        </div>
+        <Bar label="Choose" pane={1}>{lead}</Bar>
+        <Bar label="View" pane={2}>
+          <FretsGrp globals={globals} />
+          <LabelsGrp value={labelMode} set={setLabelMode} opts={CHORD_LABELS} />
+        </Bar>
 
       <section aria-label="Voicings" className="plist" data-vlist>
         <div className="plist-h">
-          <h2 className="text-sm font-bold text-body" style={{ margin: 0 }}>Voicings · {nm}</h2>
+          <h2 className="lhead">Voicings · {nm}</h2>
           <span data-vcount aria-live="polite" className="text-xs text-muted">{rows.length} voicing{rows.length === 1 ? "" : "s"}</span>
-          <span className="labs"><span className="text-xs text-muted">Show as</span>
-            <Track label="Show as" cols={2}>{[["rows", "Rows"], ["cards", "Cards"]].map(([k, l]) => <Seg key={k} active={view === k} onClick={() => set({ cview: k })}>{l}</Seg>)}</Track>
-          </span>
+          <div className="plist-c"><SegCtl label="Show as" items={[["rows", "Rows"], ["cards", "Cards"]]} value={view} onChange={(k) => set({ cview: k })} /></div>
         </div>
+        {/* The list's filters (selector table): Type and Strings as dropdowns (six or more values), Inversion segmented. */}
         <Bar label="Voicing filters">
-          <Grp cap="Type"><Track label="Type" cols={typeOpts.length}>{typeOpts.map(([k, l]) => <Seg key={k} active={ctype === k} onClick={() => set({ ctype: k, clit: null })}>{l}</Seg>)}</Track></Grp>
-          <Grp cap="Strings">
-            <Track label="Strings" cols={Math.min(phone ? 5 : 10, setOpts.length + 1)}>
-              <Seg active={cset === null} onClick={() => set({ cset: null })}>All</Seg>
-              {setOpts.map((t) => <Seg key={t} active={cset === t} onClick={() => set({ cset: t })}>{strLabel(t)}</Seg>)}
-            </Track>
-          </Grp>
-          <Grp cap="Inversion"><Track label="Inversion" cols={invOpts.length}>{invOpts.map(([v, l]) => <Seg key={l} active={cinv === v} onClick={() => set({ cinv: v })}>{l}</Seg>)}</Track></Grp>
-          {filtered && <ClearAll onClick={clear} />}
+          <Grp cap="Type"><Sel label="Type" value={ctype} options={typeOpts} onChange={(v) => set({ ctype: v, clit: null })} /></Grp>
+          <Grp cap="Strings"><Sel label="Strings" value={cset === null ? "" : cset} options={[["", "All"], ...setOpts.map((t) => [t, strLabel(t)])]} onChange={(v) => set({ cset: v === "" ? null : v })} /></Grp>
+          <Grp cap="Inversion"><SegCtl label="Inversion" items={invOpts} value={cinv} onChange={(v) => set({ cinv: v })} /></Grp>
+          {filtered && <div className="bgrp bclr"><ClearAll onClick={clear} /></div>}
         </Bar>
 
         {rows.length === 0 ? (
-          <div role="status" className="card" data-empty style={{ marginTop: 8, alignItems: "flex-start" }}>
-            <h2 style={{ fontSize: 16 }}>No {nm} voicings match</h2>
+          <div role="status" className="card empty" data-empty>
+            <h2>No {nm} voicings match</h2>
             <p className="text-sm text-muted" style={{ margin: 0, lineHeight: 1.45, maxWidth: 560 }}>{why}</p>
             <div className="flex flex-wrap" style={{ gap: 8 }}>
-              {removes.map(([t, rm]) => <Btn key={t} onClick={rm}>Remove {t}</Btn>)}
-              {!range.full && <Btn onClick={() => globals.setRange(FULL_RANGE)}>Frets 0–{tuning.frets}</Btn>}
+              {removes.map(([t, rm]) => <Btn quiet key={t} onClick={rm}>Remove {t}</Btn>)}
+              {!range.full && <Btn quiet onClick={() => globals.setRange(FULL_RANGE)}>Frets 0–{tuning.frets}</Btn>}
             </div>
           </div>
         ) : view === "rows" ? (
@@ -346,7 +330,7 @@ export function VoicingView({ tuning, cfg, at, setAt, globals, onAll, lead }) {
               {rows.slice(0, limit).map((c) => (
                 <div key={c.id} data-card={c.id} data-lit={isOn(c) ? "1" : undefined} className={"acard" + (isOn(c) ? " lit" : "")} onClick={() => pick(c, true)}>
                   <button className="acard-hit" aria-pressed={isOn(c)} aria-label={`${c.nameTxt}, ${c.typeName}, ${c.invName}, strings ${c.strTxt}, frets ${c.sub}`} onClick={(e) => { e.stopPropagation(); pick(c, true); }}>
-                    <span className="acard-top"><span data-title style={{ fontSize: 14, fontWeight: 700, color: THEME.text, whiteSpace: "nowrap" }}>{c.nameTxt}</span><span data-frets className="text-xs text-muted" style={{ whiteSpace: "nowrap", letterSpacing: ".5px" }}>{c.sub}</span></span>
+                    <span className="acard-top"><span data-title className="ctitle">{c.nameTxt}</span><span data-frets className="text-xs text-muted" style={{ whiteSpace: "nowrap", letterSpacing: ".5px" }}>{c.sub}</span></span>
                     <ChordNeck tuning={tuning} card={c} labelMode={labelMode} mutes />
                   </button>
                   <div className="acard-foot">
@@ -360,9 +344,10 @@ export function VoicingView({ tuning, cfg, at, setAt, globals, onAll, lead }) {
           </React.Fragment>
         )}
         {rows.length > limit && (
-          <p style={{ margin: "10px 0 0" }}><Btn data-showmore onClick={() => setShown(limit + PAGE[view])}>Show {Math.min(PAGE[view], rows.length - limit)} more ({rows.length - limit} left)</Btn></p>
+          <p style={{ margin: "10px 0 0" }}><Btn quiet data-showmore onClick={() => setShown(limit + PAGE[view])}>Show {Math.min(PAGE[view], rows.length - limit)} more ({rows.length - limit} left)</Btn></p>
         )}
       </section>
+      </div>
     </div>
   );
 }

@@ -3,7 +3,7 @@
 // Help does: open, rename (with an optional note), delete (with Undo), reorder, export to a file and import from one. The
 // store is core/saved.js; this browser only. The four Help Examples are the starter views on first run. ☆ is savestar.jsx.
 import React, { useState, useEffect, useMemo } from "../../core/react.js";
-import { Btn } from "../../core/ui.jsx";
+import { Btn, ArrowBtn } from "../../core/ui.jsx";
 import { THEME } from "../../core/theme.js";
 import { SAVED_MAX, NAME_MAX, NOTE_MAX, readSaved, writeSaved, addView, deleteView, restoreView, moveView, renameView, exportText, exportName, importText, newId, today } from "../../core/saved.js";
 import { queryToState } from "./url.js";
@@ -108,7 +108,7 @@ function EditRow({ v, onDone, onSave }) {
     <div className="svedit" data-svedit>
       <label className="svfield"><span className="cap">Name</span><input ref={ref} className="svin" value={name} maxLength={NAME_MAX} onChange={(e) => setName(e.target.value)} onKeyDown={key} /></label>
       <label className="svfield"><span className="cap">Note (optional)</span><input className="svin" value={note} maxLength={NOTE_MAX} onChange={(e) => setNote(e.target.value)} onKeyDown={key} /></label>
-      <span className="svbtns"><Btn onClick={save} disabled={!name.trim()}>Done</Btn><Btn onClick={onDone}>Cancel</Btn></span>
+      <span className="svbtns"><Btn onClick={save} disabled={!name.trim()}>Done</Btn><Btn quiet onClick={onDone}>Cancel</Btn></span>
     </div>
   );
 }
@@ -135,21 +135,21 @@ export function SavedPage({ sv, cur, focusId, onOpen }) {
     sv.importText(await f.text());
   };
   return (
-    <section className="p-3 rounded-lg svpage" aria-label="Saved views" style={{ background: THEME.panel, maxWidth: 760 }} data-saved>
+    <section className="svpage" aria-label="Saved views" data-saved>
       <div className="svhead">
-        <h2 className="ahead" style={{ margin: 0 }}>Saved views<span className="text-muted" data-svcount style={{ fontWeight: 500, fontSize: 12.5 }}>{views.length}</span></h2>
+        <span className="text-xs text-muted" data-svcount>{views.length} {views.length === 1 ? "view" : "views"}</span>
         <span className="svbtns">
-          <Btn onClick={() => exportFile(sv)} disabled={!views.length} data-svexport>Export</Btn>
-          <Btn onClick={() => fileRef.current.click()} data-svimport>Import</Btn>
+          <Btn quiet onClick={() => exportFile(sv)} disabled={!views.length} data-svexport>Export</Btn>
+          <Btn quiet onClick={() => fileRef.current.click()} data-svimport>Import</Btn>
           <input ref={fileRef} type="file" accept=".json,application/json" onChange={onFile} hidden data-svfile />
         </span>
       </div>
-      <p className="text-xs text-muted" style={{ margin: "4px 0 10px", lineHeight: 1.45 }}>Kept in this browser only. Export writes them all to a file; Import adds a file's views and never replaces one.</p>
+      <p className="snote" style={{ margin: "4px 0 10px" }}>Kept in this browser only. Export writes them all to a file; Import adds a file's views and never replaces one.</p>
       <p role="status" aria-live="polite" className="svstatus text-sm text-body" data-svstatus>
-        {status && <React.Fragment>{status.text}{status.undo && <button className="btn text-sm text-link underline" style={{ padding: "0 6px" }} onClick={status.undo} data-svundo>Undo</button>}</React.Fragment>}
+        {status && <React.Fragment>{status.text}{status.undo && <button type="button" className="btn link" onClick={status.undo} data-svundo>Undo</button>}</React.Fragment>}
       </p>
       {views.length === 0
-        ? <p className="text-sm text-muted" data-svempty style={{ margin: "8px 0" }}>No saved views. ☆ by the line under a neck saves the view on it.</p>
+        ? <p className="snote" data-svempty style={{ margin: "8px 0" }}>No saved views. The star in the line under a neck saves the view on it.</p>
         : (
           <ol ref={listRef} className="svlist" aria-label="Saved views">
             {views.map((v, i) => (
@@ -162,10 +162,10 @@ export function SavedPage({ sv, cur, focusId, onOpen }) {
                       {v.note && <span className="svnote text-xs text-body">{v.note}</span>}
                     </button>
                     <span className="svbtns">
-                      <Btn data-svmove="up" onClick={() => move(v.id, -1, "up")} disabled={i === 0} aria-label={`Move ${v.name} up`}>▲</Btn>
-                      <Btn data-svmove="down" onClick={() => move(v.id, 1, "down")} disabled={i === views.length - 1} aria-label={`Move ${v.name} down`}>▼</Btn>
-                      <Btn data-svrename onClick={() => setEdit(v.id)} aria-label={`Rename ${v.name}`}>Rename</Btn>
-                      <Btn data-svdelete onClick={() => { setEdit(null); sv.del(v.id); }} aria-label={`Delete ${v.name}`}>Delete</Btn>
+                      <ArrowBtn sq icon="up" data-svmove="up" onClick={() => move(v.id, -1, "up")} disabled={i === 0} label={`Move ${v.name} up`} />
+                      <ArrowBtn sq icon="down" data-svmove="down" onClick={() => move(v.id, 1, "down")} disabled={i === views.length - 1} label={`Move ${v.name} down`} />
+                      <Btn quiet data-svrename onClick={() => setEdit(v.id)} aria-label={`Rename ${v.name}`}>Rename</Btn>
+                      <Btn warn data-svdelete onClick={() => { setEdit(null); sv.del(v.id); }} aria-label={`Delete ${v.name}`}>Delete</Btn>
                     </span>
                   </React.Fragment>
                 )}

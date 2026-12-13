@@ -23,6 +23,9 @@ export const NECK = {
   XL: { cellH: 53, tile: 34, small: 28, ladder: 30, font: 12, labW: 34, inlay: 13, mute: 17, k: 1.15 },
 };
 export const neckOf = (size) => NECK[size] || NECK.L;
+// A marker's label (design build, 13 Dec; family spec 7.2, audit item 98 as the 12 Dec mock-up drew it): half the marker's side,
+// 600 Condensed: S 12, M 13, L 15, XL 17 px; XS keeps its 10 px (TC 30 Nov).
+export const labelPx = (g) => (g.font <= 10 ? g.font : Math.round(g.tile / 2));
 // Kept per browser, not in the link (as Theme, Round 15). v0.57 stores the new names under a new key; a size stored by
 // v0.50–v0.56 under the old key is read one step up (XS → S, S → M, M → L, L → XL), so it keeps its look, and moved over.
 const SIZE_KEY = "ft:neck";
@@ -64,7 +67,6 @@ export const neckMinWidth = (tuning, g, lo = 0, hi = tuning.frets) => g.labW + c
 // them keep only what fits inside (TC, 25 Nov). One setting for the Scale and Chord tabs, in the link.
 // v0.50 (TC 29 Nov): Full neck, 0–15, or a window of 5 or 7 frets that slides a fret at a time (key w5-3 = frets 3–7). The
 // v0.44–v0.49 ranges read as 0–15 (0-12) or Full (the rest).
-export const FRET_MENU = [["0-21", "Full neck"], ["0-15", "0–15"], ["w5", "5-fret window"], ["w7", "7-fret window"]];
 export const FULL_RANGE = "0-21";
 export const WINDOWS = [5, 7];
 export const windowKey = (n, lo) => `w${n}-${Math.max(0, lo)}`;

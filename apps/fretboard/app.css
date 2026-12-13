@@ -1,200 +1,190 @@
-  /* Chords page (Round 5): the chord strip and the two control groups (mock-ups D and E). */
-  .strip{display:flex;align-items:stretch;gap:6px;margin-top:8px}
-  .strip .btn{height:auto;min-height:34px}
-  .striptrack{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding:2px;border-radius:8px;background:var(--track);min-width:0}
+  /* Fretboard Trainer · the app's own styles (design build, 13 Dec 2026). The kit and the tokens are core/design.css. */
+
+  /* The phone head keeps the short name: under 460 px "Trainer" is read by screen readers, not shown (v0.54). */
+  @media (max-width:459px){.ttl2{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}}
+
+  /* The neck's block: the neck and its readout, full width (the window less 16 px a side, item 121 a), pinned while they take
+     60 % of the window height or less (main.jsx sets data-stick). The row under the readout comes with them. */
+  .boardwrap{background:var(--bg);padding-bottom:4px}
+  .boardwrap[data-stick]{position:sticky;top:0;z-index:10}
+  .neck{border-radius:12px 12px 0 0;background:var(--panel2)}
+  .ngrid{padding:12px 12px 8px}
+  .readout.solo{border-radius:12px;border-top:0}
+  /* The neck drawing (spec 4, values re-pointed, 7.2): string labels, fret numbers and marker labels in Condensed. */
+  .slab{font:600 12px/1 var(--fc);color:var(--muted)}
+  .fnum{display:flex;align-items:center;justify-content:center;height:24px;font:500 12px/1 var(--fc);color:var(--muted);font-variant-numeric:tabular-nums}
+  .fnum.mark{color:var(--text);font-weight:600}
+  .mn-c.fnum{height:16px}
+  .mk{font-family:var(--fc);font-weight:600;line-height:1}
+  .inlay{position:absolute;left:50%;top:100%;transform:translate(-50%,-50%);border-radius:50%;background:var(--inlay);z-index:1;pointer-events:none}
+  .numeral{display:flex;align-items:flex-end;justify-content:center;height:22px;padding-bottom:2px;font:600 12px/1 var(--fc);color:var(--muted);white-space:nowrap}
+  .numeral.on{color:var(--text)}
+
+  /* Rows pinned under the readout. The chosen path's notes (Scale): ‹ tiles › ; each note a tile with its window color as a
+     bar. In key's strip: ‹ seven pick tiles ›. */
+  .psteps,.strip{display:flex;align-items:center;gap:6px;margin-top:8px}
+  .pstep-chips{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;padding:2px}
+  .pchip{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:none;min-width:44px;height:44px;padding:0 8px 4px;border-radius:8px;border:var(--ew) solid var(--edge);color:var(--text);white-space:nowrap}
+  .pchip b{font:600 14px/1 var(--fc)}
+  .pchip small{font:500 11px/1 var(--fc);color:var(--muted)}
+  .pchip::after,.ptile[data-pos]::after{content:"";position:absolute;left:6px;right:6px;bottom:3px;height:3px;border-radius:2px;background:var(--pos)}
+  .pchip[aria-pressed="true"]{background:var(--sel);color:var(--on-sel);border-color:var(--sel)}
+  .pchip[aria-pressed="true"] small{color:var(--on-sel)}
+  .striptrack{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;min-width:0}
   @media (max-width:639px){.striptrack{grid-template-columns:repeat(4,minmax(0,1fr))}}
-  .stripcell{min-width:0;padding:6px 4px;border-radius:6px;display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap;min-height:44px}
-  .cgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:12px;align-items:start}
-  @media (min-width:1200px){.cgroups{grid-template-columns:1fr 2.4fr}}
-  .crows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px 16px}
-  /* Modes page (Round 6, mock-up F): two control cards, then the parent-key table. Below 1,024 px each mode is a card;
-     the table keeps explicit roles so it still reads as a table when its display changes. */
-  .mtop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:12px;align-items:start;margin-bottom:12px}
-  .lk{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 12px}
-  .lk label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}
-  .lkres{min-height:34px;display:flex;align-items:center;font-size:.875rem;font-weight:600}
-  .mtab{width:100%;border-collapse:collapse;font-size:13px;color:var(--text)}
-  .mtab th{color:var(--muted);font-size:12.5px;font-weight:600;text-align:left;padding:6px 8px;white-space:nowrap}
+  .stripcell{padding:4px 2px 8px;gap:2px;min-width:0}
+  .stripcell .snum{font:600 16px/1.1 var(--fc)}
+  .stripcell small{white-space:nowrap;line-height:1.15}
+  .stripcell .sform{font-size:11px}
+  /* Position as pick tiles: seven equal tiles. */
+  .postiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;width:100%;max-width:520px}
+  .postiles .ptile{padding:4px 2px 8px;min-width:0}
+  /* Pick (Filter): the degrees as toggle tiles; chord tones in the text color, the others muted. */
+  .picks{display:flex;flex-wrap:wrap;gap:6px}
+  .picks .ptile{min-width:52px}
+  .picks .ptile:not(.ct):not([aria-pressed="true"]){color:var(--muted)}
+  .schips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 4px}
+  .bclr{justify-content:flex-end}
+  .bclr .btn{align-self:flex-start}
+  @media (min-width:861px){.bclr{padding:0}}
+  /* ☆ in the readout: a round icon button under 700 px. */
+  .star.round{width:44px;padding:0;border-radius:50%}
+  @media (pointer:fine){.star.round{width:34px}}
+
+  /* Lists (spec 3.8.5): the heading, its count and the list's own controls; rows on the bench with rules. */
+  .plist{margin-top:20px}
+  .plist-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:8px}
+  .lhead{margin:0;font:600 14px/1.4 var(--fs);color:var(--text);display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+  .plist-c{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-left:auto}
+  @media (max-width:699px){.plist-c{margin-left:0;width:100%}}
+  .plist>.bar{margin-bottom:4px}
+  @media (max-width:860px){.plist>.bar{flex-direction:row;flex-wrap:wrap;gap:0 16px;align-items:flex-end}.plist>.bar>.bgrp+.bgrp{border-top:0}.plist>.bar>.bgrp{padding:8px 0}}
+  .pall{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;width:100%;min-height:44px;margin:0 0 12px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);color:var(--text);font:400 14px/1.4 var(--fs);text-align:left}
+  .pall.lit{border-color:transparent;box-shadow:0 0 0 2px var(--text);background:var(--band)}
+  .ptable-w{overflow-x:auto;margin-top:8px}
+  .ptable{width:100%;border-collapse:collapse;font:400 14px/1.4 var(--fs);color:var(--text)}
+  .ptable th{text-align:left;padding:0;white-space:nowrap;background:var(--bg);border-bottom:1px solid var(--line)}
+  .ptable td{padding:5px 8px;border-top:1px solid var(--line);white-space:nowrap;vertical-align:middle;background:var(--bg)}
+  .ptable th:first-child,.ptable td:first-child{position:sticky;left:0;z-index:1}
+  .ptable tbody tr{cursor:pointer}
+  @media (hover:hover){.ptable tbody tr:hover td{background:var(--panel)}}
+  .ptable tbody tr.on td{background:var(--band)}
+  .ptable tbody tr.on td:first-child{box-shadow:inset 4px 0 0 var(--text)}
+  .psort{display:inline-flex;align-items:center;gap:2px;height:34px;padding:0 8px;font:500 12px/1.2 var(--fc);color:var(--muted);white-space:nowrap}
+  .psort.on{color:var(--text)}
+  .prow{font:600 16px/1.1 var(--fc);color:var(--text);text-align:left;min-height:28px;white-space:nowrap}
+  @media (pointer:coarse){.ptable td{height:44px}.psort{height:44px}}
+  .ptags{display:inline-flex;gap:4px}
+  .ptag{position:relative;color:var(--text);font-weight:600;padding-bottom:3px}
+  .ptag[style]::after{content:"";position:absolute;left:4px;right:4px;bottom:2px;height:3px;border-radius:2px;background:var(--pos)}
+  .atag.pyours,td.pyours{color:var(--text);font-weight:600}
+  .atag.pyours{background:var(--sel);color:var(--on-sel)}
+  .pcards{margin-top:8px}
+  .ctitle{font:600 16px/1.1 var(--fc);color:var(--text);white-space:nowrap}
+  .vform{display:inline-flex;align-items:center;gap:6px}
+  .vsw{display:inline-block;width:11px;height:11px;border-radius:20%;flex:none}
+  .vfrets{letter-spacing:.5px}
+  .vno5{margin-left:6px;height:20px}
+  .card.empty{margin-top:8px;align-items:flex-start;padding:16px;border-radius:12px;background:var(--panel)}
+  .card.empty h2{font:600 16px/1.2 var(--fc)}
+
+  /* Small necks in cards (Scale and Voicing cards, Identify's shapes). */
+  .mneck{display:block;background:var(--panel2);border-radius:8px;padding:6px 6px 2px}
+  .acard .mneck{background:var(--bg)}
+  .mn-g{display:grid}
+  .mn-c{position:relative;display:flex;align-items:center;justify-content:center;min-width:0}
+  .mn-s{position:absolute;left:0;right:0;top:50%;background:var(--edge)}
+  .mn-d{position:relative;display:inline-flex;align-items:center;justify-content:center;border-radius:20%;box-sizing:border-box;flex:none;line-height:1}
+
+  /* Identify: the tap board (a neck drawing; string buttons stay at the edge), its readout, the names as list rows. */
+  .finder>.boardwrap{padding-bottom:0}
+  .itb{border-radius:12px 12px 0 0;background:var(--panel2);overflow-x:auto}
+  .itb-g{display:grid;min-width:min-content;padding:8px 8px 4px}
+  .itb-str{position:sticky;inset-inline-start:0;z-index:6;background:var(--panel2);display:flex;align-items:center;justify-content:space-between;gap:4px;padding-block:0;padding-inline:4px 8px;font:600 12px/1 var(--fc);color:var(--text)}
+  .itb-badge{min-width:22px;height:22px;padding:0 4px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;font:600 12px/1 var(--fc);background:var(--band);color:var(--muted)}
+  .itb-badge[data-open]{background:var(--sel);color:var(--on-sel)}
+  .itb-c{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;padding:0}
+  .itb-n{height:22px}
+  .inames{display:flex;flex-direction:column}
+  .iname{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;width:100%;min-height:56px;padding:8px 12px;text-align:left;color:var(--text);border-bottom:1px solid var(--line)}
+  .iname:first-child{border-top:1px solid var(--line)}
+  @media (hover:hover){.iname:hover{background:var(--panel)}}
+  .iname.on{background:var(--band);box-shadow:inset 4px 0 0 var(--text)}
+  .iname-big{font:600 20px/1.2 var(--fc);min-width:80px}
+  .iname-mid{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .iname-full{font:600 14px/1.3 var(--fs)}
+  .iname-tags{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+  .card.inl{margin-top:20px}
+  .ito{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px}
+  .iover{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .iover .atag{height:30px;gap:6px;font-size:13px}
+
+  /* Modes: the status line and the chart (below 1,024 px each mode is a card). */
+  .mstatus{margin:12px 0;font:400 14px/1.4 var(--fs);color:var(--muted)}
+  .mstatus.on{color:var(--text);font-weight:600}
+  .mtab{width:100%;border-collapse:collapse;font:400 14px/1.4 var(--fs);color:var(--text)}
+  .mtab th{color:var(--muted);font:500 12px/1.2 var(--fc);text-align:left;padding:6px 8px;white-space:nowrap}
   .mtab td{padding:6px 8px;vertical-align:middle;border-top:1px solid var(--line)}
+  .c-mode,.c-root{font:600 16px/1.1 var(--fc)}
   .mtab .mdet td{border-top:0;padding:0 8px 10px}
-  .mbody.hit .mrow td{background:var(--panel2)}
-  .mbody.hit .mrow td:first-child{box-shadow:inset 3px 0 0 var(--text)}
-  .tones{display:flex;gap:2px}
-  .tone{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:36px;min-height:30px;padding:3px 2px;border-radius:4px;font-weight:600;line-height:1.2}
-  .tone small{font-size:11px;font-weight:500;color:var(--muted)}
-  .tone.hot{background:var(--hot);color:var(--ink)}.tone.hot small{color:var(--ink)}
+  .mbody.hit .mrow td{background:var(--band)}
+  .mbody.hit .mrow td:first-child{box-shadow:inset 4px 0 0 var(--text)}
+  .tones{display:flex;gap:3px}
+  .tone{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:36px;min-height:34px;padding:3px 2px;border-radius:4px;font:600 14px/1.15 var(--fc)}
+  .tone small{font:500 12px/1 var(--fc);color:var(--muted)}
+  /* The characteristic tone: lit, with a ring as its second cue (spec 3.4: no gold; item 102). */
+  .tone.hot{background:var(--sel);color:var(--on-sel);box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--text)}
+  .tone.hot small{color:var(--on-sel)}
   .mlab{display:none}
   .macts{display:flex;align-items:center;justify-content:flex-end;gap:8px;white-space:nowrap}
-  .mtog{min-width:34px;justify-content:center}
-  @media (pointer:coarse){.mtog{min-width:44px}}
-  .mdl{margin:0;background:var(--panel2);border-radius:8px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px 24px}
-  .mdl div{min-width:120px}.mdl dt{font-size:12.5px;color:var(--muted)}.mdl dd{margin:2px 0 0;font-size:13px;line-height:1.4}
+  .mdl{margin:0;background:var(--panel);border-radius:8px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px 24px}
+  .mdl div{min-width:120px}.mdl dt{font:500 12px/1.2 var(--fc);color:var(--muted)}.mdl dd{margin:2px 0 0;font:400 14px/1.4 var(--fs)}
   @media (max-width:1023px){
     .mtab,.mtab tbody,.mtab tr,.mtab td{display:block}
     .mtab{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:8px;align-items:start}
     .mtab thead{display:none}
-    .mtab tbody{background:var(--panel2);border-radius:8px;padding:10px;min-width:0}
+    .mtab tbody{background:var(--panel);border-radius:8px;padding:10px;min-width:0}
     .mtab .mrow{display:grid;grid-template-columns:auto auto 1fr auto;grid-template-areas:"deg root mode q" "tones tones tones tones" "solo solo solo solo" "act act act act";gap:8px;align-items:center}
     .mtab td,.mtab .mdet td{border:0;padding:0}
     .c-deg{grid-area:deg;color:var(--muted)}.c-root{grid-area:root}.c-mode{grid-area:mode}.c-q{grid-area:q}.c-tones{grid-area:tones}.c-solo{grid-area:solo}.c-act{grid-area:act}
-    .mlab{display:block;font-size:12.5px;color:var(--muted);margin-bottom:2px}
+    .mlab{display:block;font:500 12px/1.2 var(--fc);color:var(--muted);margin-bottom:2px}
     .macts{justify-content:space-between}
-    .mbody.hit{box-shadow:0 0 0 1.5px var(--text)}
+    .mbody.hit{box-shadow:0 0 0 2px var(--text)}
     .mbody.hit .mrow td{background:transparent}.mbody.hit .mrow td:first-child{box-shadow:none}
-    .mtab .mdet td{padding-top:8px}.mdl{background:var(--panel)}
+    .mtab .mdet td{padding-top:8px}.mdl{background:var(--bg)}
   }
-  .sumrow{display:flex;align-items:center;gap:8px;min-height:34px;overflow-x:auto;white-space:nowrap;margin-bottom:8px}
-  @media (pointer:coarse){.sumrow{min-height:44px}}
-  /* Below 700 px the summary line wraps, so a long In key summary and Labels both stay on screen (Build A). Labels (a menu
-     there, v0.49) stays on the summary's line; filter chips wrap below. */
-  @media (max-width:699px){.sumrow{flex-wrap:wrap;white-space:normal;overflow:visible}.sumrow>*{order:2}.sumrow>[data-summary]{order:0}.sumrow>.labs{order:1}}
-  .boardwrap{background:var(--bg);padding-bottom:8px}
-  /* Sticky at every width (v0.57, TC 30 Nov, HANDOFF §4 item 34): main.jsx sets data-stick while the summary line and the neck
-     take 60 % of the window height or less, so the result of a tap stays on screen while the list scrolls (RS-03). Taller than
-     that, the block scrolls with the page. The panel under the neck (Scale, Voicing) and In key's strip stay with it. */
-  .boardwrap[data-stick]{position:sticky;top:0;z-index:10}
-  /* Un-saved (v0.57): ★ un-saves the view; a line at the foot of the window offers Undo. */
-  .toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);padding:6px 6px 6px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--edge);box-shadow:0 8px 24px var(--shadow);font-size:.875rem;color:var(--text)}
-  .toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-  .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:12px;align-items:start}
-  /* Desktop: the four groups in one row, Show widest for its panel (mock-up A); below, two columns or one. */
-  @media (min-width:1200px){.groups{grid-template-columns:1fr 1.4fr 1fr .8fr}}
-  /* Atlas page (Round 11, Atlas mock-up): the Scales / Chords switch, four control cards (a chip bar, sheet and picker on a
-     phone), the summary row, the neck map and the grid of cards, each a small neck. */
-  .amode{margin-bottom:8px}
-  @media (max-width:699px){.amode .track{display:grid;width:100%}}
-  .agroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:12px;align-items:start}
-  @media (min-width:1200px){.agroups{grid-template-columns:1.3fr 1fr 1.15fr .8fr}}
-  .abar{display:flex;gap:8px;overflow-x:auto;white-space:nowrap;padding:2px}
-  .abar>*{flex:none}
-  .abadge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;border-radius:10px;background:var(--text);color:var(--panel);font-size:12px;font-weight:700;margin-left:6px}
-  .asum{display:flex;align-items:center;gap:8px;min-height:34px;margin-top:12px}
-  @media (pointer:coarse){.asum{min-height:44px}}
-  .asum-l{display:flex;align-items:center;gap:8px;flex:1;min-width:0;overflow-x:auto;white-space:nowrap;padding:2px}
-  .nmap{background:var(--panel);border-radius:.5rem;padding:10px;margin-top:8px}
-  .nm-head{display:flex;align-items:baseline;gap:8px;margin-bottom:6px;min-width:0}
-  .nm-head h2{margin:0;font-size:.875rem;line-height:1.25rem;font-weight:700;color:var(--text);white-space:nowrap}
-  .nm-g{display:grid;background:var(--panel2);border-radius:6px;padding:6px 8px 4px}
-  .nm-c{position:relative;display:flex;align-items:center;justify-content:center;min-width:0}
-  .nm-r{height:18px;margin:0 1px;font-size:11px;line-height:15px;text-align:center;white-space:nowrap;overflow:hidden}
-  .mneck{display:block;background:var(--panel2);border-radius:6px;padding:6px 6px 2px}
-  .mn-g{display:grid}
-  .mn-c{position:relative;display:flex;align-items:center;justify-content:center;min-width:0}
-  .mn-s{position:absolute;left:0;right:0;top:50%;background:var(--edge)}
-  .mn-d{position:relative;display:inline-flex;align-items:center;justify-content:center;border-radius:27%;box-sizing:border-box;flex:none;line-height:1}
-  /* The Key grid fills the picker and the sheet, so its 12 cells are 50 px wide at 360 px. */
-  .apop [aria-label="Key"],.asheet [aria-label="Key"]{display:grid;width:100%}
-  .apop [aria-label="Root"],.asheet [aria-label="Root"],.apop [aria-label="Quality"],.asheet [aria-label="Quality"]{display:grid;width:100%}
-  .apick2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
-  .apbtn{display:flex;align-items:center;gap:6px;width:100%;min-width:0}
-  .ashow{width:100%}
-  /* Chords mode's phone picker (mock-up frame): the More groups as rows that open their grid. */
-  .apgrp{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;width:100%;border-top:1px solid var(--line);font-size:.875rem;color:var(--text);text-align:left}
-  /* Identify (Round 16, Identify mock-up): the tap board, the shape line, the names list and the link to Chords mode. */
-  .ihead{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-  .ihead h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
-  .ilabels{display:flex;align-items:center;gap:8px;margin-left:auto}
-  .itb{background:var(--panel2);border-radius:12px;overflow-x:auto}
-  .itb-g{display:grid;min-width:min-content;padding:8px 8px 4px}
-  .itb-str{position:sticky;inset-inline-start:0;z-index:6;background:var(--panel2);display:flex;align-items:center;justify-content:space-between;gap:4px;padding-block:0;padding-inline:4px 8px;font-size:13px;font-weight:600;color:var(--text)}
-  .itb-badge{min-width:22px;height:22px;padding:0 4px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
-  .itb-c{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;padding:0}
-  .itb-n{height:22px;display:flex;align-items:center;justify-content:center;font-size:12px}
-  .iinfo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:13px;color:var(--muted)}
-  .iinfo b{color:var(--text)}
-  .inames{display:flex;flex-direction:column;gap:8px}
-  .iname{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;width:100%;min-height:52px;padding:8px 12px;border-radius:8px;text-align:left;color:var(--text);background:var(--panel2);border:1px solid var(--line)}
-  .iname:hover{border-color:var(--edge)}
-  .iname.on{background:var(--ctl-hover);border-color:transparent;box-shadow:0 0 0 1.5px var(--text)}
-  .iname-big{font-size:20px;font-weight:800;min-width:80px}
-  .iname-mid{display:flex;flex-direction:column;gap:2px;min-width:0}
-  .iname-tags{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
-  .ito{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px}
-  .iover{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-  .iover .atag{height:30px;gap:6px;font-size:13px}
-  /* Inlays (Round 15): the fret markers between strings, under the dots. */
-  .inlay{position:absolute;left:50%;top:100%;transform:translate(-50%,-50%);border-radius:50%;background:var(--inlay);z-index:1;pointer-events:none}
-  /* Scale tab, Build B (E9 model, mock-up calls 1, 3 and 4): the panel under the neck (what is on it, ▲ ▼, Whole neck, the
-     notes ‹ › steps through) and the list of runs and positions as rows (a table with sortable headings) or cards. */
-  .ppanel{display:flex;flex-direction:column;gap:6px;margin-top:4px}
-  .ppanel-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
-  .ppanel-t{flex:1;min-width:min(260px,100%);display:flex;flex-direction:column;gap:2px}
-  .ppanel-b{display:flex;gap:6px;flex:none}
-  .ppanel-b .btn{min-width:40px;justify-content:center}
-  .pstep-row{display:flex;align-items:center;gap:6px;min-width:0}
-  .pstep-row>.btn{flex:none;min-width:40px;justify-content:center}
-  .pstep-chips{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;padding:2px}
-  .pchip{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 8px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);font-size:12.5px;color:var(--text);white-space:nowrap;flex:none}
-  .pchip.on{background:var(--ctl-hover);border-color:transparent;box-shadow:0 0 0 1.5px var(--text)}
-  .pchip-sw{width:10px;height:10px;border-radius:27%;flex:none}
-  @media (pointer:coarse){.pchip{height:44px}}
-  .plist{margin-top:16px}
-  .plist-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:8px}
-  .plist .bar{margin:0 0 4px}
-  /* All positions above the Positions cards (v0.50). */
-  .pall{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;width:100%;min-height:44px;margin:0 0 12px;padding:8px 12px;border-radius:8px;background:var(--panel);border:1px solid var(--line);color:var(--text);font:inherit;font-size:14px;text-align:left;cursor:pointer}
-  .pall:hover{border-color:var(--edge)}.pall.lit{border-color:transparent;box-shadow:0 0 0 1.5px var(--text)}
-  .ptable-w{overflow-x:auto;margin-top:8px;border-radius:8px;background:var(--panel)}
-  .ptable{width:100%;border-collapse:collapse;font-size:13px;color:var(--text)}
-  .ptable th{text-align:left;padding:0;white-space:nowrap;background:var(--panel)}
-  .ptable td{padding:5px 8px;border-top:1px solid var(--line);white-space:nowrap;vertical-align:middle;background:var(--panel)}
-  .ptable th:first-child,.ptable td:first-child{position:sticky;left:0;z-index:1}
-  .ptable tbody tr{cursor:pointer}
-  .ptable tbody tr:hover td{background:var(--panel2)}
-  .ptable tbody tr.on td{background:var(--ctl-hover)}
-  .ptable tbody tr.on td:first-child{box-shadow:inset 3px 0 0 var(--text)}
-  .psort{height:34px;padding:0 8px;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}
-  .psort.on{color:var(--text)}
-  .prow{font:inherit;font-weight:600;color:var(--text);text-align:left;min-height:28px;white-space:nowrap}
-  @media (pointer:coarse){.ptable td{height:44px}.psort{height:44px}}
-  .ptags{display:inline-flex;gap:4px}
-  .ptag{color:var(--text);font-weight:600}
-  .atag.pyours,td.pyours{color:var(--text);font-weight:700}
-  .atag.pyours{background:var(--sel);color:var(--on-sel)}
-  .pcards{margin-top:8px}
-  /* Below 700 px the panel is two rows, so the sticky board keeps room for the list: the title with ▲ ▼ and Whole neck, then
-     the note chips. The detail line and the step line are kept for screen readers only. */
-  @media (max-width:699px){
-    .ppanel-top{flex-wrap:nowrap}.ppanel-t{min-width:0}
-    .ptitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .ppanel-b .btn{padding:0 10px!important;min-width:36px}
-    .psub,.psteptxt{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-  }
-  /* Chord tab, Build C (E9 model, mock-up of 25 Nov): the panel's chord tones, the CAGED form swatch and the voicing list's
-     columns. A tone the voicing leaves out is an open chip. */
-  .vtones{display:flex;flex-wrap:wrap;gap:4px}
-  .vtone{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 9px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);font-size:12.5px;color:var(--text);white-space:nowrap}
-  .vtone.off{background:transparent;border-style:dashed;color:var(--muted)}
-  .vsw{display:inline-block;width:11px;height:11px;border-radius:27%;flex:none}
-  .vform{display:inline-flex;align-items:center;gap:6px}
-  .vfrets{letter-spacing:.5px}
-  .vno5{margin-left:6px;height:20px}
-  .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-  /* Saved views (v0.54): ☆ by the line under a neck; on the summary row (All positions, In key) it sits at the row's right
-     end. The Saved page: its head (count, Export, Import), the status line, the list of views (the runs list's row style),
-     each with ▲ ▼, Rename and Delete; a row being renamed is a form. Inputs are 16 px so iOS does not zoom on focus. */
-  .btn.star{min-width:40px;justify-content:center}
-  .sumstar{margin-left:auto;flex:none}
-  @media (max-width:699px){.sumrow>.sumstar{order:1}}
-  .svhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+
+  /* Saved views, in their sheet: the count, Export and Import; the status line; the views as list rows. */
+  .svhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-top:8px}
   .svhead .svbtns{margin-left:auto}
   .svbtns{display:flex;flex-wrap:wrap;gap:6px;flex:none}
-  .svbtns .btn{min-width:40px;justify-content:center}
-  .svstatus{margin:0 0 8px;min-height:20px;line-height:1.45}
+  .svstatus{margin:0 0 8px;min-height:20px;font:400 14px/1.45 var(--fs)}
   .svstatus:empty{min-height:0;margin:0}
-  .svlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-  .svrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 8px 6px 4px;border-radius:8px;background:var(--panel2);border:1px solid var(--line)}
-  .svrow.on{border-color:transparent;box-shadow:0 0 0 1.5px var(--text)}
+  .svlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+  .svrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .svrow:first-child{border-top:1px solid var(--line)}
+  .svrow.on{background:var(--band);box-shadow:inset 4px 0 0 var(--text);padding-left:8px}
   .svopen{flex:1;min-width:min(240px,100%);display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:44px;padding:4px 8px;border-radius:6px;text-align:left;color:var(--text);font:inherit}
-  @media (hover:hover){.svopen:hover{background:var(--ctl)}}
-  .svname{font-size:14px;font-weight:700;overflow-wrap:anywhere}
+  @media (hover:hover){.svopen:hover{background:var(--panel)}}
+  .svname{font:600 16px/1.2 var(--fc);overflow-wrap:anywhere}
   .svmeta{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
   .svnote{overflow-wrap:anywhere}
   .svnow{height:20px}
   .svedit{flex:1;display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 12px;padding:4px}
   .svfield{display:flex;flex-direction:column;gap:3px;flex:1;min-width:min(220px,100%)}
-  .svin{height:40px;padding:0 10px;border-radius:8px;background:var(--ctl);border:1px solid var(--edge);color:var(--text);font:inherit;font-size:16px;min-width:0}
-  @media (pointer:coarse){.svin{height:44px}}
-  @media (max-width:699px){.svrow .svbtns{width:100%;justify-content:flex-end}.svbtns .btn{padding:0 10px!important}}
-  /* The phone head keeps one row with Saved in it (v0.54): under 460 px "Trainer" is read by screen readers, not shown. */
-  @media (max-width:459px){.ttl2{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}}
+  .svin{height:44px;padding:0 12px;border-radius:8px;background:var(--bg);border:var(--ew) solid var(--edge);color:var(--text);font:400 16px/1.2 var(--fs);min-width:0}
+  @media (pointer:fine){.svin{height:34px}}
+  @media (max-width:699px){.svrow .svbtns{width:100%;justify-content:flex-end}}
+
+  /* Help: a page in place of the view. */
+  .helpw{max-width:760px;padding:4px 0 24px}
+  .hjump{margin:0 0 8px;color:var(--muted)}
+  .hhd{margin:20px 0 6px;font:600 16px/1.2 var(--fc);color:var(--text);scroll-margin-top:12px}
+  .hp{margin:0 0 8px;font:400 14px/1.5 var(--fs);color:var(--text)}
+  .hlist{margin:0;padding-left:18px}
+  .hlink{color:var(--link);text-decoration:underline}
+
+  /* A line at the foot of the window: Undo after an un-save, Link copied. */
+  .toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);min-height:44px;padding:6px 6px 6px 14px;border-radius:12px;background:var(--bg);border:var(--ew) solid var(--text);box-shadow:0 8px 24px var(--shadow);font:400 14px/1.4 var(--fs);color:var(--text)}
+  .toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .toast[data-copied]{padding-right:14px}

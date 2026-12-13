@@ -1,0 +1,951 @@
+diff --git a/apps/fretboard/atlaschords.jsx b/apps/fretboard/atlaschords.jsx
+index 0fe6fbb..1948cc1 100644
+--- a/apps/fretboard/atlaschords.jsx
++++ b/apps/fretboard/atlaschords.jsx
+@@ -3,6 +3,8 @@
+ // by default, TC 25 Nov), sortable columns, the filters Type, Strings and Inversion. The bar's Frets range keeps the voicings
+ // that fit inside it, every copy (TC 25 Nov); Lay out by, Open strings, Max span, Card size and the type definitions went
+ // (TC 25 Nov: as mocked). Shapes come from chordshapes.js; the tuning is an input.
++// MOCK-UP HARNESS (conformity round, 12 Dec): conf.jsx.
++import { CONF, PaneTabs, Icon } from "./conf.jsx";
+ import React, { useState, useMemo, useEffect } from "../../core/react.js";
+ import { THEME } from "../../core/theme.js";
+ import { Seg, Track, Btn, Bar, Grp, LabelsGrp, ClearAll, useMedia, PHONE_Q, CHORD_LABELS } from "../../core/ui.jsx";
+@@ -118,7 +120,7 @@ function VoicingNeck({ tuning, card, labelMode, range, size, hand }) {
+   const ton = chTon(card.q), posList = ton === "minor" ? POS_MINOR : POS_MAJOR;
+   const ruler = useMemo(() => rulerSpans(posList, card.root, lo, hi), [posList, card.root, lo, hi]);
+   const lit = useMemo(() => voicingWins(card.root, ton, card.cells), [card.id, card.root, card.q]);
+-  const cellH = G.cellH, fontPx = G.font;
++  const cellH = G.cellH, fontPx = CONF && G.font > 10 ? Math.round(G.tile / 2) : G.font; // MOCK-UP HARNESS (conformity): label half the marker
+   const COLS = neckCols(tuning, G, lo, hi);
+   const fill = formFill(card.forms), ivs = new Set(chIvs(card.q));
+   const hit = {};
+@@ -182,6 +184,22 @@ function VoicingPanel({ card, rows, onPick, onAll }) {
+   const go = (d) => { if (!rows.length) return; const i = idx < 0 ? (d > 0 ? 0 : rows.length - 1) : Math.max(0, Math.min(rows.length - 1, idx + d)); onPick(rows[i]); };
+   const has = new Set(card.cells.map((c) => c.iv));
+   const sub = [card.typeName, card.invName, `strings ${card.strTxt}`, card.sub, card.formTxt].filter(Boolean).join(" · ");
++  // MOCK-UP HARNESS (conformity): the readout under the neck: the voicing, its type and form, its tones, ‹ › through the list,
++  // Arpeggio and ☆.
++  if (CONF) return (
++    <div className="fread" data-fread data-vpanel>
++      <div className="fread-t">
++        <b className="fread-m" data-vtitle>{card.nameTxt}{card.no5 ? " · no 5th" : ""}</b>
++        <span className="fread-s" data-vsub>{sub}</span>
++      </div>
++      <span className="fpp">
++        <button type="button" className="farrow" onClick={() => go(-1)} aria-label="Previous voicing" disabled={!rows.length}><Icon name="left" /></button>
++        <button type="button" className="farrow" onClick={() => go(1)} aria-label="Next voicing" disabled={!rows.length}><Icon name="right" /></button>
++        <Btn data-open={card.id} onClick={() => onAll(card)}>Arpeggio</Btn>
++        <SaveStar name={[card.nameTxt + (card.no5 ? " no 5th" : ""), card.typeName, `strings ${card.strTxt}`].filter(Boolean).join(" · ")} />
++      </span>
++    </div>
++  );
+   return (
+     <div className="ppanel" data-vpanel>
+       <div className="ppanel-top">
+@@ -281,6 +299,7 @@ export function VoicingView({ tuning, cfg, at, setAt, globals, onAll, lead }) {
+ 
+   return (
+     <div>
++      {CONF && <PaneTabs />}
+       <Bar label="Choose">{lead}</Bar>
+       <Bar label="Display">
+         <FretsGrp globals={globals} />
+diff --git a/apps/fretboard/atlasidentify.jsx b/apps/fretboard/atlasidentify.jsx
+index 38077cc..f0f6420 100644
+--- a/apps/fretboard/atlasidentify.jsx
++++ b/apps/fretboard/atlasidentify.jsx
+@@ -1,6 +1,9 @@
+ // Fretboard Trainer · the Identify tab (build plan step 7, Identify mock-up of 19 Nov; TC's answers of 19 and 20 Nov; its own
+ // tab since Build A): tap a shape on a 21-fret board, read its names, and see its shapes as voicing cards. The matcher is
+ // identify.js.
++// MOCK-UP HARNESS (conformity round, 12 Dec): conf.jsx.
++import { CONF } from "./conf.jsx";
++import { DESC } from "./desc.jsx";
+ import React, { useMemo, useEffect } from "../../core/react.js";
+ import { THEME } from "../../core/theme.js";
+ import { Btn, Bar, LabelsGrp, useMedia, PHONE_Q } from "../../core/ui.jsx";
+@@ -60,8 +63,8 @@ function TapBoard({ tuning, shape, setShape, dotOf }) {
+           {inlayAt(tuning.strings, s, f) && <span className="inlay" style={{ width: 11, height: 11 }} />}
+           <span className="mn-s" style={{ height: tuning.gauges[s], marginTop: -tuning.gauges[s] / 2 }} />
+           {d && (d.root
+-            ? <span data-root="1" className={"mn-d fdot " + ROOT} style={{ width: dot, height: dot, background: NEUTRAL_CT, color: THEME.ink, fontSize: 12, fontWeight: 800, zIndex: 5 }}>{d.label}</span>
+-            : <span className="mn-d fdot" style={{ width: dot, height: dot, background: NEUTRAL_CT, color: THEME.ink, fontSize: 12, fontWeight: 800, zIndex: 3 }}>{d.label}</span>)}
++            ? <span data-root="1" className={"mn-d fdot " + ROOT} style={{ width: dot, height: dot, background: NEUTRAL_CT, color: THEME.ink, fontSize: CONF ? Math.round(dot / 2) : 12, fontWeight: 800, zIndex: 5 }}>{d.label}</span>
++            : <span className="mn-d fdot" style={{ width: dot, height: dot, background: NEUTRAL_CT, color: THEME.ink, fontSize: CONF ? Math.round(dot / 2) : 12, fontWeight: 800, zIndex: 3 }}>{d.label}</span>)}
+         </button>
+       );
+     }
+@@ -102,6 +105,7 @@ function NameList({ list, chosen, onPick }) {
+ }
+ 
+ // range (Build C): the fret range, so the count on the link to Chord is the Voicing list's.
++const CfindWrap = ({ children }) => <div className="cview cfind" data-pane="1">{children}</div>;
+ export function IdentifyPage({ tuning, at, setAt, labelMode, setLabelMode, onOpen, toVoicings, range, hand = "right" }) {
+   const { ishape: shape, iname } = at;
+   const phone = useMedia(PHONE_Q);
+@@ -151,16 +155,28 @@ export function IdentifyPage({ tuning, at, setAt, labelMode, setLabelMode, onOpe
+   );
+   const plainNotes = info.pcs.map((p) => PLAIN[p]).join(" ");
+ 
++  // MOCK-UP HARNESS (conformity): the tap board first, then a readout with the chord's name at the display size (spec 3.2,
++  // 24 px), then the view's sentence and one row of controls: Labels, Undo, Clear.
++  const W = CONF ? CfindWrap : React.Fragment;
++  const fread = CONF && !empty && (
++    <div className="fread fread-big" data-fread>
++      <div className="fread-t"><b className="fread-d" data-iname>{chosen ? chName(chosen.root, chosen.q) : few ? "Tap 3 notes or more" : "No name"}</b>
++        <span className="fread-s">{chosen ? `${chosen.degs.join(" ")} · ${chosen.invText} · frets ${fretsStr}` : `Frets ${fretsStr}`}</span></div>
++      <span className="fpp"><SaveStar name={(chosen ? chName(chosen.root, chosen.q) + " · " : "Shape · ") + fretsStr} /></span>
++    </div>
++  );
+   return (
+-    <React.Fragment>
++    <W>
++      {CONF && <div className="cpane"><p className="vdesc">{DESC.identify}</p></div>}
+       {/* The bar (v0.50): Labels in the same place as on the other tabs. */}
+-      <Bar><LabelsGrp value={labelMode} set={setLabelMode} /></Bar>
++      <Bar>{CONF && shapeBtns("Undo", "Clear")}<LabelsGrp value={labelMode} set={setLabelMode} /></Bar>
+       <section className="card" aria-label="Your shape" data-ishape>
+         <div className="ihead">
+           <h2>Your shape{!phone && <span className="text-muted" style={{ fontWeight: 500, fontSize: 12.5 }}>{TAP_HINT}</span>}</h2>
+         </div>
+         <TapBoard key={hand} tuning={tuning} shape={shape} setShape={setShape} dotOf={dotOf} />
+-        {!empty && (
++        {fread}
++        {!empty && !CONF && (
+           <div className="iinfo">
+             <span>Frets <b data-ifrets style={{ letterSpacing: ".5px" }}>{fretsStr}</b></span>
+             <span>Notes <b data-inotes>{low.map((c) => spell((tuning.open[c.s] + c.f) % 12)).join(" ")}</b></span>
+@@ -216,6 +232,6 @@ export function IdentifyPage({ tuning, at, setAt, labelMode, setLabelMode, onOpe
+           )}
+         </div>
+       )}
+-    </React.Fragment>
++    </W>
+   );
+ }
+diff --git a/apps/fretboard/chord.jsx b/apps/fretboard/chord.jsx
+index 86acf70..4767ef9 100644
+--- a/apps/fretboard/chord.jsx
++++ b/apps/fretboard/chord.jsx
+@@ -15,6 +15,8 @@ import { Desc } from "./desc.jsx";
+ import { VoicingView } from "./atlaschords.jsx";
+ import { CH_QUALS, chRootName } from "./chordshapes.js";
+ import { chordQ, qualPatch } from "./url.js";
++// MOCK-UP HARNESS (conformity round, 12 Dec): Voicing · Arpeggio as a segmented control, the first group of the Chord pane.
++import { CONF, SegCtl } from "./conf.jsx";
+ 
+ // MOCK-UP HARNESS (Harmony round, 3 Dec): All positions renamed Arpeggio (74); In key moved to Harmony · Chords.
+ const SHOWS = [["voicing", "Voicing"], ["all", "Arpeggio"]];
+@@ -32,6 +34,7 @@ export function ChordGroups({ cfg, update, onChange = () => {} }) {
+ }
+ 
+ export function ChordPage(props) {
++  if (CONF) return <ChordView {...props} sub={<Grp cap="Chord view"><SegCtl label="Chord view" items={SHOWS} value={props.cshow} onChange={props.setCshow} /></Grp>} />;
+   return (
+     <React.Fragment>
+       <Tabs label="Chord views" sub items={SHOWS} value={props.cshow} onChange={props.setCshow} />
+@@ -41,17 +44,17 @@ export function ChordPage(props) {
+   );
+ }
+ 
+-function ChordView({ tuning, cfg, update, globals, cshow, ch, setCh, at, setAt, onAll }) {
++function ChordView({ tuning, cfg, update, globals, cshow, ch, setCh, at, setAt, onAll, sub = null }) {
+   const { keyRoot, keyMode, arpMode, diaLabel, root } = cfg;
+   const show = null;
+   // In key: Neck size (Settings, v0.57) applies; Frets does not (the ladders walk the whole neck; Build C).
+   if (cshow === "inkey") return <ChordsPage tuning={tuning} cfg={cfg} update={update} ch={ch} setCh={setCh} labelMode={globals.labelMode} setLabelMode={globals.setLabelMode} size={globals.neckSize} hand={globals.hand} lead={<React.Fragment>{show}<KeyGroup cfg={cfg} update={update} names={KEY_NAME[keyMode].map((n, i) => [i, uniAcc(n)])} /></React.Fragment>} tail={<LabelsGrp value={globals.labelMode} set={globals.setLabelMode} opts={INKEY_LABELS} />} />;
+   const clearLit = () => setAt((a) => ({ ...a, clit: null }));
+-  if (cshow === "voicing") return <VoicingView tuning={tuning} cfg={cfg} at={at} setAt={setAt} globals={globals} onAll={onAll} lead={<React.Fragment>{show}<ChordGroups cfg={cfg} update={update} onChange={clearLit} /></React.Fragment>} />;
++  if (cshow === "voicing") return <VoicingView tuning={tuning} cfg={cfg} at={at} setAt={setAt} globals={globals} onAll={onAll} lead={<React.Fragment>{sub}<ChordGroups cfg={cfg} update={update} onChange={clearLit} /></React.Fragment>} />;
+ 
+   // All positions: the chord picked by Root and Quality (Any chord) or from the key's degrees (v0.41's Chord → In key, kept
+   // here, TC 25 Nov).
+   // MOCK-UP HARNESS (Harmony round, 3 Dec, decision 76): Pick by and Numbers from cut; the chord comes from Root and Quality.
+-  const lead = <React.Fragment>{show}<ChordGroups cfg={cfg} update={update} onChange={clearLit} /></React.Fragment>;
++  const lead = <React.Fragment>{sub}<ChordGroups cfg={cfg} update={update} onChange={clearLit} /></React.Fragment>;
+   return <Board tuning={tuning} cfg={{ ...cfg, scope: "arpeggio", arpMode: "quality" }} update={update} globals={globals} lead={lead} labelOpts={CHORD_LABELS} star="summary" />;
+ }
+diff --git a/apps/fretboard/conf.css b/apps/fretboard/conf.css
+new file mode 100644
+index 0000000..2b92c60
+--- /dev/null
++++ b/apps/fretboard/conf.css
+@@ -0,0 +1,228 @@
++/* MOCK-UP HARNESS ONLY (conformity round, 12 Dec 2026; docs/reviews/Conformity_Mockup_2026-12-12.md). Generated by
++   make_conf_css.py. Everything is scoped to :root[data-conf], which conf.jsx sets only when window.__CONF is given, so the
++   build without it draws v0.57 (with the 3 Dec Over and Harmony harness) unchanged. */
++@font-face{font-family:"Fira Sans Condensed";font-style:normal;font-weight:500;font-display:block;src:url(fonts/fira-sans-condensed-latin-500-normal.woff2) format("woff2")}
++@font-face{font-family:"Fira Sans Condensed";font-style:normal;font-weight:600;font-display:block;src:url(fonts/fira-sans-condensed-latin-600-normal.woff2) format("woff2")}
++@font-face{font-family:"Fira Sans";font-style:normal;font-weight:400;font-display:block;src:url(fonts/fira-sans-latin-400-normal.woff2) format("woff2")}
++@font-face{font-family:"Fira Sans";font-style:normal;font-weight:500;font-display:block;src:url(fonts/fira-sans-latin-500-normal.woff2) format("woff2")}
++@font-face{font-family:"Fira Sans";font-style:normal;font-weight:600;font-display:block;src:url(fonts/fira-sans-latin-600-normal.woff2) format("woff2")}
++@font-face{font-family:"Family Signs";font-style:normal;font-weight:400;src:url(fonts/noto-music-music-400-normal.woff2) format("woff2");unicode-range:U+266D-266F,U+1D12A-1D12B}
++
++/* 3.1 Tokens (Light and Dark; Stage and High contrast not drawn this round). The board = panel; fret wires and inlays = edge;
++   strings and hollow edges = edge; the root frame and marker labels = #12181E (spec 3.3, tile labels). No gold: sel = ink. */
++:root[data-conf][data-theme="light"]{--bg:#F6F7F4;--panel:#ECEEE9;--panel2:#ECEEE9;--band:#E2E7EA;--track:#E2E7EA;--ctl:transparent;--ctl-hover:#E2E7EA;--edge:#7B858B;--line:#B4BDC3;--text:#17212B;--muted:#55616B;--gray:#8B959B;--sel:#17212B;--on-sel:#F6F7F4;--ink:#12181E;--nut:#17212B;--link:#17212B;--fret:#7B858B;--inlay:#7B858B;--dot-edge:rgba(23,33,43,.55);--hot:#17212B;--n-ct:#17212B;--n-other:#8B959B;--focus:#0072B2;--shadow:rgba(0,0,0,.14);--chev:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2317212B%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%209.5l6%206%206-6%22/%3E%3C/svg%3E")}
++:root[data-conf][data-theme="dark"]{--bg:#12181E;--panel:#1B232A;--panel2:#1B232A;--band:#24303A;--track:#24303A;--ctl:transparent;--ctl-hover:#24303A;--edge:#6D7982;--line:#3A464F;--text:#E9EDEF;--muted:#9AA6AE;--gray:#7D8992;--sel:#E9EDEF;--on-sel:#12181E;--ink:#12181E;--nut:#E9EDEF;--link:#E9EDEF;--fret:#6D7982;--inlay:#6D7982;--dot-edge:transparent;--hot:#E9EDEF;--n-ct:#E9EDEF;--n-other:#7D8992;--focus:#1588C9;--shadow:rgba(0,0,0,.45);--chev:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23E9EDEF%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%209.5l6%206%206-6%22/%3E%3C/svg%3E")}
++:root[data-conf]{--i-left:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14.5%206l-6%206%206%206%22/%3E%3C/svg%3E");--i-right:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9.5%206l6%206-6%206%22/%3E%3C/svg%3E");--i-x:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6.5%206.5l11%2011M17.5%206.5l-11%2011%22/%3E%3C/svg%3E");--i-plus:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%205.5v13M5.5%2012h13%22/%3E%3C/svg%3E");--i-minus:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5.5%2012h13%22/%3E%3C/svg%3E");--i-star:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203.8l2.5%205.2%205.6.8-4.1%204%201%205.6L12%2016.8l-5%202.6%201-5.6-4.1-4%205.6-.8z%22/%3E%3C/svg%3E");--i-starf:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22black%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203.8l2.5%205.2%205.6.8-4.1%204%201%205.6L12%2016.8l-5%202.6%201-5.6-4.1-4%205.6-.8z%22/%3E%3C/svg%3E");--i-up:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%2014.5l6-6%206%206%22/%3E%3C/svg%3E");--i-down:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%209.5l6%206%206-6%22/%3E%3C/svg%3E")}
++:root[data-conf] body,:root[data-conf] html{font-family:"Fira Sans","Family Signs",system-ui,sans-serif}
++:root[data-conf] .cpage{box-sizing:border-box;max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px;font-family:"Fira Sans","Family Signs",system-ui,sans-serif;color:var(--text)}
++:root[data-conf] .cpage .text-xs{font-size:12px}
++:root[data-conf] .cpage .text-sm{font-size:14px}
++:root[data-conf] :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
++
++/* 3.8.1 Head, 56 px: name · Learn · Explore · ⋯ ⚙ */
++:root[data-conf] .chead{height:56px;display:flex;align-items:center;gap:8px}
++:root[data-conf] .cname{flex:1 1 0;min-width:0;margin:0;font:600 20px/1.2 "Fira Sans Condensed","Family Signs","Fira Sans",system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
++:root[data-conf] .cicons{flex:1 1 0;display:flex;align-items:center;justify-content:flex-end;margin-right:-5px}
++:root[data-conf] .ficon{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--text);background:none;border:0;padding:0}
++:root[data-conf] .ficon>span{width:34px;height:34px;box-sizing:border-box;border-radius:50%;border:1.5px solid var(--edge);display:flex;align-items:center;justify-content:center}
++:root[data-conf] .ficon[aria-expanded="true"]>span{background:var(--text);color:var(--bg);border-color:var(--text)}
++:root[data-conf] .fmore{position:relative}
++:root[data-conf] .fmenu{position:absolute;right:0;top:calc(100% + 4px);z-index:45;min-width:200px;background:var(--bg);border:1.5px solid var(--text);border-radius:12px;padding:6px;box-shadow:0 12px 32px var(--shadow);display:flex;flex-direction:column}
++:root[data-conf] .fmitem{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;text-align:left;font:600 16px/1.1 "Fira Sans Condensed","Family Signs","Fira Sans",system-ui,sans-serif;color:var(--text);background:none;border:0}
++:root[data-conf] .fmitem+.fmitem{border-top:1px solid var(--line);border-radius:0}
++
++/* 3.7 Segmented control (F20 a: the frame is the control's height, the ink pill inset 3 px), toggles, buttons, dropdowns */
++:root[data-conf] .fseg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:44px;box-sizing:border-box;padding:0;border:0;box-shadow:inset 0 0 0 1.5px var(--text);border-radius:8px;gap:0;background:none;max-width:100%}
++:root[data-conf] .fopt{position:relative;isolation:isolate;min-width:44px;height:100%;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--text);font:600 16px/1.1 "Fira Sans Condensed","Family Signs","Fira Sans",system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:clip;cursor:pointer}
++:root[data-conf] .fopt[data-on]{color:var(--bg)}
++:root[data-conf] .fopt[data-on]::before,:root[data-conf] .cpage .seg[aria-checked="true"]::before,:root[data-conf] .fsheet .seg[aria-checked="true"]::before{content:"";position:absolute;inset:3px;z-index:-1;border-radius:6px;background:var(--text)}
++:root[data-conf] .fopt:disabled{opacity:.35}
++:root[data-conf] .cmode{flex:none}
++:root[data-conf] .cmode .fopt{padding:0 12px}
++:root[data-conf] .ctabs{display:grid;width:100%;margin:4px 0 12px}
++@media (max-width:600px){:root[data-conf][data-tabfit="auto"] .ctabs{grid-auto-columns:auto}:root[data-conf][data-tabfit="auto"] .ctabs .fopt{padding:0 10px}}
++@media (min-width:861px){:root[data-conf] .ctabs{display:inline-grid;width:auto;min-width:min(100%,560px)}}
++:root[data-conf] .ftog{height:44px;padding:0 14px;border:1.5px solid var(--edge);border-radius:8px;background:none;color:var(--text);font:600 16px/1.1 "Fira Sans Condensed","Family Signs","Fira Sans",system-ui,sans-serif}
++:root[data-conf] .ftog[data-on]{background:var(--text);color:var(--bg);border-color:var(--text)}
++:root[data-conf] .cpage .btn,:root[data-conf] .fsheet .btn,:root[data-conf] .fbtn,:root[data-conf] .fdone{height:44px;box-sizing:border-box;padding:0 14px!important;border:1.5px solid var(--text)!important;border-radius:8px!important;background:none!important;box-shadow:none!important;color:var(--text)!important;font:600 16px/1.1 "Fira Sans Condensed","Family Signs","Fira Sans",system-ui,sans-serif!important;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
++:root[data-conf] .cpage .btn[aria-pressed="true"]:not(.star){background:var(--text)!important;color:var(--bg)!important}
++:root[data-conf] .cpage .btn:disabled{opacity:.35}
++:root[data-conf] .fbadge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--text);color:var(--bg);font:600 12px/1 "Fira Sans Condensed","Family Signs","Fira Sans",system-ui,sans-serif}
++:root[data-conf] .cpage .track,:root[data-conf] .fsheet .track{display:inline-grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:44px;box-sizing:border-box;padding:0;border:0;box-shadow:inset 0 0 0 1.5px var(--text);border-radius:8px;background:none;gap:0;flex-wrap:nowrap;max-width:100%}
++:root[data-conf] .cpage .seg,:root[data-conf] .fsheet .seg{position:relative;isolation:isolate;height:100%!important;min-width:44px;border-radius:8px!important;padding:0 10px!important;background:none!important;box-shadow:none!important;color:var(--text)!important;font:600 16px/1.1 "Fira Sans Condensed","Family Signs","Fira Sans",system-ui,sans-serif!important;opacity:1}
++:root[data-conf] .cpage .seg[aria-checked="true"],:root[data-conf] .fsheet .seg[aria-checked="true"]{color:var(--bg)!important}
++:root[data-conf] .cpage .seg:disabled,:root[data-conf] .fsheet .seg:disabled{opacity:.35!important}
++:root[data-conf] .cpage .sel,:root[data-conf] .fsheet .sel{height:44px;box-sizing:border-box;min-width:88px;padding:0 38px 0 14px;border:1.5px solid var(--text)!important;border-radius:8px;background:var(--bg) var(--chev) no-repeat right 14px center/16px 16px!important;color:var(--text)!important;font:600 16px/1.1 "Fira Sans Condensed","Family Signs","Fira Sans",system-ui,sans-serif!important;-webkit-appearance:none;appearance:none}
++:root[data-conf] .cpage .labs .sel{height:44px}
++:root[data-conf] .cpage .sel:disabled{opacity:.35}
++:root[data-conf] .cview .bgrp:has(.fstep) .bctl{flex-wrap:wrap}
++:root[data-conf] .cview .bgrp:has(.fstep) .bctl>.fseg{flex:1 1 100%}
++@media (pointer:fine){:root[data-conf] .fseg,:root[data-conf] .cpage .track,:root[data-conf] .fsheet .track,:root[data-conf] .cpage .btn,:root[data-conf] .fsheet .btn,:root[data-conf] .fbtn,:root[data-conf] .fdone,:root[data-conf] .cpage .sel,:root[data-conf] .fsheet .sel,:root[data-conf] .ftog,:root[data-conf] .fpt button{height:34px}}
++@media (pointer:fine){:root[data-conf] .chead .fseg{height:44px}}
++:root[data-conf] .cpage .cap,:root[data-conf] .fsheet .cap{font:500 12px/1.2 "Fira Sans Condensed","Family Signs","Fira Sans",system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important;color:var(--muted)!important;padding-left:0}
++:root[data-conf] .chip{height:44px;border-radius:22px!important;border:1.5px solid var(--text)!important;background:none!important;font:600 14px/1 "Fira Sans Condensed","Family Signs","Fira Sans",system-ui,sans-serif!important}
++:root[data-conf] .chip>span[aria-hidden]{font-size:0;width:16px;height:16px;background:currentColor;-webkit-mask:var(--i-x) center/16px no-repeat;mask:var(--i-x) center/16px no-repeat}
++
++/* Typed glyphs drawn (spec 3.7): the app's own buttons keep their text for screen readers via aria-label. */
++:root[data-conf] .fstep{display:inline-flex;align-items:center;gap:4px}
++:root[data-conf] .fstepval,:root[data-conf] .cpage .stepval{min-width:56px;text-align:center;font:600 16px/1 "Fira Sans Condensed","Family Signs","Fira Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--text)}
++:root[data-conf] .farrow{width:44px;height:44px;box-sizing:border-box;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid var(--edge);background:none;color:var(--text);padding:0}
++:root[data-conf] .farrow:disabled{color:var(--line);border-color:var(--line)}
++:root[data-conf] .cpage [aria-label="Span: less"],:root[data-conf] .cpage [aria-label="Span: more"]{font-size:0!important;border-radius:50%!important;width:44px;padding:0!important;border-color:var(--edge)!important}
++:root[data-conf] .cpage [aria-label="Span: less"]::before,:root[data-conf] .cpage [aria-label="Span: more"]::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:var(--i-minus) center/20px no-repeat;mask:var(--i-minus) center/20px no-repeat}
++:root[data-conf] .cpage [aria-label="Span: more"]::before{-webkit-mask-image:var(--i-plus);mask-image:var(--i-plus)}
++:root[data-conf] .cpage .star{border-color:var(--edge)!important;padding:0 12px!important}
++:root[data-conf] .cpage .star svg{display:none!important}
++:root[data-conf] .cpage .star>span::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:var(--i-star) center/20px no-repeat;mask:var(--i-star) center/20px no-repeat}
++:root[data-conf] .cpage .star[data-star="on"]>span::before{-webkit-mask-image:var(--i-starf);mask-image:var(--i-starf)}
++:root[data-conf] .strip .btn[aria-label^="Previous"],:root[data-conf] .strip .btn[aria-label^="Next"],:root[data-conf] .fsheet [data-svmove]{font-size:0!important;min-width:44px;padding:0!important;border-color:var(--edge)!important}
++:root[data-conf] .strip .btn[aria-label^="Previous"]::before,:root[data-conf] .strip .btn[aria-label^="Next"]::before,:root[data-conf] .fsheet [data-svmove]::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:var(--i-left) center/20px no-repeat;mask:var(--i-left) center/20px no-repeat}
++:root[data-conf] .strip .btn[aria-label^="Next"]::before{-webkit-mask-image:var(--i-right);mask-image:var(--i-right)}
++:root[data-conf] .fsheet [data-svmove="up"]::before{-webkit-mask-image:var(--i-up);mask-image:var(--i-up)}
++:root[data-conf] .fsheet [data-svmove="down"]::before{-webkit-mask-image:var(--i-down);mask-image:var(--i-down)}
++:root[data-conf] [data-tochords]>span[aria-hidden]{font-size:0;width:18px;height:18px;background:currentColor;-webkit-mask:var(--i-right) center/18px no-repeat;mask:var(--i-right) center/18px no-repeat}
++
++/* 3.8.2 The neck first, pinned; its readout directly under it (one panel line) */
++:root[data-conf] .boardwrap{display:flex;flex-direction:column;background:var(--bg);padding-bottom:0}
++:root[data-conf] .boardwrap>.sumrow{display:none}
++:root[data-conf] .boardwrap>.neck{order:1;border-radius:12px 12px 0 0!important;padding-bottom:4px}
++:root[data-conf] .boardwrap>.fread{order:2}
++:root[data-conf] .boardwrap>.ovquick,:root[data-conf] .boardwrap>.strip{order:3}
++:root[data-conf] .fread{display:flex;align-items:center;gap:8px;min-height:56px;box-sizing:border-box;padding:6px 6px 6px 14px;background:var(--panel);border-top:1px solid var(--line);border-radius:0 0 12px 12px}
++:root[data-conf] .fread-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
++:root[data-conf] .fread-m{font:600 16px/1.2 "Fira Sans Condensed","Family Signs","Fira Sans",system-ui,sans-serif;overflow-wrap:anywhere}
++:root[data-conf] .fread-s{font:500 12px/1.3 "Fira Sans Condensed","Family Signs","Fira Sans",system-ui,sans-serif;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
++:root[data-conf] .fread-d{font:600 24px/1.1 "Fira Sans Condensed","Family Signs","Fira Sans",system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
++:root[data-conf] .fread .ovline{display:flex;flex-wrap:wrap;gap:0 6px}
++:root[data-conf] .fread .ovseg{display:inline-flex;align-items:center;gap:4px}
++:root[data-conf] .fpp{display:flex;flex-direction:row;align-items:center;gap:4px;flex:none;margin:0}
++:root[data-conf] .fpp .star{width:44px;padding:0!important;border-radius:50%!important}
++@media (min-width:700px){:root[data-conf] .fpp .star{width:auto;border-radius:8px!important;padding:0 12px!important}}
++:root[data-conf] .ovquick{padding:8px 0 0}
++:root[data-conf] .ovquick .bgrp{gap:6px}
++:root[data-conf] .ovquick .track{display:grid;width:100%}
++:root[data-conf] .ovquick .seg{padding:0 2px!important;font-size:15px!important}
++:root[data-conf] .boardwrap>.strip{margin-top:8px}
++:root[data-conf] .cpage .striptrack{background:none;border:1.5px solid var(--edge);padding:3px}
++/* The neck drawing (keep: section 4), values re-pointed; marker labels half the marker, 600 Condensed (7.2; item 98) */
++:root[data-conf] .cpage .neck .text-xs{font:500 12px/1 "Fira Sans Condensed","Family Signs","Fira Sans",system-ui,sans-serif!important}
++:root[data-conf] .cpage .neck .font-semibold,:root[data-conf] .cpage .neck .font-bold{font-weight:600!important}
++:root[data-conf] .cpage .neck [style*="font-weight: 700"]{font-weight:600!important}
++:root[data-conf] .cpage .tile,:root[data-conf] .cpage .mn-d,:root[data-conf] .cpage .tone{border-radius:20%!important}
++:root[data-conf] .cpage .fdot,:root[data-conf] .cpage .tile{font-family:"Fira Sans Condensed","Family Signs","Fira Sans",system-ui,sans-serif!important;font-weight:600!important}
++:root[data-conf][data-theme="light"] .cpage .neck [style*="var(--n-ct)"]{color:var(--bg)!important}
++:root[data-conf] .cpage .neck .tile[style*="solid var(--edge)"]{border-color:var(--text)!important}
++:root[data-conf] .cpage .itb{background:var(--panel)!important;border-radius:12px 12px 0 0}
++:root[data-conf] .cpage .itb-str,:root[data-conf] .cpage .itb-n{font-family:"Fira Sans Condensed","Family Signs","Fira Sans",system-ui,sans-serif}
++
++/* The view's sentence and the pane tabs under the readout (3.8.3); one pane at a time on a phone */
++:root[data-conf] .cpane{margin:12px 0 4px}
++:root[data-conf] .cpane .vdesc{margin:0 0 12px;font:400 14px/1.4 "Fira Sans","Family Signs",system-ui,sans-serif;color:var(--muted)}
++:root[data-conf] .fpt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
++:root[data-conf] .fpt button{height:44px;border:1.5px solid var(--edge);border-radius:8px;background:none;color:var(--text);font:600 16px/1.1 "Fira Sans Condensed","Family Signs","Fira Sans",system-ui,sans-serif;padding:0 12px}
++:root[data-conf] .fpt button[data-on]{background:var(--text);color:var(--bg);border-color:var(--text)}
++:root[data-conf] .cview{display:flex;flex-direction:column}
++:root[data-conf] .cview>*{order:5}
++:root[data-conf] .cview>.boardwrap,:root[data-conf] .cview>section.card[data-ishape]{order:1}
++:root[data-conf] .cview>.cpane{order:2}
++:root[data-conf] .cview>section.bar:not([aria-label="Display"]),:root[data-conf] .cview>#bar-over{order:3}
++:root[data-conf] .cview>section.bar[aria-label="Display"]{order:4}
++:root[data-conf] .cview>section.bar{display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:0;margin:0;padding:0}
++:root[data-conf] .cview>section.bar>.bgrp{padding:12px 0 16px;gap:6px;max-width:none}
++:root[data-conf] .cview>section.bar>.bgrp+.bgrp{border-top:1px solid var(--line)}
++:root[data-conf] .cview>section.bar[aria-label="Display"]{border-top:0;padding-top:0}
++:root[data-conf] .cview .bctl{gap:8px;flex-wrap:nowrap;align-items:center}
++:root[data-conf] .cview .bctl>.fseg,:root[data-conf] .cview .bctl>.track,:root[data-conf] .cview .bctl>.sel{flex:1 1 auto;width:auto}
++:root[data-conf] .cview .bctl>.sel[aria-label="Key"]{flex:0 0 112px}
++:root[data-conf] .cview>#bar-over{background:none;margin:0;padding:0;border-radius:0;border-top:1px solid var(--line)}
++:root[data-conf] .cview>#bar-over::before{content:"Over";display:block;padding:12px 0 0;font:600 14px/1.4 "Fira Sans","Family Signs",system-ui,sans-serif;color:var(--text)}
++:root[data-conf] .cview>#bar-over>section.bar{display:flex;flex-direction:column;gap:0;margin:0}
++:root[data-conf] .cview>#bar-over .bgrp{padding:8px 0 12px;max-width:none}
++:root[data-conf] .cview>#bar-over .bctl>.sel{flex:1 1 0}
++:root[data-conf] .cview>#bar-over .bctl>.sel[aria-label="Over root"]{flex:0 0 96px}
++:root[data-conf] .cview>section.bar .labs{margin:0}
++:root[data-conf] #bar-over:has(.bgrp[aria-label="Numbers from"] .seg:disabled) .sel[aria-label="Over root"],:root[data-conf] #bar-over:has(.bgrp[aria-label="Numbers from"] .seg:disabled) .bgrp[aria-label="Numbers from"]{display:none}
++@media (max-width:860px){
++  :root[data-conf] .cview[data-pane="1"]>section.bar[aria-label="Display"]{display:none}
++  :root[data-conf] .cview[data-pane="2"]>section.bar:not([aria-label="Display"]),:root[data-conf] .cview[data-pane="2"]>#bar-over{display:none}
++}
++@media (min-width:861px){:root[data-conf] .fpt{display:none}}
++/* The list under both, full width (3.8.5): rows on the bench with rules */
++:root[data-conf] .cview>.plist,:root[data-conf] .cview>section[data-vlist],:root[data-conf] .cview>section[aria-label]{margin-top:20px}
++:root[data-conf] .cpage .plist-h h2,:root[data-conf] .cpage .ahead{font:600 14px/1.4 "Fira Sans","Family Signs",system-ui,sans-serif!important}
++:root[data-conf] .cpage .ptable{font:400 14px/1.4 "Fira Sans","Family Signs",system-ui,sans-serif}
++:root[data-conf] .cpage .ptable th,:root[data-conf] .cpage .psort{font:500 12px/1.2 "Fira Sans Condensed","Family Signs","Fira Sans",system-ui,sans-serif!important;color:var(--muted)}
++:root[data-conf] .cpage .card{background:none;padding:0}
++
++/* 3.8.3 lay A: a 340 px control column at the right from 861 px; the neck pinned in the left column; the list under both */
++@media (min-width:861px){
++  :root[data-conf][data-conf="A"] .cview{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:clamp(16px,3vw,44px);align-items:start}
++  :root[data-conf][data-conf="A"] .cview>*{grid-column:1/-1}
++  :root[data-conf][data-conf="A"] .cview>.boardwrap,:root[data-conf][data-conf="A"] .cview>section.card[data-ishape]{grid-column:1;grid-row:1/span 8;align-self:start}
++  :root[data-conf][data-conf="A"] .cview>.cpane,:root[data-conf][data-conf="A"] .cview>section.bar,:root[data-conf][data-conf="A"] .cview>#bar-over{grid-column:2}
++  :root[data-conf][data-conf="A"] .cview>.cpane{margin-top:0}
++  :root[data-conf][data-conf="A"] .cview>section.bar[aria-label="Display"]{border-top:1px solid var(--line)}
++  :root[data-conf][data-conf="B"] .cview>section.bar{flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:0 28px;padding:12px 0 16px;border-top:1px solid var(--line)}
++  :root[data-conf][data-conf="B"] .cview>section.bar>.bgrp{padding:0}
++  :root[data-conf][data-conf="B"] .cview>section.bar>.bgrp+.bgrp{border-top:0}
++  :root[data-conf][data-conf="B"] .cview>.cpane{margin:12px 0 0}
++  :root[data-conf][data-conf="B"] .cview>.cpane .vdesc{margin:0}
++  :root[data-conf][data-conf="B"] .cview .bctl>.fseg,:root[data-conf][data-conf="B"] .cview .bctl>.track{flex:none}
++  :root[data-conf][data-conf="B"] .cview>#bar-over{display:flex;align-items:flex-end;gap:28px;padding:12px 0 16px}
++  :root[data-conf][data-conf="B"] .cview>#bar-over::before{padding:0 0 10px}
++  :root[data-conf][data-conf="B"] .cview>#bar-over>section.bar{flex-direction:row;gap:28px}
++  :root[data-conf][data-conf="B"] .cview>#bar-over .bgrp{padding:0}
++}
++
++/* 3.7 / 3.8.6 Sheets: from the foot, at most 72 % of the height, a sticky head with Done, scrim at 0.18 */
++:root[data-conf] .fscrim{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.18)}
++:root[data-conf] .fsheet{position:fixed;left:0;right:0;bottom:0;max-height:72vh;overflow-y:auto;box-sizing:border-box;background:var(--bg);color:var(--text);border-top:1.5px solid var(--text);border-radius:12px 12px 0 0;padding:0 16px 24px;box-shadow:0 -8px 32px var(--shadow);font-family:"Fira Sans","Family Signs",system-ui,sans-serif}
++:root[data-conf] .fshd{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;margin:0 -16px 4px;padding:8px 16px;min-height:60px;box-sizing:border-box;background:var(--bg);border-bottom:1px solid var(--line)}
++:root[data-conf] .fshd h2{flex:1;margin:0;font:600 20px/1.2 "Fira Sans Condensed","Family Signs","Fira Sans",system-ui,sans-serif}
++:root[data-conf] .fsbody section.bar{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0}
++:root[data-conf] .fsbody .bgrp,:root[data-conf] .fsbody .fgrp{display:flex;flex-direction:column;gap:6px;padding:12px 0 16px;max-width:none}
++:root[data-conf] .fsbody .bgrp+.bgrp,:root[data-conf] .fsbody .fgrp+.fgrp{border-top:1px solid var(--line)}
++:root[data-conf] .fsbody .fseg,:root[data-conf] .fsbody .track{display:grid;width:100%}
++:root[data-conf] .fsbody .sel{width:100%}
++:root[data-conf] .fsbody .fdesc,:root[data-conf] .fnote{margin:0;font:400 14px/1.4 "Fira Sans","Family Signs",system-ui,sans-serif;color:var(--muted)}
++:root[data-conf] .fsbody [data-pick]{display:flex;flex-wrap:wrap;gap:8px}
++:root[data-conf] .fsheet .svpage{background:none!important;padding:0!important;max-width:none!important}
++:root[data-conf] .fsheet .svhead h2{display:none}
++:root[data-conf] .fsheet .svlist{gap:0}
++:root[data-conf] .fsheet .svrow{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0}
++:root[data-conf] .fsheet .svname{font:600 16px/1.2 "Fira Sans Condensed","Family Signs","Fira Sans",system-ui,sans-serif}
++@media (min-width:861px){
++  :root[data-conf][data-conf="A"] .fsheet{left:auto;right:calc(max(0px, (100vw - 1240px) / 2) + max(4vw, 16px) - 16px);width:372px;max-height:72vh}
++  :root[data-conf][data-conf="B"] .fsheet{left:50%;right:auto;width:min(600px, calc(100vw - 32px));transform:translateX(-50%)}
++}
++
++/* Learn: the lesson's head, the locked view (no bar, no list), the step's text and its ‹ › */
++:root[data-conf] .clearn{display:flex;flex-direction:column}
++:root[data-conf] .lhead{order:0;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:4px 0 12px}
++:root[data-conf] .lunit{margin:0;font:500 12px/1.2 "Fira Sans Condensed","Family Signs","Fira Sans",system-ui,sans-serif;color:var(--muted)}
++:root[data-conf] .ltitle{margin:2px 0 0;font:600 20px/1.2 "Fira Sans Condensed","Family Signs","Fira Sans",system-ui,sans-serif}
++:root[data-conf] .lcount{font:500 12px/1.2 "Fira Sans Condensed","Family Signs","Fira Sans",system-ui,sans-serif;color:var(--muted);white-space:nowrap}
++:root[data-conf] .clearn .cview>*:not(.boardwrap){display:none!important}
++:root[data-conf] .clearn .fpp{display:none}
++:root[data-conf] .ltext{order:2;padding:16px 0 8px}
++:root[data-conf] .ltext h3{margin:0 0 6px;font:600 16px/1.2 "Fira Sans Condensed","Family Signs","Fira Sans",system-ui,sans-serif}
++:root[data-conf] .ltext p{margin:0;font:400 14px/1.45 "Fira Sans","Family Signs",system-ui,sans-serif;max-width:60ch}
++:root[data-conf] .lnav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
++@media (min-width:861px){
++  :root[data-conf][data-conf="A"] .clearn{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:clamp(16px,3vw,44px);align-items:start}
++  :root[data-conf][data-conf="A"] .clearn>.lhead{grid-column:1/-1}
++  :root[data-conf][data-conf="A"] .clearn>.cview{display:block;grid-column:1}
++  :root[data-conf][data-conf="A"] .clearn>.ltext{grid-column:2;grid-row:2;padding-top:0}
++  :root[data-conf][data-conf="A"] .clearn .cview>.boardwrap{grid-row:auto}
++}
++
++/* Chord finder: the tap board first; its readout carries the name at 24 px */
++:root[data-conf] .cfind>section.card[data-ishape]{gap:0}
++:root[data-conf] .cfind .ihead,:root[data-conf] .cfind [data-ihint]{display:none}
++:root[data-conf] .cfind>section.bar{flex-direction:row!important;align-items:flex-end;gap:8px!important;padding:12px 0 16px!important}
++:root[data-conf] .cfind>section.bar>.flex{order:2;margin-left:auto}
++:root[data-conf] .cfind>section.bar>.bgrp{padding:0!important;flex:1}
++:root[data-conf] .cfind>section.bar>.bgrp+.bgrp{border:0}
++:root[data-conf] .iname{background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important}
++:root[data-conf] .iname.on{background:var(--band)!important;box-shadow:inset 4px 0 0 var(--text)!important}
++:root[data-conf] .iname-big{font:600 20px/1.2 "Fira Sans Condensed","Family Signs","Fira Sans",system-ui,sans-serif!important}
+diff --git a/apps/fretboard/conf.jsx b/apps/fretboard/conf.jsx
+new file mode 100644
+index 0000000..37ebf84
+--- /dev/null
++++ b/apps/fretboard/conf.jsx
+@@ -0,0 +1,128 @@
++// MOCK-UP HARNESS ONLY (Chord Paths conformity round, 12 Dec 2026; docs/reviews/Conformity_Mockup_2026-12-12.md). Not app
++// code: applied to a scratch copy of main by capture_conformity.py to draw the decided structure (Learn · Explore; Explore =
++// Scale · Chord · Chord finder · Harmony) to the family spec (ChordCharts docs/family/Family_Design_System.md) and Chord
++// Paths' layout. Off unless window.__CONF is set before load: { lay: "A" | "B", mode: "explore" | "learn", menu, sheet }.
++// lay A: a 340 px control column at the right from 861 px; lay B: a full-width neck with the controls in rows under it.
++import React, { useState, useEffect, useContext, createContext } from "../../core/react.js";
++import { DESC } from "./desc.jsx";
++
++export const CONF = typeof window !== "undefined" && window.__CONF ? window.__CONF : null;
++if (CONF) { document.documentElement.dataset.conf = CONF.lay || "A"; document.documentElement.dataset.tabfit = CONF.tabfit || "auto"; }
++// What the pane tabs and the view's sentence read: { pane: the Explore tab's name, desc: a DESC key }.
++export const ConfCtx = createContext({ pane: "Scale", desc: "scale" });
++
++// Drawn icons on a 24-unit grid, 2 px stroke, round caps and joins, currentColor (spec 3.7). The same paths are masks in
++// conf.css for the app's typed glyphs (▲ ▼ ‹ › − + ✕ ☆).
++const PATHS = {
++  left: "M14.5 6l-6 6 6 6", right: "M9.5 6l6 6-6 6", down: "M6 9.5l6 6 6-6", up: "M6 14.5l6-6 6 6",
++  x: "M6.5 6.5l11 11M17.5 6.5l-11 11", plus: "M12 5.5v13M5.5 12h13", minus: "M5.5 12h13",
++  star: "M12 3.8l2.5 5.2 5.6.8-4.1 4 1 5.6L12 16.8l-5 2.6 1-5.6-4.1-4 5.6-.8z",
++  gear: "M19.08 9.84L21.85 10.26L21.85 13.74L19.08 14.16L18.53 15.47L20.19 17.74L17.74 20.19L15.47 18.53L14.16 19.08L13.74 21.85L10.26 21.85L9.84 19.08L8.53 18.53L6.26 20.19L3.81 17.74L5.47 15.47L4.92 14.16L2.15 13.74L2.15 10.26L4.92 9.84L5.47 8.53L3.81 6.26L6.26 3.81L8.53 5.47L9.84 4.92L10.26 2.15L13.74 2.15L14.16 4.92L15.47 5.47L17.74 3.81L20.19 6.26L18.53 8.53ZM15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0Z",
++};
++export function Icon({ name, size = 20 }) {
++  if (name === "more") return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="currentColor" style={{ display: "block", flex: "none" }}><circle cx="5" cy="12" r="1.9" /><circle cx="12" cy="12" r="1.9" /><circle cx="19" cy="12" r="1.9" /></svg>;
++  return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ display: "block", flex: "none" }}><path d={PATHS[name]} /></svg>;
++}
++
++// The family segmented control (spec 3.7, F20 a): a 1.5 px ink frame, options of equal width, the chosen one an ink pill.
++// tabs: the Explore tabs and Learn · Explore are places, so they take role tab.
++export function SegCtl({ label, items, value, onChange, className = "", tabs = false, disabled = false }) {
++  return (
++    <div className={"fseg " + className} role={tabs ? "tablist" : "radiogroup"} aria-label={label}>
++      {items.map(([v, l]) => (
++        <button key={String(v)} type="button" className="fopt" disabled={disabled}
++          {...(tabs ? { role: "tab", "aria-selected": value === v } : { role: "radio", "aria-checked": value === v })}
++          data-on={value === v ? "1" : undefined} onClick={() => onChange(v)}>{l}</button>
++      ))}
++    </div>
++  );
++}
++// A toggle button (spec 1.5: one thing on or off): lit when on.
++export const Toggle = ({ on, onClick, children }) => <button type="button" className="ftog" aria-pressed={!!on} data-on={on ? "1" : undefined} onClick={onClick}>{children}</button>;
++// An icon button in the head: a 34 px ring in a 44 px tap area, as Chord Paths' theme button.
++export const IconBtn = ({ icon, label, onClick, pressed, ...rest }) => <button type="button" className="ficon" aria-label={label} aria-pressed={pressed} onClick={onClick} {...rest}><span><Icon name={icon} /></span></button>;
++
++// A sheet (spec 3.7): from the foot, at most 72 % of the visible height, top corners 12, a 1.5 px ink top edge, a sticky head
++// with Done, scrim black at 0.18. From 861 px it opens over the control column (lay A) or centered (lay B).
++export function Sheet({ title, onDone, children, id }) {
++  useEffect(() => {
++    const k = (e) => { if (e.key === "Escape") onDone(); };
++    document.addEventListener("keydown", k);
++    return () => document.removeEventListener("keydown", k);
++  }, [onDone]);
++  return (
++    <div className="fscrim" onClick={onDone}>
++      <div role="dialog" aria-modal="true" aria-label={title} className="fsheet" id={id} onClick={(e) => e.stopPropagation()} data-sheet={id}>
++        <div className="fshd"><h2>{title}</h2><button type="button" className="fdone" onClick={onDone}>Done</button></div>
++        <div className="fsbody">{children}</div>
++      </div>
++    </div>
++  );
++}
++
++// The view's sentence and, on a phone, the two pane tabs under the neck (spec 3.8.3; Chord Paths' "Chords · View").
++// It marks its parent (the view's root) as .cview and sets data-pane, which conf.css reads to show one pane at a time.
++export function PaneTabs({ names = null }) {
++  const ctx = useContext(ConfCtx);
++  const nm = names || [ctx.pane, "View"];
++  const [p, setP] = useState(CONF && CONF.pane ? CONF.pane : 1);
++  const ref = React.useRef(null);
++  useEffect(() => { const el = ref.current && ref.current.parentElement; if (el) { el.classList.add("cview"); el.dataset.pane = String(p); } });
++  return (
++    <div ref={ref} className="cpane" data-cpane>
++      {ctx.desc && <p className="vdesc" data-desc={ctx.desc}>{DESC[ctx.desc]}</p>}
++      <div className="fpt" role="tablist" aria-label="Controls">
++        {nm.map((n, i) => <button key={n} type="button" role="tab" aria-selected={p === i + 1} data-on={p === i + 1 ? "1" : undefined} onClick={() => setP(i + 1)}>{n}</button>)}
++      </div>
++    </div>
++  );
++}
++
++// The head's ⋯ menu: Saved, Copy link, Help (spec 3.8.1: at most two icon buttons in the head; ⚙ is the other).
++export function MoreMenu({ onSaved, onCopy, onHelp, copied }) {
++  const [open, setOpen] = useState(!!(CONF && CONF.menu));
++  const ref = React.useRef(null);
++  useEffect(() => {
++    if (!open) return undefined;
++    const down = (e) => { if (!ref.current.contains(e.target)) setOpen(false); };
++    document.addEventListener("pointerdown", down);
++    return () => document.removeEventListener("pointerdown", down);
++  }, [open]);
++  const item = (l, f) => <button type="button" role="menuitem" className="fmitem" onClick={() => { setOpen(false); f(); }}>{l}</button>;
++  return (
++    <div ref={ref} className="fmore">
++      <IconBtn icon="more" label="More" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)} data-more />
++      {open && <div role="menu" className="fmenu" data-menu>{item("Saved", onSaved)}{item(copied || "Copy link", onCopy)}{item("Help", onHelp)}</div>}
++    </div>
++  );
++}
++
++// One Learn step (curriculum outline, Unit 1, lesson 1.1, step 3; the step's text as drafted 2 Dec). The view is locked:
++// the bar's controls are hidden and the step names what is on the neck.
++export const LEARN = {
++  unit: "Unit 1 · Notes on the neck", lesson: "1.1 The musical alphabet", step: 3, of: 5, title: "Half steps",
++  text: "One fret is one half step. Most neighboring letters have an empty fret between them: a whole step. Two pairs touch with no gap, B–C and E–F. On string 6 they sit at frets 0–1 and 7–8.",
++};
++export function LessonHead() {
++  return (
++    <div className="lhead" data-lhead>
++      <div className="lhead-t"><p className="lunit">{LEARN.unit}</p><h2 className="ltitle">{LEARN.lesson}</h2></div>
++    </div>
++  );
++}
++export function LessonText({ onExplore }) {
++  return (
++    <div className="ltext" data-ltext>
++      <h3>{LEARN.title}</h3>
++      <p>{LEARN.text}</p>
++      <div className="lnav">
++        <span className="fstep" role="group" aria-label="Steps">
++          <button type="button" className="farrow" aria-label="Previous step"><Icon name="left" /></button>
++          <span className="fstepval">{LEARN.step} of {LEARN.of}</span>
++          <button type="button" className="farrow" aria-label="Next step"><Icon name="right" /></button>
++        </span>
++        <button type="button" className="fbtn" onClick={onExplore}>Open in Explore</button>
++      </div>
++    </div>
++  );
++}
+diff --git a/apps/fretboard/harmony.jsx b/apps/fretboard/harmony.jsx
+index 8d1affb..98abb86 100644
+--- a/apps/fretboard/harmony.jsx
++++ b/apps/fretboard/harmony.jsx
+@@ -16,6 +16,8 @@ import { ModesPage } from "./modes.jsx";
+ import { Desc } from "./desc.jsx";
+ import { SaveStar } from "./savestar.jsx";
+ import { keyPatch } from "./state.js";
++// MOCK-UP HARNESS (conformity round, 12 Dec): conf.jsx.
++import { CONF, PaneTabs, SegCtl } from "./conf.jsx";
+ import { INT_PAIRS, INT_NAME, pairName, pairDefault, intervalWalk, intervalAll, qualOf, upperLabel } from "./intervals.js";
+ 
+ export const HARMONY_VIEWS = [["intervals", "Intervals"], ["chords", "Chords"], ["modes", "Modes"]];
+@@ -36,8 +38,9 @@ export function HarmonyPage({ hv, setHv, tuning, cfg, update, globals, iv, setIv
+     view = <ModesPage md={md} setMd={setMd} onNeck={onNeck} keyBar={keyBar} parentPc={parentPc} mark={cfg.keyMode === "minor" ? 5 : null} note={note}
+       onParent={(p) => update(keyPatch(cfg, { keyRoot: p, keyMode: "major", mode: "ionian" }))} labelOpts={[["notes", "Notes"], ["numbers", "Degrees"]]} />;
+   } else {
+-    view = <IntervalsView tuning={tuning} cfg={cfg} iv={iv} setIv={setIv} globals={globals} lead={keyBar} labels={labels} />;
++    view = <IntervalsView tuning={tuning} cfg={cfg} iv={iv} setIv={setIv} globals={globals} lead={CONF ? <React.Fragment><Grp cap="Harmony view"><SegCtl label="Harmony view" items={HARMONY_VIEWS} value={hv} onChange={setHv} /></Grp>{keyBar}</React.Fragment> : keyBar} labels={labels} />;
+   }
++  if (CONF && hv === "intervals") return view;
+   return (
+     <React.Fragment>
+       <Tabs label="Harmony views" sub items={HARMONY_VIEWS} value={hv} onChange={setHv} />
+@@ -105,7 +108,7 @@ function IntervalsView({ tuning, cfg, iv, setIv, globals, lead, labels }) {
+     el.scrollTo({ left: (l + r) / 2 - el.clientWidth / 2, behavior: "auto" });
+   }, [pairs, deg, size, hand, all]);
+ 
+-  const G = neckOf(size), cellH = G.cellH, fontPx = G.font;
++  const G = neckOf(size), cellH = G.cellH, fontPx = CONF && G.font > 10 ? Math.round(G.tile / 2) : G.font; // MOCK-UP HARNESS (conformity): label half the marker
+   const COLS = neckCols(tuning, G, lo, hi);
+   const col = (f) => f - lo + 2;
+   const renderRow = (s) => {
+@@ -159,6 +162,7 @@ function IntervalsView({ tuning, cfg, iv, setIv, globals, lead, labels }) {
+ 
+   return (
+     <div>
++      {CONF && <PaneTabs />}
+       <Bar>
+         {lead}
+         <Grp cap="Interval">
+@@ -173,10 +177,11 @@ function IntervalsView({ tuning, cfg, iv, setIv, globals, lead, labels }) {
+         {labels}
+       </Bar>
+       <div className="boardwrap">
+-        <div className="sumrow">
++        {CONF ? <div className="fread" data-fread style={{ order: 2 }}><div className="fread-t"><b className="fread-m" data-summary>{`${keyName} ${keyMode} · ${INT_NAME[n]} · ${cur.rn}`}</b><span className="fread-s">{`${nameOf(cur)}, ${qualOf(cur.d)[1]} · ${all ? `every string pair, frets ${range.label}` : `strings ${pairName(pair)}`}`}</span></div><span className="fpp"><SaveStar name={summary} /></span></div>
++        : <div className="sumrow">
+           <span data-summary aria-live="polite" className="text-sm font-semibold text-body">{summary}</span>
+           <span className="sumstar"><SaveStar name={summary} /></span>
+-        </div>
++        </div>}
+         <div ref={scrollRef} className="neck overflow-x-auto pb-2 rounded-xl" style={{ background: THEME.panel2 }}>
+           <div className="grid p-3" style={{ gridTemplateColumns: COLS, width: "100%", minWidth: "min-content" }}>
+             {nums}
+diff --git a/apps/fretboard/head.jsx b/apps/fretboard/head.jsx
+index 735fac4..5fbaafe 100644
+--- a/apps/fretboard/head.jsx
++++ b/apps/fretboard/head.jsx
+@@ -7,6 +7,9 @@ import { THEMES } from "../../core/theme.js";
+ import { HANDS } from "../../core/hand.js";
+ import { PALETTES } from "../../core/dots.js";
+ import { NECK_SIZES } from "./guitar.js";
++// MOCK-UP HARNESS (conformity round, 12 Dec): ⚙ as an icon button; Settings as a sheet with family selectors.
++import { CONF, IconBtn, Sheet, SegCtl } from "./conf.jsx";
++import { Sel } from "../../core/ui.jsx";
+ 
+ const Gear = () => (
+   <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style={{ display: "block", flex: "none" }}>
+@@ -26,8 +29,9 @@ function Group({ cap, items, value, set, cols }) {
+ 
+ // The panel stays open while settings are changed, so each change shows behind it; the gear, a tap outside or Escape closes
+ // it (Escape returns focus to the gear). A non-modal dialog: its groups are radio groups, not menu items.
+-export function SettingsMenu({ theme, setTheme, hand, setHand, neckSize, setNeckSize, palette, setPalette, phone }) {
+-  const [open, setOpen] = useState(false);
++export function SettingsMenu({ theme, setTheme, hand, setHand, neckSize, setNeckSize, palette, setPalette, phone, conf = false }) {
++  const [open, setOpen] = useState(!!(conf && CONF && CONF.sheet === "settings"));
++  if (conf) return <ConfSettings {...{ open, setOpen, theme, setTheme, hand, setHand, neckSize, setNeckSize, palette, setPalette }} />;
+   const ref = React.useRef(null);
+   useEffect(() => {
+     if (!open) return undefined;
+@@ -54,3 +58,23 @@ export function SettingsMenu({ theme, setTheme, hand, setHand, neckSize, setNeck
+     </div>
+   );
+ }
++
++// MOCK-UP HARNESS (conformity): the same four settings in a sheet. Theme is a dropdown (four values, one label too long for
++// an equal-width row on a phone: spec 1.5); Hand, Neck size and CAGED colors are segmented controls.
++function ConfSettings({ open, setOpen, theme, setTheme, hand, setHand, neckSize, setNeckSize, palette, setPalette }) {
++  const G = ({ cap, children }) => <div className="sgrp fgrp"><p className="cap">{cap}</p>{children}</div>;
++  return (
++    <React.Fragment>
++      <IconBtn icon="gear" label="Settings" aria-expanded={open} onClick={() => setOpen((o) => !o)} data-settings />
++      {open && (
++        <Sheet title="Settings" id="settings" onDone={() => setOpen(false)}>
++          <G cap="Theme"><Sel label="Theme" value={theme} options={THEMES} onChange={setTheme} /></G>
++          <G cap="Hand"><SegCtl label="Hand" items={HANDS.map(([k, l]) => [k, l])} value={hand} onChange={setHand} /></G>
++          <G cap="Neck size"><SegCtl label="Neck size" items={NECK_SIZES.map(([k]) => [k, k])} value={neckSize} onChange={setNeckSize} /></G>
++          <G cap="CAGED colors"><SegCtl label="CAGED colors" items={PALETTES} value={palette} onChange={setPalette} /></G>
++          <p className="fnote">Kept in this browser, not in links. Color-safe: CAGED colors that stay apart with red-green or blue-yellow color-vision loss.</p>
++        </Sheet>
++      )}
++    </React.Fragment>
++  );
++}
+diff --git a/apps/fretboard/main.jsx b/apps/fretboard/main.jsx
+index 060ee35..e3dfb7a 100644
+--- a/apps/fretboard/main.jsx
++++ b/apps/fretboard/main.jsx
+@@ -19,6 +19,9 @@ import { ModesPage } from "./modes.jsx";
+ import { HarmonyPage, IV_DEFAULT } from "./harmony.jsx";
+ import { SettingsMenu } from "./head.jsx";
+ import { Desc } from "./desc.jsx";
++// MOCK-UP HARNESS (conformity round, 12 Dec): the family head, Learn · Explore, the Explore tabs as one segmented control,
++// sheets for Saved and Settings (conf.jsx; off unless window.__CONF is set).
++import { CONF, ConfCtx, SegCtl, Sheet, MoreMenu, LessonHead, LessonText } from "./conf.jsx";
+ import { storedHand, applyHand } from "../../core/hand.js";
+ import { storedPalette, applyPalette } from "../../core/dots.js";
+ import { registerOffline } from "../../core/offline.js";
+@@ -68,7 +71,8 @@ function FretboardTrainer() {
+   const setNeckSize = (v) => { saveNeckSize(v); setNeckSizeRaw(v); };
+   const range = rangeOf(tuning, rangeKey);
+   // Help or Saved (v0.54), shown in place of the tab; null: the tab.
+-  const [pane, setPane] = useState(null);
++  const [pane, setPane] = useState(CONF && CONF.sheet === "saved" ? "saved" : null);
++  const [lmode, setLmode] = useState(CONF && CONF.mode === "learn" ? "learn" : "explore");
+   const help = pane === "help";
+   // Phone on its side (v0.52, HANDOFF §4 item 7 a): the head and bar take most of a screen under 500 px tall, so a bare address
+   // scrolls the neck's block (summary line and neck) to the top once. A link, and every later visit to the tab, stay put.
+@@ -84,7 +88,10 @@ function FretboardTrainer() {
+   useEffect(() => {
+     const fit = () => document.querySelectorAll(".boardwrap").forEach((b) => {
+       const sum = b.querySelector(":scope > .sumrow"), neck = b.querySelector(":scope > .neck");
+-      const h = (sum ? sum.offsetHeight + 8 : 0) + (neck ? neck.offsetHeight : 0);
++      // MOCK-UP HARNESS (conformity): the rule measures the neck and its readout; Over's degree row or the strip under them is
++      // pinned with them, as v0.57 pins the panel under the neck (HANDOFF §4 item 39 a).
++      const rd = b.querySelector(":scope > .fread");
++      const h = CONF ? (neck ? neck.offsetHeight : 0) + (rd ? rd.offsetHeight : 0) : (sum ? sum.offsetHeight + 8 : 0) + (neck ? neck.offsetHeight : 0);
+       if (neck && h <= 0.6 * window.innerHeight) b.dataset.stick = ""; else delete b.dataset.stick;
+     });
+     fit();
+@@ -224,6 +231,42 @@ function FretboardTrainer() {
+     window.scrollTo(0, 0);
+   };
+ 
++  // MOCK-UP HARNESS (conformity): the family layout.
++  if (CONF) {
++    const settings = <SettingsMenu conf theme={theme} setTheme={setTheme} hand={hand} setHand={setHand} neckSize={neckSize} setNeckSize={setNeckSize} palette={palette} setPalette={setPalette} phone={phone} />;
++    const tabName = (TABS.find(([k]) => k === page) || ["", ""])[1];
++    const ctx = page === "chord" ? { pane: "Chord", desc: cshow } : page === "harmony" ? { pane: "Harmony", desc: hv === "chords" ? "inkey" : hv === "modes" ? "hmodes" : "intervals" } : page === "identify" ? { pane: tabName, desc: "identify" } : { pane: "Scale", desc: lmode === "learn" ? null : "scale" };
++    const body = page === "scale" ? <ScalePage tuning={tuning} cfg={cfg} update={up} globals={globals} at={at} setAt={setAt} />
++      : page === "chord" ? <ChordPage tuning={tuning} cfg={cfg} update={up} globals={globals} cshow={cshow} setCshow={setCshow} ch={ch} setCh={setCh} at={at} setAt={setAt} onAll={openChord} />
++      : page === "identify" ? <IdentifyPage tuning={tuning} at={at} setAt={setAt} labelMode={lm} setLabelMode={setLabelMode} onOpen={openChord} toVoicings={toVoicings} range={range} hand={hand} />
++      : <HarmonyPage hv={hv} setHv={setHv} tuning={tuning} cfg={cfg} update={up} globals={{ ...globals, labelMode: labelMode }} iv={iv} setIv={setIv} ch={ch} setCh={setCh} md={md} setMd={setMd} onNeck={showMode}
++          onArp={(c) => openChord({ q: ({ maj: "major", min: "minor", m7: "min7" })[c.q] || c.q, root: c.root, pos: null })} />;
++    return (
++      <SavedCtx.Provider value={saved}>
++      <ConfCtx.Provider value={ctx}>
++      <div className="w-full cpage-w" style={{ background: THEME.bg, color: THEME.text }}>
++        <div className="cpage" data-mode={lmode}>
++          <header className="chead" data-chead>
++            <h1 className="cname">Fretboard<span className="ttl2"> Trainer</span></h1>
++            <SegCtl label="Learn or Explore" tabs className="cmode" items={[["learn", "Learn"], ["explore", "Explore"]]} value={lmode} onChange={setLmode} />
++            <div className="cicons">
++              <MoreMenu onSaved={() => showSaved(null)} onCopy={copyLink} onHelp={() => setPane("help")} copied={copied} />
++              {settings}
++            </div>
++          </header>
++          {lmode === "explore" && <SegCtl label="Tabs" tabs className="ctabs" items={TABS} value={pane === "help" ? null : page} onChange={(k) => go(k)} />}
++          {toast && sv.status && sv.status.undo && <div className="toast" data-toast><span>{sv.status.text}</span><button className="btn" onClick={() => { sv.status.undo(); setToast(false); }}>Undo</button></div>}
++          {pane === "help" ? <Help onExample={applyPreset} />
++            : lmode === "learn" ? <div className="clearn" data-learn><LessonHead /><ScalePage tuning={tuning} cfg={cfg} update={up} globals={globals} at={at} setAt={setAt} /><LessonText onExplore={() => setLmode("explore")} /></div>
++            : body}
++          {pane === "saved" && <Sheet title="Saved views" id="saved" onDone={() => setPane(null)}><SavedPage sv={sv} cur={cur} focusId={focusId} onOpen={openSaved} /></Sheet>}
++        </div>
++      </div>
++      </ConfCtx.Provider>
++      </SavedCtx.Provider>
++    );
++  }
++
+   return (
+     <SavedCtx.Provider value={saved}>
+     <div className="w-full" style={{ background: THEME.bg, color: THEME.text }}>
+diff --git a/apps/fretboard/neck.jsx b/apps/fretboard/neck.jsx
+index 1c378b6..a06c68f 100644
+--- a/apps/fretboard/neck.jsx
++++ b/apps/fretboard/neck.jsx
+@@ -9,6 +9,8 @@ import { accs, spellAt, keySpelling, autoLetter, neckLetter } from "../../core/s
+ import { QUAL_NAME } from "../../core/chords.js";
+ import { Seg, Track, Btn, Bar, Grp, Sel, LabelsGrp, Chip, ClearAll } from "../../core/ui.jsx";
+ import { MARKERS, inlayAt, neckOf, neckCols, FRET_MENU, fretKind, windowKey } from "./guitar.js";
++// MOCK-UP HARNESS (conformity round, 12 Dec): conf.jsx.
++import { CONF, PaneTabs, Sheet, SegCtl, Toggle, Icon } from "./conf.jsx";
+ import { NEUTRAL_CT, NEUTRAL_OTHER, POS_COLOR, POS_TINT, HATCH, POS_MAJOR, POS_MINOR, CAGED_ANCHOR } from "./caged.js";
+ import { TILE, ROOT } from "../../core/marker.js";
+ import { isMirrored } from "../../core/hand.js";
+@@ -42,6 +44,18 @@ export function FretsGrp({ globals, off = false }) {
+   const down = <Btn key="d" onClick={() => slide(-1)} disabled={off || r.lo <= 0} aria-label="Window down a fret">{globals.hand === "left" ? "›" : "‹"}</Btn>;
+   const up = <Btn key="u" onClick={() => slide(1)} disabled={off || r.hi >= r.top} aria-label="Window up a fret">{globals.hand === "left" ? "‹" : "›"}</Btn>;
+   const val = <span key="v" className="stepval" aria-live="polite" data-window>{r.label}</span>;
++  // MOCK-UP HARNESS (conformity): Frets as a segmented control (four short values, spec 1.5) and the window's ‹ › stepper
++  // with drawn arrows.
++  if (CONF) {
++    const ar = (k, d, dis, lab) => <button key={k} type="button" className="farrow" onClick={() => slide(d)} disabled={off || dis} aria-label={lab}><Icon name={(globals.hand === "left") === (d < 0) ? "right" : "left"} /></button>;
++    const dn = ar("d", -1, r.lo <= 0, "Window down a fret"), upb = ar("u", 1, r.hi >= r.top, "Window up a fret");
++    return (
++      <Grp cap="Frets">
++        <SegCtl label="Frets" items={[["0-21", "Full neck"], ["0-15", "0–15"], ["w5", "5 frets"], ["w7", "7 frets"]]} value={kind} onChange={pick} disabled={off} />
++        {r.n > 0 && <span className="fstep" role="group" aria-label="Window">{globals.hand === "left" ? [upb, val, dn] : [dn, val, upb]}</span>}
++      </Grp>
++    );
++  }
+   return (
+     <Grp cap="Frets">
+       <Sel label="Frets" value={kind} options={FRET_MENU} onChange={pick} disabled={off} />
+@@ -351,7 +365,8 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
+   const cellH = G.cellH;
+   const dotBig = G.tile;
+   const dotBase = G.small;
+-  const fontPx = G.font; // nothing under 11 px (BR-05) but at XS, 10 px (v0.57, TC 30 Nov)
++  // MOCK-UP HARNESS (conformity; spec 7.2, audit item 98): the label is half the marker; XS keeps 10 px (TC 30 Nov).
++  const fontPx = CONF && G.font > 10 ? Math.round(G.tile / 2) : G.font; // nothing under 11 px (BR-05) but at XS, 10 px (v0.57, TC 30 Nov)
+   const COLS = neckCols(tuning, G, lo, hi);
+ 
+   // Position ruler (DS-03): each window copy on the neck as a labelled span (rulerSpans).
+@@ -509,8 +524,38 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
+   const saveName = [summaryX, ...chips.map(([t]) => t)].join(" · ");
+   const drop = <span aria-hidden="true" className="text-muted" style={{ marginLeft: 6, display: "inline-block", transform: more ? "rotate(180deg)" : "none" }}>▾</span>;
+ 
++  // MOCK-UP HARNESS (conformity): the readout under the neck: what is shown, the active filters or Over's relation line,
++  // and the panel's buttons (‹ › through the list, ☆).
++  const neckEl = (
++        <div ref={scrollRef} className="neck overflow-x-auto pb-2 rounded-xl" style={{ background: THEME.panel2 }}>
++          <div className="grid p-3" style={{ gridTemplateColumns: COLS, width: "100%", minWidth: "min-content" }}>
++            {Array.from({ length: tuning.strings }, (_, s) => renderRow(s))}
++            <div />
++            {/* Fret numbers: muted; marker frets bold in text. The marker-dot row is gone (DS-07). */}
++            {Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).map((f) => (
++              <div key={"n" + f} className="flex items-center justify-center text-xs" style={{ height: 24, color: MARKERS[f] ? THEME.text : THEME.muted, fontWeight: MARKERS[f] ? 700 : 400 }}>{f}</div>
++            ))}
++            {/* Position ruler (DS-03, A11y-W3): low-key grey where a position is not chosen; colour for the chosen position and
++                in All (Round 6b), and for a chosen path's windows (Build B). */}
++            {rulerCells(tuning, ruler, lo, hi, (sp) => interlock || (activePos !== null && sp.p.num === activePos.num) || (path !== null && path.wins.includes(sp.p.num)))}
++          </div>
++        </div>
++  );
++  const filt = chips.map(([t]) => t).join(" · ");
++  const fread = CONF && (
++    <div className="fread" data-fread>
++      <div className="fread-t">
++        <b className="fread-m" data-summary>{summaryX}</b>
++        {rel ? <span className="ovline fread-s" data-ovline>{rel.map((g, i) => <span key={g.k} className="ovseg">{i > 0 && <span className="ovsep" aria-hidden="true">·</span>}<span className={"ovsw ovsw-" + g.k + (member ? "" : " cg")} aria-hidden="true" />{g.t} {g.names}</span>)}</span>
++          : <span className="fread-s">{filt || (path ? path.chip : "Whole neck")}</span>}
++      </div>
++      {foot ? (star === "foot" ? React.cloneElement(foot, { saveName }) : foot) : <span className="fpp"><SaveStar name={saveName} /></span>}
++    </div>
++  );
++  const fcount = (strGroup !== null ? 1 : 0) + (isolate && hasCT ? 1 : 0) + (anyFocus ? 1 : 0) + (ghost ? 1 : 0);
+   return (
+     <div>
++      {CONF && <PaneTabs />}
+       {/* The bar in two rows on every view (v0.50, TC 29 Nov): what is shown (the tab's groups), then how it is shown
+           (Position on the Chord tab, Frets, Dot color, Labels, Filter; v0.57: Neck size went to Settings, Dot color took its
+           place, More became Filter). */}
+@@ -529,12 +574,12 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
+         <FretsGrp globals={globals} />
+         <DotGrp globals={globals} off={member} />
+         <LabelsGrp value={labelMode} set={setLabelMode} opts={labelOpts} />
+-        <Grp cap="Filter">
++        {CONF ? <Grp cap="Strings, highlight, other notes"><button type="button" className="fbtn" onClick={() => setMore((m) => !m)} aria-expanded={more} aria-controls="bar-more" data-filterbtn>Filter{fcount > 0 && <span className="fbadge">{fcount}</span>}</button></Grp>
++        : <Grp cap="Filter">
+           <Btn onClick={() => setMore((m) => !m)} aria-expanded={more} aria-controls="bar-more" aria-label="Filter: strings, highlight, other notes">Strings · Highlight · Other notes{drop}</Btn>
+-        </Grp>
++        </Grp>}
+       </Bar>
+-      {more && (
+-        <div id="bar-more" className="bmore">
++      {more && React.createElement(CONF ? FilterSheet : "div", CONF ? { onDone: () => setMore(false) } : { id: "bar-more", className: "bmore" },
+           <Bar label="Filter">
+             <FGrp cap="Strings" id="fd-str" desc="One three-string set; notes on the other strings turn to open squares.">
+               <Track label="Strings" cols={5}>
+@@ -569,17 +614,17 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
+               </Track>
+             </FGrp>
+             <FGrp cap="Other notes" id="fd-oth" desc={`Notes outside the ${hasCT ? "scale" : "chord"}, as plain labels.`}>
+-              <Track label="Other notes" cols={2}>
++              {CONF ? <Toggle on={ghost} onClick={() => setGhost(!ghost)}>Show other notes</Toggle> : <Track label="Other notes" cols={2}>
+                 <Seg active={!ghost} onClick={() => setGhost(false)}>Hidden</Seg>
+                 <Seg active={ghost} onClick={() => setGhost(true)}>Shown</Seg>
+-              </Track>
++              </Track>}
+             </FGrp>
+           </Bar>
+-        </div>
+       )}
+ 
+       {/* Summary row and board; sticky when they take 60 % of the window height or less (RS-03; v0.57, main.jsx). */}
+       <div ref={boardRef} className="boardwrap">
++        {CONF ? <React.Fragment>{neckEl}{fread}{overQuick}</React.Fragment> : <React.Fragment>
+         <div className="sumrow" data-over={over ? "1" : undefined}>
+           <span data-summary className="text-sm font-semibold text-body">{summaryX}</span>
+           {chips.map(([t, clear]) => <Chip key={t} text={t} onClear={clear} />)}
+@@ -589,23 +634,15 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
+           {star === "summary" && <span className="sumstar"><SaveStar name={saveName} /></span>}
+         </div>
+         {overQuick}
+-        <div ref={scrollRef} className="neck overflow-x-auto pb-2 rounded-xl" style={{ background: THEME.panel2 }}>
+-          <div className="grid p-3" style={{ gridTemplateColumns: COLS, width: "100%", minWidth: "min-content" }}>
+-            {Array.from({ length: tuning.strings }, (_, s) => renderRow(s))}
+-            <div />
+-            {/* Fret numbers: muted; marker frets bold in text. The marker-dot row is gone (DS-07). */}
+-            {Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).map((f) => (
+-              <div key={"n" + f} className="flex items-center justify-center text-xs" style={{ height: 24, color: MARKERS[f] ? THEME.text : THEME.muted, fontWeight: MARKERS[f] ? 700 : 400 }}>{f}</div>
+-            ))}
+-            {/* Position ruler (DS-03, A11y-W3): low-key grey where a position is not chosen; colour for the chosen position and
+-                in All (Round 6b), and for a chosen path's windows (Build B). */}
+-            {rulerCells(tuning, ruler, lo, hi, (sp) => interlock || (activePos !== null && sp.p.num === activePos.num) || (path !== null && path.wins.includes(sp.p.num)))}
+-          </div>
+-        </div>
++        {neckEl}
+         {star === "foot" && foot ? React.cloneElement(foot, { saveName }) : foot}
++        </React.Fragment>}
+       </div>
+       {/* The list under the neck (the scale cards on the Scale tab); inside the board's block so the sticky board stays over it. */}
+       {children}
+     </div>
+   );
+ }
++
++// MOCK-UP HARNESS (conformity): Filter as a sheet (spec 3.8.6: editors in a sheet).
++function FilterSheet({ onDone, children }) { return <Sheet title="Filter" id="filter" onDone={onDone}>{children}</Sheet>; }
+diff --git a/apps/fretboard/pathlist.jsx b/apps/fretboard/pathlist.jsx
+index d123607..4619fdc 100644
+--- a/apps/fretboard/pathlist.jsx
++++ b/apps/fretboard/pathlist.jsx
+@@ -2,6 +2,8 @@
+ // columns, the Runs filters (Strings, Set, Octaves, Starts on, Span), Rows | Cards, Octave up (v0.49), and the panel under the neck with ▲ ▼ (the
+ // row before or after) and ‹ › (the chosen path's notes, low to high). Position left the bar for this list (call 1):
+ // a window row sets the board's Position as the bar did (all copies, gap fill; TC 25 Nov), All keeps the five together.
++// MOCK-UP HARNESS (conformity round, 12 Dec): conf.jsx.
++import { CONF, Icon } from "./conf.jsx";
+ import React, { useMemo, useEffect, useState } from "../../core/react.js";
+ import { THEME } from "../../core/theme.js";
+ import { modeTitle, scopeIntervals } from "../../core/scales.js";
+@@ -181,6 +183,16 @@ export function PathPanel({ tuning, data, at, setAt, onPick, onWhole, labelMode,
+   const strNo = (s) => s + 1;
+   const sub = current ? (current.all ? "the five windows together, colored by window"
+     : [`frets ${current.fretsTxt}`, current.strsTxt, current.wins.map((w) => `${w.num} ${w.letter}`).join(" + ")].filter(Boolean).join(" · ")) : `${title} · whole neck · tap a row, or ▼ for the first`;
++  // MOCK-UP HARNESS (conformity): in the readout, only the panel's buttons: ‹ › through the list (spec 1.5: previous or
++  // next in an ordered list), Whole neck when a row is chosen, and ☆.
++  if (CONF) return (
++    <span className="ppanel fpp" data-ppanel>
++      <button type="button" className="farrow" onClick={() => go(-1)} aria-label="Previous row" disabled={!rows.length}><Icon name="left" /></button>
++      <button type="button" className="farrow" onClick={() => go(1)} aria-label="Next row" disabled={!rows.length}><Icon name="right" /></button>
++      {current && <Btn onClick={onWhole}>Whole neck</Btn>}
++      <SaveStar name={saveName} />
++    </span>
++  );
+   return (
+     <div className="ppanel" data-ppanel>
+       <div className="ppanel-top">
+diff --git a/apps/fretboard/scale.jsx b/apps/fretboard/scale.jsx
+index 01714b0..681b5bb 100644
+--- a/apps/fretboard/scale.jsx
++++ b/apps/fretboard/scale.jsx
+@@ -7,6 +7,8 @@ import { Board, KeyGroup } from "./neck.jsx";
+ import { usePathRows, stepsOf, PathPanel, PathList } from "./pathlist.jsx";
+ import { keyPatch } from "./state.js";
+ import { OverGrp, OverPanel, DegreeRow, overOf, OV_DEFAULT } from "./over.jsx";
++// MOCK-UP HARNESS (conformity round, 12 Dec): Over's fields sit in the Scale pane, always open (conf.jsx).
++import { CONF } from "./conf.jsx";
+ 
+ // Scale (mock-up call 5): the layers and the other scales in one menu. "Scale" is the seven modes, chosen under Mode. The
+ // other scales: the two minor scales, then Build D's six (core OTHER_SCALES), each with its own state as the minor scales have.
+@@ -66,8 +68,8 @@ export function ScalePage({ tuning, cfg, update, globals, at, setAt }) {
+   const path = chosen ? { id: chosen.id, set: new Set(chosen.cells.map((c) => c.s * 100 + c.f)), wins: chosen.wins.map((w) => w.num), lo: chosen.lo, hi: chosen.hi,
+     chip: `${chosen.name}${chosen.nps ? " " + chosen.nps : ""} · ${chosen.fretsTxt}` } : null;
+   return (
+-    <Board tuning={tuning} cfg={cfg} update={update} globals={globals} lead={<ScaleGroups cfg={cfg} update={update} over={<OverGrp ov={ov} setOv={setOv} name={o ? o.name : "Scale's chord"} />} />} boardRef={boardRef}
+-      over={over} overPanel={<OverPanel ov={ov} setOv={setOv} />}
++    <Board tuning={tuning} cfg={cfg} update={update} globals={globals} lead={<ScaleGroups cfg={cfg} update={update} over={CONF ? null : <OverGrp ov={ov} setOv={setOv} name={o ? o.name : "Scale's chord"} />} />} boardRef={boardRef}
++      over={over} overPanel={<OverPanel ov={CONF ? { ...ov, open: true } : ov} setOv={setOv} />}
+       overQuick={ov.mode !== "off" ? <div className="ovquick"><DegreeRow ov={ov} setOv={setOv} cfg={cfg} /></div> : null}
+       posInBar={false} star="foot" path={path} stepCell={stepCell} onClearPath={whole} lowCopies={at.pcopy !== "all"}
+       foot={<PathPanel tuning={tuning} data={data} at={at} setAt={setAt} onPick={(r) => pick(r)} onWhole={whole} labelMode={globals.labelMode} />}>
+diff --git a/build.mjs b/build.mjs
+index f6d0ca6..5ad559c 100644
+--- a/build.mjs
++++ b/build.mjs
+@@ -18,7 +18,7 @@ const APPS = {
+   fretboard: {
+     template: "apps/fretboard/index.html",
+     entry: "apps/fretboard/main.jsx",
+-    css: ["core/design.css", "apps/fretboard/app.css"],
++    css: ["core/design.css", "apps/fretboard/app.css", "apps/fretboard/conf.css"], // MOCK-UP HARNESS: conf.css (conformity round)
+     // Copied beside the page and cached by the service worker with it.
+     manifest: "apps/fretboard/manifest.webmanifest",
+     icons: "apps/fretboard/icons",
+diff --git a/core/ui.jsx b/core/ui.jsx
+index 809f2a4..3ba207d 100644
+--- a/core/ui.jsx
++++ b/core/ui.jsx
+@@ -94,8 +94,10 @@ export function Stepper({ label, value, values, onChange }) {
+   );
+ }
+ // Labels as a bar group (v0.50, TC 29 Nov): beside Frets and Neck size on every neck, a menu below 700 px.
++// MOCK-UP HARNESS (conformity round, 12 Dec): Labels is a segmented control at every width (spec 1.5: three short values).
++const CONFX = typeof window !== "undefined" && !!window.__CONF;
+ export function LabelsGrp({ value, set, opts = [["degree", "Degrees"], ["name", "Notes"], ["none", "None"]], cap = "Labels" }) {
+-  const phone = useMedia(PHONE_Q);
++  const phone = useMedia(PHONE_Q) && !CONFX;
+   const v = opts.some(([k]) => k === value) ? value : opts[0][0];
+   return (
+     <Grp cap={cap} data-labels>

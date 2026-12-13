@@ -1,0 +1,50 @@
+--- /home/claude/fretboard-visualization-tool/docs/reviews/function_design_audit/scripts/color_crawl.py	2026-12-13 05:38:20.290415812 +0000
++++ color_crawl.py	2026-12-13 06:32:19.926162779 +0000
+@@ -12,7 +12,12 @@
+ for(const t of toks){d.style.color='var(--'+t+')';o[t]=getComputedStyle(d).color;}d.remove();return o;}"""
+ 
+ def click_btn(pg, name):
++    # v0.58: Saved and Help are in the head's ⋯ menu; Settings is the gear (aria-label Settings).
++    if pg.locator('[data-more]').count() and name in ('Saved', 'Help'):
++        pg.click('[data-more]'); pg.wait_for_timeout(150); pg.click(f'[data-mi="{name.lower()}"]'); pg.wait_for_timeout(300); return
+     pg.get_by_role('button', name=name, exact=True).first.click(); pg.wait_for_timeout(300)
++def filt(pg):
++    if pg.locator('[data-filterbtn]').count(): pg.click('[data-filterbtn]'); pg.wait_for_timeout(300)
+ def run_first(pg):
+     pg.locator('.ptable tbody tr').first.click(); pg.wait_for_timeout(300)
+ def ident(pg):
+@@ -23,7 +28,7 @@
+     if b.count(): b.click(); pg.wait_for_timeout(200)
+ 
+ STATES = [
+-    ('scale', '', None), ('scale_all', '?pos=all', None), ('scale_pos2', '?pos=2', None), ('scale_pos5_hatch', '?pos=5', None), ('filter_open', '?more=1', None),
++    ('scale', '', None), ('scale_all', '?pos=all', None), ('scale_pos2', '?pos=2', None), ('scale_pos5_hatch', '?pos=5', None), ('filter_open', '?more=1', filt),
+     ('list_pos', '?list=pos', None), ('dots_neutral', '?dots=neutral', None), ('dots_neutral_all', '?dots=neutral&pos=all', None),
+     ('other_shown', '?other=shown', None), ('labels_name', '?labels=name', None), ('run_chosen', '', run_first),
+     ('chord_voicing', '?p=chord&cv=voicing', None), ('chord_voicing_rows', '?p=chord&cv=voicing&cview=rows', None),
+@@ -43,7 +48,7 @@
+                 c.add_init_script(f"localStorage.setItem('ft:theme','{th}');" + ("localStorage.setItem('ft:dots','cb');" if pal == 'cb' else "localStorage.removeItem('ft:dots');"))
+                 pg = c.new_page()
+                 for name, q, act in STATES:
+-                    pg.goto(BASE + q); pg.wait_for_selector('.tabbar'); pg.wait_for_timeout(400)
++                    pg.goto(BASE + q); pg.wait_for_selector('[role=tablist]'); pg.wait_for_timeout(400)
+                     if act:
+                         try: act(pg)
+                         except Exception as e: print('ACTION FAIL', th, pal, name, e, file=sys.stderr)
+--- /home/claude/fretboard-visualization-tool/docs/reviews/function_design_audit/scripts/color_nontext_crawl.py	2026-12-13 05:38:20.290415812 +0000
++++ color_nontext_crawl.py	2026-12-13 06:32:19.926388862 +0000
+@@ -14,11 +14,13 @@
+             c.add_init_script(f"localStorage.setItem('ft:theme','{th}');" + ("localStorage.setItem('ft:dots','cb');" if pal == 'cb' else ''))
+             pg = c.new_page()
+             for name, q, act in STATES:
+-                pg.goto('http://localhost:8772/' + q); pg.wait_for_selector('.tabbar'); pg.wait_for_timeout(350)
++                pg.goto('http://localhost:8772/' + q); pg.wait_for_selector('[role=tablist]'); pg.wait_for_timeout(350)
+                 if act == 'run': pg.locator('.ptable tbody tr').first.click(); pg.wait_for_timeout(250)
+                 elif act == 'ident':
+                     for s in ['[data-strbtn="0"]', '[data-tap="1-1"]', '[data-strbtn="2"]', '[data-tap="3-2"]', '[data-tap="4-3"]']: pg.click(s); pg.wait_for_timeout(60)
++                elif act == 'Saved' and pg.locator('[data-more]').count(): pg.click('[data-more]'); pg.wait_for_timeout(150); pg.click('[data-mi="saved"]'); pg.wait_for_timeout(300)
+                 elif act: pg.get_by_role('button', name=act, exact=True).first.click(); pg.wait_for_timeout(250)
++                if name == 'filter' and pg.locator('[data-filterbtn]').count(): pg.click('[data-filterbtn]'); pg.wait_for_timeout(300)
+                 out[f'{th}|{pal}|{name}'] = pg.evaluate(JS)
+             c.close()
+     b.close()

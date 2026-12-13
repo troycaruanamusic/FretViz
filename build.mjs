@@ -4,7 +4,7 @@
 // manifest, the icons and a service worker (core/sw.js) that caches them all.
 //   npm run build              all apps
 //   npm run build -- fretboard one app
-// Output: dist/<app>/ (index.html, manifest.webmanifest, sw.js, icons/). The build fails if a core module imports app code, if
+// Output: dist/<app>/ (index.html, manifest.webmanifest, sw.js, icons/, fonts/). The build fails if a core module imports app code, if
 // the page would load anything from another site, or if an app's data check reports a problem (Fretboard Trainer: the
 // open-position list, apps/fretboard/data/open-voicings.csv, TC's scale patterns, apps/fretboard/data/scale-patterns.csv, and
 // Help's change list, apps/fretboard/about.js).
@@ -22,6 +22,8 @@ const APPS = {
     // Copied beside the page and cached by the service worker with it.
     manifest: "apps/fretboard/manifest.webmanifest",
     icons: "apps/fretboard/icons",
+    // The family faces (design build, 13 Dec 2026): core/fonts/*.woff2 and their licenses, copied to fonts/ beside the page.
+    fonts: "core/fonts",
     version: "apps/fretboard/version.js",
     // Its default export: a list of problems, empty when the data is good.
     // Since v0.56 also Help's change list and feedback address (about.js); its named export warnings prints without failing.
@@ -99,6 +101,9 @@ async function build(name) {
   const manifest = fs.readFileSync(path.join(ROOT, app.manifest), "utf8");
   files["manifest.webmanifest"] = manifest;
   for (const f of fs.readdirSync(path.join(ROOT, app.icons)).sort()) files["icons/" + f] = fs.readFileSync(path.join(ROOT, app.icons, f));
+  if (app.fonts) for (const f of fs.readdirSync(path.join(ROOT, app.fonts)).sort()) if (/\.woff2$|^LICENSES\.txt$/.test(f)) files["fonts/" + f] = fs.readFileSync(path.join(ROOT, app.fonts, f));
+  // Every face the CSS names is a file beside the page.
+  for (const m of css.matchAll(/url\(\s*["']?(fonts\/[^"')\s]+)/g)) if (!(m[1] in files)) fail(`the CSS names ${m[1]}, which is not in ${app.fonts}`);
   const named = [...JSON.parse(manifest).icons.map((i) => i.src), ...[...html.matchAll(/<link [^>]*href="([^"]+)"/g)].map((m) => m[1])];
   for (const f of named) if (!(f in files)) fail(`${f} is named by the manifest or the page but is not in ${app.icons}`);
   for (const [f, data] of Object.entries(files)) {

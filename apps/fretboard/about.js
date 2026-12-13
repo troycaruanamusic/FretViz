@@ -6,6 +6,7 @@ export const FEEDBACK = "troycaruanamusic@gmail.com";
 // The dated change list, newest first: [date (YYYY-MM-DD), version, what changed]. One line per version a reader would notice;
 // detail lives in docs/CHANGELOG.md and the round records. The build checks the order and that the first entry is VERSION.
 export const CHANGES = [
+  ["2026-12-13", "v0.58", "The family look: new colors in Light and Dark, Fira Sans type, drawn icons, no gold. The neck comes first with a line under it naming what is on it; the controls sit under the neck (in two tabs on a phone). Settings, Filter and Saved open as sheets; Saved, Copy link and Help are in the ⋯ menu."],
   ["2026-11-30", "v0.57", "Settings menu (gear): Theme, Hand, Neck size and CAGED colors. Neck sizes XS to XL. Filter replaces More; ★ un-saves a view; the neck stays in view while the list scrolls; a line describing each view."],
   ["2026-11-30", "v0.56", "Help: Feedback, Privacy and this list of changes."],
   ["2026-11-29", "v0.55", "A color-safe CAGED set that stays apart with red-green or blue-yellow color-vision loss (now Settings → CAGED colors)."],
