@@ -49,7 +49,7 @@ From the spec's section 4.
 | The neck drawing: board, nut, frets, inlays | The instrument | Values re-pointed to the family tokens (7.2) |
 
 ## Layout mock-up (12 Dec)
-The structure drawn to this spec and Chord Paths' layout, with measures and the selector table: `docs/reviews/Conformity_Mockup_2026-12-12.md` (HANDOFF §4 items 120–134). Items 107–110 are settled (12 Dec, item 118 a).
+The structure drawn to this spec and Chord Paths' layout, with measures and the selector table: `docs/reviews/Conformity_Mockup_2026-12-12.md` (HANDOFF §4 items 120–135). Items 107–110 are settled (12 Dec, item 118 a).
 
 ## For the design build
 Order in the family: ChordCharts first, then Chord Paths, the steel app, then this app, after HANDOFF §4 items 93–104 are answered and the watch-first session (item 56). Prompt: the spec's section 11.
