@@ -9,12 +9,12 @@ import { keyPatch } from "./state.js";
 import { Help } from "./help.jsx";
 import { useSavedViews, SavedPage } from "./saved.jsx";
 import { SavedCtx } from "./savestar.jsx";
-import { EXAMPLES, exampleState } from "./examples.js";
+import { EXAMPLES, exampleState, migrateStarter } from "./examples.js";
 import { newId, today } from "../../core/saved.js";
 import { ScalePage } from "./scale.jsx";
 import { ChordPage } from "./chord.jsx";
 import { IdentifyPage } from "./atlasidentify.jsx";
-import { ModesPage } from "./modes.jsx";
+import { HarmonyPage } from "./harmony.jsx";
 import { SettingsMenu, MoreMenu } from "./head.jsx";
 import { storedHand, applyHand } from "../../core/hand.js";
 import { storedPalette, applyPalette } from "../../core/dots.js";
@@ -39,10 +39,11 @@ const starters = () => {
   return EXAMPLES.map(([k, name]) => ({ id: newId(), name, note: "", q: canon(stateToQuery(exampleState(base, k))), date: today() }));
 };
 
-// The four tabs (Build A, E9 model, TC 25 Nov): one neck per working page with a list under it; Modes is the chart. Design
-// build (13 Dec): one segmented control under the head (spec 3.8.1, TC 9 Dec F13); under 600 px each option is as wide as its
-// label (item 122 a). The names stay v0.57's until the structural pass (HANDOFF §4 item 91).
-const TABS = [["scale", "Scale"], ["chord", "Chord"], ["identify", "Identify"], ["modes", "Modes"]];
+// The four tabs (Build A, E9 model, TC 25 Nov): one neck per working page with a list under it. Design build (13 Dec): one
+// segmented control under the head (spec 3.8.1, TC 9 Dec F13); under 600 px each option is as wide as its label (item 122 a).
+// Structural pass (v0.59, decisions 59 and 80): Identify is named Chord finder and Harmony takes the Modes tab's place. The keys
+// are the link's words (identify), which keep their old spelling.
+const TABS = [["scale", "Scale"], ["chord", "Chord"], ["identify", "Chord finder"], ["harmony", "Harmony"]];
 
 function FretboardTrainer() {
   // The tuning every page draws from (tunings layer). Standard only (TC, 25 Nov: drop and other tunings are out of this
@@ -51,6 +52,8 @@ function FretboardTrainer() {
   // Every value starts from the URL (Round 7); v0.41 links are mapped to the new tabs in url.js.
   const [page, setPage] = useState(URL_INIT.top.page);
   const [cshow, setCshow] = useState(URL_INIT.top.cshow);
+  // Harmony's view (v0.59): Chords or Modes (Intervals in its own build).
+  const [hv, setHv] = useState(URL_INIT.top.hv);
   const [labelMode, setLabelMode] = useState(URL_INIT.top.labelMode);
   const [isolate, setIsolate] = useState(URL_INIT.top.isolate);
   const [ghost, setGhost] = useState(URL_INIT.top.ghost);
@@ -79,7 +82,7 @@ function FretboardTrainer() {
   // stays pinned at the top while the list scrolls, when the neck and its readout take 60 % of the window height or less
   // (data-stick, app.css); the row under the readout (a chosen path's notes, In key's strip) comes with them. Taller than that,
   // the block scrolls with the page. Measured after every render and on resize (a rotation, a phone's browser bars), since
-  // Neck size and Frets change the height. Identify's tap board is not pinned (as v0.57).
+  // Neck size and Frets change the height. Chord finder's tap board is not pinned (as v0.57).
   useEffect(() => {
     const fit = () => document.querySelectorAll(".view:not(.finder) > .boardwrap").forEach((b) => {
       const neck = b.querySelector(":scope > .neck"), rd = b.querySelector(":scope > .readout");
@@ -104,32 +107,32 @@ function FretboardTrainer() {
   const [cfg, setCfgRaw] = useState(URL_INIT.cfg);
   // Every cfg change passes through normSpell, so a carried root letter is dropped when it no longer applies (Round 9).
   const setCfg = (f) => setCfgRaw((c) => normSpell(typeof f === "function" ? f(c) : f));
-  // Chord tab, In key (the v0.41 Chords page): chosen degree, string set, inversion. Key lives in cfg.
+  // Harmony · Chords (the v0.41 Chords page; Chord → In key to v0.58): chosen degree, string set, inversion. Key lives in cfg.
   const [ch, setCh] = useState(URL_INIT.ch);
-  // Modes tab: its own parent key, Notes / Numbers, the reverse lookup and the rows opened for details.
+  // Harmony · Modes: Notes / Degrees, the reverse lookup and the rows opened for details (the parent key is the shared Key).
   const [md, setMd] = useState(URL_INIT.md);
   // The lists under the necks: the scale cards, the chord voicings and Identify's shape.
   const [at, setAt] = useState(URL_INIT.at);
   const narrow = useMedia("(max-width:599px)");
-  // The URL follows the state: a tab change (or Chord's Show) adds a history step, so Back returns to the previous view; any
-  // other change replaces the current step. Back and Forward restore the state the step held (Round 7).
-  const view = page + (page === "chord" ? ":" + cshow : "");
+  // The URL follows the state: a tab change (or a Chord or Harmony view) adds a history step, so Back returns to the previous
+  // view; any other change replaces the current step. Back and Forward restore the state the step held (Round 7).
+  const viewOf = (st) => st.top.page + (st.top.page === "chord" ? ":" + st.top.cshow : st.top.page === "harmony" ? ":" + st.top.hv : "");
+  const view = viewOf({ top: { page, cshow, hv } });
   const lastView = React.useRef(view);
   useEffect(() => {
-    const st = { top: { page, cshow, labelMode, isolate, ghost, dotColour, more: false, range: rangeKey }, cfg, ch, md, at };
+    const st = { top: { page, cshow, hv, labelMode, isolate, ghost, dotColour, more: false, range: rangeKey }, cfg, ch, md, at };
     const url = location.pathname + stateToQuery(st) + location.hash;
     const push = lastView.current !== view;
     lastView.current = view;
     if (url === location.pathname + location.search + location.hash && !push) return;
     try { history[push ? "pushState" : "replaceState"](null, "", url); } catch (e) { /* a sandboxed frame: the URL stays */ }
-  }, [page, cshow, labelMode, isolate, ghost, dotColour, rangeKey, cfg, ch, md, at]);
+  }, [page, cshow, hv, labelMode, isolate, ghost, dotColour, rangeKey, cfg, ch, md, at]);
   // The whole state at once, as a link reads it (Back and Forward, an Example, a saved view). The pane closes.
-  const viewOf = (st) => st.top.page + (st.top.page === "chord" ? ":" + st.top.cshow : "");
   const applyState = (st) => {
-    setPage(st.top.page); setCshow(st.top.cshow); setLabelMode(st.top.labelMode); setIsolate(st.top.isolate); setGhost(st.top.ghost); setDotColour(st.top.dotColour); setMore(false); setRange(st.top.range);
+    setPage(st.top.page); setCshow(st.top.cshow); setHv(st.top.hv); setLabelMode(st.top.labelMode); setIsolate(st.top.isolate); setGhost(st.top.ghost); setDotColour(st.top.dotColour); setMore(false); setRange(st.top.range);
     setCfgRaw(st.cfg); setCh(st.ch); setMd(st.md); setAt(st.at); setPane(null);
   };
-  const liveState = () => ({ top: { page, cshow, labelMode, isolate, ghost, dotColour, more: false, range: rangeKey }, cfg, ch, md, at });
+  const liveState = () => ({ top: { page, cshow, hv, labelMode, isolate, ghost, dotColour, more: false, range: rangeKey }, cfg, ch, md, at });
   useEffect(() => {
     const onPop = () => {
       const st = queryToState(location.search);
@@ -158,9 +161,9 @@ function FretboardTrainer() {
     document.body.removeChild(ta);
     done(ok ? "Copied" : "Not copied");
   };
-  // NNS labels (TC, 26 Nov) exist on Chord → In key only; every other neck reads a stored NNS as Degrees / Intervals, and the
-  // setting comes back when In key is opened again.
-  const lm = labelMode === "nns" && !(page === "chord" && cshow === "inkey") ? "degree" : labelMode;
+  // NNS labels (TC, 26 Nov) exist on Harmony · Chords only (Chord → In key to v0.58); every other neck reads a stored NNS as
+  // Degrees / Intervals, and the setting comes back when Harmony · Chords is opened again.
+  const lm = labelMode === "nns" && !(page === "harmony" && hv === "chords") ? "degree" : labelMode;
   const globals = { labelMode: lm, isolate, ghost, dotColour, more, setLabelMode, setIsolate, setGhost, setDotColour, setMore, range, setRange, neckSize, hand, pane: paneTab, setPane: setPaneTab };
   // Key and Major / Minor (state.js keyPatch): a carried root letter goes with another key (Round 9); the Chord tab's chord
   // follows the key only when it is picked from the key (In key degrees).
@@ -171,11 +174,12 @@ function FretboardTrainer() {
     if ((p.pos !== undefined && p.pos !== null) || ["keyRoot", "keyMode", "scope", "mode"].some((k) => p[k] !== undefined && p[k] !== cfg[k])) dropPath();
     setCfg((c) => ({ ...c, ...p, ...(p.keyRoot !== undefined && p.keyRoot !== c.keyRoot && p.keySpell === undefined ? { keySpell: null } : {}) }));
   };
-  const go = (pg, cv) => { setPane(null); setMore(false); setPage(pg); if (cv) setCshow(cv); };
+  // cv: the Chord view, or Harmony's view on the Harmony tab.
+  const go = (pg, cv) => { setPane(null); setMore(false); setPage(pg); if (cv) (pg === "harmony" ? setHv : setCshow)(cv); };
 
   // Examples (Help): trainer state only, Strings included; Labels, View and Other notes stay (examples.js).
   const applyPreset = (p) => applyState(exampleState(liveState(), p));
-  // A Modes row link lands on the Scale tab in the state that Key (the mode root), then Scale, then Mode would give there
+  // A Harmony · Modes row link lands on the Scale tab in the state that Key (the mode root), then Scale, then Mode would give there
   // (Round 6). Filters, Labels and Other notes stay, as they do for those choices.
   const showMode = (r, mk, letter) => {
     dropPath();
@@ -189,16 +193,17 @@ function FretboardTrainer() {
     });
     go("scale");
   };
-  // All positions of a chord, from a voicing card or an Identify card (Round 14 call 5, TC 19 Nov): the Chord tab on
-  // All positions with the card's root and quality, and the card's CAGED window as Position where one window holds the whole
-  // shape (else no Position). Strings, Focus and Notes: Chord tones are cleared.
+  // A chord's arpeggio, from a voicing (Voicing's readout), a Chord finder card (Round 14 call 5, TC 19 Nov) or Harmony · Chords
+  // (decision 76): the Chord tab on Arpeggio ("All positions" to v0.58) with the card's root and quality, and the card's CAGED
+  // window as Position where one window holds the whole shape (else no Position). Strings, Focus and Notes: Chord tones are
+  // cleared.
   const openChord = (card) => {
     dropPath();
     setCfg((c) => ({ ...c, arpMode: "quality", ...qualPatch(card.q, chTon(card.q)), root: card.root, pos: card.pos, strGroup: null, focus: [] }));
     setIsolate(false);
     go("chord", "all");
   };
-  // Identify's link to every voicing of its chord: Chord → Voicing on that chord, every type, the filters cleared.
+  // Chord finder's link to every voicing of its chord: Chord → Voicing on that chord, every type, the filters cleared.
   const toVoicings = (root, q) => {
     setCfg((c) => ({ ...c, arpMode: "quality", ...qualPatch(q, chTon(q)), root }));
     setAt((a) => ({ ...a, ...CH_FILTER_DEFAULT, clit: null }));
@@ -206,7 +211,7 @@ function FretboardTrainer() {
   };
 
   // Saved views (v0.54). The view on screen, in link form, is what ☆ saves and what ★ marks.
-  const sv = useSavedViews({ canon, starters });
+  const sv = useSavedViews({ canon, starters, migrate: (v) => migrateStarter(v, queryToState, (st) => canon(stateToQuery(st))) });
   const cur = canon(stateToQuery(liveState()));
   const [focusId, setFocusId] = useState(null);
   const showSaved = (id) => { setFocusId(id); setPane("saved"); };
@@ -227,7 +232,8 @@ function FretboardTrainer() {
   const body = page === "scale" ? <ScalePage tuning={tuning} cfg={cfg} update={up} globals={globals} at={at} setAt={setAt} />
     : page === "chord" ? <ChordPage tuning={tuning} cfg={cfg} update={up} globals={globals} cshow={cshow} setCshow={setCshow} ch={ch} setCh={setCh} at={at} setAt={setAt} onAll={openChord} />
     : page === "identify" ? <IdentifyPage tuning={tuning} at={at} setAt={setAt} labelMode={lm} setLabelMode={setLabelMode} onOpen={openChord} toVoicings={toVoicings} range={range} hand={hand} />
-    : <ModesPage md={md} setMd={setMd} onNeck={showMode} />;
+    : <HarmonyPage hv={hv} setHv={setHv} tuning={tuning} cfg={cfg} update={up} globals={globals} ch={ch} setCh={setCh} md={md} setMd={setMd} onNeck={showMode}
+        onArp={(root, q) => openChord({ root, q, pos: null })} />;
   return (
     <SavedCtx.Provider value={saved}>
     <div className="page">

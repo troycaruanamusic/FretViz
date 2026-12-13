@@ -1,5 +1,13 @@
 # Fretboard Trainer · device checklist (v0.57; v0.58 lines first)
 
+## v0.59 structural pass (13 Dec 2026): check these first
+D11. Tabs on an iPhone: Scale · Chord · Chord finder · Harmony, each on one line, none cut.
+D12. Harmony · Chords: the strip and ‹ › step the chords; Sevenths shows Type (Drop 2 · Drop 3); Arpeggio on V opens Chord → Arpeggio on G7; Back returns.
+D13. Harmony · Modes: Key C, Minor → E♭ major with Aeolian marked; Find a parent key D Dorian → Key C major, Dorian marked; Show D Dorian in Scale, then Harmony → C major, Dorian marked.
+D14. An old link (a v0.58 Modes or In key link, from Copy link or the address history) opens Harmony, and the address changes to `p=harmony`.
+D15. Saved (⋯ → Saved): views saved on v0.58 open where they live now and are listed as Chord · Arpeggio, Harmony · Chords or Harmony · Modes; "Chords in the key" opens Harmony · Chords.
+D16. Harmony · Chords, G♯ minor, Sevenths, Harmonic, III+maj7: the name on one line, Arpeggio (off) and ☆ on a second line; nothing cut.
+
 ## v0.58 design build (13 Dec 2026): check these first
 On the PR's Deploy Preview, Safari and Chrome on iPhone and on iPad (private tab, bare address). Expected values: headless Chrome, `docs/reviews/Design_Build_2026-12-13.md`. Since v0.58 the "summary line" of the lines below is the readout under the neck, ▲ ▼ are ‹ ›, the tab bar is one segmented control, Settings, Filter and Saved are sheets, and Saved, Copy link and Help are in the ⋯ menu.
 D1. Fonts: controls and names in Fira Sans Condensed (narrow, upright), running text in Fira Sans; nothing falls back to the system face on first open, offline after one visit too. Note any flash of a different face on first load.

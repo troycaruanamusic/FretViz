@@ -205,6 +205,11 @@
   .rd-s{font:500 12px/1.3 var(--fc);color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .rd-d{font:600 24px/1.1 var(--fc);color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .rd-b{display:flex;align-items:center;gap:4px;flex:none;margin-left:auto}
+  /* keep: the name stays on one line; when the buttons leave it too little room they drop to a second line instead (Harmony ·
+     Chords, v0.59: Arpeggio and ☆ beside names as long as "III+maj7 · B augmented major 7th"). Only for a readout whose names
+     are a known set that fits one line of the narrowest phone. */
+  .readout.keep .rd-t{min-width:auto}
+  .readout.keep .rd-m{white-space:nowrap}
 
   /* Lists (3.8.5): on the bench with rules between rows; no card around a row. */
   .card{display:flex;flex-direction:column;gap:10px;min-width:0}

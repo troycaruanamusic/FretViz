@@ -6,6 +6,7 @@ export const FEEDBACK = "troycaruanamusic@gmail.com";
 // The dated change list, newest first: [date (YYYY-MM-DD), version, what changed]. One line per version a reader would notice;
 // detail lives in docs/CHANGELOG.md and the round records. The build checks the order and that the first entry is VERSION.
 export const CHANGES = [
+  ["2026-12-13", "v0.59", "Tabs: Scale, Chord, Chord finder (was Identify) and Harmony (in Modes' place). Harmony holds Chords (was Chord → In key) and Modes, which now follows the shared Key. Chord → All positions is now Arpeggio, without Pick by and Numbers from; Arpeggio in Harmony · Chords opens the chosen chord there. Links and saved views from earlier versions open where their view now lives."],
   ["2026-12-13", "v0.58", "The family look: new colors in Light and Dark, Fira Sans type, drawn icons, no gold. The neck comes first with a line under it naming what is on it; the controls sit under the neck (in two tabs on a phone). Settings, Filter and Saved open as sheets; Saved, Copy link and Help are in the ⋯ menu."],
   ["2026-11-30", "v0.57", "Settings menu (gear): Theme, Hand, Neck size and CAGED colors. Neck sizes XS to XL. Filter replaces More; ★ un-saves a view; the neck stays in view while the list scrolls; a line describing each view."],
   ["2026-11-30", "v0.56", "Help: Feedback, Privacy and this list of changes."],
@@ -18,7 +19,7 @@ export const CHANGES = [
   ["2026-11-29", "v0.49", "Shorter Help; exact Span stepper and string-set filter for runs; Octave up; Labels as a menu on phones."],
   ["2026-11-26", "v0.48", "Window ruler under the Voicing neck; added notes read 9 and 11 (Cadd9)."],
   ["2026-11-26", "v0.47", "Scales: Lydian dominant, Altered, Phrygian dominant, both diminished scales and Whole tone."],
-  ["2026-11-26", "v0.46", "NNS labels on Chord → In key."],
+  ["2026-11-26", "v0.46", "NNS labels on Chord → In key (now Harmony · Chords)."],
   ["2026-11-26", "v0.45", "Labels on off-path notes; Intervals on the Chord tab."],
   ["2026-11-25", "v0.44", "Chord: a sortable list of voicings; Frets range and Neck size."],
   ["2026-11-25", "v0.43", "Scale: runs and positions in a sortable list under the neck."],

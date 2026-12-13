@@ -27,7 +27,8 @@ const APPS = {
     version: "apps/fretboard/version.js",
     // Its default export: a list of problems, empty when the data is good.
     // Since v0.56 also Help's change list and feedback address (about.js); its named export warnings prints without failing.
-    check: (version) => `import { openProblems } from "./apps/fretboard/identify.js"; import { patternProblems } from "./apps/fretboard/paths.js"; import { STANDARD } from "./apps/fretboard/tunings.js"; import { aboutProblems, aboutWarnings } from "./apps/fretboard/about.js"; export default [...openProblems(STANDARD), ...patternProblems(STANDARD), ...aboutProblems(${JSON.stringify(version)})]; export const warnings = aboutWarnings();`,
+    // Since v0.59 also the link-redirect check (linkcheck.js): links from v0.41 to v0.58 open where their view now lives.
+    check: (version) => `import { openProblems } from "./apps/fretboard/identify.js"; import { patternProblems } from "./apps/fretboard/paths.js"; import { STANDARD } from "./apps/fretboard/tunings.js"; import { aboutProblems, aboutWarnings } from "./apps/fretboard/about.js"; import { linkProblems } from "./apps/fretboard/linkcheck.js"; export default [...openProblems(STANDARD), ...patternProblems(STANDARD), ...aboutProblems(${JSON.stringify(version)}), ...linkProblems()]; export const warnings = aboutWarnings();`,
   },
 };
 

@@ -1,5 +1,5 @@
-// Fretboard Trainer · the Identify tab (build plan step 7, Identify mock-up of 19 Nov; TC's answers of 19 and 20 Nov; its own
-// tab since Build A): tap a shape on a 21-fret board, read its names, and see its shapes as voicing cards. The matcher is
+// Fretboard Trainer · the Chord finder tab ("Identify" to v0.58, renamed by decision 80; the link keeps p=identify; build plan
+// step 7, Identify mock-up of 19 Nov; TC's answers of 19 and 20 Nov; its own tab since Build A): tap a shape on a 21-fret board, read its names, and see its shapes as voicing cards. The matcher is
 // identify.js.
 import React, { useMemo, useEffect } from "../../core/react.js";
 import { THEME } from "../../core/theme.js";
@@ -187,7 +187,7 @@ export function IdentifyPage({ tuning, at, setAt, labelMode, setLabelMode, onOpe
             {shapes.cards.map((c0) => {
               const c = { ...c0, ...frame(tuning, c0.cells) }, on = c.id === shapes.lit;
               return (
-                <AtlasCard key={c.id} card={c} sub={tonesOf(c, labelMode)} on={on} onToggle={() => {}} setHov={() => {}} onOpen={() => onOpen(c)} openLabel="All positions"
+                <AtlasCard key={c.id} card={c} sub={tonesOf(c, labelMode)} on={on} onToggle={() => {}} setHov={() => {}} onOpen={() => onOpen(c)} openLabel="Arpeggio"
                   mark={c.mark} markColour={c.kind === "caged" ? POS_COLOR[c.form] : c.kind === "shape" ? THEME.sel : null}
                   formTag={c.kind !== "caged" && c.forms.length ? { label: formName(c.forms), line: formLine(c.forms) } : null}
                   extraTag={on && c.kind !== "shape" ? { label: "Your shape", colour: THEME.sel } : null}>

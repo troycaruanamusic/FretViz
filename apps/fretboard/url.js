@@ -10,6 +10,7 @@ import { fretsIn, FULL_RANGE } from "./guitar.js";
 import { STANDARD } from "./tunings.js";
 import { emptyShape, shapeTok, shapeIn } from "./identify.js";
 import { PATH_DEFAULTS, pathStrOk } from "./pathlist.jsx";
+import { parentPatch } from "./state.js";
 
 const STR_TOK = ["13", "24", "35", "46"];
 const STR7_TOK = ["14", "25", "36"];
@@ -18,10 +19,15 @@ const ARP_KEYS = ["triad", ...QUAL_COMMON.map(([k]) => k).filter((k) => k !== "m
 // [parameter, state part, field, default, encode, decode]. Part "lg" holds v0.41 parameters that are read but never written
 // (Build A): old links open the matching view, and the link is rewritten in the new form.
 const URL_FIELDS = [
-  // Build A (E9 model): four tabs. The v0.41 pages neck, chords and atlas are read and mapped in queryToState.
-  ["p", "top", "page", "scale", String, oneOf("scale", "chord", "identify", "modes", "neck", "chords", "atlas")],
-  // Chord tab: Show = Voicing | All positions | In key (mock-up call 6).
+  // Build A (E9 model): four tabs. The v0.41 pages neck, chords and atlas are read and mapped in queryToState. The structural
+  // pass (v0.59): Scale · Chord · Chord finder · Harmony. The link keeps its words (decision 80; HANDOFF §3: the link format
+  // keeps its old spelling): p=identify is Chord finder, cv=all is Chord · Arpeggio. p=modes (to v0.58) is read and opens
+  // Harmony · Modes; cv=inkey (v0.42–v0.58) opens Harmony · Chords.
+  ["p", "top", "page", "scale", String, oneOf("scale", "chord", "identify", "harmony", "modes", "neck", "chords", "atlas")],
+  // Chord tab: Voicing | Arpeggio (all). inkey is read only (above).
   ["cv", "top", "cshow", "voicing", String, oneOf("voicing", "all", "inkey")],
+  // Harmony tab (v0.59): its view. Written on every Harmony view (stateToQuery), never left to the default.
+  ["hv", "top", "hv", "chords", String, oneOf("chords", "modes")],
   ["key", "cfg", "keyRoot", 0, null, NOTE_IN],
   ["mode", "cfg", "keyMode", "major", String, oneOf("major", "minor")],
   ["show", "cfg", "scope", "pentatonic", String, oneOf("arpeggio", "pentatonic", "blended", "blues", "scale")],
@@ -30,7 +36,8 @@ const URL_FIELDS = [
   ["croot", "cfg", "root", 0, (v) => noteTok(v), NOTE_IN],
   ["cmode", "cfg", "tonality", "major", String, oneOf("major", "minor")],
   ["scale", "cfg", "mode", "ionian", String, oneOf(...MODES.map(([k]) => k), ...OTHER_SCALES.map(([k]) => k))],
-  ["num", "cfg", "diaLabel", "key", String, oneOf("key", "chord")],
+  // Numbers from (Chord · All positions, to v0.58) is cut (decision 76): read, never written.
+  ["num", "lg", "diaLabel", "key", String, oneOf("key", "chord")],
   ["pos", "cfg", "pos", null, String, (v) => (v === "all" ? "all" : intIn(1, 5)(v))],
   ["str", "cfg", "strGroup", null, (v) => STR_TOK[v], (v) => (STR_TOK.includes(v) ? STR_TOK.indexOf(v) : undefined)],
   ["focus", "cfg", "focus", [], (v) => v.join("."), listIn(0, 11)],
@@ -51,7 +58,9 @@ const URL_FIELDS = [
   ["inv3", "ch", "inv3", 0, String, intIn(0, 3)],
   ["minor", "ch", "harm", false, () => "harmonic", (v) => (v === "harmonic" ? true : undefined)],
   ["behind", "lg", "behind", false, () => "shown", (v) => (v === "shown" ? true : undefined)],
-  ["parent", "md", "parent", 0, (v) => noteTok(v), NOTE_IN],
+  // The Modes tab's own Parent key (to v0.58): read, never written; Harmony · Modes reads the shared Key (decision 75), so a
+  // Modes link's parent becomes the Key (queryToState).
+  ["parent", "lg", "parent", 0, (v) => noteTok(v), NOTE_IN],
   ["mview", "md", "view", "notes", String, oneOf("notes", "numbers")],
   ["find", "md", "lkRoot", "", (v) => noteTok(+v), (v) => { const n = NOTE_IN(v); return n < 0 ? undefined : String(n); }],
   ["findmode", "md", "lkMode", "", (v) => String(+v + 1), (v) => { const n = intIn(1, 7)(v); return n === undefined ? undefined : String(n - 1); }],
@@ -115,14 +124,14 @@ const URL_FIELDS = [
   ["view", "at", "pview", "rows", String, oneOf("rows", "cards")],
 ];
 const URL_DEFAULT = {
-  top: { page: "scale", cshow: "voicing", labelMode: "degree", isolate: false, ghost: false, dotColour: "caged", more: false, range: FULL_RANGE },
+  top: { page: "scale", cshow: "voicing", hv: "chords", labelMode: "degree", isolate: false, ghost: false, dotColour: "caged", more: false, range: FULL_RANGE },
   cfg: { root: 0, tonality: "major", scope: "pentatonic", arp: "triad", pos: null, focus: [], keyRoot: 0, keyMode: "major", arpMode: "diatonic", diaLabel: "key", strGroup: null, mode: "ionian", keySpell: null },
   ch: { deg: 0, strSet: 0, inv: 0, sev: false, strSet7: 0, inv7: 0, drop3: false, strSet3: 0, inv3: 0, harm: false },
-  md: { parent: 0, view: "notes", hit: null, lkRoot: "", lkMode: "", open: [] },
+  md: { view: "notes", hit: null, lkRoot: "", lkMode: "", open: [] },
   at: { ...PATH_DEFAULTS,
     ctype: "all", cinv: null, cset: null, clit: null, cview: "cards", csort: "lo", cdesc: false,
     ishape: emptyShape(STANDARD), iname: null },
-  lg: { behind: false, am: "scales", show: "scale", str: null, ct: "larger", map: null, croot: 0, cq: "major", by: "position", apos: 2, from: "root", up: false, lit: null,
+  lg: { diaLabel: "key", parent: 0, behind: false, am: "scales", show: "scale", str: null, ct: "larger", map: null, croot: 0, cq: "major", by: "position", apos: 2, from: "root", up: false, lit: null,
     size: "standard", cby: "family", vt: null, cfrets: "any", copen: "allow", cspan: 4, cup: false },
 };
 // The Chord tab's quality as one key: the triads by their 3rd, else the Any chord quality.
@@ -136,6 +145,8 @@ export function stateToQuery(st) {
     const v = st[part][f];
     if (!same(v, d) || (k === "key" && st.cfg.keySpell)) q.set(k, enc ? enc(v) : st.cfg.keySpell ? spellAt(LETTERS.indexOf(st.cfg.keySpell), v).replace("#", "s") : noteTok(v, st.cfg.keyMode));
   });
+  // A Harmony view is always named, so the default can change (Intervals, decision 78) without moving an older link.
+  if (st.top.page === "harmony" && !q.has("hv")) q.set("hv", st.top.hv);
   // More (Build A): the bar's More panel, open or not.
   if (st.top.more) q.set("more", "1");
   const t = q.toString();
@@ -160,13 +171,15 @@ export function queryToState(search) {
   // (under the Neck's layer); it is checked again for the layer the tab now shows, so the rewritten link opens the same.
   //   Neck: Show: Chord → Chord, All positions; any other Show → Scale.  Chords → Chord, In key.
   //   Atlas: Scales → Scale (its Show and Strings become the bar's); Chords → Chord, Voicing (its chord becomes the Chord
-  //   tab's); Identify → Identify.  Modes → Modes.
+  //   tab's); Identify → Identify (Chord finder).  Modes → Harmony · Modes.
+  // The structural pass (v0.59): Chord → In key → Harmony · Chords; Modes → Harmony · Modes, its Parent key as the shared Key
+  // (C when the link names none, as the chart showed). The rest of the link is read as it was.
   // Show: Chord is no longer a scale layer: the Scale tab keeps the default layer and the chord stays in croot, q, cmode.
   const raw = q.has("p") ? st.top.page : "neck";
   const arp = st.cfg.scope === "arpeggio";
   if (arp) st.cfg.scope = URL_DEFAULT.cfg.scope;
   if (raw === "neck") { st.top.page = arp ? "chord" : "scale"; if (arp) st.top.cshow = "all"; }
-  else if (raw === "chords") { st.top.page = "chord"; st.top.cshow = "inkey"; }
+  else if (raw === "chords") { st.top.page = "harmony"; st.top.hv = "chords"; }
   else if (raw === "atlas") {
     const am = st.lg.am;
     if (am === "scales") { st.top.page = "scale"; st.cfg.scope = st.lg.show; st.cfg.strGroup = st.lg.str; }
@@ -175,6 +188,9 @@ export function queryToState(search) {
       st.cfg = { ...st.cfg, root: st.lg.croot, arpMode: "quality", ...qualPatch(st.lg.cq, chTon(st.lg.cq)) };
     } else st.top.page = "identify";
   }
+  if (raw === "chord" && st.top.cshow === "inkey") { st.top.page = "harmony"; st.top.hv = "chords"; }
+  if (st.top.cshow === "inkey") st.top.cshow = URL_DEFAULT.top.cshow;
+  if (raw === "modes") { st.top.page = "harmony"; st.top.hv = "modes"; st.cfg = parentPatch(st.cfg, st.lg.parent); }
   st.cfg = normSpell(st.cfg);
   // A hand-edited link: a quality with a 3rd takes its own Major / Minor, as a click would.
   if (st.cfg.arp !== "triad" && QUAL_T[st.cfg.arp]) st.cfg.tonality = QUAL_T[st.cfg.arp];
