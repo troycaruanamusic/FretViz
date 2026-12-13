@@ -52,12 +52,13 @@ Source: `docs/reviews/Function_Design_Audit.md` §5. Accepted 13 Dec (HANDOFF §
 6. **Gold and CAGED apart** (items 101–102). Effort S once decided. The family spec's answer: no gold in this app (item 108, §8 below).
 7. **Touch widths to 44 px** (Position numbers, Octaves, numerals, ‹ ›, − +, ▲ ▼, ☆). Met in v0.58.
 8. **Cut the repeats** (summary line, panel hint, Filter label). Superseded by v0.58's readout; Filter label met in v0.58.
-9. **String numbers on the neck** (item 103). **Built in v0.60** (number over letter; item 155).
+9. **String numbers on the neck** (item 103). **Built in v0.60** (number and open note on one line, "1 e"; item 155 c).
 10. **Small cues** (inlays, hatch, step-chip swatch letter, one highlighted-tone look). Inlays and the highlighted tone met in v0.58; hatch cut and the swatch letter **built in v0.60**.
 11. **Saved rows, Help sections, Identify name, ▸** (item 104). Saved rows, Identify name and ▸ met in v0.58; Help sections **built in v0.60**.
 Also for the list review (items 6 and 72): the runs list's first column reads "Three strings" on 28 of 38 rows for C major pentatonic.
 
 ## 7. Curriculum and lessons: tentative notes (TC, Dec 2026)
+**Parked until after Beta testing (TC, 13 Dec 2026):** the lessons plan, the curriculum guide and the link pilot (HANDOFF §3).
 Logged as TC asked on 4 Dec, to inform later steps. **Everything here is tentative;** none of it is a decision. The decided curriculum items are HANDOFF §4 items 49–57, 62–66 and 86–89.
 - **Larger project:** possibly a Patreon channel with a laid-out guitar curriculum; the app as the expository device for parts of it. Aim: a subscriber base and recurring income (Patreon, the app or both; pricing open), business for one-on-one teaching, and a way in for beginners who do not know what to look for. Lessons in sequence, with any lesson open for touch-ups.
 - **Doubts to weigh first:** a crowded market; time, development and hosting costs; filming and editing as the real time sink. Idea: build over the winter, push from spring 2027.

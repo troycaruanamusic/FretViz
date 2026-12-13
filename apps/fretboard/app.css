@@ -12,8 +12,8 @@
   .readout.solo{border-radius:12px;border-top:0}
   /* The neck drawing (spec 4, values re-pointed, 7.2): string labels, fret numbers and marker labels in Condensed. */
   .slab{font:600 12px/1 var(--fc);color:var(--muted)}
-  /* String labels on a neck (v0.60, audit item 103 a): the number over the letter, two 12 px lines in the label column. */
-  .sl{display:inline-flex;flex-direction:column;align-items:center;gap:1px;line-height:1}
+  /* String labels on a neck (v0.60, audit item 103 a; item 155 c): the number and the open note on one line, 12 px. */
+  .sl{display:inline-flex;align-items:baseline;gap:2px;line-height:1;white-space:nowrap}
   .sln{font:600 12px/1 var(--fc)}
   .sll{font:500 12px/1 var(--fc);color:var(--muted)}
   .fnum{display:flex;align-items:center;justify-content:center;height:24px;font:500 12px/1 var(--fc);color:var(--muted);font-variant-numeric:tabular-nums}

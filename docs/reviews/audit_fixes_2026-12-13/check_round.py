@@ -1,6 +1,6 @@
 # Audit-fixes round (13 Dec 2026, v0.60): a behavior pass on the items built (HANDOFF §4 item 150 a): 95 b (1,600 px first run),
 # 96 a (Position 1 C first), 97 a (ruler colors with no position), 100 a (links with no Frets fit the screen; landscape links
-# scroll to the neck; app-made links and saved views keep their Frets), 103 a (string number and letter), 104 a (nut substitute
+# scroll to the neck; a link leaves Frets out while it equals the writer's screen fit and keeps any other, item 152 c), 103 a (string number and letter), 104 a (nut substitute
 # ring in place of the hatch; step chips name their window; Help in sections), and the favicon (item 151).
 # Usage: python3 check_round.py <dist/fretboard v0.60>
 import json, subprocess, sys, time
@@ -25,20 +25,27 @@ try:
             return ctx, pg, errs
         ruler = lambda pg: pg.evaluate("() => [...document.querySelectorAll('.neck [data-ruler]')].map(e => [e.dataset.ruler, !!e.dataset.on])")
         tilew = lambda pg: pg.evaluate("() => Math.max(...[...document.querySelectorAll('.neck:not(.mneck) .tile')].map(t => Math.round(t.getBoundingClientRect().width)))")
+        # The Frets on the neck, read from its fret numbers (the link leaves the screen's fit out, item 152 c).
+        def eff(pg):
+            f = pg.evaluate("() => [...document.querySelectorAll('.neck:not(.mneck) .fnum')].map(e => +e.textContent)")
+            if not f: return None
+            lo, hi = min(f), max(f)
+            return '0-21' if (lo, hi) == (0, 21) else '0-15' if (lo, hi) == (0, 15) else f'w{hi - lo + 1}-{lo}'
+        FIT = {390: 'w7-0', 834: '0-15', 1280: '0-21', 1600: '0-15', 1920: '0-15'}
         summ = lambda pg: pg.evaluate("() => { const e = document.querySelector('.readout'); return e ? e.textContent.trim() : '' }")
 
         # 96 a + first-run sizes: a bare address on Position 1 C, the window named and lit on the ruler.
         for w, h, rng, size_px in ((390, 844, 'w7-0', 26), (834, 1194, '0-15', 26), (1280, 800, '0-21', 30), (1600, 900, '0-15', 34), (1920, 1080, '0-15', 34)):
             ctx, pg, errs = page('', w, h)
             q = qp(pg.url); r = ruler(pg)
-            ok(f'bare {w}: Position 1 C, Frets {rng}, tile {size_px} px', q.get('pos') == '1' and q.get('range') == rng and tilew(pg) == size_px and 'Position 1 C' in summ(pg), (pg.url, tilew(pg), summ(pg)[:60]))
+            ok(f'bare {w}: Position 1 C, Frets {rng}, tile {size_px} px', q.get('pos') == '1' and eff(pg) == rng and 'range' not in q and tilew(pg) == size_px and 'Position 1 C' in summ(pg), (pg.url, tilew(pg), summ(pg)[:60]))
             ok(f'bare {w}: ruler lights 1 C only', [n for n, on in r if on] and all(n.startswith('1 ') for n, on in r if on), r)
             ok(f'bare {w}: no errors', not errs, errs[:2]); ctx.close()
         # 95 b: a 1,600 px window with a mouse (the 17 px scroll-bar reserve must not move it under the rule).
         ctx = b.new_context(viewport={'width': 1600, 'height': 900}); pg = ctx.new_page(); pg.goto('http://localhost:8831/'); pg.wait_for_timeout(700)
-        ok('1,600 px, fine pointer: 0–15 at XL', qp(pg.url).get('range') == '0-15' and tilew(pg) == 34, (pg.url, tilew(pg))); ctx.close()
+        ok('1,600 px, fine pointer: 0–15 at XL', eff(pg) == '0-15' and 'range' not in qp(pg.url) and tilew(pg) == 34, (pg.url, tilew(pg))); ctx.close()
         ctx = b.new_context(viewport={'width': 1599, 'height': 900}); pg = ctx.new_page(); pg.goto('http://localhost:8831/'); pg.wait_for_timeout(700)
-        ok('1,599 px: Full neck at L (unchanged)', qp(pg.url).get('range') == '0-21' and tilew(pg) == 30, (pg.url, tilew(pg))); ctx.close()
+        ok('1,599 px: Full neck at L (unchanged)', eff(pg) == '0-21' and 'range' not in qp(pg.url) and tilew(pg) == 30, (pg.url, tilew(pg))); ctx.close()
 
         # 97 a: no position chosen, CAGED dots: every span colored; Neutral: gray; All and a chosen position as before.
         for q, want, label in (('?key=G', 'all', 'CAGED, no position'), ('?key=G&dots=neutral', 'none', 'Neutral, no position'),
@@ -47,18 +54,23 @@ try:
             good = (want == 'all' and len(on) == len(r) and r) or (want == 'none' and not on) or (want == 'one' and on and all(n.startswith('3 ') for n in on))
             ok('ruler: ' + label, good, r); ctx.close()
 
-        # 100 a: a link with no Frets fits the screen; one with Frets keeps them; the app writes Frets on every view.
+        # 100 a: a link with no Frets fits the screen; one with Frets keeps them; the link leaves Frets out while it is the fit.
         for q, w, h, rng in (('?key=G', 390, 844, 'w7-0'), ('?key=G', 1280, 800, '0-21'), ('?key=G', 1600, 900, '0-15'), ('?key=G&range=0-21', 390, 844, '0-21'),
                              ('?key=G&range=w5-3', 1280, 800, 'w5-3'), ('?p=chord&cv=all', 390, 844, 'w7-0'), ('?p=harmony&hv=chords', 390, 844, 'w7-0')):
             ctx, pg, errs = page(q, w, h)
-            ok(f'link {q} at {w}: Frets {rng}', qp(pg.url).get('range') == rng and 'pos' not in qp(pg.url), pg.url); ctx.close()
+            u = qp(pg.url); want = None if rng == FIT[w] else rng
+            ok(f'link {q} at {w}: Frets {rng}', u.get('range') == want and (q.startswith('?p=harmony') or eff(pg) == rng) and 'pos' not in u, (pg.url, eff(pg))); ctx.close()
+        # 152 c: a link made on a laptop at Full neck (its fit) carries no Frets value, so it fits a phone.
+        ctx, pg, errs = page('?key=G&show=scale', 1280, 800); made = pg.url.split('/', 3)[3]; ctx.close()
+        ctx, pg, errs = page(made, 390, 844)
+        ok('a laptop link at Full neck fits a phone', 'range' not in made and eff(pg) == 'w7-0', (made, eff(pg))); ctx.close()
         # A fitted window slides to hold a link's Position or run (lowest place); an explicit Frets value keeps the v0.59 rule
         # (the Position or run outside it is dropped).
         for q, rng, keep in (('?key=A&show=scale&pos=1', 'w7-6', 'pos'), ('?key=G&path=4-10-123', 'w7-6', 'path'),
                              ('?key=A&show=scale&pos=1&range=w7-0', 'w7-0', None), ('?key=G&path=4-10-123&range=w7-0', 'w7-0', None)):
             ctx, pg, errs = page(q, 390, 844); u = qp(pg.url)
-            ok(f'link {q} at 390: Frets {rng}, ' + (f'{keep} kept' if keep else 'dropped as before'), u.get('range') == rng and ((keep in u) if keep else ('pos' not in u and 'path' not in u)) and not errs, (pg.url, errs[:1])); ctx.close()
-        # Full neck chosen on a phone survives a reload (the app writes range=0-21).
+            ok(f'link {q} at 390: Frets {rng}, ' + (f'{keep} kept' if keep else 'dropped as before'), u.get('range') == (None if rng == FIT[390] else rng) and eff(pg) == rng and ((keep in u) if keep else ('pos' not in u and 'path' not in u)) and not errs, (pg.url, errs[:1])); ctx.close()
+        # Full neck chosen on a phone survives a reload (not the phone's fit, so the app writes range=0-21).
         ctx, pg, errs = page('?key=G', 390, 844)
         pg.evaluate("() => { const u = new URL(location.href); u.searchParams.set('range', '0-21'); location.href = u }"); pg.wait_for_timeout(700)
         pg.reload(); pg.wait_for_timeout(700)
@@ -77,15 +89,21 @@ try:
         ok('saved: Full-neck view keeps Full neck', qs.get('s1') == '?key=G&show=scale&range=0-21' and qs.get('s2') == '?key=G&range=w7-3', qs)
         pg.click('[data-more]'); pg.wait_for_timeout(150); pg.click('[data-mi="saved"]'); pg.wait_for_timeout(300)
         pg.click('[data-svopen][aria-label^="Open G scale"]'); pg.wait_for_timeout(500)
-        ok('saved: opens on Full neck on a phone', qp(pg.url).get('range') == '0-21', pg.url)
+        ok('saved: opens on Full neck on a phone', qp(pg.url).get('range') == '0-21' and eff(pg) == '0-21', pg.url)
         ok('saved: ★ marks it', pg.evaluate("() => { const s = document.querySelector('.readout [data-star]'); return s ? s.dataset.star : null }") == 'on')
         ctx.close()
+        # The migration runs once per browser: a view with no Frets value saved after it keeps fitting the screen.
+        later = [{"id": "s3", "name": "G fit", "note": "", "q": "?key=G&show=scale", "date": "2026-12-13"}]
+        ctx, pg, errs = page('', 390, 844, "localStorage.setItem('ft:frets60', '1'); localStorage.setItem('ft:saved', JSON.stringify({v:1, views:%s}))" % json.dumps(later))
+        st = pg.evaluate("() => JSON.parse(localStorage.getItem('ft:saved'))")
+        ok('saved: after the one-time pass, a view with no Frets keeps fitting', [v['q'] for v in st['views']] == ['?key=G&show=scale'], st['views']); ctx.close()
 
-        # 103 a: every full neck labels strings by number over letter.
+        # 103 a: every full neck labels strings by number and open note on one line (item 155 c).
         for q, sel in (('?key=G', '.neck:not(.mneck) .slab'), ('?p=harmony&hv=chords', '.slab'), ('?p=chord&cv=voicing', '.slab'), ('?p=identify', '.itb-str')):
             ctx, pg, errs = page(q, 390, 844)
             labs = pg.evaluate(f"() => [...document.querySelectorAll('{sel}')].filter(e => e.querySelector('.sl')).slice(0, 6).map(e => e.querySelector('.sln').textContent + e.querySelector('.sll').textContent)")
-            ok(f'string labels {q}', labs == ['1E', '2B', '3G', '4D', '5A', '6E'], labs); ctx.close()
+            one = pg.evaluate(f"() => [...document.querySelectorAll('{sel} .sl')].every(e => {{ const r = e.getBoundingClientRect(), p = e.parentElement.getBoundingClientRect(); return r.height <= 16 && r.left >= p.left - 0.5 && r.right <= p.right + 0.5 }})")
+            ok(f'string labels {q}', labs == ['1e', '2B', '3G', '4D', '5A', '6E'] and one, (labs, one)); ctx.close()
 
         # 104 a: a nut substitute has its window fill and a dashed ring, no stripes.
         found = None

@@ -47,8 +47,9 @@ const URL_FIELDS = [
   ["dots", "top", "dotColour", "caged", String, oneOf("caged", "neutral")],
   // Frets (Build C): the part of the neck the Scale and Chord tabs show (Neck size is per browser, not here). v0.60 (audit item
   // 100 a): a link with no Frets value opens the Frets that fit the screen, as a bare address does, so the default is null
-  // ("fit"; main.jsx resolves it from the screen) and the app writes every Frets value, Full neck (0-21) included: a link or
-  // saved view the app makes keeps its Frets, and only a link with none (older Full-neck links, hand-written lesson links) fits.
+  // ("fit"; main.jsx resolves it from the screen). The app leaves Frets out while it equals the writer's screen fit and writes
+  // any other value, Full neck (0-21) included (TC 13 Dec, item 152 c; PR #47 first wrote every value): a laptop link at Full
+  // neck fits a phone, and a phone link at its 7-fret window 0–6 opens a laptop at Full neck.
   ["range", "top", "range", null, String, fretsIn],
   ["deg", "ch", "deg", 0, (v) => String(v + 1), (v) => { const n = intIn(1, 7)(v); return n === undefined ? undefined : n - 1; }],
   ["set", "ch", "strSet", 0, (v) => STR_TOK[v], (v) => (STR_TOK.includes(v) ? STR_TOK.indexOf(v) : undefined)],

@@ -249,11 +249,11 @@ export function rulerSpans(posList, root, lo, hi, top = null) {
 }
 // The ruler's grid cells under a neck's fret numbers: names each window span in text, always in two or more lanes so spans
 // never overlap (A11y-W3). on(span): lit in its window colour, else low-key grey.
-// String labels on a neck (v0.60, audit item 103 a): the string's number over its letter, as lists and filters name strings by
-// number (TC 29 Nov) and players read the letter. The letter as a capital, since the number now tells 1 from 6 and a small "e"
-// reads smallest of all (audit §4). Two 12 px lines in the label column, so the column and the neck keep their widths.
+// String labels on a neck (v0.60, audit item 103 a; TC 13 Dec, item 155 c): the string's number and its open note on one line,
+// "1 e" to "6 E", as lists and filters name strings by number (TC 29 Nov) and charts name the high string e. 13–14 px wide, so
+// it fits the label column at every Neck size (19 px at XS) and the column keeps its width.
 export function StrLab({ tuning, s }) {
-  return <span className="sl"><b className="sln">{s + 1}</b><span className="sll">{tuning.labels[s].toUpperCase()}</span></span>;
+  return <span className="sl"><b className="sln">{s + 1}</b><span className="sll">{tuning.labels[s]}</span></span>;
 }
 export function rulerCells(tuning, ruler, lo, hi, on) {
   return [

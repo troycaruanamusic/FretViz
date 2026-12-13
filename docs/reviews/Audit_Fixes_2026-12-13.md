@@ -9,6 +9,13 @@ Labels: **[F]** fact (measured, computed or read from the code) · **[I]** infer
 - The favicon: settled 13 Dec as option A (the G·E split marker) on its own branch, numbered 143 there; the structural pass also used 143, so it is **item 151** here. Folded in by merging `favicon-2026-12-13` (PR #45) into this branch; PR #45 can close unmerged once this PR merges.
 - PR #46 was not merged when the round started, so the branch starts from its head (d8f5b44) rather than `main`.
 
+## 0a. After TC's answer (13 Dec, later)
+A second chat built this round from the same prompt (branch `audit-fixes-2026-12-13-b`, not opened as a PR). TC kept this PR and took two parts of that build, ported here as one commit (item 152 c, item 155 c):
+- **Frets in links:** the link leaves Frets out while it equals the writer's screen fit and writes any other value. A laptop link at Full neck now fits a phone (it carried `range=0-21` before the port); a phone link at its fit (0–6) opens a laptop at Full neck. The pre-v0.60 saved-view pass (`keepFull`) runs once per browser (`ft:frets60`), so a view saved later at the fit keeps fitting; the starter views carry no Frets value.
+- **String labels:** one line, number and open note, "1 e" to "6 E" (was number over letter, capitals). 990 labels at XS–XL inside their columns (`check_string_labels.py` from the other build, on this one).
+- Checks after the port: `check_round.py` 54 of 54 (expectations moved to the rule; three checks added: a laptop link fits a phone, the one-time saved-view pass, one-line labels inside the column), `check_behavior.py` 36 of 36, the build's link check, `capture_round.py` re-run (116 shots, no console errors, no label wraps or cuts; `measures.json` replaced).
+Sections below describe the build as first made; where they differ, this section holds.
+
 ## 1. What is built [F]
 **95 b · a room's screen at first run** (`guitar.js` `firstView`, `WIDE_W`). A window 1,600 px wide or more (and 500 px tall or more) opens 0–15 at Neck size XL, the largest labels the app draws (17 px); the rule reads the window's own width, so a desktop scroll bar does not move a 1,600 px window under it. 1,599 px and narrower are unchanged. Neck size still follows the screen until a size is picked (v0.51). From the audit's own figures (0.58 arcminute per px of label at 5 m on a 100-inch 1080p image), the label goes from 8.7 arcminutes (v0.58–v0.59, L, 15 px) to 9.9 at 5 m, and reads at 16 arcminutes to about 3.1 m (was 2.7 m) [F, computed]. As the audit said, not enough alone: Present (95 a) is still the room fix.
 
@@ -88,10 +95,10 @@ Headless Chrome on Linux only: no WebKit, no real device, no projector. On the P
 5. [F] The hatch could not meet 3 : 1 with legible labels (computed above); the dashed ring carries the cue by shape, not color.
 
 ## 5. Decisions for TC (HANDOFF §4, from 152)
-152. Links and Frets: a) the app writes every Frets value, Full neck included; a link with none fits the screen; pre-v0.60 saved views with none keep Full neck (built) · b) Full neck stays unwritten, so Full-neck links, reloads and saved views on a phone open the fitted window.
+152. (Settled c, see §0a.) Links and Frets: a) the app writes every Frets value, Full neck included; a link with none fits the screen; pre-v0.60 saved views with none keep Full neck (built) · b) Full neck stays unwritten, so Full-neck links, reloads and saved views on a phone open the fitted window.
 153. A link's Position or run outside the fitted window: a) the window slides up to the lowest place that holds it (built) · b) dropped, as with an explicit window.
 154. Nut substitutes: a) a dashed ring outside the edge, the hatch cut (built) · b) no cue · c) the hatch back, under 3 : 1.
-155. String labels: a) number over letter, capitals (1 E … 6 E; built) · b) a lowercase e on string 1 · c) one line ("1 e"), the label column about 10 px wider.
+155. (Settled c, see §0a.) String labels: a) number over letter, capitals (1 E … 6 E; built) · b) a lowercase e on string 1 · c) one line ("1 e"), the label column about 10 px wider.
 156. Phone first run, pinned block 488 px (58 %) with Position 1 C: a) keep (built) · b) no notes row for the first-run position until a row is tapped.
 157. Help sections: a) Examples open, the rest closed (built) · b) all closed · c) Using the app open too.
 158. Mini cards (Cards view): a) letters only, as before (built; 26 px rows) · b) numbers there too.

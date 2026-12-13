@@ -39,18 +39,22 @@ const readLink = (q) => withFit(queryToState(q));
 const FIRST_POS = 1;
 
 // Saved views (v0.54): a view's link in the form the app writes it, "" when nothing in it is read. The starter views (TC
-// 29 Nov): the four Help Examples from the default view, with this screen's first-run Frets.
+// 29 Nov): the four Help Examples from the default view, with no Frets value (each screen's fit).
 const canon = (q) => stateToQuery(queryToState(q));
 // v0.60: up to v0.59 the app left Full neck (then the default) out of the link, so a saved view with no Frets value was saved
 // on Full neck: it takes range=0-21 once, so it keeps opening there rather than fitting the screen (url.js, item 100 a).
+// Once per browser (item 152 c): a view saved from v0.60 on at this screen's fit has no Frets value too, and keeps fitting.
+const FULL_ONCE = (() => {
+  try { const done = localStorage.getItem("ft:frets60"); localStorage.setItem("ft:frets60", "1"); return !done; } catch (e) { return false; }
+})();
 const keepFull = (v) => {
-  if (/[?&]range=/.test(v.q)) return v;
+  if (!FULL_ONCE || /[?&]range=/.test(v.q)) return v;
   const st = queryToState(v.q);
   return { ...v, q: canon(stateToQuery({ ...st, top: { ...st.top, range: FULL_RANGE } })) };
 };
 const starters = () => {
   const base = queryToState("");
-  base.top.range = SCREEN.range;
+  base.top.range = null; // the screen's fit: a starter leaves Frets out (item 152 c)
   return EXAMPLES.map(([k, name]) => ({ id: newId(), name, note: "", q: canon(stateToQuery(exampleState(base, k))), date: today() }));
 };
 
@@ -141,8 +145,11 @@ function FretboardTrainer() {
   const viewOf = (st) => st.top.page + (st.top.page === "chord" ? ":" + st.top.cshow : st.top.page === "harmony" ? ":" + st.top.hv : "");
   const view = viewOf({ top: { page, cshow, hv } });
   const lastView = React.useRef(view);
+  // The link's Frets (TC 13 Dec, item 152 c): left out while it equals this screen's fit, so a link made on a laptop at Full
+  // neck fits a phone; any other Frets is written. Reloads and Back keep the view, as no value reads as this screen's fit.
+  const linkRange = (r) => (r === fitRange() ? null : r);
   useEffect(() => {
-    const st = { top: { page, cshow, hv, labelMode, isolate, ghost, dotColour, more: false, range: rangeKey }, cfg, ch, md, at };
+    const st = { top: { page, cshow, hv, labelMode, isolate, ghost, dotColour, more: false, range: linkRange(rangeKey) }, cfg, ch, md, at };
     const url = location.pathname + stateToQuery(st) + location.hash;
     const push = lastView.current !== view;
     lastView.current = view;
@@ -154,7 +161,7 @@ function FretboardTrainer() {
     setPage(st.top.page); setCshow(st.top.cshow); setHv(st.top.hv); setLabelMode(st.top.labelMode); setIsolate(st.top.isolate); setGhost(st.top.ghost); setDotColour(st.top.dotColour); setMore(false); setRangeRaw(st.top.range || fitRange()); setFitted(!st.top.range);
     setCfgRaw(st.cfg); setCh(st.ch); setMd(st.md); setAt(st.at); setPane(null);
   };
-  const liveState = () => ({ top: { page, cshow, hv, labelMode, isolate, ghost, dotColour, more: false, range: rangeKey }, cfg, ch, md, at });
+  const liveState = () => ({ top: { page, cshow, hv, labelMode, isolate, ghost, dotColour, more: false, range: linkRange(rangeKey) }, cfg, ch, md, at });
   useEffect(() => {
     const onPop = () => {
       const st = readLink(location.search);
