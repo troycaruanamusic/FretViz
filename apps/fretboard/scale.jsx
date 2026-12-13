@@ -1,10 +1,10 @@
-// Fretboard Trainer · the Scale tab (Build A and B, E9 model): Key, Scale and Mode in the bar, the neck, the panel under it
-// (what is on the neck, ▲ ▼, ‹ ›) and the list of paths and positions (Build B; it replaced the scale cards).
+// Fretboard Trainer · the Scale tab (Build A and B, E9 model): the neck, its readout (‹ › through the list, Whole neck, ☆) and
+// the chosen row's notes; Key, Scale and Mode in the Scale pane; the list of paths and positions (Build B) under them.
 import React from "../../core/react.js";
 import { MODE_MENU, OTHER_SCALES, MODE_Q } from "../../core/scales.js";
 import { Grp, Sel } from "../../core/ui.jsx";
 import { Board, KeyGroup } from "./neck.jsx";
-import { usePathRows, stepsOf, PathPanel, PathList } from "./pathlist.jsx";
+import { usePathRows, stepsOf, PathPanel, PathSteps, PathList } from "./pathlist.jsx";
 import { keyPatch } from "./state.js";
 
 // Scale (mock-up call 5): the layers and the other scales in one menu. "Scale" is the seven modes, chosen under Mode. The
@@ -62,8 +62,9 @@ export function ScalePage({ tuning, cfg, update, globals, at, setAt }) {
     chip: `${chosen.name}${chosen.nps ? " " + chosen.nps : ""} · ${chosen.fretsTxt}` } : null;
   return (
     <Board tuning={tuning} cfg={cfg} update={update} globals={globals} lead={<ScaleGroups cfg={cfg} update={update} />} boardRef={boardRef}
-      posInBar={false} star="foot" path={path} stepCell={stepCell} onClearPath={whole} lowCopies={at.pcopy !== "all"}
-      foot={<PathPanel tuning={tuning} data={data} at={at} setAt={setAt} onPick={(r) => pick(r)} onWhole={whole} labelMode={globals.labelMode} />}>
+      posInBar={false} path={path} stepCell={stepCell} onClearPath={whole} lowCopies={at.pcopy !== "all"} desc="scale" paneName="Scale"
+      foot={<PathPanel data={data} onPick={(r) => pick(r)} onWhole={whole} />}
+      under={<PathSteps tuning={tuning} data={data} at={at} setAt={setAt} />}>
       <PathList tuning={tuning} cfg={cfg} data={data} at={at} setAt={setAt} onPick={(r) => pick(r, true)} labelMode={globals.labelMode} range={globals.range} />
     </Board>
   );

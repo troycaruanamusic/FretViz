@@ -3,15 +3,16 @@
 // identify.js.
 import React, { useMemo, useEffect } from "../../core/react.js";
 import { THEME } from "../../core/theme.js";
-import { Btn, Bar, LabelsGrp, useMedia, PHONE_Q } from "../../core/ui.jsx";
+import { Btn, Bar, Grp, LabelsGrp, Icon, useMedia, PHONE_Q } from "../../core/ui.jsx";
 import { CardGrid, AtlasCard } from "../../core/atlas.jsx";
-import { TILE, ROOT } from "../../core/marker.js";
+import { TILE, ROOT, labOn } from "../../core/marker.js";
 import { MARKERS, colPx, inlayAt } from "./guitar.js";
 import { POS_COLOR, NEUTRAL_CT, formName } from "./caged.js";
 import { CH_TYPES, CH_TYPE_KEYS, chAvail, chName, chordCards, chSort, shapeCard } from "./chordshapes.js";
 import { ChordNeck, tonesOf, formLine, frame, voicingRows } from "./atlaschords.jsx";
 import { PLAIN, shapeInfo, readings, oneOver } from "./identify.js";
 import { SaveStar } from "./savestar.jsx";
+import { DESC } from "./desc.jsx";
 
 // Undo (mock-up frames): the shapes before each tap, for this visit to the app; not in the link.
 const HIST = [];
@@ -48,7 +49,7 @@ function TapBoard({ tuning, shape, setShape, dotOf }) {
       <button key={"b" + s} data-strbtn={s} onClick={() => strBtn(s)} aria-label={`String ${s + 1} ${tuning.labels[s]}, ${st}. Tap for ${v === null ? "open" : "muted"}`}
         className="itb-str" style={{ height: rowH }}>
         <span>{tuning.labels[s]}</span>
-        <span className="itb-badge" style={v === 0 ? { background: THEME.text, color: THEME.panel } : { background: THEME.track, color: THEME.muted }}>{v === null ? "×" : v === 0 ? "○" : v}</span>
+        <span className="itb-badge" data-open={v === 0 ? "1" : undefined}>{v === null ? "×" : v === 0 ? "○" : v}</span>
       </button>
     );
     for (let f = 0; f <= tuning.frets; f++) {
@@ -60,14 +61,14 @@ function TapBoard({ tuning, shape, setShape, dotOf }) {
           {inlayAt(tuning.strings, s, f) && <span className="inlay" style={{ width: 11, height: 11 }} />}
           <span className="mn-s" style={{ height: tuning.gauges[s], marginTop: -tuning.gauges[s] / 2 }} />
           {d && (d.root
-            ? <span data-root="1" className={"mn-d fdot " + ROOT} style={{ width: dot, height: dot, background: NEUTRAL_CT, color: THEME.ink, fontSize: 12, fontWeight: 800, zIndex: 5 }}>{d.label}</span>
-            : <span className="mn-d fdot" style={{ width: dot, height: dot, background: NEUTRAL_CT, color: THEME.ink, fontSize: 12, fontWeight: 800, zIndex: 3 }}>{d.label}</span>)}
+            ? <span data-root="1" className={"mn-d fdot mk " + ROOT} style={{ width: dot, height: dot, background: NEUTRAL_CT, color: labOn(NEUTRAL_CT), fontSize: Math.round(dot / 2), zIndex: 5 }}>{d.label}</span>
+            : <span className="mn-d fdot mk tile" style={{ width: dot, height: dot, background: NEUTRAL_CT, color: labOn(NEUTRAL_CT), fontSize: Math.round(dot / 2), zIndex: 3 }}>{d.label}</span>)}
         </button>
       );
     }
   }
   out.push(<span key="n" className="itb-str" aria-hidden="true" />);
-  for (let f = 0; f <= tuning.frets; f++) out.push(<span key={"n" + f} className="itb-n" style={{ color: MARKERS[f] ? THEME.text : THEME.muted, fontWeight: MARKERS[f] ? 700 : 400 }}>{f}</span>);
+  for (let f = 0; f <= tuning.frets; f++) out.push(<span key={"n" + f} className={"itb-n fnum" + (MARKERS[f] ? " mark" : "")}>{f}</span>);
   return <div ref={ref} className="neck itb"><div className="itb-g" style={{ gridTemplateColumns: cols }}>{out}</div></div>;
 }
 
@@ -89,10 +90,10 @@ function NameList({ list, chosen, onPick }) {
         return (
           <button key={r.id} data-name={r.id} role="radio" aria-checked={on} tabIndex={on ? 0 : -1} onClick={() => onPick(r.id)} className={"iname" + (on ? " on" : "")}>
             <span className="iname-big">{r.name}</span>
-            <span className="iname-mid"><span style={{ fontSize: 13, fontWeight: 600 }}>{r.full}</span><span className="text-xs text-muted">{r.degs.join(" ")} · {r.invText}</span></span>
+            <span className="iname-mid"><span className="iname-full">{r.full}</span><span className="text-xs text-muted">{r.degs.join(" ")} · {r.invText}</span></span>
             <span className="iname-tags">
               <span className="atag">{r.omit ? "No 5th" : "Exact"}</span>
-              {g && <span className="atag" style={{ color: THEME.text, fontWeight: 600, boxShadow: g.kind === "caged" ? `inset 0 -3px 0 ${POS_COLOR[g.form]}` : undefined }}>{g.mark}</span>}
+              {g && <span className="atag ptag" style={g.kind === "caged" ? { "--pos": POS_COLOR[g.form] } : undefined}>{g.mark}</span>}
             </span>
           </button>
         );
@@ -104,7 +105,6 @@ function NameList({ list, chosen, onPick }) {
 // range (Build C): the fret range, so the count on the link to Chord is the Voicing list's.
 export function IdentifyPage({ tuning, at, setAt, labelMode, setLabelMode, onOpen, toVoicings, range, hand = "right" }) {
   const { ishape: shape, iname } = at;
-  const phone = useMedia(PHONE_Q);
   const set = (p) => setAt((a) => ({ ...a, ...p }));
   // Every change of shape is one undo step and drops the chosen name, so the new shape opens on its first name.
   const setShape = (next) => { HIST.push(shape); set({ ishape: next, iname: null }); };
@@ -143,37 +143,40 @@ export function IdentifyPage({ tuning, at, setAt, labelMode, setLabelMode, onOpe
   }, [tuning, chosen && chosen.id, shape.join(","), range.key]);
 
   const toChords = () => toVoicings(chosen.root, chosen.q);
-  const shapeBtns = (u, c) => (
-    <span className="flex" style={{ gap: 8 }}>
-      <Btn onClick={undo} disabled={!HIST.length}>{u}</Btn>
-      <Btn onClick={clearShape} disabled={empty}>{c}</Btn>
-    </span>
-  );
   const plainNotes = info.pcs.map((p) => PLAIN[p]).join(" ");
+  const notesTxt = low.map((c) => spell((tuning.open[c.s] + c.f) % 12)).join(" ");
+  // The readout (design build; the 12 Dec mock-up): the chord's name at the display size (spec 3.2, 24 px), its degrees and
+  // inversion, frets, notes and bass; with no shape, the board's instruction.
+  const main = empty ? "No notes" : chosen ? chName(chosen.root, chosen.q) : few ? "Names from 3 notes" : "No name";
+  const sub = empty ? TAP_HINT : [chosen && `${chosen.degs.join(" ")} · ${chosen.invText}`, `frets ${fretsStr}`, `notes ${notesTxt}`, `bass ${spell(info.bassPc)}`].filter(Boolean).join(" · ");
 
   return (
-    <React.Fragment>
-      {/* The bar (v0.50): Labels in the same place as on the other tabs. */}
-      <Bar><LabelsGrp value={labelMode} set={setLabelMode} /></Bar>
-      <section className="card" aria-label="Your shape" data-ishape>
-        <div className="ihead">
-          <h2>Your shape{!phone && <span className="text-muted" style={{ fontWeight: 500, fontSize: 12.5 }}>{TAP_HINT}</span>}</h2>
-        </div>
+    <div className="view finder">
+      {/* The tap board first, full width as a neck is, with its readout under it. */}
+      <section className="boardwrap" aria-label="Your shape" data-ishape>
         <TapBoard key={hand} tuning={tuning} shape={shape} setShape={setShape} dotOf={dotOf} />
-        {!empty && (
-          <div className="iinfo">
-            <span>Frets <b data-ifrets style={{ letterSpacing: ".5px" }}>{fretsStr}</b></span>
-            <span>Notes <b data-inotes>{low.map((c) => spell((tuning.open[c.s] + c.f) % 12)).join(" ")}</b></span>
-            <span>Bass <b>{spell(info.bassPc)}</b></span>
-            <span className="flex" style={{ marginLeft: "auto", gap: 8 }}>{shapeBtns("Undo", "Clear shape")}<SaveStar name={(chosen ? chName(chosen.root, chosen.q) + " · " : "Shape · ") + fretsStr} /></span>
+        <div className="readout" data-readout>
+          <div className="rd-t">
+            <b className={chosen ? "rd-d" : "rd-m"} data-iname data-summary>{main}</b>
+            <span className="rd-s" data-ifrets>{sub}</span>
           </div>
-        )}
-        {few && <p data-ihint className="text-sm text-muted" style={{ margin: 0 }}>{empty || phone ? TAP_HINT + " " : ""}Names appear from 3 different notes.</p>}
+          <span className="rd-b">{!empty && <SaveStar name={(chosen ? chName(chosen.root, chosen.q) + " · " : "Shape · ") + fretsStr} />}</span>
+        </div>
       </section>
+      <div className="cw">
+        <div className="pane"><p className="vdesc" data-desc="identify">{DESC.identify}</p></div>
+        {/* One row of controls (the 12 Dec mock-up): the shape's Undo and Clear, and Labels in the same place as elsewhere. */}
+        <Bar label="Shape">
+          <Grp cap="Shape">
+            <Btn quiet onClick={undo} disabled={!HIST.length} data-undo>Undo</Btn>
+            <Btn quiet onClick={clearShape} disabled={empty} data-clear>Clear</Btn>
+          </Grp>
+          <LabelsGrp value={labelMode} set={setLabelMode} />
+        </Bar>
 
       {chosen && (
-        <section className="card" aria-label="Names" style={{ marginTop: 12 }}>
-          <h2 className="ahead" style={{ margin: 0 }}>Names<span className="text-muted" style={{ fontWeight: 500, fontSize: 12.5 }}>{list.length}</span>{list.length > 1 && <span className="text-muted" style={{ fontWeight: 500, fontSize: 12.5 }}>Same notes, more than one name. Root in the bass comes first.</span>}</h2>
+        <section className="card inl" aria-label="Names">
+          <h2 className="lhead">Names<span className="text-xs text-muted">{list.length}</span>{list.length > 1 && <span className="text-xs text-muted">Same notes, more than one name. Root in the bass comes first.</span>}</h2>
           <NameList list={list} chosen={chosen} onPick={(id) => set({ iname: id })} />
         </section>
       )}
@@ -194,21 +197,21 @@ export function IdentifyPage({ tuning, at, setAt, labelMode, setLabelMode, onOpe
             })}
           </CardGrid>
           <div className="ito">
-            <Btn data-tochords onClick={toChords}>All {shapes.total} {chName(chosen.root, chosen.q)} voicings in Chord<span aria-hidden="true" style={{ marginLeft: 6 }}>›</span></Btn>
+            <Btn data-tochords onClick={toChords}>All {shapes.total} {chName(chosen.root, chosen.q)} voicings in Chord<Icon name="right" size={18} /></Btn>
             <span className="text-xs text-muted">Opens Chord → Voicing on {chName(chosen.root, chosen.q)}, every voicing type.</span>
           </div>
         </section>
       )}
 
       {!chosen && !few && (
-        <div role="status" className="card" data-inomatch style={{ marginTop: 12, alignItems: "flex-start", padding: 20 }}>
-          <h2 style={{ fontSize: 16 }}>No chord in the list matches {plainNotes}</h2>
+        <div role="status" className="card empty" data-inomatch>
+          <h2>No chord in the list matches {plainNotes}</h2>
           <p className="text-sm text-muted" style={{ margin: 0, lineHeight: 1.45, maxWidth: 620 }}>{info.pcs.length > 4
             ? `It has ${["", "", "", "", "four", "five", "six"][info.pcs.length]} different notes. The chord list goes up to four-note chords; 9th, 11th and 13th chords come later.`
             : `No chord in the list has exactly these ${["", "", "", "three", "four"][info.pcs.length]} notes. 9th, 11th, 13th and altered chords come later.`}</p>
           {over.length > 0 && (
             <div className="flex flex-col" style={{ gap: 6 }}>
-              <p style={{ margin: 0, fontSize: 13, fontWeight: 600 }}>Closest, with one note left over</p>
+              <p className="lhead" style={{ margin: 0 }}>Closest, with one note left over</p>
               <ul className="iover" aria-label="Closest, with one note left over">
                 {over.map((o) => <li key={o.id} data-over={o.id} className="atag"><b className="text-body">{o.name}</b><span>{o.rest}</span></li>)}
               </ul>
@@ -216,6 +219,7 @@ export function IdentifyPage({ tuning, at, setAt, labelMode, setLabelMode, onOpe
           )}
         </div>
       )}
-    </React.Fragment>
+      </div>
+    </div>
   );
 }

@@ -6,10 +6,10 @@ import React, { useMemo, useEffect, useState } from "../../core/react.js";
 import { THEME } from "../../core/theme.js";
 import { modeTitle, scopeIntervals } from "../../core/scales.js";
 import { atScale } from "../../core/atlas.jsx";
-import { Seg, Track, Btn, Bar, Grp, Sel, ClearAll, Stepper } from "../../core/ui.jsx";
-import { TILE, ROOT } from "../../core/marker.js";
+import { Seg, Track, SegCtl, Btn, Bar, Grp, Sel, ClearAll, Stepper, ArrowBtn, Toggle, Icon } from "../../core/ui.jsx";
+import { TILE, ROOT, labOn } from "../../core/marker.js";
 import { MARKERS, inlayAt, inRange } from "./guitar.js";
-import { POS_COLOR, POS_MAJOR, POS_MINOR, CAGED_ANCHOR, winsAt, coverWins } from "./caged.js";
+import { POS_COLOR, POS_MAJOR, POS_MINOR, CAGED_ANCHOR, NEUTRAL_CT, winsAt, coverWins } from "./caged.js";
 import { FILL_LAYERS, windowCopies } from "./neck.jsx";
 import { pathScale, scalePaths, scale3nps } from "./paths.js";
 import { SaveStar } from "./savestar.jsx";
@@ -47,7 +47,7 @@ const PAGE = { rows: 120, cards: 24 };
 const COUNT = ["", "One string", "Two strings", "Three strings"];
 
 // A cell's fill: its window colour, split half and half where two windows hold it (mock-up call 3).
-export const winFill = (ws) => (ws.length > 1 ? `linear-gradient(var(--d135), ${POS_COLOR[ws[0].letter]} 0 50%, ${POS_COLOR[ws[1].letter]} 50% 100%)` : ws.length ? POS_COLOR[ws[0].letter] : THEME.ctl);
+export const winFill = (ws) => (ws.length > 1 ? `linear-gradient(var(--d135), ${POS_COLOR[ws[0].letter]} 0 50%, ${POS_COLOR[ws[1].letter]} 50% 100%)` : ws.length ? POS_COLOR[ws[0].letter] : NEUTRAL_CT);
 
 // The scale the list and the panel read: names and degrees as the neck spells them.
 export function listScale(cfg) {
@@ -168,50 +168,46 @@ export function usePathRows(tuning, cfg, at, range) {
 // The steps of the current item: a path's notes, or the lowest copy of a window (gap fill included), low to high.
 export const stepsOf = (item) => (item && !item.all ? item.cells : []);
 
-// The panel under the neck (mock-up call 4): what is on the neck, ▲ ▼ through the list, Whole neck, and ‹ › through its notes.
-// saveName (v0.54, from the board): the summary line and its chips, as a saved view's name.
-export function PathPanel({ tuning, data, at, setAt, onPick, onWhole, labelMode, saveName = "" }) {
-  const { current, rows, names, posList, title } = data;
-  const steps = stepsOf(current);
-  const step = Math.min(at.pstep, Math.max(0, steps.length - 1));
+// The readout's buttons on the Scale tab (design build, 13 Dec; was the panel under the neck, mock-up call 4): ‹ › through the
+// list (the row before or after), Whole neck while a row is chosen, and ☆. saveName (from the board): the summary line and its
+// filters, as a saved view's name.
+export function PathPanel({ data, onPick, onWhole, saveName = "" }) {
+  const { current, rows } = data;
   const idx = current ? rows.findIndex((r) => r.id === current.id) : -1;
   const go = (d) => { if (!rows.length) return; const i = idx < 0 ? (d > 0 ? 0 : rows.length - 1) : Math.max(0, Math.min(rows.length - 1, idx + d)); onPick(rows[i]); };
+  return (
+    <React.Fragment>
+      <ArrowBtn icon="left" label="Previous row" onClick={() => go(-1)} disabled={!rows.length || idx === 0} data-prow="prev" />
+      <ArrowBtn icon="right" label="Next row" onClick={() => go(1)} disabled={!rows.length || idx === rows.length - 1} data-prow="next" />
+      {current && <Btn quiet onClick={onWhole} data-whole>Whole neck</Btn>}
+      <SaveStar name={saveName} />
+    </React.Fragment>
+  );
+}
+// The chosen row's notes, low to high, pinned under the readout (the 12 Dec mock-up pins Over's and Harmony's rows there):
+// ‹ › step through them; each note a tile (degree over note, string · fret) with its window color as a bar; the note in step is
+// lit and ringed on the neck.
+export function PathSteps({ tuning, data, at, setAt }) {
+  const { current, names, posList } = data;
+  const steps = stepsOf(current);
+  if (!steps.length) return null;
+  const step = Math.min(at.pstep, steps.length - 1);
   const setStep = (i) => setAt((a) => ({ ...a, pstep: i }));
   const cur = steps[step] || null;
   const strNo = (s) => s + 1;
-  const sub = current ? (current.all ? "the five windows together, colored by window"
-    : [`frets ${current.fretsTxt}`, current.strsTxt, current.wins.map((w) => `${w.num} ${w.letter}`).join(" + ")].filter(Boolean).join(" · ")) : `${title} · whole neck · tap a row, or ▼ for the first`;
   return (
-    <div className="ppanel" data-ppanel>
-      <div className="ppanel-top">
-        <div className="ppanel-t">
-          <h2 data-ptitle className="ptitle text-sm font-bold text-body" style={{ margin: 0 }}>{current ? current.name + (current.nps && !current.win ? " · " + current.nps : "") : "No path chosen"}</h2>
-          <p data-psub className="psub text-xs text-muted" style={{ margin: 0 }}>{sub}</p>
-        </div>
-        <div className="ppanel-b">
-          <Btn onClick={() => go(-1)} aria-label="Previous row" disabled={!rows.length}>▲</Btn>
-          <Btn onClick={() => go(1)} aria-label="Next row" disabled={!rows.length}>▼</Btn>
-          {current && <Btn onClick={onWhole}>Whole neck</Btn>}
-          <SaveStar name={saveName} />
-        </div>
+    <div className="psteps" data-psteps>
+      <ArrowBtn icon="left" label="Previous note" onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} />
+      <div className="pstep-chips" role="group" aria-label="Notes, low to high">
+        {steps.map((c, i) => (
+          <button key={i} type="button" data-step={i} aria-pressed={i === step} onClick={() => setStep(i)} className="pchip" style={{ "--pos": current.win ? POS_COLOR[current.win.letter] : winFill(winsAt(names.root, posList, c.f)) }}
+            title={`${names.name((tuning.open[c.s] + c.f) % 12)} · string ${strNo(c.s)}, fret ${c.f}`}>
+            <b>{names.deg(c.iv)}</b><small>{names.name((tuning.open[c.s] + c.f) % 12)} {strNo(c.s)}·{c.f}</small>
+          </button>
+        ))}
       </div>
-      {steps.length > 0 && (
-        <div className="psteps">
-          <div className="pstep-row">
-            <Btn onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} aria-label="Previous note">‹</Btn>
-            <div className="pstep-chips" role="group" aria-label="Notes, low to high">
-              {steps.map((c, i) => (
-                <button key={i} data-step={i} aria-pressed={i === step} onClick={() => setStep(i)} className={"pchip" + (i === step ? " on" : "")} title={`${names.name((tuning.open[c.s] + c.f) % 12)} · string ${strNo(c.s)}, fret ${c.f}`}>
-                  <span className="pchip-sw" style={{ background: current.win ? POS_COLOR[current.win.letter] : winFill(winsAt(names.root, posList, c.f)) }} />
-                  <b>{names.deg(c.iv)}</b><span>{names.name((tuning.open[c.s] + c.f) % 12)}</span><span className="text-muted">{strNo(c.s)}·{c.f}</span>
-                </button>
-              ))}
-            </div>
-            <Btn onClick={() => setStep(Math.min(steps.length - 1, step + 1))} disabled={step >= steps.length - 1} aria-label="Next note">›</Btn>
-          </div>
-          <p data-steptxt aria-live="polite" className="psteptxt text-xs text-muted" style={{ margin: "4px 0 0" }}>Step {step + 1} of {steps.length} · {cur ? `${names.name((tuning.open[cur.s] + cur.f) % 12)} · string ${strNo(cur.s)}, fret ${cur.f}` : ""} · ‹ › step through the notes · ▲ ▼ change row</p>
-        </div>
-      )}
+      <ArrowBtn icon="right" label="Next note" onClick={() => setStep(Math.min(steps.length - 1, step + 1))} disabled={step >= steps.length - 1} />
+      <p data-steptxt aria-live="polite" className="sr-only">Step {step + 1} of {steps.length} · {cur ? `${names.name((tuning.open[cur.s] + cur.f) % 12)} · string ${strNo(cur.s)}, fret ${cur.f}` : ""}</p>
     </div>
   );
 }
@@ -225,7 +221,7 @@ function PathNeck({ tuning, row, names, posList, labelMode }) {
   cells.forEach((c) => { hit[c.s * 100 + c.f] = c; });
   const out = [];
   for (let s = 0; s < tuning.strings; s++) {
-    out.push(<span key={"l" + s} className="mn-c" style={{ height: 26, fontSize: 11, fontWeight: 600, color: THEME.text }}>{tuning.labels[s]}</span>);
+    out.push(<span key={"l" + s} className="mn-c slab" style={{ height: 26 }}>{tuning.labels[s]}</span>);
     for (let f = start; f < start + cols; f++) {
       const c = hit[s * 100 + f];
       let dot = null;
@@ -233,7 +229,7 @@ function PathNeck({ tuning, row, names, posList, labelMode }) {
         const pc = (tuning.open[s] + f) % 12, isRoot = c.iv === 0;
         const bg = row.win ? POS_COLOR[row.win.letter] : winFill(winsAt(names.root, posList, f));
         const lab = labelMode === "name" ? names.name(pc) : labelMode === "degree" ? names.deg(c.iv) : "";
-        dot = <span data-c={`${s}-${f}`} data-gap={c.gap ? "1" : undefined} data-root={isRoot ? "1" : undefined} className={"mn-d fdot " + (isRoot ? ROOT : TILE)} style={{ width: 20, height: 20, background: bg, color: THEME.ink, fontSize: 11, fontWeight: isRoot ? 800 : 600, zIndex: isRoot ? 5 : 2 }}>{lab}</span>;
+        dot = <span data-c={`${s}-${f}`} data-gap={c.gap ? "1" : undefined} data-root={isRoot ? "1" : undefined} className={"mn-d fdot mk " + (isRoot ? ROOT : TILE)} style={{ width: 20, height: 20, background: bg, color: labOn(bg), fontSize: 10, zIndex: isRoot ? 5 : 2 }}>{lab}</span>;
       }
       out.push(
         <span key={s + "-" + f} className="mn-c" style={{ height: 26, borderInlineEnd: f === 0 ? `4px solid ${THEME.nut}` : `2px solid ${THEME.fret}`, background: f === 0 ? THEME.track : undefined }}>
@@ -245,11 +241,11 @@ function PathNeck({ tuning, row, names, posList, labelMode }) {
     }
   }
   out.push(<span key="n" />);
-  for (let f = start; f < start + cols; f++) out.push(<span key={"n" + f} className="mn-c" style={{ height: 16, fontSize: 11, color: MARKERS[f] ? THEME.text : THEME.muted, fontWeight: MARKERS[f] ? 700 : 400 }}>{f}</span>);
+  for (let f = start; f < start + cols; f++) out.push(<span key={"n" + f} className={"mn-c fnum" + (MARKERS[f] ? " mark" : "")} style={{ height: 16 }}>{f}</span>);
   return <span className="neck mneck" aria-hidden="true"><span className="mn-g" style={{ gridTemplateColumns: `16px repeat(${cols}, minmax(0, 1fr))` }}>{out}</span></span>;
 }
 
-const WinTags = ({ wins }) => wins.map((w) => <span key={w.num} className="atag ptag" style={{ boxShadow: `inset 0 -3px 0 ${POS_COLOR[w.letter]}` }}>{w.num} {w.letter}</span>);
+const WinTags = ({ wins }) => wins.map((w) => <span key={w.num} className="atag ptag" style={{ "--pos": POS_COLOR[w.letter] }}>{w.num} {w.letter}</span>);
 
 // The list under the Scale neck.
 export function PathList({ tuning, cfg, data, at, setAt, onPick, labelMode, range }) {
@@ -273,7 +269,7 @@ export function PathList({ tuning, cfg, data, at, setAt, onPick, labelMode, rang
     const on = at.psort === k;
     return (
       <th key={k} scope="col" aria-sort={on ? (at.pdesc ? "descending" : "ascending") : "none"}>
-        <button data-sort={k} onClick={() => set(on ? { pdesc: !at.pdesc } : { psort: k, pdesc: false })} className={"psort" + (on ? " on" : "")}>{l}{on ? (at.pdesc ? " ▼" : " ▲") : ""}</button>
+        <button data-sort={k} onClick={() => set(on ? { pdesc: !at.pdesc } : { psort: k, pdesc: false })} className={"psort" + (on ? " on" : "")}>{l}{on && <Icon name={at.pdesc ? "down" : "up"} size={14} />}</button>
       </th>
     );
   };
@@ -282,24 +278,22 @@ export function PathList({ tuning, cfg, data, at, setAt, onPick, labelMode, rang
     <section aria-label="Paths" className="plist">
       <div className="plist-h">
         {/* One header for every list (v0.50): title, count, the list's own switch, then Show as at the right. */}
-        <h2 className="text-sm font-bold text-body" style={{ margin: 0 }}>Paths · {title}</h2>
+        <h2 className="lhead">Paths · {title}</h2>
         <span data-pcount aria-live="polite" className="text-xs text-muted">{none ? "" : count}</span>
-        <Track label="List" cols={2}>{[["runs", "Runs"], ["pos", "Positions"]].map(([k, l]) => <Seg key={k} active={(k === "pos") === !runsTab} onClick={() => set({ pl: k })}>{l}</Seg>)}</Track>
-        {/* Octave up (v0.49, TC 29 Nov): Hidden lists one copy of each run, window and pattern, and the neck shows a Position or
-            All once; Shown lists and shows the copy 12 frets up as well. */}
-        <span className="labs" style={{ marginLeft: 0 }}><span className="text-xs text-muted">Octave up</span>
-          <Track label="Octave up" cols={2}>{[["low", "Hidden"], ["all", "Shown"]].map(([k, l]) => <Seg key={k} active={(at.pcopy === "all") === (k === "all")} onClick={() => set({ pcopy: k })}>{l}</Seg>)}</Track>
-        </span>
-        <span className="labs"><span className="text-xs text-muted">Show as</span>
-          <Track label="Show as" cols={2}>{[["rows", "Rows"], ["cards", "Cards"]].map(([k, l]) => <Seg key={k} active={view === k} onClick={() => set({ pview: k })}>{l}</Seg>)}</Track>
-        </span>
+        <div className="plist-c">
+          <SegCtl label="List" items={[["runs", "Runs"], ["pos", "Positions"]]} value={runsTab ? "runs" : "pos"} onChange={(k) => set({ pl: k })} />
+          {/* Octave up (v0.49, TC 29 Nov): off lists one copy of each run, window and pattern, and the neck shows a Position or All
+              once; on lists and shows the copy 12 frets up as well. A toggle (selector table: one thing on or off). */}
+          <Toggle on={at.pcopy === "all"} onClick={() => set({ pcopy: at.pcopy === "all" ? "low" : "all" })} data-octup>Octave up</Toggle>
+          <SegCtl label="Show as" items={[["rows", "Rows"], ["cards", "Cards"]]} value={view} onChange={(k) => set({ pview: k })} />
+        </div>
       </div>
       {runsTab && sc && (
         <Bar label="Path filters">
-          <Grp cap="Octaves"><Track label="Octaves" cols={2}>{[[1, "1"], [2, "2"]].map(([k, l]) => <Seg key={k} active={at.poct === k} onClick={() => set({ poct: k, pstr: pathStrOk(k, at.pstr, tuning.strings) ? at.pstr : "all" })}>{l}</Seg>)}</Track></Grp>
+          <Grp cap="Octaves"><SegCtl label="Octaves" items={[[1, "1"], [2, "2"]]} value={at.poct} onChange={(k) => set({ poct: k, pstr: pathStrOk(k, at.pstr, tuning.strings) ? at.pstr : "all" })} /></Grp>
           <Grp cap="Strings"><Sel label="Strings" value={strF} options={strMenu(tuning.strings, at.poct)} onChange={(v) => set({ pstr: v })} /></Grp>
           <Grp cap="Span"><Stepper label="Span" value={at.pspan} values={stepVals} onChange={(v) => set({ pspan: v })} /></Grp>
-          {filtered && <ClearAll onClick={clear} />}
+          {filtered && <div className="bgrp bclr"><ClearAll onClick={clear} /></div>}
         </Bar>
       )}
       {none && <p data-nopaths className="text-sm text-muted" style={{ margin: "8px 0 0" }}>Paths cover every scale but Major and minor. Its five windows are under Positions.</p>}
@@ -323,7 +317,7 @@ export function PathList({ tuning, cfg, data, at, setAt, onPick, labelMode, rang
         <React.Fragment>
         {/* All positions (v0.50, TC 29 Nov): a full-width bar above the cards, not a card with no neck in the grid. */}
         {rows.filter((r) => r.all).map((r) => (
-          <button key="all" data-card="all" aria-pressed={isOn(r)} className={"pall" + (isOn(r) ? " lit" : "")} onClick={() => onPick(r)}>
+          <button key="all" type="button" data-card="all" aria-pressed={isOn(r)} className={"pall" + (isOn(r) ? " lit" : "")} onClick={() => onPick(r)}>
             <b>All positions</b><span className="text-xs text-muted">the five windows on the neck together, frets {r.fretsTxt}</span>
             <span className="ptags" style={{ marginLeft: "auto" }}><WinTags wins={r.wins} /></span>
           </button>
@@ -332,7 +326,7 @@ export function PathList({ tuning, cfg, data, at, setAt, onPick, labelMode, rang
           {rows.slice(0, limit).filter((r) => !r.all).map((r) => (
             <div key={r.id} data-card={r.id} data-lit={isOn(r) ? "1" : undefined} className={"acard" + (isOn(r) ? " lit" : "")} onClick={() => onPick(r)}>
               <button className="acard-hit" aria-pressed={isOn(r)} aria-label={`${r.name}${r.nps ? ", " + r.nps : ""}, frets ${r.fretsTxt}`} onClick={(e) => { e.stopPropagation(); onPick(r); }}>
-                <span className="acard-top"><span data-title style={{ fontSize: 14, fontWeight: 700, color: THEME.text, whiteSpace: "nowrap" }}>{r.name}{r.nps && !r.win ? " · " + r.nps : ""}</span><span className="text-xs text-muted" style={{ whiteSpace: "nowrap" }}>frets {r.fretsTxt}</span></span>
+                <span className="acard-top"><span data-title className="ctitle">{r.name}{r.nps && !r.win ? " · " + r.nps : ""}</span><span className="text-xs text-muted" style={{ whiteSpace: "nowrap" }}>frets {r.fretsTxt}</span></span>
                 {r.all ? <span className="text-xs text-muted">All five windows on the neck at once, colored by window.</span> : <PathNeck tuning={tuning} row={r} names={names} posList={posList} labelMode={labelMode} />}
               </button>
               <div className="acard-foot"><WinTags wins={r.wins} /></div>
@@ -343,7 +337,7 @@ export function PathList({ tuning, cfg, data, at, setAt, onPick, labelMode, rang
       ))}
       {!none && !rows.length && (!range.full || filtered) && <p data-pempty className="text-sm text-muted" style={{ margin: "8px 0 0" }}>No {runsTab ? "run" : "window or pattern"} fits {filtered && runsTab ? "these filters" : ""}{filtered && runsTab && !range.full ? " and " : ""}{range.full ? "" : `frets ${range.label}`}.</p>}
       {!none && rows.length > limit && (
-        <p style={{ margin: "10px 0 0" }}><Btn onClick={() => setShown(limit + PAGE[view])}>Show {Math.min(PAGE[view], rows.length - limit)} more ({rows.length - limit} left)</Btn></p>
+        <p style={{ margin: "10px 0 0" }}><Btn quiet onClick={() => setShown(limit + PAGE[view])}>Show {Math.min(PAGE[view], rows.length - limit)} more ({rows.length - limit} left)</Btn></p>
       )}
     </section>
   );

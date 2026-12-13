@@ -1,166 +1,223 @@
-  /* 𝄫 (U+1D12B) only: Noto Music subset, Copyright 2022 The Noto Project Authors, SIL Open Font License 1.1. No system font in the stack has it. */
-  @font-face{font-family:"FT Music";src:url(data:font/woff2;base64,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) format("woff2");unicode-range:U+1D12B}
-  /* 𝄪 (U+1D12A) only: GNU FreeFont FreeSerif subset, Copyright 2002-2012 GNU FreeFont contributors, GPL-3+ with the Font
-     Exception (embedding in a page does not put the page under the GPL). No system font in the stack has it either (Round 6b). */
-  @font-face{font-family:"FT Music";src:url(data:font/woff2;base64,d09GMgABAAAAAALcABAAAAAABcAAAAKGAZxtYwAAAAAAAAAAAAAAAAAAAAAAAAAAGYE8GhQbIByCDB+CCAZgADAREApcdwE2AiQDCAsGAAQgBQYHIBvCBAieBdWNftGVZ0JshPy6I4hsZtWzq7O8MhBQ5Agxpsx+5JAxQggRVJCWR6degAoa4BMuttwfYyRkaUqLs///9+6cT2Pi/XPTs4AfhvT/ptYSC+MwSyyzAhnz+BKKVNNtMkQiIjBMwqMr9jx9dSWBMnKF2LExaaizaWvSMGtT0mjWFrnQqkLSle2uoV3bp+awGjpKTmR3EugCSZEjGyO6ToafqQGEGpHmxLiNuBWYUe3iK/RDgTqAZjiOQhvtxJRp7w+U5VCtArnk/6PQZfmjjY0y+FHEmAoC9I8ZYGpr8VwG3C0UTJgfOz++xZ/C0jK3jE8GKVAt5WGgSV8Qo38sQE7L0JRBspbTK0BSM9CRyEiZMET0Tcsd4cc4O3dyu5GkZrfJFBdYBMQAiqGUshAD9uDwJrACY/H32jaUmTz/C3/DbMNrlbNTthCziDdJt/Ew8TxeJfrgVRzox2/B38BAjMETGENqQ6wjrvner3vWmiIDaYX9ObEDW/AEekW5L3ZOrFpvGiO7C7Al/oZL/P9gmrJmumimLLyKEKiHQqEAgTwdjWtKpAtpBV7114szBkaKUko1WSkvpSyHhABMn/c9PVs1H5Gd1RG2ZKeiHwLi+RQdDEJCjiYyBZqoA9oAQrzXq74MgUxtSVNRrcpAAjkCXdANkAOiy+YL9zhWqSjieDELFVG5OLivkIVj97YMh0z/vtG65kN6LD19fmn3Yc3+qL/05Gn9ow1pvq/B0jMnlzb6vdmwnkvPnwGCuLl3M976ev5eY34rt89+gBc+W/vAp+/N+v/9/yqyUyhLIMhO/c+WyjN//0cVAgCQ0gqd4nldBVI2xYT41wQBAOoqgRoZUH1ULwYA) format("woff2");unicode-range:U+1D12A}
-  /* Themes (Round 15): ChordCharts' four, Light · Dark · Stage · High contrast, on <html data-theme>. Surfaces, text and controls
-     are ChordCharts' tokens; the neck adds fret, inlay, the CAGED set (c-), its nut-substitute hatch (h-), the neutral dots (n-),
-     a dot edge (light themes) and hot (a highlighted tone). Dark is the default. */
-  :root,:root[data-theme="dark"]{--bg:#0D131A;--panel:#141C25;--panel2:#1B2530;--track:#091017;--ctl:#2A3645;--ctl-hover:#344253;--edge:#6C7C8E;--line:#334252;--text:#E3E9F0;--muted:#A9B6C4;--sel:#E8C66E;--on-sel:#16120A;--ink:#16232F;--nut:#C5D0DC;--link:#9CC6EE;--fret:#5E6F82;--inlay:#4A5A6C;--dot-edge:transparent;--hot:#E3E9F0;--shadow:rgba(0,0,0,.55);--scrim:rgba(4,8,12,.6);
-    --c-C:#E5766B;--c-A:#E9A15C;--c-G:#DDD05A;--c-E:#7FA8E6;--c-D:#7CC68D;--h-C:#efa9a2;--h-A:#bb834e;--h-G:#b3aa4d;--h-E:#b6cdf1;--h-D:#c5e6cd;--n-ct:#E3E9F0;--n-other:#A9B6C4;color-scheme:dark}
-  :root[data-theme="stage"]{--bg:#0C0607;--panel:#150A0C;--panel2:#1E1013;--track:#070304;--ctl:#2C181B;--ctl-hover:#371F23;--edge:#8E636A;--line:#3F2227;--text:#E6DAD3;--muted:#B9A39C;--sel:#E6A23C;--on-sel:#1A0F02;--ink:#1A0C0E;--nut:#D9C7BF;--link:#E9B98F;--fret:#7A5459;--inlay:#5A363C;--dot-edge:transparent;--hot:#E6DAD3;--shadow:rgba(0,0,0,.55);--scrim:rgba(6,2,3,.65);
-    --n-ct:#E6DAD3;--n-other:#B9A39C;color-scheme:dark}
-  :root[data-theme="light"]{--bg:#D3DDE8;--panel:#E9EFF5;--panel2:#F6F9FC;--track:#CBD6E2;--ctl:#D2DCE7;--ctl-hover:#C4D0DD;--edge:#66768A;--line:#BFCBD8;--text:#15202C;--muted:#405064;--sel:#F2D27C;--on-sel:#1A1405;--ink:#16232F;--nut:#3A4858;--link:#1A5283;--fret:#8796A8;--inlay:#BCC8D5;--dot-edge:rgba(21,32,44,.45);--hot:#8FA0B3;--shadow:rgba(20,35,55,.18);--scrim:rgba(20,30,45,.35);
-    --c-C:#DC6A5F;--c-A:#D98A3A;--c-G:#BFA91E;--c-E:#6690D8;--c-D:#4FA864;--n-ct:#8FA0B3;--n-other:#C2CCD7;color-scheme:light}
-  :root[data-theme="contrast"]{--bg:#DCDCDC;--panel:#FFFFFF;--panel2:#FFFFFF;--track:#E6E6E6;--ctl:#FFFFFF;--ctl-hover:#ECECEC;--edge:#000000;--line:#4A4A4A;--text:#000000;--muted:#1E1E1E;--sel:#FFC400;--on-sel:#000000;--ink:#000000;--nut:#000000;--link:#0034A0;--fret:#4A4A4A;--inlay:#BDBDBD;--dot-edge:#000000;--hot:#FFC400;--shadow:rgba(0,0,0,.25);--scrim:rgba(0,0,0,.4);
-    --c-C:#E5483A;--c-A:#F08A00;--c-G:#E2C400;--c-E:#4A86E8;--c-D:#2FAE4E;--n-ct:#9AA6B2;--n-other:#D0D6DC;color-scheme:light}
+  /* Shared core · the family design system (design build, 13 Dec 2026). The spec is the ChordCharts repo's
+     docs/family/Family_Design_System.md (branch next): tokens 3.1, type 3.2, markers 3.3, selection grammar 3.6, controls 3.7,
+     layout 3.8. This app's own (spec 4): the CAGED colors and their split, Color-safe, the ruler, the root frame, the neck
+     drawing, 34 px controls with a fine pointer. */
+
+  /* Faces (3.2): self-hosted beside the page (core/fonts, LICENSES.txt there); no font host at run time. Family Signs carries
+     ♭ ♮ ♯ 𝄪 𝄫 (Noto Music) and △ ▲ ◇ ○ ← → ↔ ≤ ≥ (DejaVu Sans) by unicode-range; it replaces "FT Music". */
+  @font-face{font-family:"Fira Sans Condensed";font-style:normal;font-weight:500;font-display:block;src:url(fonts/fira-sans-condensed-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"Fira Sans Condensed";font-style:normal;font-weight:600;font-display:block;src:url(fonts/fira-sans-condensed-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"Fira Sans";font-style:normal;font-weight:400;font-display:block;src:url(fonts/fira-sans-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2190-2194,U+2212,U+2215,U+2264-2265,U+FEFF,U+FFFD}
+  @font-face{font-family:"Fira Sans";font-style:normal;font-weight:500;font-display:block;src:url(fonts/fira-sans-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2190-2194,U+2212,U+2215,U+2264-2265,U+FEFF,U+FFFD}
+  @font-face{font-family:"Fira Sans";font-style:normal;font-weight:600;font-display:block;src:url(fonts/fira-sans-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2190-2194,U+2212,U+2215,U+2264-2265,U+FEFF,U+FFFD}
+  @font-face{font-family:"Family Signs";font-style:normal;font-weight:100 900;src:url(fonts/family-signs-music.woff2) format("woff2");unicode-range:U+266D-266F,U+1D12A-1D12B}
+  @font-face{font-family:"Family Signs";font-style:normal;font-weight:100 900;src:url(fonts/family-signs-sym.woff2) format("woff2");unicode-range:U+25B2-25B3,U+25C7,U+25CB,U+2190,U+2192,U+2194,U+2264-2265}
+  :root{--fc:"Fira Sans Condensed","Family Signs","Fira Sans",system-ui,sans-serif;--fs:"Fira Sans","Family Signs",system-ui,sans-serif;--ew:1.5px}
+
+  /* Tokens (3.1). The app's names: text = ink, muted = mute, line = rule; panel2 = the board (= panel); sel = the lit fill (ink:
+     no gold, 3.4); ink = a tile's label on a CAGED fill. The neck (7.2): board = panel, fret wires and inlays = edge, nut = ink.
+     Neutral dots (7.2): chord tone = ink, other note = gray, each with its own label color (n-ct-lab, n-other-lab). Stage and
+     High contrast keep their neutrals (3.1), with the lit grammar. Dark is the default. */
+  :root,:root[data-theme="dark"]{--bg:#12181E;--panel:#1B232A;--panel2:#1B232A;--band:#24303A;--track:#24303A;--ctl:transparent;--ctl-hover:#24303A;--edge:#6D7982;--line:#3A464F;--gray:#7D8992;--text:#E9EDEF;--muted:#9AA6AE;--sel:#E9EDEF;--on-sel:#12181E;--ink:#12181E;--nut:#E9EDEF;--link:#E9EDEF;--fret:#6D7982;--inlay:#6D7982;--dot-edge:transparent;--hot:#E9EDEF;--focus:#1588C9;--warn:#FF8F87;--shadow:rgba(0,0,0,.45);--scrim:rgba(0,0,0,.18);
+    --c-C:#E5766B;--c-A:#E9A15C;--c-G:#DDD05A;--c-E:#7FA8E6;--c-D:#7CC68D;--h-C:#efa9a2;--h-A:#bb834e;--h-G:#b3aa4d;--h-E:#b6cdf1;--h-D:#c5e6cd;--n-ct:#E9EDEF;--n-other:#7D8992;--n-ct-lab:#12181E;--n-other-lab:#12181E;
+    --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E9EDEF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E");color-scheme:dark}
+  :root[data-theme="stage"]{--bg:#0C0607;--panel:#150A0C;--panel2:#150A0C;--band:#1E1013;--track:#1E1013;--ctl:transparent;--ctl-hover:#1E1013;--edge:#8E636A;--line:#3F2227;--gray:#A07A80;--text:#E6DAD3;--muted:#B9A39C;--sel:#E6DAD3;--on-sel:#0C0607;--ink:#12181E;--nut:#E6DAD3;--link:#E6DAD3;--fret:#8E636A;--inlay:#8E636A;--dot-edge:transparent;--hot:#E6DAD3;--focus:#E9B98F;--warn:#FF7A70;--shadow:rgba(0,0,0,.55);--scrim:rgba(0,0,0,.18);
+    --n-ct:#E6DAD3;--n-other:#A07A80;--n-ct-lab:#12181E;--n-other-lab:#12181E;
+    --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E6DAD3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E");color-scheme:dark}
+  :root[data-theme="light"]{--bg:#F6F7F4;--panel:#ECEEE9;--panel2:#ECEEE9;--band:#E2E7EA;--track:#E2E7EA;--ctl:transparent;--ctl-hover:#E2E7EA;--edge:#7B858B;--line:#B4BDC3;--gray:#8B959B;--text:#17212B;--muted:#55616B;--sel:#17212B;--on-sel:#F6F7F4;--ink:#12181E;--nut:#17212B;--link:#17212B;--fret:#7B858B;--inlay:#7B858B;--dot-edge:rgba(23,33,43,.55);--hot:#17212B;--focus:#0072B2;--warn:#9B1C31;--shadow:rgba(20,30,40,.14);--scrim:rgba(0,0,0,.18);
+    --c-C:#DC6A5F;--c-A:#D98A3A;--c-G:#BFA91E;--c-E:#6690D8;--c-D:#4FA864;--n-ct:#17212B;--n-other:#8B959B;--n-ct-lab:#F6F7F4;--n-other-lab:#12181E;
+    --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317212B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E");color-scheme:light}
+  :root[data-theme="contrast"]{--bg:#DCDCDC;--panel:#FFFFFF;--panel2:#FFFFFF;--band:#ECECEC;--track:#ECECEC;--ctl:transparent;--ctl-hover:#ECECEC;--edge:#000000;--line:#4A4A4A;--gray:#5A5A5A;--text:#000000;--muted:#1E1E1E;--sel:#000000;--on-sel:#FFFFFF;--ink:#000000;--nut:#000000;--link:#000000;--fret:#000000;--inlay:#000000;--dot-edge:#000000;--hot:#000000;--focus:#0034A0;--warn:#B00018;--shadow:rgba(0,0,0,.25);--scrim:rgba(0,0,0,.18);--ew:2px;
+    --c-C:#E5483A;--c-A:#F08A00;--c-G:#E2C400;--c-E:#4A86E8;--c-D:#2FAE4E;--n-ct:#000000;--n-other:#5A5A5A;--n-ct-lab:#FFFFFF;--n-other-lab:#FFFFFF;
+    --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E");color-scheme:light}
   :root[data-theme="light"],:root[data-theme="contrast"]{--h-C:color-mix(in srgb,var(--c-C) 55%,#fff);--h-A:color-mix(in srgb,var(--c-A) 55%,#fff);--h-G:color-mix(in srgb,var(--c-G) 55%,#fff);--h-E:color-mix(in srgb,var(--c-E) 55%,#fff);--h-D:color-mix(in srgb,var(--c-D) 55%,#fff)}
-  /* Colour-blind dots (v0.55, core/dots.js; mock-up docs/reviews/CVD_CAGED_Mockup_2026-11-29.md): one CAGED set for all four
-     themes, per browser on <html data-dots="cb">, after the theme blocks so it wins at equal specificity. Each window differs
-     from its neighbours in lightness as well as hue. The hatch is the set mixed 55 % with white, as the Light themes do. */
+  /* Color-safe CAGED set (v0.55, core/dots.js): one set for all four themes, per browser on <html data-dots="cb">, after the
+     theme blocks so it wins at equal specificity. Unchanged by the design build (spec 4). */
   :root[data-dots="cb"]{--c-C:#E57697;--c-A:#FFC08B;--c-G:#9E9001;--c-E:#6B9CF9;--c-D:#6FDDDC;--h-C:color-mix(in srgb,var(--c-C) 55%,#fff);--h-A:color-mix(in srgb,var(--c-A) 55%,#fff);--h-G:color-mix(in srgb,var(--c-G) 55%,#fff);--h-E:color-mix(in srgb,var(--c-E) 55%,#fff);--h-D:color-mix(in srgb,var(--c-D) 55%,#fff)}
-  /* A filled note dot's edge: none in Dark and Stage, a thin dark edge in Light and High contrast. */
-  .fdot{box-shadow:inset 0 0 0 1px var(--dot-edge)}
-  /* Note markers (Build A, E9 model): rounded squares, corner 27 % of the side. The root (v0.49): a 2 px ink ring set 2 px
-     inside the edge, so the fill still runs to the edge and the root reads the same size as the others on any board. */
-  .tile{border-radius:27%}
-  .froot{outline:2px solid var(--ink);outline-offset:-4px}
-  /* Handedness (v0.52, core/hand.js): Left-handed lays every .neck (a neck's scroll box) out right to left, so its grid columns,
-     fret wires and ruler spans (logical borders) mirror and the scroll starts at the nut. Labels inside a fret cell, a mini-neck
-     cell or a tap cell, and anything marked .ltr, stay left to right (♭3, C♯, 1 C). Split fills mirror with the neck: the
-     lower window stays on the nut side. */
-  :root{--d135:135deg;--d90:90deg}
-  [data-hand="left"] .neck{direction:rtl;--d135:225deg;--d90:270deg}
-  [data-hand="left"] .neck .fc>*,[data-hand="left"] .neck .mn-c>*,[data-hand="left"] .neck .itb-c>*,[data-hand="left"] .neck .itb-str>*,[data-hand="left"] .neck .ltr{direction:ltr;unicode-bidi:isolate}
-  /* The control bar (Build A, E9 model): captioned groups in one wrapping row, every control one height, at every width. */
-  .bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 20px;margin-bottom:10px}
-  .bgrp{display:flex;flex-direction:column;gap:5px;min-width:0;max-width:100%}
-  .cap{margin:0;font-size:11px;line-height:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;padding-left:2px}
-  .bctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
-  .bar.bview{padding-top:10px;border-top:1px solid var(--line)}
-  .bmore{background:var(--panel);border-radius:.5rem;padding:10px 12px;margin:-2px 0 10px}
-  .bmore .bar{margin:0;align-items:flex-start}
-  /* Filter (v0.57): one muted line under each control, kept to the control's own width or 340 px. */
-  .bmore .bgrp{max-width:min(100%,360px)}
-  .fdesc{margin:0;font-size:12px;line-height:1.35;color:var(--muted);white-space:normal;padding-left:2px}
-  /* The view's one-sentence description under the tab bar (v0.57). */
-  .vdesc{margin:-6px 0 12px;font-size:13px;line-height:18px;color:var(--muted)}
-  .sel{height:34px;min-width:64px;padding:0 8px;border-radius:8px;background:var(--ctl);color:var(--text);border:1px solid var(--edge);font:inherit;font-size:.875rem;font-weight:600}
-  .sel.gold{background:var(--sel);color:var(--on-sel);border-color:transparent;font-weight:700}
-  @media (pointer:coarse){.sel{height:44px}}
-  .clearall{color:var(--link);text-decoration:underline;padding:0 6px;font-size:.875rem;white-space:nowrap}
-  .labs{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
-  .labs .sel{height:30px;min-width:0}
-  @media (pointer:coarse){.labs .sel{height:40px}}
-  /* A stepper (v0.49, Span): − value +, one height with the bar. */
-  .stepper{display:inline-flex;align-items:center;gap:4px}
-  .stepper .btn{min-width:34px;padding:0 !important}
-  .stepval{min-width:72px;text-align:center;font-size:.875rem;font-weight:700;color:var(--text)}
+
+  /* Base. */
   *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);font-family:"FT Music",ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:400 14px/1.4 var(--fs);-webkit-text-size-adjust:100%}
   button{font-family:inherit;cursor:pointer;border:none;background:transparent;padding:0;color:inherit}
-  .w-full{width:100%}
-  .p-4{padding:1rem}.p-3{padding:.75rem}.p-2{padding:.5rem}
-  .pb-2{padding-bottom:.5rem}
-  .px-2{padding-left:.5rem;padding-right:.5rem}
-  .px-2\.5{padding-left:.625rem;padding-right:.625rem}
-  .py-1{padding-top:.25rem;padding-bottom:.25rem}
-  .py-1\.5{padding-top:.375rem;padding-bottom:.375rem}
-  .py-0\.5{padding-top:.125rem;padding-bottom:.125rem}
-  .mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}
-  .mt-1\.5{margin-top:.375rem}.mt-3{margin-top:.75rem}
-  .ml-1{margin-left:.25rem}
-  .mr-1{margin-right:.25rem}
-  .rounded{border-radius:.25rem}.rounded-md{border-radius:.375rem}.rounded-lg{border-radius:.5rem}
-  .rounded-xl{border-radius:.75rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}
-  .flex{display:flex}.grid{display:grid}.contents{display:contents}
-  .flex-wrap{flex-wrap:wrap}.flex-col{flex-direction:column}
-  .items-center{align-items:center}.items-end{align-items:flex-end}
-  .justify-center{justify-content:center}
-  .gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}
-  .relative{position:relative}.absolute{position:absolute}.left-0{left:0}.right-0{right:0}
-  .overflow-x-auto{overflow-x:auto}
-  .text-xs{font-size:12.5px;line-height:1rem}
-  .text-sm{font-size:.875rem;line-height:1.25rem}
-  .text-xl{font-size:1.25rem;line-height:1.75rem}
-  .font-medium{font-weight:500}.font-semibold{font-weight:600}.font-bold{font-weight:700}
-  .underline{text-decoration:underline}
-  .text-body{color:var(--text)}.text-muted{color:var(--muted)}.text-link{color:var(--link)}
-  /* Rows inside a group card: label above its controls (IA-05). */
-  .row{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
-  .rowlab{font-size:12.5px;color:var(--muted);white-space:nowrap}
-  .track{display:inline-flex;flex-wrap:wrap;gap:2px;padding:2px;border-radius:8px;background:var(--track);min-width:0}
-  /* Equal-cell grid (Round 4b, mock-up C): minmax(0, 1fr) cells, each as wide as the widest label when there is room and
-     still equal when there is not; a tight cell keeps its label centred in the padding. */
-  .gtrack{display:inline-grid;max-width:100%}
-  .gtrack .seg{position:relative;display:flex;align-items:center;justify-content:center;min-width:0}
-  @media (max-width:379px){.gtrack .seg{font-size:13px}}
-  /* The Show sub-panel hangs off the chosen Show cell: caret and inset surface (Round 4b). */
-  .subpanel{margin-top:8px;background:var(--panel2);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
-  .caret{position:absolute;left:50%;top:calc(100% + 2px);transform:translateX(-50%);width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:8px solid var(--panel2);pointer-events:none}
-  .subpanel h3{margin:0;font-size:.875rem;line-height:1.25rem;font-weight:700;color:var(--text)}
-  .pagenav{display:flex}
-  /* Tabs (v0.50): a tab bar under the head, an underline on the chosen tab; the Chord tab's views as a smaller second level. */
-  .tabbar{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:0 0 12px;overflow-x:auto}
-  .tab{flex:none;height:44px;padding:0 18px;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--muted);font:inherit;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
-  .tab:hover{color:var(--text)}
-  .tab[aria-selected="true"]{color:var(--text);border-bottom-color:var(--text);font-weight:700}
-  .tabbar.sub{border-bottom-color:transparent;margin:-4px 0 10px;gap:6px}
-  .tabbar.sub .tab{height:34px;padding:0 12px;font-size:13.5px;border-bottom-width:2px;border-radius:6px 6px 0 0}
-  .tabbar.sub .tab[aria-selected="true"]{background:var(--panel)}
-  @media (pointer:coarse){.tabbar.sub .tab{height:44px}}
-  @media (max-width:699px){.tabbar:not(.sub) .tab{flex:1;padding:0 6px}.tabbar.sub .tab{flex:1;padding:0 6px}}
-  .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-  .transition-colors{transition:background-color .15s,border-color .15s,color .15s}
-  .transition-all{transition:all .15s}
-  /* Control heights: 34 px on desktop, 44 px on touch (A11y-W2, the ChordCharts device rule). */
-  .seg{height:30px}.btn,.chip{height:34px}
-  @media (pointer:coarse){.seg,.btn,.chip{height:44px}}
-  /* Head, summary line and board first; four groups below (UX-01, IA-03, IA-05). */
-  .head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;min-height:44px;margin-bottom:8px}
-  /* The head (Build A, mock-up call 7): title, the four tabs, then Theme, Copy link and Help at the right. Below 700 px it has
-     two rows: title, Theme, Copy link and Help; then the four tabs. Tuning and Clear are out (streamline items 2 and 3). */
-  .hbtns{display:flex;align-items:center;gap:8px;margin-left:auto}
-  .head .copyl{min-width:100px;justify-content:center}
-  .tuning{position:relative;flex:none}
-  .tmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:200px;background:var(--panel2);border:1px solid var(--edge);border-radius:12px;padding:6px;box-shadow:0 12px 32px var(--shadow);display:flex;flex-direction:column;gap:2px}
-  .titem{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border-radius:8px;font-size:.875rem;color:var(--text);text-align:left;white-space:nowrap}
-  .titem:not([disabled]):hover{background:var(--ctl)}
-  .tgrp+.tgrp{border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
-  .tgrp .cap{padding:4px 10px 2px}
-  /* Settings (v0.57): a panel of captioned radio tracks under the gear, each track the panel's width; it scrolls inside itself
-     when the window is short (a phone on its side). */
-  .spanel{width:300px;max-width:calc(100vw - 32px);gap:12px;padding:12px;max-height:calc(100vh - 72px);overflow-y:auto}
-  .sgrp{display:flex;flex-direction:column;gap:5px}
-  .sgrp .gtrack{display:grid;width:100%}
-  /* On a phone the menu hangs from the head's right edge, not the button's, so Hand's notes fit on screen (v0.52). */
-  @media (max-width:699px){.head{position:relative}.head .tuning{position:static}}
-  @media (max-width:699px){.head{gap:8px}.head h1{font-size:17px!important}.pagenav{order:2;flex-basis:100%}.pagenav .track{display:grid;flex:1}.hbtns{gap:6px}.hbtns .btn{padding:0 10px!important}.hset .btn{min-width:44px;justify-content:center}.head .copyl{min-width:0}
-    .bar{gap:8px 12px}}
-  .card{background:var(--panel);border-radius:.5rem;padding:.75rem;display:flex;flex-direction:column;gap:10px;min-width:0}
-  .card h2{margin:0;font-size:.875rem;line-height:1.25rem;font-weight:700;color:var(--text)}
-  .ahead{margin:0 0 8px;font-size:.875rem;line-height:1.25rem;font-weight:700;color:var(--text);display:flex;align-items:baseline;gap:8px}
-  .acards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:12px;align-items:start}
-  .acards.lg{grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr))}
-  .acard{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:8px;background:var(--panel);border:1px solid var(--line);min-width:0;cursor:pointer}
-  .acard:hover{border-color:var(--edge)}
-  .acard.lit{border-color:transparent;box-shadow:0 0 0 1.5px var(--text)}
-  .acard-hit{display:flex;flex-direction:column;gap:8px;width:100%;text-align:left;border-radius:6px}
-  .acard-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-  .acard-foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
-  .atag{display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:4px;background:var(--track);color:var(--muted);font-size:11.5px;font-weight:500;white-space:nowrap}
-  .aback{position:fixed;inset:0;background:var(--scrim);z-index:40}
-  .asheet{position:fixed;left:0;right:0;bottom:0;max-height:88vh;background:var(--panel);border-radius:16px 16px 0 0;box-shadow:0 -8px 32px var(--shadow);display:flex;flex-direction:column;color:var(--text)}
-  .asheet-body{flex:1;overflow-y:auto;padding:0 16px}
-  .agrip{width:40px;height:4px;border-radius:2px;background:var(--edge);margin:8px auto 0}
-  .asec{padding:12px 0;display:flex;flex-direction:column;gap:10px;min-width:0}
-  .asec+.asec{border-top:1px solid var(--line)}
-  .asec h3{margin:0;font-size:.875rem;line-height:1.25rem;font-weight:700;color:var(--text)}
-  .adlg-h{margin:0;font-size:1rem;line-height:1.5rem;font-weight:700;flex:1;color:var(--text)}
-  .apop{position:fixed;left:16px;right:16px;top:88px;max-height:calc(100vh - 104px);overflow-y:auto;background:var(--panel2);border:1px solid var(--edge);border-radius:12px;padding:12px;box-shadow:0 12px 32px var(--shadow);display:flex;flex-direction:column;gap:10px;color:var(--text)}
-  .asheet:focus,.apop:focus{outline:none}
-  /* The ChordCharts focus ring (A11y-S1). */
-  :focus-visible{outline:2px solid var(--link);outline-offset:2px}
+  input,select,textarea{font-family:inherit}
+  /* Focus (3.6): 3 px in the focus color, offset 2. */
+  :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
   :focus:not(:focus-visible){outline:none}
   /* Reduced motion, as in ChordCharts (A11y-S2). */
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+  .sr,.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .ltr{direction:ltr;unicode-bidi:isolate}
+
+  /* Type (3.2): Small 12 / 500 Condensed · Text 14 / 1.4 Sans · Control 16 / 600 Condensed · Title 20 · Display 24. */
+  .text-xs{font:500 12px/1.3 var(--fc)}
+  .text-sm{font-size:14px;line-height:1.4}
+  .text-xl{font:600 20px/1.2 var(--fc)}
+  .font-medium{font-weight:500}.font-semibold,.font-bold{font-weight:600}
+  .underline{text-decoration:underline}
+  .text-body{color:var(--text)}.text-muted{color:var(--muted)}.text-link{color:var(--link)}
+  .tnum{font-variant-numeric:tabular-nums}
+
+  /* Utilities kept from v0.57. */
+  .w-full{width:100%}
+  .p-4{padding:1rem}.p-3{padding:.75rem}.p-2{padding:.5rem}.pb-2{padding-bottom:.5rem}
+  .px-2{padding-left:.5rem;padding-right:.5rem}
+  .mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mt-3{margin-top:.75rem}
+  .ml-1{margin-left:.25rem}.mr-1{margin-right:.25rem}
+  .rounded{border-radius:4px}.rounded-md,.rounded-lg{border-radius:8px}.rounded-xl,.rounded-2xl{border-radius:12px}.rounded-full{border-radius:9999px}
+  .flex{display:flex}.grid{display:grid}.contents{display:contents}
+  .flex-wrap{flex-wrap:wrap}.flex-col{flex-direction:column}
+  .items-center{align-items:center}.items-end{align-items:flex-end}.justify-center{justify-content:center}
+  .gap-1{gap:4px}.gap-1\.5{gap:6px}.gap-2{gap:8px}.gap-3{gap:12px}
+  .relative{position:relative}.absolute{position:absolute}.left-0{left:0}.right-0{right:0}
+  .overflow-x-auto{overflow-x:auto}
+  .transition-colors{transition:background-color .15s,border-color .15s,color .15s}
+  .transition-all{transition:all .15s}
+
+  /* Note markers (3.3): a rounded square, corner 20 % of the side. The root: the same tile with a 2 px frame set 2 px inside its
+     edge, in the label's color (currentColor), so it reads on every fill: a CAGED color, a split, the hatch, an ink tile. */
+  .fdot{box-shadow:inset 0 0 0 1px var(--dot-edge)}
+  .tile{border-radius:20%}
+  .froot{outline:2px solid currentColor;outline-offset:-4px}
+  /* Handedness (v0.52, core/hand.js): Left-handed lays every .neck out right to left; labels inside cells stay left to right. */
+  :root{--d135:135deg;--d90:90deg}
+  [data-hand="left"] .neck{direction:rtl;--d135:225deg;--d90:270deg}
+  [data-hand="left"] .neck .fc>*,[data-hand="left"] .neck .mn-c>*,[data-hand="left"] .neck .itb-c>*,[data-hand="left"] .neck .itb-str>*,[data-hand="left"] .neck .ltr{direction:ltr;unicode-bidi:isolate}
+
+  /* Page (3.8): the family page is 1,240 px at most with max(4 vw, 16 px) padding; the neck runs the window less 16 px a side
+     (TC 13 Dec, item 121 a). .page pads 16 px; .cw caps a block to the family width and its padding. */
+  .page{padding:0 16px 40px;min-height:100vh}
+  .cw{width:100%;max-width:1208px;margin-inline:auto;padding-inline:calc(max(4vw, 16px) - 16px)}
+
+  /* Head (3.8.1), 56 px: the name at the left, at most two icon buttons at the right (⋯ and ⚙). */
+  .head{height:56px;display:flex;align-items:center;gap:8px}
+  .hname{flex:1 1 0;min-width:0;margin:0;font:600 20px/1.2 var(--fc);color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hicons{display:flex;align-items:center;margin-right:-5px}
+  .ibtn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--text);flex:none}
+  .ibtn>span{width:34px;height:34px;border-radius:50%;border:var(--ew) solid var(--edge);display:flex;align-items:center;justify-content:center}
+  .ibtn[aria-expanded="true"]>span{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .hmore{position:relative}
+  .hmenu{position:absolute;right:0;top:calc(100% + 4px);z-index:45;min-width:200px;background:var(--bg);border:var(--ew) solid var(--text);border-radius:12px;padding:6px;box-shadow:0 12px 32px var(--shadow);display:flex;flex-direction:column}
+  .hmitem{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;text-align:left;font:600 16px/1.1 var(--fc);color:var(--text)}
+  .hmitem+.hmitem{border-top:1px solid var(--line);border-radius:0}
+  @media (hover:hover){.hmitem:hover{background:var(--band)}}
+  /* The Explore tabs: one segmented control under the head; under 600 px each option is as wide as its label (item 122 a). */
+  .xtabs{display:grid;width:100%;margin:4px 0 12px}
+  @media (min-width:861px){.xtabs{display:inline-grid;width:auto;min-width:min(100%,560px)}}
+
+  /* Controls (3.7). Captions: 12 / 500 Condensed, muted, sentence case. */
+  .cap{margin:0;font:500 12px/1.2 var(--fc);color:var(--muted);white-space:nowrap}
+  /* Segmented control: a 1.5 px ink frame, options of equal width, the chosen one an ink pill inset 3 px; the frame's full height
+     is each option's tap area (F20 a). .fit: options as wide as their labels. */
+  .track{display:inline-grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:44px;padding:0;border-radius:8px;box-shadow:inset 0 0 0 var(--ew) var(--text);max-width:100%;min-width:0;vertical-align:middle;flex:none}
+  .track.fit{grid-auto-columns:auto}
+  .seg{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;height:100%;min-width:44px;padding:0 12px;border-radius:8px;color:var(--text);font:600 16px/1.1 var(--fc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .seg[aria-checked="true"],.seg[aria-selected="true"]{color:var(--on-sel)}
+  .seg[aria-checked="true"]::before,.seg[aria-selected="true"]::before{content:"";position:absolute;inset:3px;z-index:-1;border-radius:6px;background:var(--sel)}
+  .seg:disabled{opacity:.35;cursor:default}
+  .seg small{font:500 12px/1 var(--fc);margin-inline-end:3px}
+  /* A position seg (Position, All positions): its window color as a bar under the label. */
+  .seg[data-pos]::after{content:"";position:absolute;left:8px;right:8px;bottom:5px;height:3px;border-radius:2px;background:var(--pos)}
+  /* Buttons: no fill, a 1.5 px ink edge (quiet: edge); lit when pressed. */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 14px;border-radius:8px;border:var(--ew) solid var(--text);color:var(--text);font:600 16px/1.1 var(--fc);white-space:nowrap;flex:none}
+  .btn.quiet{border-color:var(--edge)}
+  .btn.on{background:var(--sel);color:var(--on-sel);border-color:var(--sel)}
+  .btn:disabled{opacity:.35;cursor:default}
+  .btn.warn{color:var(--warn);border-color:var(--warn)}
+  .btn.link{height:auto;min-height:44px;padding:0 4px;border:0;text-decoration:underline;font:500 14px/1.3 var(--fs)}
+  /* Dropdown: as a button, the bench fill, the family chevron 14 px from the right edge. */
+  .sel{height:44px;min-width:88px;max-width:100%;padding:0 38px 0 14px;border-radius:8px;border:var(--ew) solid var(--text);background:var(--bg) var(--chev) no-repeat right 14px center/16px 16px;color:var(--text);font:600 16px/1.1 var(--fc);-webkit-appearance:none;appearance:none;text-overflow:ellipsis;flex:none}
+  .sel:disabled{opacity:.35}
+  /* Toggle (one thing on or off): a quiet button, lit when on. */
+  .tog{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 14px;border-radius:8px;border:var(--ew) solid var(--edge);color:var(--text);font:600 16px/1.1 var(--fc);white-space:nowrap;flex:none}
+  .tog[aria-pressed="true"]{background:var(--sel);color:var(--on-sel);border-color:var(--sel)}
+  .tog:disabled{opacity:.35;cursor:default}
+  /* Round arrow buttons (steppers, previous / next): 44 px, an edge ring; a spent arrow in the rule color. */
+  .arrow{width:44px;height:44px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:var(--ew) solid var(--edge);color:var(--text)}
+  .arrow:disabled{color:var(--line);border-color:var(--line);cursor:default}
+  .arrow.sq{border-radius:8px}
+  .stepper{display:inline-flex;align-items:center;gap:4px;flex:none}
+  .stepval{min-width:56px;text-align:center;font:600 16px/1 var(--fc);font-variant-numeric:tabular-nums;color:var(--text)}
+  /* Chips: a 44 px pill with an ink edge; the ✕ part behind a rule. */
+  .chip{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 6px 0 14px;border-radius:22px;border:var(--ew) solid var(--text);color:var(--text);font:600 14px/1 var(--fc);white-space:nowrap;flex:none}
+  .chip>.chipx{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-left:1px solid var(--line);color:var(--muted)}
+  .badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--sel);color:var(--on-sel);font:600 12px/1 var(--fc)}
+  .tag{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 7px;border-radius:4px;background:var(--band);color:var(--muted);font:500 12px/1 var(--fc);white-space:nowrap}
+  /* Pick tiles (musical objects by sight): 52 px, a quiet edge, a symbol over a second line; lit when picked. */
+  .ptile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;min-width:44px;padding:4px 6px;border-radius:8px;border:var(--ew) solid var(--edge);color:var(--text);font:600 16px/1.1 var(--fc);white-space:nowrap}
+  .ptile>small{font:500 12px/1.1 var(--fc);color:var(--muted)}
+  .ptile[aria-checked="true"],.ptile[aria-pressed="true"]{background:var(--sel);color:var(--on-sel);border-color:var(--sel)}
+  .ptile[aria-checked="true"]>small,.ptile[aria-pressed="true"]>small{color:var(--on-sel)}
+  .ptile:disabled{opacity:.35;cursor:default}
+  /* 34 px with a fine pointer (spec 4: the neck stays high on a laptop). */
+  @media (pointer:fine){.track,.btn,.sel,.tog,.chip{height:34px}.arrow{width:34px;height:34px}.seg{padding:0 10px}.btn.link{min-height:34px}.ptile{min-height:44px}}
+
+  /* Control groups (3.8): a caption over its control. Under a picture on a phone each group is a row of the pane, 16 px above
+     and below with a rule between; from 861 px the groups sit in wrapping rows under the neck (TC 13 Dec, item 120: a full-width
+     neck with the controls in rows). */
+  .bar{display:flex;flex-direction:column;align-items:stretch;margin:0}
+  .bgrp{display:flex;flex-direction:column;gap:6px;min-width:0;padding:12px 0 16px}
+  .bar>.bgrp+.bgrp{border-top:1px solid var(--line)}
+  .bctl{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+  .bar .bctl>.track{flex:1 1 auto}
+  .bar .bctl>.sel{flex:1 1 0;min-width:0}
+  .bar .bctl>.sel.key{flex:0 0 112px}
+  @media (min-width:861px){
+    .bar{flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:12px 28px;padding:12px 0 16px;border-top:1px solid var(--line)}
+    .bar>.bgrp{padding:0}
+    .bar>.bgrp+.bgrp{border-top:0}
+    .bar .bctl{flex-wrap:nowrap}
+    .bar .bctl>.track{flex:none}
+    .bar .bctl>.sel{flex:none;min-width:88px}
+  }
+  .fdesc{margin:0;font:400 14px/1.4 var(--fs);color:var(--muted);white-space:normal}
+
+  /* The view's sentence and, on a phone, the pane tabs (3.8.3): equal 44 px buttons, a quiet edge, the open one lit. */
+  .pane{margin:12px 0 0}
+  .vdesc{margin:0 0 12px;font:400 14px/1.4 var(--fs);color:var(--muted)}
+  .ptabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ptabs>button{height:44px;border:var(--ew) solid var(--edge);border-radius:8px;color:var(--text);font:600 16px/1.1 var(--fc);padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ptabs>button[aria-selected="true"]{background:var(--sel);color:var(--on-sel);border-color:var(--sel)}
+  @media (min-width:861px){.ptabs{display:none}.pane .vdesc{margin:0}}
+  @media (max-width:860px){[data-pane="1"] .bar[data-pane2],[data-pane="2"] .bar[data-pane1]{display:none}}
+
+  /* Sheets (3.7): from the foot, at most 72 % of the visible height, top corners 12, a 1.5 px ink top edge, a sticky head with
+     Done, a black scrim at 0.18; from 861 px, 600 px wide and centered. */
+  .scrim{position:fixed;inset:0;z-index:60;background:var(--scrim)}
+  .sheet{position:fixed;left:0;right:0;bottom:0;max-height:72vh;max-height:72dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);color:var(--text);border-top:var(--ew) solid var(--text);border-radius:12px 12px 0 0;padding:0 16px 24px;box-shadow:0 -8px 32px var(--shadow)}
+  .sheet:focus{outline:none}
+  .shd{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;margin:0 -16px 4px;padding:8px 16px;min-height:60px;background:var(--bg);border-bottom:1px solid var(--line)}
+  .shd h2{flex:1;min-width:0;margin:0;font:600 20px/1.2 var(--fc)}
+  .sbody>.bar{border-top:0;padding:0;flex-direction:column;align-items:stretch;gap:0}
+  .sbody .bgrp{padding:12px 0 16px}
+  .sbody .bgrp+.bgrp{border-top:1px solid var(--line)}
+  .sbody .bctl>.track{display:grid;flex:1 1 auto;width:100%}
+  .sbody .bctl>.sel{flex:1 1 auto;width:100%}
+  .snote{margin:8px 0 0;font:400 14px/1.4 var(--fs);color:var(--muted)}
+  @media (min-width:861px){.sheet{left:50%;right:auto;width:min(600px,calc(100vw - 32px));transform:translateX(-50%)}}
+
+  /* The readout (3.8.4): one panel line directly under the picture. */
+  .readout{display:flex;align-items:center;gap:8px;min-height:56px;padding:6px 6px 6px 14px;background:var(--panel);border-top:1px solid var(--line);border-radius:0 0 12px 12px}
+  .rd-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .rd-m{font:600 16px/1.2 var(--fc);color:var(--text);overflow-wrap:anywhere}
+  .rd-s{font:500 12px/1.3 var(--fc);color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .rd-d{font:600 24px/1.1 var(--fc);color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rd-b{display:flex;align-items:center;gap:4px;flex:none}
+
+  /* Lists (3.8.5): on the bench with rules between rows; no card around a row. */
+  .card{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .card h2,.ahead{margin:0;font:600 14px/1.4 var(--fs);color:var(--text);display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+  .ahead{margin:0 0 8px}
+  .acards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:12px;align-items:start}
+  .acards.lg{grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr))}
+  .acard{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:8px;background:var(--panel);border:1px solid var(--line);min-width:0;cursor:pointer}
+  @media (hover:hover){.acard:hover{border-color:var(--edge)}}
+  .acard.lit{border-color:transparent;box-shadow:0 0 0 2px var(--text);background:var(--band)}
+  .acard-hit{display:flex;flex-direction:column;gap:8px;width:100%;text-align:left;border-radius:6px}
+  .acard-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .acard-foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+  .atag{display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:4px;background:var(--band);color:var(--muted);font:500 12px/1 var(--fc);white-space:nowrap}
+  .row{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+  .rowlab{font:500 12px/1.2 var(--fc);color:var(--muted);white-space:nowrap}
+  .clearall{white-space:nowrap}
+  .labs{display:flex;align-items:center;gap:8px;flex:none}
+  .aback{position:fixed;inset:0;background:var(--scrim);z-index:40}
