@@ -1,4 +1,18 @@
-# Fretboard Trainer · device checklist (v0.57)
+# Fretboard Trainer · device checklist (v0.57; v0.58 lines first)
+
+## v0.58 design build (13 Dec 2026): check these first
+On the PR's Deploy Preview, Safari and Chrome on iPhone and on iPad (private tab, bare address). Expected values: headless Chrome, `docs/reviews/Design_Build_2026-12-13.md`. Since v0.58 the "summary line" of the lines below is the readout under the neck, ▲ ▼ are ‹ ›, the tab bar is one segmented control, Settings, Filter and Saved are sheets, and Saved, Copy link and Help are in the ⋯ menu.
+D1. Fonts: controls and names in Fira Sans Condensed (narrow, upright), running text in Fira Sans; nothing falls back to the system face on first open, offline after one visit too. Note any flash of a different face on first load.
+D2. Signs: ♭ and ♯ in Key (D♭, F♯), Mode and Labels: Notes read at the same height as the letters; 𝄫 and 𝄪 on Chord → All positions with C dim7 (B𝄫) and In key, G♯ minor, Sevenths, Harmonic (F𝄪); ○ on Identify's open strings; → in Help.
+D3. The neck first: under the head and the four tabs, about 116 px from the top on an iPhone; the readout (what is on the neck, the filters on, ‹ › and the star) directly under it.
+D4. Pinned: scroll the list on Scale, Voicing, All positions and In key; the neck and readout stay at the top (with a chosen row's notes, or In key's strip, under them). In landscape they scroll with the page (more than 60 % of the height).
+D5. Pane tabs: Scale · View (Chord · View on the Chord tab) switch the controls under the neck; the neck does not move. iPad portrait (834) shows them too; iPad landscape and wider shows both groups in rows.
+D6. Sheets: ⚙ Settings, View → Filter, ⋯ → Saved each rise from the foot, no taller than about three quarters of the screen, with Done at the top staying in view while the sheet scrolls; the page behind does not scroll; Done, a tap on the dimmed page, or Escape (iPad keyboard) closes. Theme changes show behind the Settings sheet at once.
+D7. The ⋯ menu: Saved, Copy link (share sheet on iPhone and iPad; "Link copied" at the foot elsewhere), Help (Close Help to leave, or a tab).
+D8. Lit = on: the chosen tab, segment and toggle are an ink fill (light text in Light, dark text in Dark); no gold anywhere (Key is a plain menu).
+D9. Touch: every control under the neck is 44 px tall; the round ‹ › and star are 44 px; nothing needs a second tap.
+D10. Selects (Key, Scale, Mode, Theme, Type, Strings): the iOS picker opens; the chevron sits at the right; nothing zooms on tap.
+
 
 BACKLOG §1 item 1. Expected values come from headless Chrome at the sizes named (29 Nov 2026), not from real devices or WebKit. Mark each line ✓ / ✗ with a note; a ✗ goes into the next round.
 

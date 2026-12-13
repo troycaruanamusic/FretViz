@@ -1,0 +1,10895 @@
+{
+ "frames": {
+  "scale_first__360__light__before": {
+   "w": 360,
+   "h": 780,
+   "neckTop": 627,
+   "neckW": 328,
+   "neckScroll": false,
+   "pct": 80.4,
+   "pinned": true,
+   "block": [
+    16,
+    575,
+    328,
+    442
+   ],
+   "above": 19,
+   "inView": 19,
+   "controls": 44,
+   "under44": 9,
+   "under44list": [
+    "Window down a fret 34x44",
+    "Window up a fret 34x44",
+    "Previous row 36x44",
+    "Next row 36x44",
+    "Saved view 40x44",
+    "1 32x44",
+    "2 32x44",
+    "Span: less 34x44",
+    "Span: more 34x44"
+   ],
+   "under44list_rows": 5,
+   "frets": {
+    "n": 6,
+    "mean": 39,
+    "min": 36.1,
+    "max": 41.8
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 81,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 81,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 81,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 81,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    328,
+    80
+   ],
+   "tabsBox": [
+    16,
+    104,
+    328,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 1610,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 17px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 13px/700",
+    "\"FT Music\" 13px/500",
+    "\"FT Music\" 14px/600"
+   ],
+   "shotH": 1248
+  },
+  "scale_first__360__light__after": {
+   "w": 360,
+   "h": 780,
+   "neckTop": 116,
+   "neckW": 328,
+   "neckScroll": false,
+   "pct": 14.9,
+   "pinned": true,
+   "block": [
+    16,
+    116,
+    328,
+    384
+   ],
+   "above": 6,
+   "inView": 15,
+   "controls": 36,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 6,
+   "frets": {
+    "n": 6,
+    "mean": 39,
+    "min": 36.1,
+    "max": 41.8
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "13px/600",
+    "13px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 75,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 79,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 91,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 83,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    328,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    328,
+    60
+   ],
+   "readout": [
+    16,
+    438,
+    328,
+    58
+   ],
+   "pane": [
+    16,
+    512,
+    328,
+    95
+   ],
+   "sheet": null,
+   "docH": 1374,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "tabfit": {
+    "widths": {
+     "16:Scale|Chord|Identify|Modes": [
+      35.1,
+      39.1,
+      51.8,
+      43.7
+     ],
+     "16:Scale|Chord|Chord finder|Harmony": [
+      35.1,
+      39.1,
+      82.1,
+      60
+     ]
+    },
+    "tabsInner": 328
+   },
+   "shotH": 1248
+  },
+  "scale_first__360__dark__before": {
+   "w": 360,
+   "h": 780,
+   "neckTop": 627,
+   "neckW": 328,
+   "neckScroll": false,
+   "pct": 80.4,
+   "pinned": true,
+   "block": [
+    16,
+    575,
+    328,
+    442
+   ],
+   "above": 19,
+   "inView": 19,
+   "controls": 44,
+   "under44": 9,
+   "under44list": [
+    "Window down a fret 34x44",
+    "Window up a fret 34x44",
+    "Previous row 36x44",
+    "Next row 36x44",
+    "Saved view 40x44",
+    "1 32x44",
+    "2 32x44",
+    "Span: less 34x44",
+    "Span: more 34x44"
+   ],
+   "under44list_rows": 5,
+   "frets": {
+    "n": 6,
+    "mean": 39,
+    "min": 36.1,
+    "max": 41.8
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 81,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 81,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 81,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 81,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    328,
+    80
+   ],
+   "tabsBox": [
+    16,
+    104,
+    328,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 1610,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 17px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 13px/700",
+    "\"FT Music\" 13px/500",
+    "\"FT Music\" 14px/600"
+   ],
+   "shotH": 1248
+  },
+  "scale_first__360__dark__after": {
+   "w": 360,
+   "h": 780,
+   "neckTop": 116,
+   "neckW": 328,
+   "neckScroll": false,
+   "pct": 14.9,
+   "pinned": true,
+   "block": [
+    16,
+    116,
+    328,
+    384
+   ],
+   "above": 6,
+   "inView": 15,
+   "controls": 36,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 6,
+   "frets": {
+    "n": 6,
+    "mean": 39,
+    "min": 36.1,
+    "max": 41.8
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "13px/600",
+    "13px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 75,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 79,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 91,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 83,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    328,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    328,
+    60
+   ],
+   "readout": [
+    16,
+    438,
+    328,
+    58
+   ],
+   "pane": [
+    16,
+    512,
+    328,
+    95
+   ],
+   "sheet": null,
+   "docH": 1374,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "tabfit": {
+    "widths": {
+     "16:Scale|Chord|Identify|Modes": [
+      35.1,
+      39.1,
+      51.8,
+      43.7
+     ],
+     "16:Scale|Chord|Chord finder|Harmony": [
+      35.1,
+      39.1,
+      82.1,
+      60
+     ]
+    },
+    "tabsInner": 328
+   },
+   "shotH": 1248
+  },
+  "scale_first__390__light__before": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 591,
+   "neckW": 358,
+   "neckScroll": false,
+   "pct": 70,
+   "pinned": true,
+   "block": [
+    16,
+    539,
+    358,
+    442
+   ],
+   "above": 19,
+   "inView": 19,
+   "controls": 44,
+   "under44": 9,
+   "under44list": [
+    "Window down a fret 34x44",
+    "Window up a fret 34x44",
+    "Previous row 36x44",
+    "Next row 36x44",
+    "Saved view 40x44",
+    "1 33x44",
+    "2 33x44",
+    "Span: less 34x44",
+    "Span: more 34x44"
+   ],
+   "under44list_rows": 5,
+   "frets": {
+    "n": 6,
+    "mean": 43.2,
+    "min": 40,
+    "max": 46.3
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 88,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    358,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    358,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 1574,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 17px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600"
+   ],
+   "shotH": 1350
+  },
+  "scale_first__390__light__after": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 116,
+   "neckW": 358,
+   "neckScroll": false,
+   "pct": 13.7,
+   "pinned": true,
+   "block": [
+    16,
+    116,
+    358,
+    384
+   ],
+   "above": 6,
+   "inView": 18,
+   "controls": 36,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 6,
+   "frets": {
+    "n": 6,
+    "mean": 43.2,
+    "min": 40,
+    "max": 46.3
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "13px/600",
+    "13px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 82,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 86,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 99,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 91,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": [
+    16,
+    438,
+    358,
+    58
+   ],
+   "pane": [
+    16,
+    512,
+    358,
+    95
+   ],
+   "sheet": null,
+   "docH": 1374,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "tabfit": {
+    "widths": {
+     "16:Scale|Chord|Identify|Modes": [
+      35.1,
+      39.1,
+      51.8,
+      43.7
+     ],
+     "16:Scale|Chord|Chord finder|Harmony": [
+      35.1,
+      39.1,
+      82.1,
+      60
+     ]
+    },
+    "tabsInner": 358
+   },
+   "shotH": 1350
+  },
+  "scale_first__390__dark__before": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 591,
+   "neckW": 358,
+   "neckScroll": false,
+   "pct": 70,
+   "pinned": true,
+   "block": [
+    16,
+    539,
+    358,
+    442
+   ],
+   "above": 19,
+   "inView": 19,
+   "controls": 44,
+   "under44": 9,
+   "under44list": [
+    "Window down a fret 34x44",
+    "Window up a fret 34x44",
+    "Previous row 36x44",
+    "Next row 36x44",
+    "Saved view 40x44",
+    "1 33x44",
+    "2 33x44",
+    "Span: less 34x44",
+    "Span: more 34x44"
+   ],
+   "under44list_rows": 5,
+   "frets": {
+    "n": 6,
+    "mean": 43.2,
+    "min": 40,
+    "max": 46.3
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 88,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    358,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    358,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 1574,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 17px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600"
+   ],
+   "shotH": 1350
+  },
+  "scale_first__390__dark__after": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 116,
+   "neckW": 358,
+   "neckScroll": false,
+   "pct": 13.7,
+   "pinned": true,
+   "block": [
+    16,
+    116,
+    358,
+    384
+   ],
+   "above": 6,
+   "inView": 18,
+   "controls": 36,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 6,
+   "frets": {
+    "n": 6,
+    "mean": 43.2,
+    "min": 40,
+    "max": 46.3
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "13px/600",
+    "13px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 82,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 86,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 99,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 91,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": [
+    16,
+    438,
+    358,
+    58
+   ],
+   "pane": [
+    16,
+    512,
+    358,
+    95
+   ],
+   "sheet": null,
+   "docH": 1374,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "tabfit": {
+    "widths": {
+     "16:Scale|Chord|Identify|Modes": [
+      35.1,
+      39.1,
+      51.8,
+      43.7
+     ],
+     "16:Scale|Chord|Chord finder|Harmony": [
+      35.1,
+      39.1,
+      82.1,
+      60
+     ]
+    },
+    "tabsInner": 358
+   },
+   "shotH": 1350
+  },
+  "scale_first__834__light__before": {
+   "w": 834,
+   "h": 1194,
+   "neckTop": 435,
+   "neckW": 802,
+   "neckScroll": false,
+   "pct": 36.4,
+   "pinned": true,
+   "block": [
+    16,
+    383,
+    802,
+    442
+   ],
+   "above": 19,
+   "inView": 43,
+   "controls": 74,
+   "under44": 6,
+   "under44list": [
+    "Previous row 40x44",
+    "Next row 40x44",
+    "1 33x44",
+    "2 33x44",
+    "Span: less 34x44",
+    "Span: more 34x44"
+   ],
+   "under44list_rows": 35,
+   "frets": {
+    "n": 12,
+    "mean": 48,
+    "min": 40.6,
+    "max": 56
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 77,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 80,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 91,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 85,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    802,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    802,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 2584,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 20px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600"
+   ],
+   "shotH": 1910
+  },
+  "scale_first__834__light__after": {
+   "w": 834,
+   "h": 1194,
+   "neckTop": 116,
+   "neckW": 802,
+   "neckScroll": false,
+   "pct": 9.7,
+   "pinned": true,
+   "block": [
+    16,
+    116,
+    802,
+    384
+   ],
+   "above": 6,
+   "inView": 37,
+   "controls": 66,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 36,
+   "frets": {
+    "n": 12,
+    "mean": 48,
+    "min": 40.6,
+    "max": 56
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "13px/600",
+    "13px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 192,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 192,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 192,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 192,
+     "cut": false
+    }
+   ],
+   "head": [
+    33,
+    0,
+    767,
+    56
+   ],
+   "tabsBox": [
+    33,
+    56,
+    767,
+    60
+   ],
+   "readout": [
+    16,
+    438,
+    802,
+    58
+   ],
+   "pane": [
+    33,
+    512,
+    767,
+    76
+   ],
+   "sheet": null,
+   "docH": 2514,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 1910
+  },
+  "scale_first__834__dark__before": {
+   "w": 834,
+   "h": 1194,
+   "neckTop": 435,
+   "neckW": 802,
+   "neckScroll": false,
+   "pct": 36.4,
+   "pinned": true,
+   "block": [
+    16,
+    383,
+    802,
+    442
+   ],
+   "above": 19,
+   "inView": 43,
+   "controls": 74,
+   "under44": 6,
+   "under44list": [
+    "Previous row 40x44",
+    "Next row 40x44",
+    "1 33x44",
+    "2 33x44",
+    "Span: less 34x44",
+    "Span: more 34x44"
+   ],
+   "under44list_rows": 35,
+   "frets": {
+    "n": 12,
+    "mean": 48,
+    "min": 40.6,
+    "max": 56
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 77,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 80,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 91,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 85,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    802,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    802,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 2584,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 20px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600"
+   ],
+   "shotH": 1910
+  },
+  "scale_first__834__dark__after": {
+   "w": 834,
+   "h": 1194,
+   "neckTop": 116,
+   "neckW": 802,
+   "neckScroll": false,
+   "pct": 9.7,
+   "pinned": true,
+   "block": [
+    16,
+    116,
+    802,
+    384
+   ],
+   "above": 6,
+   "inView": 37,
+   "controls": 66,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 36,
+   "frets": {
+    "n": 12,
+    "mean": 48,
+    "min": 40.6,
+    "max": 56
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "13px/600",
+    "13px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 192,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 192,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 192,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 192,
+     "cut": false
+    }
+   ],
+   "head": [
+    33,
+    0,
+    767,
+    56
+   ],
+   "tabsBox": [
+    33,
+    56,
+    767,
+    60
+   ],
+   "readout": [
+    16,
+    438,
+    802,
+    58
+   ],
+   "pane": [
+    33,
+    512,
+    767,
+    76
+   ],
+   "sheet": null,
+   "docH": 2514,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 1910
+  },
+  "scale_first__1280__light__before": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 325,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 40.6,
+   "pinned": true,
+   "block": [
+    16,
+    283,
+    1248,
+    468
+   ],
+   "above": 19,
+   "inView": 28,
+   "controls": 78,
+   "under44": 29,
+   "under44list": [
+    "Settings 103x34",
+    "Saved 67x34",
+    "Copy link 100x34",
+    "Help 57x34",
+    "Key 64x34",
+    "Major 63x30",
+    "Minor 63x30",
+    "Scale 201x34",
+    "Frets 134x34",
+    "CAGED 73x30",
+    "Neutral 73x30",
+    "Degrees 81x30",
+    "Notes 81x30",
+    "None 81x30",
+    "Filter: strings, highlight,  249x34",
+    "Previous row 40x34",
+    "Next row 40x34",
+    "Saved view 81x34",
+    "Runs 85x30",
+    "Positions 85x30",
+    "Hidden 73x30",
+    "Shown 73x30",
+    "Rows 64x30",
+    "Cards 64x30",
+    "1 33x30",
+    "2 33x30",
+    "Strings 142x34",
+    "Span: less 34x34",
+    "Span: more 34x34"
+   ],
+   "under44list_rows": 45,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 77,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 80,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 91,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 85,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    1248,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    1248,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 2401,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 20px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600"
+   ],
+   "shotH": 1280
+  },
+  "scale_first__1280__light__after": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 106,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 13.3,
+   "pinned": true,
+   "block": [
+    16,
+    106,
+    1248,
+    426
+   ],
+   "above": 6,
+   "inView": 28,
+   "controls": 78,
+   "under44": 31,
+   "under44list": [
+    "Scale 72x34",
+    "Chord 72x34",
+    "Identify 72x34",
+    "Modes 72x34",
+    "Previous row 34x34",
+    "Next row 34x34",
+    "Saved view 89x34",
+    "Key 112x34",
+    "Major 58x34",
+    "Minor 58x34",
+    "Scale 215x34",
+    "Full neck 78x34",
+    "0–15 78x34",
+    "5 frets 78x34",
+    "7 frets 78x34",
+    "CAGED 69x34",
+    "Neutral 69x34",
+    "Degrees 74x34",
+    "Notes 74x34",
+    "None 74x34",
+    "Filter 64x34",
+    "Runs 81x34",
+    "Positions 81x34",
+    "Octave up 96x34",
+    "Rows 57x34",
+    "Cards 57x34",
+    "1 44x34",
+    "2 44x34",
+    "Strings 153x34",
+    "Span: less 34x34",
+    "Span: more 34x34"
+   ],
+   "under44list_rows": 45,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "15px/600",
+    "15px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 72,
+     "cut": false
+    }
+   ],
+   "head": [
+    71,
+    0,
+    1138,
+    56
+   ],
+   "tabsBox": [
+    71,
+    56,
+    1138,
+    50
+   ],
+   "readout": [
+    16,
+    470,
+    1248,
+    58
+   ],
+   "pane": [
+    71,
+    544,
+    1138,
+    20
+   ],
+   "sheet": null,
+   "docH": 2440,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 1280
+  },
+  "scale_first__1280__dark__before": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 325,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 40.6,
+   "pinned": true,
+   "block": [
+    16,
+    283,
+    1248,
+    468
+   ],
+   "above": 19,
+   "inView": 28,
+   "controls": 78,
+   "under44": 29,
+   "under44list": [
+    "Settings 103x34",
+    "Saved 67x34",
+    "Copy link 100x34",
+    "Help 57x34",
+    "Key 64x34",
+    "Major 63x30",
+    "Minor 63x30",
+    "Scale 201x34",
+    "Frets 134x34",
+    "CAGED 73x30",
+    "Neutral 73x30",
+    "Degrees 81x30",
+    "Notes 81x30",
+    "None 81x30",
+    "Filter: strings, highlight,  249x34",
+    "Previous row 40x34",
+    "Next row 40x34",
+    "Saved view 81x34",
+    "Runs 85x30",
+    "Positions 85x30",
+    "Hidden 73x30",
+    "Shown 73x30",
+    "Rows 64x30",
+    "Cards 64x30",
+    "1 33x30",
+    "2 33x30",
+    "Strings 142x34",
+    "Span: less 34x34",
+    "Span: more 34x34"
+   ],
+   "under44list_rows": 45,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 77,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 80,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 91,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 85,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    1248,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    1248,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 2401,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 20px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600"
+   ],
+   "shotH": 1280
+  },
+  "scale_first__1280__dark__after": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 106,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 13.3,
+   "pinned": true,
+   "block": [
+    16,
+    106,
+    1248,
+    426
+   ],
+   "above": 6,
+   "inView": 28,
+   "controls": 78,
+   "under44": 31,
+   "under44list": [
+    "Scale 72x34",
+    "Chord 72x34",
+    "Identify 72x34",
+    "Modes 72x34",
+    "Previous row 34x34",
+    "Next row 34x34",
+    "Saved view 89x34",
+    "Key 112x34",
+    "Major 58x34",
+    "Minor 58x34",
+    "Scale 215x34",
+    "Full neck 78x34",
+    "0–15 78x34",
+    "5 frets 78x34",
+    "7 frets 78x34",
+    "CAGED 69x34",
+    "Neutral 69x34",
+    "Degrees 74x34",
+    "Notes 74x34",
+    "None 74x34",
+    "Filter 64x34",
+    "Runs 81x34",
+    "Positions 81x34",
+    "Octave up 96x34",
+    "Rows 57x34",
+    "Cards 57x34",
+    "1 44x34",
+    "2 44x34",
+    "Strings 153x34",
+    "Span: less 34x34",
+    "Span: more 34x34"
+   ],
+   "under44list_rows": 45,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "15px/600",
+    "15px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 72,
+     "cut": false
+    }
+   ],
+   "head": [
+    71,
+    0,
+    1138,
+    56
+   ],
+   "tabsBox": [
+    71,
+    56,
+    1138,
+    50
+   ],
+   "readout": [
+    16,
+    470,
+    1248,
+    58
+   ],
+   "pane": [
+    71,
+    544,
+    1138,
+    20
+   ],
+   "sheet": null,
+   "docH": 2440,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 1280
+  },
+  "scale_first__1440__light__before": {
+   "w": 1440,
+   "h": 900,
+   "neckTop": 325,
+   "neckW": 1408,
+   "neckScroll": false,
+   "pct": 36.1,
+   "pinned": true,
+   "block": [
+    16,
+    283,
+    1408,
+    468
+   ],
+   "above": 19,
+   "inView": 40,
+   "controls": 78,
+   "under44": 29,
+   "under44list": [
+    "Settings 103x34",
+    "Saved 67x34",
+    "Copy link 100x34",
+    "Help 57x34",
+    "Key 64x34",
+    "Major 63x30",
+    "Minor 63x30",
+    "Scale 201x34",
+    "Frets 134x34",
+    "CAGED 73x30",
+    "Neutral 73x30",
+    "Degrees 81x30",
+    "Notes 81x30",
+    "None 81x30",
+    "Filter: strings, highlight,  249x34",
+    "Previous row 40x34",
+    "Next row 40x34",
+    "Saved view 81x34",
+    "Runs 85x30",
+    "Positions 85x30",
+    "Hidden 73x30",
+    "Shown 73x30",
+    "Rows 64x30",
+    "Cards 64x30",
+    "1 33x30",
+    "2 33x30",
+    "Strings 142x34",
+    "Span: less 34x34",
+    "Span: more 34x34"
+   ],
+   "under44list_rows": 45,
+   "frets": {
+    "n": 12,
+    "mean": 68.1,
+    "min": 58.1,
+    "max": 79.2
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 77,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 80,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 91,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 85,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    1408,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    1408,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 2401,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 20px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600"
+   ],
+   "shotH": 1440
+  },
+  "scale_first__1440__light__after": {
+   "w": 1440,
+   "h": 900,
+   "neckTop": 106,
+   "neckW": 1408,
+   "neckScroll": false,
+   "pct": 11.8,
+   "pinned": true,
+   "block": [
+    16,
+    106,
+    1408,
+    426
+   ],
+   "above": 6,
+   "inView": 40,
+   "controls": 78,
+   "under44": 31,
+   "under44list": [
+    "Scale 72x34",
+    "Chord 72x34",
+    "Identify 72x34",
+    "Modes 72x34",
+    "Previous row 34x34",
+    "Next row 34x34",
+    "Saved view 89x34",
+    "Key 112x34",
+    "Major 58x34",
+    "Minor 58x34",
+    "Scale 215x34",
+    "Full neck 78x34",
+    "0–15 78x34",
+    "5 frets 78x34",
+    "7 frets 78x34",
+    "CAGED 69x34",
+    "Neutral 69x34",
+    "Degrees 74x34",
+    "Notes 74x34",
+    "None 74x34",
+    "Filter 64x34",
+    "Runs 81x34",
+    "Positions 81x34",
+    "Octave up 96x34",
+    "Rows 57x34",
+    "Cards 57x34",
+    "1 44x34",
+    "2 44x34",
+    "Strings 153x34",
+    "Span: less 34x34",
+    "Span: more 34x34"
+   ],
+   "under44list_rows": 45,
+   "frets": {
+    "n": 12,
+    "mean": 68.1,
+    "min": 58.1,
+    "max": 79.2
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "15px/600",
+    "15px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 72,
+     "cut": false
+    }
+   ],
+   "head": [
+    158,
+    0,
+    1125,
+    56
+   ],
+   "tabsBox": [
+    158,
+    56,
+    1125,
+    50
+   ],
+   "readout": [
+    16,
+    470,
+    1408,
+    58
+   ],
+   "pane": [
+    158,
+    544,
+    1125,
+    20
+   ],
+   "sheet": null,
+   "docH": 2440,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 1440
+  },
+  "scale_first__1440__dark__before": {
+   "w": 1440,
+   "h": 900,
+   "neckTop": 325,
+   "neckW": 1408,
+   "neckScroll": false,
+   "pct": 36.1,
+   "pinned": true,
+   "block": [
+    16,
+    283,
+    1408,
+    468
+   ],
+   "above": 19,
+   "inView": 40,
+   "controls": 78,
+   "under44": 29,
+   "under44list": [
+    "Settings 103x34",
+    "Saved 67x34",
+    "Copy link 100x34",
+    "Help 57x34",
+    "Key 64x34",
+    "Major 63x30",
+    "Minor 63x30",
+    "Scale 201x34",
+    "Frets 134x34",
+    "CAGED 73x30",
+    "Neutral 73x30",
+    "Degrees 81x30",
+    "Notes 81x30",
+    "None 81x30",
+    "Filter: strings, highlight,  249x34",
+    "Previous row 40x34",
+    "Next row 40x34",
+    "Saved view 81x34",
+    "Runs 85x30",
+    "Positions 85x30",
+    "Hidden 73x30",
+    "Shown 73x30",
+    "Rows 64x30",
+    "Cards 64x30",
+    "1 33x30",
+    "2 33x30",
+    "Strings 142x34",
+    "Span: less 34x34",
+    "Span: more 34x34"
+   ],
+   "under44list_rows": 45,
+   "frets": {
+    "n": 12,
+    "mean": 68.1,
+    "min": 58.1,
+    "max": 79.2
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 77,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 80,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 91,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 85,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    1408,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    1408,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 2401,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 20px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600"
+   ],
+   "shotH": 1440
+  },
+  "scale_first__1440__dark__after": {
+   "w": 1440,
+   "h": 900,
+   "neckTop": 106,
+   "neckW": 1408,
+   "neckScroll": false,
+   "pct": 11.8,
+   "pinned": true,
+   "block": [
+    16,
+    106,
+    1408,
+    426
+   ],
+   "above": 6,
+   "inView": 40,
+   "controls": 78,
+   "under44": 31,
+   "under44list": [
+    "Scale 72x34",
+    "Chord 72x34",
+    "Identify 72x34",
+    "Modes 72x34",
+    "Previous row 34x34",
+    "Next row 34x34",
+    "Saved view 89x34",
+    "Key 112x34",
+    "Major 58x34",
+    "Minor 58x34",
+    "Scale 215x34",
+    "Full neck 78x34",
+    "0–15 78x34",
+    "5 frets 78x34",
+    "7 frets 78x34",
+    "CAGED 69x34",
+    "Neutral 69x34",
+    "Degrees 74x34",
+    "Notes 74x34",
+    "None 74x34",
+    "Filter 64x34",
+    "Runs 81x34",
+    "Positions 81x34",
+    "Octave up 96x34",
+    "Rows 57x34",
+    "Cards 57x34",
+    "1 44x34",
+    "2 44x34",
+    "Strings 153x34",
+    "Span: less 34x34",
+    "Span: more 34x34"
+   ],
+   "under44list_rows": 45,
+   "frets": {
+    "n": 12,
+    "mean": 68.1,
+    "min": 58.1,
+    "max": 79.2
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "15px/600",
+    "15px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 72,
+     "cut": false
+    }
+   ],
+   "head": [
+    158,
+    0,
+    1125,
+    56
+   ],
+   "tabsBox": [
+    158,
+    56,
+    1125,
+    50
+   ],
+   "readout": [
+    16,
+    470,
+    1408,
+    58
+   ],
+   "pane": [
+    158,
+    544,
+    1125,
+    20
+   ],
+   "sheet": null,
+   "docH": 2440,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 1440
+  },
+  "scale_view_pane__390__light__after": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 116,
+   "neckW": 358,
+   "neckScroll": false,
+   "pct": 13.7,
+   "pinned": true,
+   "block": [
+    16,
+    116,
+    358,
+    384
+   ],
+   "above": 6,
+   "inView": 19,
+   "controls": 44,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 6,
+   "frets": {
+    "n": 6,
+    "mean": 43.2,
+    "min": 40,
+    "max": 46.3
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "13px/600",
+    "13px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 82,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 86,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 99,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 91,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": [
+    16,
+    438,
+    358,
+    58
+   ],
+   "pane": [
+    16,
+    512,
+    358,
+    95
+   ],
+   "sheet": null,
+   "docH": 1610,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 1350
+  },
+  "scale_view_pane__390__dark__after": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 116,
+   "neckW": 358,
+   "neckScroll": false,
+   "pct": 13.7,
+   "pinned": true,
+   "block": [
+    16,
+    116,
+    358,
+    384
+   ],
+   "above": 6,
+   "inView": 19,
+   "controls": 44,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 6,
+   "frets": {
+    "n": 6,
+    "mean": 43.2,
+    "min": 40,
+    "max": 46.3
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "13px/600",
+    "13px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 82,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 86,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 99,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 91,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": [
+    16,
+    438,
+    358,
+    58
+   ],
+   "pane": [
+    16,
+    512,
+    358,
+    95
+   ],
+   "sheet": null,
+   "docH": 1610,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 1350
+  },
+  "scale_run__390__light__before": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 739,
+   "neckW": 358,
+   "neckScroll": false,
+   "pct": 87.6,
+   "pinned": true,
+   "block": [
+    16,
+    635,
+    358,
+    548
+   ],
+   "above": 2,
+   "inView": 29,
+   "controls": 55,
+   "under44": 11,
+   "under44list": [
+    "Window down a fret 34x44",
+    "Window up a fret 34x44",
+    "Previous row 36x44",
+    "Next row 36x44",
+    "Saved view 40x44",
+    "Previous note 40x44",
+    "Next note 40x44",
+    "1 33x44",
+    "2 33x44",
+    "Span: less 34x44",
+    "Span: more 34x44"
+   ],
+   "under44list_rows": 5,
+   "frets": {
+    "n": 6,
+    "mean": 43.2,
+    "min": 40,
+    "max": 46.3
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 88,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    358,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    358,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 1680,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 17px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600",
+    "\"FT Music\" 14px/400"
+   ],
+   "shotH": 1350
+  },
+  "scale_run__390__light__after": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 116,
+   "neckW": 358,
+   "neckScroll": false,
+   "pct": 13.7,
+   "pinned": true,
+   "block": [
+    16,
+    116,
+    358,
+    488
+   ],
+   "above": 6,
+   "inView": 24,
+   "controls": 45,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 6,
+   "frets": {
+    "n": 6,
+    "mean": 43.2,
+    "min": 40,
+    "max": 46.3
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "13px/600",
+    "13px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 82,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 86,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 99,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 91,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": [
+    16,
+    438,
+    358,
+    106
+   ],
+   "pane": [
+    16,
+    616,
+    358,
+    95
+   ],
+   "sheet": null,
+   "docH": 1478,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 1350
+  },
+  "scale_run__390__dark__before": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 739,
+   "neckW": 358,
+   "neckScroll": false,
+   "pct": 87.6,
+   "pinned": true,
+   "block": [
+    16,
+    635,
+    358,
+    548
+   ],
+   "above": 2,
+   "inView": 29,
+   "controls": 55,
+   "under44": 11,
+   "under44list": [
+    "Window down a fret 34x44",
+    "Window up a fret 34x44",
+    "Previous row 36x44",
+    "Next row 36x44",
+    "Saved view 40x44",
+    "Previous note 40x44",
+    "Next note 40x44",
+    "1 33x44",
+    "2 33x44",
+    "Span: less 34x44",
+    "Span: more 34x44"
+   ],
+   "under44list_rows": 5,
+   "frets": {
+    "n": 6,
+    "mean": 43.2,
+    "min": 40,
+    "max": 46.3
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 88,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    358,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    358,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 1680,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 17px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600",
+    "\"FT Music\" 14px/400"
+   ],
+   "shotH": 1350
+  },
+  "scale_run__390__dark__after": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 116,
+   "neckW": 358,
+   "neckScroll": false,
+   "pct": 13.7,
+   "pinned": true,
+   "block": [
+    16,
+    116,
+    358,
+    488
+   ],
+   "above": 6,
+   "inView": 24,
+   "controls": 45,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 6,
+   "frets": {
+    "n": 6,
+    "mean": 43.2,
+    "min": 40,
+    "max": 46.3
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "13px/600",
+    "13px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 82,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 86,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 99,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 91,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": [
+    16,
+    438,
+    358,
+    106
+   ],
+   "pane": [
+    16,
+    616,
+    358,
+    95
+   ],
+   "sheet": null,
+   "docH": 1478,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 1350
+  },
+  "scale_run__1280__light__before": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 325,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 40.6,
+   "pinned": true,
+   "block": [
+    16,
+    283,
+    1248,
+    532
+   ],
+   "above": 21,
+   "inView": 33,
+   "controls": 89,
+   "under44": 40,
+   "under44list": [
+    "Settings 103x34",
+    "Saved 67x34",
+    "Copy link 100x34",
+    "Help 57x34",
+    "Key 64x34",
+    "Major 63x30",
+    "Minor 63x30",
+    "Scale 201x34",
+    "Frets 134x34",
+    "CAGED 73x30",
+    "Neutral 73x30",
+    "Degrees 81x30",
+    "Notes 81x30",
+    "None 81x30",
+    "Filter: strings, highlight,  249x34",
+    "Remove Three strings 1-2-3 · 182x34",
+    "Clear all 66x34",
+    "Previous row 40x34",
+    "Next row 40x34",
+    "Whole neck 105x34",
+    "Saved view 81x34",
+    "Previous note 40x34",
+    "RC5·3 79x34",
+    "2D4·0 79x34",
+    "3E4·2 77x34",
+    "5G3·0 80x34",
+    "6A3·2 78x34",
+    "RC3·5 79x34",
+    "Next note 40x34",
+    "Runs 85x30",
+    "Positions 85x30",
+    "Hidden 73x30",
+    "Shown 73x30",
+    "Rows 64x30",
+    "Cards 64x30",
+    "1 33x30",
+    "2 33x30",
+    "Strings 142x34",
+    "Span: less 34x34",
+    "Span: more 34x34"
+   ],
+   "under44list_rows": 45,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 77,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 80,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 91,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 85,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    1248,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    1248,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 2465,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 20px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600",
+    "\"FT Music\" 14px/400"
+   ],
+   "shotH": 1280
+  },
+  "scale_run__1280__light__after": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 106,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 13.3,
+   "pinned": true,
+   "block": [
+    16,
+    106,
+    1248,
+    482
+   ],
+   "above": 6,
+   "inView": 32,
+   "controls": 87,
+   "under44": 34,
+   "under44list": [
+    "Scale 72x34",
+    "Chord 72x34",
+    "Identify 72x34",
+    "Modes 72x34",
+    "Previous row 34x34",
+    "Next row 34x34",
+    "Whole neck 106x34",
+    "Saved view 89x34",
+    "Previous note 34x34",
+    "Next note 34x34",
+    "Key 112x34",
+    "Major 58x34",
+    "Minor 58x34",
+    "Scale 215x34",
+    "Full neck 78x34",
+    "0–15 78x34",
+    "5 frets 78x34",
+    "7 frets 78x34",
+    "CAGED 69x34",
+    "Neutral 69x34",
+    "Degrees 74x34",
+    "Notes 74x34",
+    "None 74x34",
+    "Filter 64x34",
+    "Runs 81x34",
+    "Positions 81x34",
+    "Octave up 96x34",
+    "Rows 57x34",
+    "Cards 57x34",
+    "1 44x34",
+    "2 44x34",
+    "Strings 153x34",
+    "Span: less 34x34",
+    "Span: more 34x34"
+   ],
+   "under44list_rows": 45,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "15px/600",
+    "15px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 72,
+     "cut": false
+    }
+   ],
+   "head": [
+    71,
+    0,
+    1138,
+    56
+   ],
+   "tabsBox": [
+    71,
+    56,
+    1138,
+    50
+   ],
+   "readout": [
+    16,
+    470,
+    1248,
+    58
+   ],
+   "pane": [
+    71,
+    600,
+    1138,
+    20
+   ],
+   "sheet": null,
+   "docH": 2496,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 1280
+  },
+  "scale_run__1280__dark__before": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 325,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 40.6,
+   "pinned": true,
+   "block": [
+    16,
+    283,
+    1248,
+    532
+   ],
+   "above": 21,
+   "inView": 33,
+   "controls": 89,
+   "under44": 40,
+   "under44list": [
+    "Settings 103x34",
+    "Saved 67x34",
+    "Copy link 100x34",
+    "Help 57x34",
+    "Key 64x34",
+    "Major 63x30",
+    "Minor 63x30",
+    "Scale 201x34",
+    "Frets 134x34",
+    "CAGED 73x30",
+    "Neutral 73x30",
+    "Degrees 81x30",
+    "Notes 81x30",
+    "None 81x30",
+    "Filter: strings, highlight,  249x34",
+    "Remove Three strings 1-2-3 · 182x34",
+    "Clear all 66x34",
+    "Previous row 40x34",
+    "Next row 40x34",
+    "Whole neck 105x34",
+    "Saved view 81x34",
+    "Previous note 40x34",
+    "RC5·3 79x34",
+    "2D4·0 79x34",
+    "3E4·2 77x34",
+    "5G3·0 80x34",
+    "6A3·2 78x34",
+    "RC3·5 79x34",
+    "Next note 40x34",
+    "Runs 85x30",
+    "Positions 85x30",
+    "Hidden 73x30",
+    "Shown 73x30",
+    "Rows 64x30",
+    "Cards 64x30",
+    "1 33x30",
+    "2 33x30",
+    "Strings 142x34",
+    "Span: less 34x34",
+    "Span: more 34x34"
+   ],
+   "under44list_rows": 45,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 77,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 80,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 91,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 85,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    1248,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    1248,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 2465,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 20px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600",
+    "\"FT Music\" 14px/400"
+   ],
+   "shotH": 1280
+  },
+  "scale_run__1280__dark__after": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 106,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 13.3,
+   "pinned": true,
+   "block": [
+    16,
+    106,
+    1248,
+    482
+   ],
+   "above": 6,
+   "inView": 32,
+   "controls": 87,
+   "under44": 34,
+   "under44list": [
+    "Scale 72x34",
+    "Chord 72x34",
+    "Identify 72x34",
+    "Modes 72x34",
+    "Previous row 34x34",
+    "Next row 34x34",
+    "Whole neck 106x34",
+    "Saved view 89x34",
+    "Previous note 34x34",
+    "Next note 34x34",
+    "Key 112x34",
+    "Major 58x34",
+    "Minor 58x34",
+    "Scale 215x34",
+    "Full neck 78x34",
+    "0–15 78x34",
+    "5 frets 78x34",
+    "7 frets 78x34",
+    "CAGED 69x34",
+    "Neutral 69x34",
+    "Degrees 74x34",
+    "Notes 74x34",
+    "None 74x34",
+    "Filter 64x34",
+    "Runs 81x34",
+    "Positions 81x34",
+    "Octave up 96x34",
+    "Rows 57x34",
+    "Cards 57x34",
+    "1 44x34",
+    "2 44x34",
+    "Strings 153x34",
+    "Span: less 34x34",
+    "Span: more 34x34"
+   ],
+   "under44list_rows": 45,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "15px/600",
+    "15px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 72,
+     "cut": false
+    }
+   ],
+   "head": [
+    71,
+    0,
+    1138,
+    56
+   ],
+   "tabsBox": [
+    71,
+    56,
+    1138,
+    50
+   ],
+   "readout": [
+    16,
+    470,
+    1248,
+    58
+   ],
+   "pane": [
+    71,
+    600,
+    1138,
+    20
+   ],
+   "sheet": null,
+   "docH": 2496,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 1280
+  },
+  "chord_voicing__390__light__before": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 423,
+   "neckW": 358,
+   "neckScroll": true,
+   "pct": 50.1,
+   "pinned": true,
+   "block": [
+    16,
+    371,
+    358,
+    478
+   ],
+   "above": 15,
+   "inView": 19,
+   "controls": 62,
+   "under44": 3,
+   "under44list": [
+    "Previous voicing 36x44",
+    "Next voicing 36x44",
+    "Saved view 40x44"
+   ],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 43.8,
+    "min": 37,
+    "max": 51
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 88,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    358,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    358,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 8083,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 17px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/600",
+    "\"FT Music\" 14px/700"
+   ],
+   "shotH": 1350
+  },
+  "chord_voicing__390__light__after": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 116,
+   "neckW": 358,
+   "neckScroll": true,
+   "pct": 13.7,
+   "pinned": true,
+   "block": [
+    16,
+    116,
+    358,
+    432
+   ],
+   "above": 6,
+   "inView": 17,
+   "controls": 50,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 43.8,
+    "min": 37,
+    "max": 51
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "13px/600",
+    "13px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 82,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 86,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 99,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 91,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": [
+    16,
+    438,
+    358,
+    106
+   ],
+   "pane": [
+    16,
+    560,
+    358,
+    95
+   ],
+   "sheet": null,
+   "docH": 8013,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 1350
+  },
+  "chord_voicing__390__dark__before": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 423,
+   "neckW": 358,
+   "neckScroll": true,
+   "pct": 50.1,
+   "pinned": true,
+   "block": [
+    16,
+    371,
+    358,
+    478
+   ],
+   "above": 15,
+   "inView": 19,
+   "controls": 62,
+   "under44": 3,
+   "under44list": [
+    "Previous voicing 36x44",
+    "Next voicing 36x44",
+    "Saved view 40x44"
+   ],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 43.8,
+    "min": 37,
+    "max": 51
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 88,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    358,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    358,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 8083,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 17px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/600",
+    "\"FT Music\" 14px/700"
+   ],
+   "shotH": 1350
+  },
+  "chord_voicing__390__dark__after": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 116,
+   "neckW": 358,
+   "neckScroll": true,
+   "pct": 13.7,
+   "pinned": true,
+   "block": [
+    16,
+    116,
+    358,
+    432
+   ],
+   "above": 6,
+   "inView": 17,
+   "controls": 50,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 43.8,
+    "min": 37,
+    "max": 51
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "13px/600",
+    "13px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 82,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 86,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 99,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 91,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": [
+    16,
+    438,
+    358,
+    106
+   ],
+   "pane": [
+    16,
+    560,
+    358,
+    95
+   ],
+   "sheet": null,
+   "docH": 8013,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 1350
+  },
+  "chord_voicing__834__light__before": {
+   "w": 834,
+   "h": 1194,
+   "neckTop": 409,
+   "neckW": 802,
+   "neckScroll": true,
+   "pct": 34.3,
+   "pinned": true,
+   "block": [
+    16,
+    357,
+    802,
+    478
+   ],
+   "above": 17,
+   "inView": 42,
+   "controls": 64,
+   "under44": 2,
+   "under44list": [
+    "Previous voicing 40x44",
+    "Next voicing 40x44"
+   ],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 43.8,
+    "min": 37,
+    "max": 51
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 76,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 81,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 91,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 85,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    802,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    802,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 3635,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 20px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/600",
+    "\"FT Music\" 14px/700"
+   ],
+   "shotH": 1910
+  },
+  "chord_voicing__834__light__after": {
+   "w": 834,
+   "h": 1194,
+   "neckTop": 116,
+   "neckW": 802,
+   "neckScroll": true,
+   "pct": 9.7,
+   "pinned": true,
+   "block": [
+    16,
+    116,
+    802,
+    384
+   ],
+   "above": 6,
+   "inView": 27,
+   "controls": 50,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 43.8,
+    "min": 37,
+    "max": 51
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "13px/600",
+    "13px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 192,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 192,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 192,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 192,
+     "cut": false
+    }
+   ],
+   "head": [
+    33,
+    0,
+    767,
+    56
+   ],
+   "tabsBox": [
+    33,
+    56,
+    767,
+    60
+   ],
+   "readout": [
+    16,
+    438,
+    802,
+    58
+   ],
+   "pane": [
+    33,
+    512,
+    767,
+    76
+   ],
+   "sheet": null,
+   "docH": 4430,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 1910
+  },
+  "chord_voicing__834__dark__before": {
+   "w": 834,
+   "h": 1194,
+   "neckTop": 409,
+   "neckW": 802,
+   "neckScroll": true,
+   "pct": 34.3,
+   "pinned": true,
+   "block": [
+    16,
+    357,
+    802,
+    478
+   ],
+   "above": 17,
+   "inView": 42,
+   "controls": 64,
+   "under44": 2,
+   "under44list": [
+    "Previous voicing 40x44",
+    "Next voicing 40x44"
+   ],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 43.8,
+    "min": 37,
+    "max": 51
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 76,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 81,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 91,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 85,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    802,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    802,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 3635,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 20px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/600",
+    "\"FT Music\" 14px/700"
+   ],
+   "shotH": 1910
+  },
+  "chord_voicing__834__dark__after": {
+   "w": 834,
+   "h": 1194,
+   "neckTop": 116,
+   "neckW": 802,
+   "neckScroll": true,
+   "pct": 9.7,
+   "pinned": true,
+   "block": [
+    16,
+    116,
+    802,
+    384
+   ],
+   "above": 6,
+   "inView": 27,
+   "controls": 50,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 43.8,
+    "min": 37,
+    "max": 51
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "13px/600",
+    "13px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 192,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 192,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 192,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 192,
+     "cut": false
+    }
+   ],
+   "head": [
+    33,
+    0,
+    767,
+    56
+   ],
+   "tabsBox": [
+    33,
+    56,
+    767,
+    60
+   ],
+   "readout": [
+    16,
+    438,
+    802,
+    58
+   ],
+   "pane": [
+    33,
+    512,
+    767,
+    76
+   ],
+   "sheet": null,
+   "docH": 4430,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 1910
+  },
+  "chord_voicing__1280__light__before": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 365,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 45.6,
+   "pinned": true,
+   "block": [
+    16,
+    323,
+    1248,
+    504
+   ],
+   "above": 17,
+   "inView": 21,
+   "controls": 64,
+   "under44": 36,
+   "under44list": [
+    "Settings 103x34",
+    "Saved 67x34",
+    "Copy link 100x34",
+    "Help 57x34",
+    "Voicing 74x34",
+    "All positions 104x34",
+    "In key 62x34",
+    "Root 64x34",
+    "Quality 113x34",
+    "Frets 134x34",
+    "Intervals 84x30",
+    "Notes 84x30",
+    "None 84x30",
+    "Previous voicing 40x34",
+    "Next voicing 40x34",
+    "All positions 108x34",
+    "Saved view 81x34",
+    "Rows 65x30",
+    "Cards 65x30",
+    "All 117x30",
+    "CAGED forms 117x30",
+    "Open position 117x30",
+    "Closed triads 117x30",
+    "All 49x30",
+    "1–3 49x30",
+    "1–4 49x30",
+    "1–5 49x30",
+    "1–6 49x30",
+    "2–4 49x30",
+    "3–5 49x30",
+    "4–6 49x30",
+    "All 55x30",
+    "Root 55x30",
+    "1st 55x30",
+    "2nd 55x30",
+    "Show 9 more (9 left) 162x34"
+   ],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 76,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 81,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 91,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 85,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    1248,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    1248,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 2829,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 20px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/600",
+    "\"FT Music\" 14px/700"
+   ],
+   "shotH": 1280
+  },
+  "chord_voicing__1280__light__after": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 106,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 13.3,
+   "pinned": true,
+   "block": [
+    16,
+    106,
+    1248,
+    426
+   ],
+   "above": 6,
+   "inView": 24,
+   "controls": 55,
+   "under44": 29,
+   "under44list": [
+    "Scale 72x34",
+    "Chord 72x34",
+    "Identify 72x34",
+    "Modes 72x34",
+    "Previous voicing 34x34",
+    "Next voicing 34x34",
+    "All positions 113x34",
+    "Saved view 89x34",
+    "Voicing 103x34",
+    "All positions 103x34",
+    "In key 103x34",
+    "Root 88x34",
+    "Quality 128x34",
+    "Full neck 78x34",
+    "0–15 78x34",
+    "5 frets 78x34",
+    "7 frets 78x34",
+    "Intervals 78x34",
+    "Notes 78x34",
+    "None 78x34",
+    "Rows 57x34",
+    "Cards 57x34",
+    "Type 148x34",
+    "Strings 88x34",
+    "All 51x34",
+    "Root 51x34",
+    "1st 51x34",
+    "2nd 51x34",
+    "Show 9 more (9 left) 163x34"
+   ],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "15px/600",
+    "15px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 72,
+     "cut": false
+    }
+   ],
+   "head": [
+    71,
+    0,
+    1138,
+    56
+   ],
+   "tabsBox": [
+    71,
+    56,
+    1138,
+    50
+   ],
+   "readout": [
+    16,
+    470,
+    1248,
+    58
+   ],
+   "pane": [
+    71,
+    544,
+    1138,
+    20
+   ],
+   "sheet": null,
+   "docH": 2792,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 1280
+  },
+  "chord_voicing__1280__dark__before": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 365,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 45.6,
+   "pinned": true,
+   "block": [
+    16,
+    323,
+    1248,
+    504
+   ],
+   "above": 17,
+   "inView": 21,
+   "controls": 64,
+   "under44": 36,
+   "under44list": [
+    "Settings 103x34",
+    "Saved 67x34",
+    "Copy link 100x34",
+    "Help 57x34",
+    "Voicing 74x34",
+    "All positions 104x34",
+    "In key 62x34",
+    "Root 64x34",
+    "Quality 113x34",
+    "Frets 134x34",
+    "Intervals 84x30",
+    "Notes 84x30",
+    "None 84x30",
+    "Previous voicing 40x34",
+    "Next voicing 40x34",
+    "All positions 108x34",
+    "Saved view 81x34",
+    "Rows 65x30",
+    "Cards 65x30",
+    "All 117x30",
+    "CAGED forms 117x30",
+    "Open position 117x30",
+    "Closed triads 117x30",
+    "All 49x30",
+    "1–3 49x30",
+    "1–4 49x30",
+    "1–5 49x30",
+    "1–6 49x30",
+    "2–4 49x30",
+    "3–5 49x30",
+    "4–6 49x30",
+    "All 55x30",
+    "Root 55x30",
+    "1st 55x30",
+    "2nd 55x30",
+    "Show 9 more (9 left) 162x34"
+   ],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 76,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 81,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 91,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 85,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    1248,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    1248,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 2829,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 20px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/600",
+    "\"FT Music\" 14px/700"
+   ],
+   "shotH": 1280
+  },
+  "chord_voicing__1280__dark__after": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 106,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 13.3,
+   "pinned": true,
+   "block": [
+    16,
+    106,
+    1248,
+    426
+   ],
+   "above": 6,
+   "inView": 24,
+   "controls": 55,
+   "under44": 29,
+   "under44list": [
+    "Scale 72x34",
+    "Chord 72x34",
+    "Identify 72x34",
+    "Modes 72x34",
+    "Previous voicing 34x34",
+    "Next voicing 34x34",
+    "All positions 113x34",
+    "Saved view 89x34",
+    "Voicing 103x34",
+    "All positions 103x34",
+    "In key 103x34",
+    "Root 88x34",
+    "Quality 128x34",
+    "Full neck 78x34",
+    "0–15 78x34",
+    "5 frets 78x34",
+    "7 frets 78x34",
+    "Intervals 78x34",
+    "Notes 78x34",
+    "None 78x34",
+    "Rows 57x34",
+    "Cards 57x34",
+    "Type 148x34",
+    "Strings 88x34",
+    "All 51x34",
+    "Root 51x34",
+    "1st 51x34",
+    "2nd 51x34",
+    "Show 9 more (9 left) 163x34"
+   ],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "15px/600",
+    "15px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 72,
+     "cut": false
+    }
+   ],
+   "head": [
+    71,
+    0,
+    1138,
+    56
+   ],
+   "tabsBox": [
+    71,
+    56,
+    1138,
+    50
+   ],
+   "readout": [
+    16,
+    470,
+    1248,
+    58
+   ],
+   "pane": [
+    71,
+    544,
+    1138,
+    20
+   ],
+   "sheet": null,
+   "docH": 2792,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 1280
+  },
+  "chord_voicing__1440__light__before": {
+   "w": 1440,
+   "h": 900,
+   "neckTop": 365,
+   "neckW": 1408,
+   "neckScroll": false,
+   "pct": 40.6,
+   "pinned": true,
+   "block": [
+    16,
+    323,
+    1408,
+    504
+   ],
+   "above": 17,
+   "inView": 23,
+   "controls": 64,
+   "under44": 36,
+   "under44list": [
+    "Settings 103x34",
+    "Saved 67x34",
+    "Copy link 100x34",
+    "Help 57x34",
+    "Voicing 74x34",
+    "All positions 104x34",
+    "In key 62x34",
+    "Root 64x34",
+    "Quality 113x34",
+    "Frets 134x34",
+    "Intervals 84x30",
+    "Notes 84x30",
+    "None 84x30",
+    "Previous voicing 40x34",
+    "Next voicing 40x34",
+    "All positions 108x34",
+    "Saved view 81x34",
+    "Rows 65x30",
+    "Cards 65x30",
+    "All 117x30",
+    "CAGED forms 117x30",
+    "Open position 117x30",
+    "Closed triads 117x30",
+    "All 49x30",
+    "1–3 49x30",
+    "1–4 49x30",
+    "1–5 49x30",
+    "1–6 49x30",
+    "2–4 49x30",
+    "3–5 49x30",
+    "4–6 49x30",
+    "All 55x30",
+    "Root 55x30",
+    "1st 55x30",
+    "2nd 55x30",
+    "Show 9 more (9 left) 162x34"
+   ],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 68.1,
+    "min": 58.1,
+    "max": 79.2
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 76,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 81,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 91,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 85,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    1408,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    1408,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 2527,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 20px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/600",
+    "\"FT Music\" 14px/700"
+   ],
+   "shotH": 1440
+  },
+  "chord_voicing__1440__light__after": {
+   "w": 1440,
+   "h": 900,
+   "neckTop": 106,
+   "neckW": 1408,
+   "neckScroll": false,
+   "pct": 11.8,
+   "pinned": true,
+   "block": [
+    16,
+    106,
+    1408,
+    426
+   ],
+   "above": 6,
+   "inView": 30,
+   "controls": 55,
+   "under44": 29,
+   "under44list": [
+    "Scale 72x34",
+    "Chord 72x34",
+    "Identify 72x34",
+    "Modes 72x34",
+    "Previous voicing 34x34",
+    "Next voicing 34x34",
+    "All positions 113x34",
+    "Saved view 89x34",
+    "Voicing 103x34",
+    "All positions 103x34",
+    "In key 103x34",
+    "Root 88x34",
+    "Quality 128x34",
+    "Full neck 78x34",
+    "0–15 78x34",
+    "5 frets 78x34",
+    "7 frets 78x34",
+    "Intervals 78x34",
+    "Notes 78x34",
+    "None 78x34",
+    "Rows 57x34",
+    "Cards 57x34",
+    "Type 148x34",
+    "Strings 88x34",
+    "All 51x34",
+    "Root 51x34",
+    "1st 51x34",
+    "2nd 51x34",
+    "Show 9 more (9 left) 163x34"
+   ],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 68.1,
+    "min": 58.1,
+    "max": 79.2
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "15px/600",
+    "15px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 72,
+     "cut": false
+    }
+   ],
+   "head": [
+    158,
+    0,
+    1125,
+    56
+   ],
+   "tabsBox": [
+    158,
+    56,
+    1125,
+    50
+   ],
+   "readout": [
+    16,
+    470,
+    1408,
+    58
+   ],
+   "pane": [
+    158,
+    544,
+    1125,
+    20
+   ],
+   "sheet": null,
+   "docH": 2792,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 1440
+  },
+  "chord_voicing__1440__dark__before": {
+   "w": 1440,
+   "h": 900,
+   "neckTop": 365,
+   "neckW": 1408,
+   "neckScroll": false,
+   "pct": 40.6,
+   "pinned": true,
+   "block": [
+    16,
+    323,
+    1408,
+    504
+   ],
+   "above": 17,
+   "inView": 23,
+   "controls": 64,
+   "under44": 36,
+   "under44list": [
+    "Settings 103x34",
+    "Saved 67x34",
+    "Copy link 100x34",
+    "Help 57x34",
+    "Voicing 74x34",
+    "All positions 104x34",
+    "In key 62x34",
+    "Root 64x34",
+    "Quality 113x34",
+    "Frets 134x34",
+    "Intervals 84x30",
+    "Notes 84x30",
+    "None 84x30",
+    "Previous voicing 40x34",
+    "Next voicing 40x34",
+    "All positions 108x34",
+    "Saved view 81x34",
+    "Rows 65x30",
+    "Cards 65x30",
+    "All 117x30",
+    "CAGED forms 117x30",
+    "Open position 117x30",
+    "Closed triads 117x30",
+    "All 49x30",
+    "1–3 49x30",
+    "1–4 49x30",
+    "1–5 49x30",
+    "1–6 49x30",
+    "2–4 49x30",
+    "3–5 49x30",
+    "4–6 49x30",
+    "All 55x30",
+    "Root 55x30",
+    "1st 55x30",
+    "2nd 55x30",
+    "Show 9 more (9 left) 162x34"
+   ],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 68.1,
+    "min": 58.1,
+    "max": 79.2
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 76,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 81,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 91,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 85,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    1408,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    1408,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 2527,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 20px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/600",
+    "\"FT Music\" 14px/700"
+   ],
+   "shotH": 1440
+  },
+  "chord_voicing__1440__dark__after": {
+   "w": 1440,
+   "h": 900,
+   "neckTop": 106,
+   "neckW": 1408,
+   "neckScroll": false,
+   "pct": 11.8,
+   "pinned": true,
+   "block": [
+    16,
+    106,
+    1408,
+    426
+   ],
+   "above": 6,
+   "inView": 30,
+   "controls": 55,
+   "under44": 29,
+   "under44list": [
+    "Scale 72x34",
+    "Chord 72x34",
+    "Identify 72x34",
+    "Modes 72x34",
+    "Previous voicing 34x34",
+    "Next voicing 34x34",
+    "All positions 113x34",
+    "Saved view 89x34",
+    "Voicing 103x34",
+    "All positions 103x34",
+    "In key 103x34",
+    "Root 88x34",
+    "Quality 128x34",
+    "Full neck 78x34",
+    "0–15 78x34",
+    "5 frets 78x34",
+    "7 frets 78x34",
+    "Intervals 78x34",
+    "Notes 78x34",
+    "None 78x34",
+    "Rows 57x34",
+    "Cards 57x34",
+    "Type 148x34",
+    "Strings 88x34",
+    "All 51x34",
+    "Root 51x34",
+    "1st 51x34",
+    "2nd 51x34",
+    "Show 9 more (9 left) 163x34"
+   ],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 68.1,
+    "min": 58.1,
+    "max": 79.2
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "15px/600",
+    "15px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 72,
+     "cut": false
+    }
+   ],
+   "head": [
+    158,
+    0,
+    1125,
+    56
+   ],
+   "tabsBox": [
+    158,
+    56,
+    1125,
+    50
+   ],
+   "readout": [
+    16,
+    470,
+    1408,
+    58
+   ],
+   "pane": [
+    158,
+    544,
+    1125,
+    20
+   ],
+   "sheet": null,
+   "docH": 2792,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 1440
+  },
+  "chord_all__390__light__before": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 797,
+   "neckW": 358,
+   "neckScroll": true,
+   "pct": 94.4,
+   "pinned": true,
+   "block": [
+    16,
+    745,
+    358,
+    394
+   ],
+   "above": 38,
+   "inView": 38,
+   "controls": 38,
+   "under44": 7,
+   "under44list": [
+    "I 28x44",
+    "ii 31x44",
+    "iii 35x44",
+    "IV 38x44",
+    "V 34x44",
+    "vi 36x44",
+    "Saved view 42x44"
+   ],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 43.8,
+    "min": 37,
+    "max": 51
+   },
+   "tiles": [
+    26
+   ],
+   "tileFont": [
+    "11px/800"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 88,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    358,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    358,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 1155,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 17px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600"
+   ],
+   "shotH": 1155
+  },
+  "chord_all__390__light__after": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 116,
+   "neckW": 358,
+   "neckScroll": true,
+   "pct": 13.7,
+   "pinned": true,
+   "block": [
+    16,
+    116,
+    358,
+    384
+   ],
+   "above": 6,
+   "inView": 17,
+   "controls": 26,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 43.8,
+    "min": 37,
+    "max": 51
+   },
+   "tiles": [
+    26
+   ],
+   "tileFont": [
+    "13px/600"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 82,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 86,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 99,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 91,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": [
+    16,
+    438,
+    358,
+    58
+   ],
+   "pane": [
+    16,
+    512,
+    358,
+    95
+   ],
+   "sheet": null,
+   "docH": 1113,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 1113
+  },
+  "chord_all__390__dark__before": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 797,
+   "neckW": 358,
+   "neckScroll": true,
+   "pct": 94.4,
+   "pinned": true,
+   "block": [
+    16,
+    745,
+    358,
+    394
+   ],
+   "above": 38,
+   "inView": 38,
+   "controls": 38,
+   "under44": 7,
+   "under44list": [
+    "I 28x44",
+    "ii 31x44",
+    "iii 35x44",
+    "IV 38x44",
+    "V 34x44",
+    "vi 36x44",
+    "Saved view 42x44"
+   ],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 43.8,
+    "min": 37,
+    "max": 51
+   },
+   "tiles": [
+    26
+   ],
+   "tileFont": [
+    "11px/800"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 88,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    358,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    358,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 1155,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 17px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600"
+   ],
+   "shotH": 1155
+  },
+  "chord_all__390__dark__after": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 116,
+   "neckW": 358,
+   "neckScroll": true,
+   "pct": 13.7,
+   "pinned": true,
+   "block": [
+    16,
+    116,
+    358,
+    384
+   ],
+   "above": 6,
+   "inView": 17,
+   "controls": 26,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 43.8,
+    "min": 37,
+    "max": 51
+   },
+   "tiles": [
+    26
+   ],
+   "tileFont": [
+    "13px/600"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 82,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 86,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 99,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 91,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": [
+    16,
+    438,
+    358,
+    58
+   ],
+   "pane": [
+    16,
+    512,
+    358,
+    95
+   ],
+   "sheet": null,
+   "docH": 1113,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 1113
+  },
+  "chord_all__1280__light__before": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 365,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 45.6,
+   "pinned": true,
+   "block": [
+    16,
+    323,
+    1248,
+    426
+   ],
+   "above": 40,
+   "inView": 40,
+   "controls": 40,
+   "under44": 36,
+   "under44list": [
+    "Settings 103x34",
+    "Saved 67x34",
+    "Copy link 100x34",
+    "Help 57x34",
+    "Voicing 73x34",
+    "All positions 105x34",
+    "In key 62x34",
+    "Root and quality 132x30",
+    "Degree in key 132x30",
+    "Key 64x34",
+    "Major 63x30",
+    "Minor 63x30",
+    "I 28x30",
+    "ii 31x30",
+    "iii 35x30",
+    "IV 38x30",
+    "V 34x30",
+    "vi 36x30",
+    "vii° 46x30",
+    "Key 65x30",
+    "Chord 65x30",
+    "Off 45x30",
+    "1 C 45x30",
+    "2 A 45x30",
+    "3 G 45x30",
+    "4 E 45x30",
+    "5 D 45x30",
+    "All 45x30",
+    "Frets 134x34",
+    "CAGED 73x30",
+    "Neutral 73x30",
+    "Intervals 84x30",
+    "Notes 84x30",
+    "None 84x30",
+    "Filter: strings, highlight,  249x34",
+    "Saved view 89x34"
+   ],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    30
+   ],
+   "tileFont": [
+    "11px/800"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 76,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 81,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 91,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 85,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    1248,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    1248,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 800,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 20px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600"
+   ],
+   "shotH": 800
+  },
+  "chord_all__1280__light__after": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 106,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 13.3,
+   "pinned": true,
+   "block": [
+    16,
+    106,
+    1248,
+    426
+   ],
+   "above": 6,
+   "inView": 40,
+   "controls": 41,
+   "under44": 39,
+   "under44list": [
+    "Scale 72x34",
+    "Chord 72x34",
+    "Identify 72x34",
+    "Modes 72x34",
+    "Saved view 98x34",
+    "Voicing 103x34",
+    "All positions 103x34",
+    "In key 103x34",
+    "Root and quality 129x34",
+    "Degree in key 129x34",
+    "Key 112x34",
+    "Major 58x34",
+    "Minor 58x34",
+    "I 44x34",
+    "ii 44x34",
+    "iii 44x34",
+    "IV 44x34",
+    "V 44x34",
+    "vi 44x34",
+    "vii° 44x34",
+    "Key 59x34",
+    "Chord 59x34",
+    "Off 26x48",
+    "1 C 26x48",
+    "2 A 26x48",
+    "3 G 26x48",
+    "4 E 26x48",
+    "5 D 26x48",
+    "All 26x48",
+    "Full neck 78x34",
+    "0–15 78x34",
+    "5 frets 78x34",
+    "7 frets 78x34",
+    "CAGED 69x34",
+    "Neutral 69x34",
+    "Intervals 78x34",
+    "Notes 78x34",
+    "None 78x34",
+    "Filter 64x34"
+   ],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    30
+   ],
+   "tileFont": [
+    "15px/600"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 72,
+     "cut": false
+    }
+   ],
+   "head": [
+    71,
+    0,
+    1138,
+    56
+   ],
+   "tabsBox": [
+    71,
+    56,
+    1138,
+    50
+   ],
+   "readout": [
+    16,
+    470,
+    1248,
+    58
+   ],
+   "pane": [
+    71,
+    544,
+    1138,
+    20
+   ],
+   "sheet": null,
+   "docH": 917,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 917
+  },
+  "chord_all__1280__dark__before": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 365,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 45.6,
+   "pinned": true,
+   "block": [
+    16,
+    323,
+    1248,
+    426
+   ],
+   "above": 40,
+   "inView": 40,
+   "controls": 40,
+   "under44": 36,
+   "under44list": [
+    "Settings 103x34",
+    "Saved 67x34",
+    "Copy link 100x34",
+    "Help 57x34",
+    "Voicing 73x34",
+    "All positions 105x34",
+    "In key 62x34",
+    "Root and quality 132x30",
+    "Degree in key 132x30",
+    "Key 64x34",
+    "Major 63x30",
+    "Minor 63x30",
+    "I 28x30",
+    "ii 31x30",
+    "iii 35x30",
+    "IV 38x30",
+    "V 34x30",
+    "vi 36x30",
+    "vii° 46x30",
+    "Key 65x30",
+    "Chord 65x30",
+    "Off 45x30",
+    "1 C 45x30",
+    "2 A 45x30",
+    "3 G 45x30",
+    "4 E 45x30",
+    "5 D 45x30",
+    "All 45x30",
+    "Frets 134x34",
+    "CAGED 73x30",
+    "Neutral 73x30",
+    "Intervals 84x30",
+    "Notes 84x30",
+    "None 84x30",
+    "Filter: strings, highlight,  249x34",
+    "Saved view 89x34"
+   ],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    30
+   ],
+   "tileFont": [
+    "11px/800"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 76,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 81,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 91,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 85,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    1248,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    1248,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 800,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 20px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600"
+   ],
+   "shotH": 800
+  },
+  "chord_all__1280__dark__after": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 106,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 13.3,
+   "pinned": true,
+   "block": [
+    16,
+    106,
+    1248,
+    426
+   ],
+   "above": 6,
+   "inView": 40,
+   "controls": 41,
+   "under44": 39,
+   "under44list": [
+    "Scale 72x34",
+    "Chord 72x34",
+    "Identify 72x34",
+    "Modes 72x34",
+    "Saved view 98x34",
+    "Voicing 103x34",
+    "All positions 103x34",
+    "In key 103x34",
+    "Root and quality 129x34",
+    "Degree in key 129x34",
+    "Key 112x34",
+    "Major 58x34",
+    "Minor 58x34",
+    "I 44x34",
+    "ii 44x34",
+    "iii 44x34",
+    "IV 44x34",
+    "V 44x34",
+    "vi 44x34",
+    "vii° 44x34",
+    "Key 59x34",
+    "Chord 59x34",
+    "Off 26x48",
+    "1 C 26x48",
+    "2 A 26x48",
+    "3 G 26x48",
+    "4 E 26x48",
+    "5 D 26x48",
+    "All 26x48",
+    "Full neck 78x34",
+    "0–15 78x34",
+    "5 frets 78x34",
+    "7 frets 78x34",
+    "CAGED 69x34",
+    "Neutral 69x34",
+    "Intervals 78x34",
+    "Notes 78x34",
+    "None 78x34",
+    "Filter 64x34"
+   ],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    30
+   ],
+   "tileFont": [
+    "15px/600"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 72,
+     "cut": false
+    }
+   ],
+   "head": [
+    71,
+    0,
+    1138,
+    56
+   ],
+   "tabsBox": [
+    71,
+    56,
+    1138,
+    50
+   ],
+   "readout": [
+    16,
+    470,
+    1248,
+    58
+   ],
+   "pane": [
+    71,
+    544,
+    1138,
+    20
+   ],
+   "sheet": null,
+   "docH": 917,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 917
+  },
+  "chord_inkey__390__light__before": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 649,
+   "neckW": 358,
+   "neckScroll": true,
+   "pct": 76.9,
+   "pinned": true,
+   "block": [
+    16,
+    597,
+    358,
+    512
+   ],
+   "above": 25,
+   "inView": 25,
+   "controls": 34,
+   "under44": 3,
+   "under44list": [
+    "Saved view 42x44",
+    "Previous chord 39x132",
+    "Next chord 39x132"
+   ],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 43.8,
+    "min": 37,
+    "max": 51
+   },
+   "tiles": [
+    22,
+    26
+   ],
+   "tileFont": [
+    "11px/800",
+    "16px/400"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 88,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    358,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    358,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 1125,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 17px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600"
+   ],
+   "shotH": 1125
+  },
+  "chord_inkey__390__light__after": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 116,
+   "neckW": 358,
+   "neckScroll": true,
+   "pct": 13.7,
+   "pinned": true,
+   "block": [
+    16,
+    116,
+    358,
+    498
+   ],
+   "above": 6,
+   "inView": 21,
+   "controls": 33,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 43.8,
+    "min": 37,
+    "max": 51
+   },
+   "tiles": [
+    22,
+    26
+   ],
+   "tileFont": [
+    "13px/600",
+    "14px/400"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 82,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 86,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 99,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 91,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": [
+    16,
+    416,
+    358,
+    58
+   ],
+   "pane": [
+    16,
+    626,
+    358,
+    95
+   ],
+   "sheet": null,
+   "docH": 1227,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 1227
+  },
+  "chord_inkey__390__dark__before": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 649,
+   "neckW": 358,
+   "neckScroll": true,
+   "pct": 76.9,
+   "pinned": true,
+   "block": [
+    16,
+    597,
+    358,
+    512
+   ],
+   "above": 25,
+   "inView": 25,
+   "controls": 34,
+   "under44": 3,
+   "under44list": [
+    "Saved view 42x44",
+    "Previous chord 39x132",
+    "Next chord 39x132"
+   ],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 43.8,
+    "min": 37,
+    "max": 51
+   },
+   "tiles": [
+    22,
+    26
+   ],
+   "tileFont": [
+    "11px/800",
+    "16px/400"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 88,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    358,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    358,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 1125,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 17px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600"
+   ],
+   "shotH": 1125
+  },
+  "chord_inkey__390__dark__after": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 116,
+   "neckW": 358,
+   "neckScroll": true,
+   "pct": 13.7,
+   "pinned": true,
+   "block": [
+    16,
+    116,
+    358,
+    498
+   ],
+   "above": 6,
+   "inView": 21,
+   "controls": 33,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 43.8,
+    "min": 37,
+    "max": 51
+   },
+   "tiles": [
+    22,
+    26
+   ],
+   "tileFont": [
+    "13px/600",
+    "14px/400"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 82,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 86,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 99,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 91,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": [
+    16,
+    416,
+    358,
+    58
+   ],
+   "pane": [
+    16,
+    626,
+    358,
+    95
+   ],
+   "sheet": null,
+   "docH": 1227,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 1227
+  },
+  "chord_inkey__1280__light__before": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 365,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 45.6,
+   "pinned": true,
+   "block": [
+    16,
+    323,
+    1248,
+    479
+   ],
+   "above": 28,
+   "inView": 37,
+   "controls": 37,
+   "under44": 26,
+   "under44list": [
+    "Settings 103x34",
+    "Saved 67x34",
+    "Copy link 100x34",
+    "Help 57x34",
+    "Voicing 73x34",
+    "All positions 104x34",
+    "In key 63x34",
+    "Key 64x34",
+    "Major 63x30",
+    "Minor 63x30",
+    "Triads 86x30",
+    "Sevenths 86x30",
+    "1–3 49x30",
+    "2–4 49x30",
+    "3–5 49x30",
+    "4–6 49x30",
+    "Root 55x30",
+    "1st 55x30",
+    "2nd 55x30",
+    "Intervals 84x30",
+    "Notes 84x30",
+    "NNS 84x30",
+    "None 84x30",
+    "Saved view 81x34",
+    "Previous chord 39x67",
+    "Next chord 39x67"
+   ],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    26,
+    30
+   ],
+   "tileFont": [
+    "11px/800",
+    "16px/400"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 76,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 81,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 91,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 85,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    1248,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    1248,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 818,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 20px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700"
+   ],
+   "shotH": 818
+  },
+  "chord_inkey__1280__light__after": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 106,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 13.3,
+   "pinned": true,
+   "block": [
+    16,
+    106,
+    1248,
+    474
+   ],
+   "above": 6,
+   "inView": 35,
+   "controls": 35,
+   "under44": 26,
+   "under44list": [
+    "Scale 72x34",
+    "Chord 72x34",
+    "Identify 72x34",
+    "Modes 72x34",
+    "Saved view 89x34",
+    "Previous chord 34x34",
+    "Next chord 34x34",
+    "Voicing 103x34",
+    "All positions 103x34",
+    "In key 103x34",
+    "Key 112x34",
+    "Major 58x34",
+    "Minor 58x34",
+    "Triads 81x34",
+    "Sevenths 81x34",
+    "1–3 44x34",
+    "2–4 44x34",
+    "3–5 44x34",
+    "4–6 44x34",
+    "Root 51x34",
+    "1st 51x34",
+    "2nd 51x34",
+    "Intervals 78x34",
+    "Notes 78x34",
+    "NNS 78x34",
+    "None 78x34"
+   ],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    26,
+    30
+   ],
+   "tileFont": [
+    "15px/600",
+    "14px/400"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 72,
+     "cut": false
+    }
+   ],
+   "head": [
+    71,
+    0,
+    1138,
+    56
+   ],
+   "tabsBox": [
+    71,
+    56,
+    1138,
+    50
+   ],
+   "readout": [
+    16,
+    448,
+    1248,
+    58
+   ],
+   "pane": [
+    71,
+    592,
+    1138,
+    20
+   ],
+   "sheet": null,
+   "docH": 885,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 885
+  },
+  "chord_inkey__1280__dark__before": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 365,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 45.6,
+   "pinned": true,
+   "block": [
+    16,
+    323,
+    1248,
+    479
+   ],
+   "above": 28,
+   "inView": 37,
+   "controls": 37,
+   "under44": 26,
+   "under44list": [
+    "Settings 103x34",
+    "Saved 67x34",
+    "Copy link 100x34",
+    "Help 57x34",
+    "Voicing 73x34",
+    "All positions 104x34",
+    "In key 63x34",
+    "Key 64x34",
+    "Major 63x30",
+    "Minor 63x30",
+    "Triads 86x30",
+    "Sevenths 86x30",
+    "1–3 49x30",
+    "2–4 49x30",
+    "3–5 49x30",
+    "4–6 49x30",
+    "Root 55x30",
+    "1st 55x30",
+    "2nd 55x30",
+    "Intervals 84x30",
+    "Notes 84x30",
+    "NNS 84x30",
+    "None 84x30",
+    "Saved view 81x34",
+    "Previous chord 39x67",
+    "Next chord 39x67"
+   ],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    26,
+    30
+   ],
+   "tileFont": [
+    "11px/800",
+    "16px/400"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 76,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 81,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 91,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 85,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    1248,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    1248,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 818,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 20px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700"
+   ],
+   "shotH": 818
+  },
+  "chord_inkey__1280__dark__after": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 106,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 13.3,
+   "pinned": true,
+   "block": [
+    16,
+    106,
+    1248,
+    474
+   ],
+   "above": 6,
+   "inView": 35,
+   "controls": 35,
+   "under44": 26,
+   "under44list": [
+    "Scale 72x34",
+    "Chord 72x34",
+    "Identify 72x34",
+    "Modes 72x34",
+    "Saved view 89x34",
+    "Previous chord 34x34",
+    "Next chord 34x34",
+    "Voicing 103x34",
+    "All positions 103x34",
+    "In key 103x34",
+    "Key 112x34",
+    "Major 58x34",
+    "Minor 58x34",
+    "Triads 81x34",
+    "Sevenths 81x34",
+    "1–3 44x34",
+    "2–4 44x34",
+    "3–5 44x34",
+    "4–6 44x34",
+    "Root 51x34",
+    "1st 51x34",
+    "2nd 51x34",
+    "Intervals 78x34",
+    "Notes 78x34",
+    "NNS 78x34",
+    "None 78x34"
+   ],
+   "under44list_rows": 0,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    26,
+    30
+   ],
+   "tileFont": [
+    "15px/600",
+    "14px/400"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 72,
+     "cut": false
+    }
+   ],
+   "head": [
+    71,
+    0,
+    1138,
+    56
+   ],
+   "tabsBox": [
+    71,
+    56,
+    1138,
+    50
+   ],
+   "readout": [
+    16,
+    448,
+    1248,
+    58
+   ],
+   "pane": [
+    71,
+    592,
+    1138,
+    20
+   ],
+   "sheet": null,
+   "docH": 885,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 885
+  },
+  "chord_finder__390__light__before": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 280,
+   "neckW": 334,
+   "neckScroll": true,
+   "pct": 33.2,
+   "pinned": false,
+   "block": null,
+   "above": 9,
+   "inView": 13,
+   "controls": 24,
+   "under44": 1,
+   "under44list": [
+    "Saved view 42x44"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [
+    30
+   ],
+   "tileFont": [
+    "12px/800"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 88,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    358,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    358,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 2494,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 17px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/600",
+    "\"FT Music\" 14px/400"
+   ],
+   "shotH": 1350
+  },
+  "chord_finder__390__light__after": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 116,
+   "neckW": 358,
+   "neckScroll": true,
+   "pct": 13.7,
+   "pinned": false,
+   "block": [
+    16,
+    116,
+    358,
+    379
+   ],
+   "above": 6,
+   "inView": 13,
+   "controls": 24,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [
+    30
+   ],
+   "tileFont": [
+    "15px/600"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 82,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 86,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 99,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 91,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": [
+    16,
+    414,
+    358,
+    81
+   ],
+   "pane": [
+    16,
+    507,
+    358,
+    39
+   ],
+   "sheet": null,
+   "docH": 2522,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 1350
+  },
+  "chord_finder__390__dark__before": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 280,
+   "neckW": 334,
+   "neckScroll": true,
+   "pct": 33.2,
+   "pinned": false,
+   "block": null,
+   "above": 9,
+   "inView": 13,
+   "controls": 24,
+   "under44": 1,
+   "under44list": [
+    "Saved view 42x44"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [
+    30
+   ],
+   "tileFont": [
+    "12px/800"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 88,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    358,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    358,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 2494,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 17px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/600",
+    "\"FT Music\" 14px/400"
+   ],
+   "shotH": 1350
+  },
+  "chord_finder__390__dark__after": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 116,
+   "neckW": 358,
+   "neckScroll": true,
+   "pct": 13.7,
+   "pinned": false,
+   "block": [
+    16,
+    116,
+    358,
+    379
+   ],
+   "above": 6,
+   "inView": 13,
+   "controls": 24,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [
+    30
+   ],
+   "tileFont": [
+    "15px/600"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 82,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 86,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 99,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 91,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": [
+    16,
+    414,
+    358,
+    81
+   ],
+   "pane": [
+    16,
+    507,
+    358,
+    39
+   ],
+   "sheet": null,
+   "docH": 2522,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 1350
+  },
+  "chord_finder__1280__light__before": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 253,
+   "neckW": 1224,
+   "neckScroll": false,
+   "pct": 31.6,
+   "pinned": false,
+   "block": null,
+   "above": 11,
+   "inView": 19,
+   "controls": 26,
+   "under44": 11,
+   "under44list": [
+    "Settings 103x34",
+    "Saved 67x34",
+    "Copy link 100x34",
+    "Help 57x34",
+    "Degrees 81x30",
+    "Notes 81x30",
+    "None 81x30",
+    "Undo 62x34",
+    "Clear shape 106x34",
+    "Saved view 81x34",
+    "All 33 C major voicings in C 252x34"
+   ],
+   "under44list_rows": 5,
+   "frets": null,
+   "tiles": [
+    26
+   ],
+   "tileFont": [
+    "12px/800"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 76,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 80,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 93,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 85,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    1248,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    1248,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 1387,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 20px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/400"
+   ],
+   "shotH": 1280
+  },
+  "chord_finder__1280__light__after": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 106,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 13.3,
+   "pinned": false,
+   "block": [
+    16,
+    106,
+    1248,
+    315
+   ],
+   "above": 6,
+   "inView": 17,
+   "controls": 24,
+   "under44": 11,
+   "under44list": [
+    "Scale 72x34",
+    "Chord 72x34",
+    "Identify 72x34",
+    "Modes 72x34",
+    "Saved view 89x34",
+    "Undo 65x34",
+    "Clear 64x34",
+    "Degrees 74x34",
+    "Notes 74x34",
+    "None 74x34",
+    "All 33 C major voicings in C 262x34"
+   ],
+   "under44list_rows": 5,
+   "frets": null,
+   "tiles": [
+    26
+   ],
+   "tileFont": [
+    "13px/600"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 72,
+     "cut": false
+    }
+   ],
+   "head": [
+    71,
+    0,
+    1138,
+    56
+   ],
+   "tabsBox": [
+    71,
+    56,
+    1138,
+    50
+   ],
+   "readout": [
+    16,
+    356,
+    1248,
+    65
+   ],
+   "pane": [
+    71,
+    433,
+    1138,
+    20
+   ],
+   "sheet": null,
+   "docH": 1372,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 1280
+  },
+  "chord_finder__1280__dark__before": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 253,
+   "neckW": 1224,
+   "neckScroll": false,
+   "pct": 31.6,
+   "pinned": false,
+   "block": null,
+   "above": 11,
+   "inView": 19,
+   "controls": 26,
+   "under44": 11,
+   "under44list": [
+    "Settings 103x34",
+    "Saved 67x34",
+    "Copy link 100x34",
+    "Help 57x34",
+    "Degrees 81x30",
+    "Notes 81x30",
+    "None 81x30",
+    "Undo 62x34",
+    "Clear shape 106x34",
+    "Saved view 81x34",
+    "All 33 C major voicings in C 252x34"
+   ],
+   "under44list_rows": 5,
+   "frets": null,
+   "tiles": [
+    26
+   ],
+   "tileFont": [
+    "12px/800"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 76,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 80,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 93,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 85,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    1248,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    1248,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 1387,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 20px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/400"
+   ],
+   "shotH": 1280
+  },
+  "chord_finder__1280__dark__after": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 106,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 13.3,
+   "pinned": false,
+   "block": [
+    16,
+    106,
+    1248,
+    315
+   ],
+   "above": 6,
+   "inView": 17,
+   "controls": 24,
+   "under44": 11,
+   "under44list": [
+    "Scale 72x34",
+    "Chord 72x34",
+    "Identify 72x34",
+    "Modes 72x34",
+    "Saved view 89x34",
+    "Undo 65x34",
+    "Clear 64x34",
+    "Degrees 74x34",
+    "Notes 74x34",
+    "None 74x34",
+    "All 33 C major voicings in C 262x34"
+   ],
+   "under44list_rows": 5,
+   "frets": null,
+   "tiles": [
+    26
+   ],
+   "tileFont": [
+    "13px/600"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 72,
+     "cut": false
+    }
+   ],
+   "head": [
+    71,
+    0,
+    1138,
+    56
+   ],
+   "tabsBox": [
+    71,
+    56,
+    1138,
+    50
+   ],
+   "readout": [
+    16,
+    356,
+    1248,
+    65
+   ],
+   "pane": [
+    71,
+    433,
+    1138,
+    20
+   ],
+   "sheet": null,
+   "docH": 1372,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 1280
+  },
+  "modes__390__light__before": {
+   "w": 390,
+   "h": 844,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 16,
+   "controls": 26,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 88,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    358,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    358,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 1836,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 17px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600",
+    "\"FT Music\" 14px/400"
+   ],
+   "shotH": 1350
+  },
+  "modes__390__light__after": {
+   "w": 390,
+   "h": 844,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 13,
+   "controls": 25,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 82,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 86,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 99,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 91,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 1991,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500",
+    "\"Fira Sans\" 14px/500"
+   ],
+   "shotH": 1350
+  },
+  "modes__390__dark__before": {
+   "w": 390,
+   "h": 844,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 16,
+   "controls": 26,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 88,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    358,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    358,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 1836,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 17px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600",
+    "\"FT Music\" 14px/400"
+   ],
+   "shotH": 1350
+  },
+  "modes__390__dark__after": {
+   "w": 390,
+   "h": 844,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 13,
+   "controls": 25,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 82,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 86,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 99,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 91,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 1991,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500",
+    "\"Fira Sans\" 14px/500"
+   ],
+   "shotH": 1350
+  },
+  "modes__1280__light__before": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 27,
+   "controls": 27,
+   "under44": 23,
+   "under44list": [
+    "Settings 103x34",
+    "Saved 67x34",
+    "Copy link 100x34",
+    "Help 57x34",
+    "Parent key 64x34",
+    "Root 85x34",
+    "Mode 112x34",
+    "Notes 85x30",
+    "Numbers 85x30",
+    "Show C Ionian in Scale 159x34",
+    "Ionian details 34x34",
+    "Show D Dorian in Scale 162x34",
+    "Dorian details 34x34",
+    "Show E Phrygian in Scale 176x34",
+    "Phrygian details 34x34",
+    "Show F Lydian in Scale 160x34",
+    "Lydian details 34x34",
+    "Show G Mixolydian in Scale 190x34",
+    "Mixolydian details 34x34",
+    "Show A Aeolian in Scale 168x34",
+    "Aeolian details 34x34",
+    "Show B Locrian in Scale 167x34",
+    "Locrian details 34x34"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 76,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 80,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 91,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 86,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    1248,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    1248,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 800,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 20px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600",
+    "\"FT Music\" 14px/400"
+   ],
+   "shotH": 800
+  },
+  "modes__1280__light__after": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 25,
+   "controls": 25,
+   "under44": 23,
+   "under44list": [
+    "Scale 72x34",
+    "Chord 72x34",
+    "Identify 72x34",
+    "Modes 72x34",
+    "Parent key 112x34",
+    "Root 97x34",
+    "Mode 127x34",
+    "Notes 80x34",
+    "Numbers 80x34",
+    "Show C Ionian in Scale 150x34",
+    "Ionian details 34x34",
+    "Show D Dorian in Scale 154x34",
+    "Dorian details 34x34",
+    "Show E Phrygian in Scale 166x34",
+    "Phrygian details 34x34",
+    "Show F Lydian in Scale 150x34",
+    "Lydian details 34x34",
+    "Show G Mixolydian in Scale 180x34",
+    "Mixolydian details 34x34",
+    "Show A Aeolian in Scale 158x34",
+    "Aeolian details 34x34",
+    "Show B Locrian in Scale 158x34",
+    "Locrian details 34x34"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 72,
+     "cut": false
+    }
+   ],
+   "head": [
+    71,
+    0,
+    1138,
+    56
+   ],
+   "tabsBox": [
+    71,
+    56,
+    1138,
+    50
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 800,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500",
+    "\"Fira Sans\" 14px/500"
+   ],
+   "shotH": 800
+  },
+  "modes__1280__dark__before": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 27,
+   "controls": 27,
+   "under44": 23,
+   "under44list": [
+    "Settings 103x34",
+    "Saved 67x34",
+    "Copy link 100x34",
+    "Help 57x34",
+    "Parent key 64x34",
+    "Root 85x34",
+    "Mode 112x34",
+    "Notes 85x30",
+    "Numbers 85x30",
+    "Show C Ionian in Scale 159x34",
+    "Ionian details 34x34",
+    "Show D Dorian in Scale 162x34",
+    "Dorian details 34x34",
+    "Show E Phrygian in Scale 176x34",
+    "Phrygian details 34x34",
+    "Show F Lydian in Scale 160x34",
+    "Lydian details 34x34",
+    "Show G Mixolydian in Scale 190x34",
+    "Mixolydian details 34x34",
+    "Show A Aeolian in Scale 168x34",
+    "Aeolian details 34x34",
+    "Show B Locrian in Scale 167x34",
+    "Locrian details 34x34"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 76,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 80,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 91,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 86,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    1248,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    1248,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 800,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 20px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600",
+    "\"FT Music\" 14px/400"
+   ],
+   "shotH": 800
+  },
+  "modes__1280__dark__after": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 25,
+   "controls": 25,
+   "under44": 23,
+   "under44list": [
+    "Scale 72x34",
+    "Chord 72x34",
+    "Identify 72x34",
+    "Modes 72x34",
+    "Parent key 112x34",
+    "Root 97x34",
+    "Mode 127x34",
+    "Notes 80x34",
+    "Numbers 80x34",
+    "Show C Ionian in Scale 150x34",
+    "Ionian details 34x34",
+    "Show D Dorian in Scale 154x34",
+    "Dorian details 34x34",
+    "Show E Phrygian in Scale 166x34",
+    "Phrygian details 34x34",
+    "Show F Lydian in Scale 150x34",
+    "Lydian details 34x34",
+    "Show G Mixolydian in Scale 180x34",
+    "Mixolydian details 34x34",
+    "Show A Aeolian in Scale 158x34",
+    "Aeolian details 34x34",
+    "Show B Locrian in Scale 158x34",
+    "Locrian details 34x34"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 72,
+     "cut": false
+    }
+   ],
+   "head": [
+    71,
+    0,
+    1138,
+    56
+   ],
+   "tabsBox": [
+    71,
+    56,
+    1138,
+    50
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 800,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500",
+    "\"Fira Sans\" 14px/500"
+   ],
+   "shotH": 800
+  },
+  "sheet_filter__390__light__before": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 945,
+   "neckW": 358,
+   "neckScroll": false,
+   "pct": 112,
+   "pinned": true,
+   "block": [
+    16,
+    893,
+    358,
+    442
+   ],
+   "above": 29,
+   "inView": 29,
+   "controls": 54,
+   "under44": 9,
+   "under44list": [
+    "Window down a fret 34x44",
+    "Window up a fret 34x44",
+    "Previous row 36x44",
+    "Next row 36x44",
+    "Saved view 40x44",
+    "1 33x44",
+    "2 33x44",
+    "Span: less 34x44",
+    "Span: more 34x44"
+   ],
+   "under44list_rows": 5,
+   "frets": {
+    "n": 6,
+    "mean": 43.2,
+    "min": 40,
+    "max": 46.3
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 88,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    358,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    358,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 1928,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 17px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600"
+   ],
+   "shotH": 844
+  },
+  "sheet_filter__390__light__after": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 570,
+   "neckW": 358,
+   "neckScroll": false,
+   "pct": 67.5,
+   "pinned": true,
+   "block": [
+    16,
+    570,
+    358,
+    384
+   ],
+   "above": 0,
+   "inView": 45,
+   "controls": 54,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 6,
+   "frets": {
+    "n": 6,
+    "mean": 43.2,
+    "min": 40,
+    "max": 46.3
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "13px/600",
+    "13px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 82,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 86,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 99,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 91,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": [
+    16,
+    892,
+    358,
+    58
+   ],
+   "pane": [
+    16,
+    512,
+    358,
+    95
+   ],
+   "sheet": [
+    0,
+    909,
+    390,
+    505
+   ],
+   "docH": 1610,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 844
+  },
+  "sheet_filter__390__dark__before": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 945,
+   "neckW": 358,
+   "neckScroll": false,
+   "pct": 112,
+   "pinned": true,
+   "block": [
+    16,
+    893,
+    358,
+    442
+   ],
+   "above": 29,
+   "inView": 29,
+   "controls": 54,
+   "under44": 9,
+   "under44list": [
+    "Window down a fret 34x44",
+    "Window up a fret 34x44",
+    "Previous row 36x44",
+    "Next row 36x44",
+    "Saved view 40x44",
+    "1 33x44",
+    "2 33x44",
+    "Span: less 34x44",
+    "Span: more 34x44"
+   ],
+   "under44list_rows": 5,
+   "frets": {
+    "n": 6,
+    "mean": 43.2,
+    "min": 40,
+    "max": 46.3
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 88,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    358,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    358,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 1928,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 17px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600"
+   ],
+   "shotH": 844
+  },
+  "sheet_filter__390__dark__after": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 570,
+   "neckW": 358,
+   "neckScroll": false,
+   "pct": 67.5,
+   "pinned": true,
+   "block": [
+    16,
+    570,
+    358,
+    384
+   ],
+   "above": 0,
+   "inView": 45,
+   "controls": 54,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 6,
+   "frets": {
+    "n": 6,
+    "mean": 43.2,
+    "min": 40,
+    "max": 46.3
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "13px/600",
+    "13px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 82,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 86,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 99,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 91,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": [
+    16,
+    892,
+    358,
+    58
+   ],
+   "pane": [
+    16,
+    512,
+    358,
+    95
+   ],
+   "sheet": [
+    0,
+    909,
+    390,
+    505
+   ],
+   "docH": 1610,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 844
+  },
+  "sheet_filter__1280__light__before": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 442,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 55.3,
+   "pinned": true,
+   "block": [
+    16,
+    400,
+    1248,
+    468
+   ],
+   "above": 29,
+   "inView": 29,
+   "controls": 88,
+   "under44": 39,
+   "under44list": [
+    "Settings 103x34",
+    "Saved 67x34",
+    "Copy link 100x34",
+    "Help 57x34",
+    "Key 64x34",
+    "Major 63x30",
+    "Minor 63x30",
+    "Scale 201x34",
+    "Frets 134x34",
+    "CAGED 73x30",
+    "Neutral 73x30",
+    "Degrees 81x30",
+    "Notes 81x30",
+    "None 81x30",
+    "Filter: strings, highlight,  249x34",
+    "All 49x30",
+    "1–3 49x30",
+    "2–4 49x30",
+    "3–5 49x30",
+    "4–6 49x30",
+    "All 106x30",
+    "Chord tones 106x30",
+    "Pick 106x30",
+    "Hidden 73x30",
+    "Shown 73x30",
+    "Previous row 40x34",
+    "Next row 40x34",
+    "Saved view 81x34",
+    "Runs 85x30",
+    "Positions 85x30",
+    "Hidden 73x30",
+    "Shown 73x30",
+    "Rows 64x30",
+    "Cards 64x30",
+    "1 33x30",
+    "2 33x30",
+    "Strings 142x34",
+    "Span: less 34x34",
+    "Span: more 34x34"
+   ],
+   "under44list_rows": 45,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 77,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 80,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 91,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 85,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    1248,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    1248,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 2518,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 20px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600"
+   ],
+   "shotH": 800
+  },
+  "sheet_filter__1280__light__after": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 106,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 13.3,
+   "pinned": true,
+   "block": [
+    16,
+    106,
+    1248,
+    426
+   ],
+   "above": 6,
+   "inView": 38,
+   "controls": 88,
+   "under44": 41,
+   "under44list": [
+    "Scale 72x34",
+    "Chord 72x34",
+    "Identify 72x34",
+    "Modes 72x34",
+    "Previous row 34x34",
+    "Next row 34x34",
+    "Saved view 89x34",
+    "Key 112x34",
+    "Major 58x34",
+    "Minor 58x34",
+    "Scale 215x34",
+    "Full neck 78x34",
+    "0–15 78x34",
+    "5 frets 78x34",
+    "7 frets 78x34",
+    "CAGED 69x34",
+    "Neutral 69x34",
+    "Degrees 74x34",
+    "Notes 74x34",
+    "None 74x34",
+    "Filter 64x34",
+    "Runs 81x34",
+    "Positions 81x34",
+    "Octave up 96x34",
+    "Rows 57x34",
+    "Cards 57x34",
+    "1 44x34",
+    "2 44x34",
+    "Strings 153x34",
+    "Span: less 34x34",
+    "Span: more 34x34",
+    "Done 64x34",
+    "All 114x34",
+    "1–3 114x34",
+    "2–4 114x34",
+    "3–5 114x34",
+    "4–6 114x34",
+    "All 189x34",
+    "Chord tones 189x34",
+    "Pick 189x34"
+   ],
+   "under44list_rows": 45,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "15px/600",
+    "15px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 72,
+     "cut": false
+    }
+   ],
+   "head": [
+    71,
+    0,
+    1138,
+    56
+   ],
+   "tabsBox": [
+    71,
+    56,
+    1138,
+    50
+   ],
+   "readout": [
+    16,
+    470,
+    1248,
+    58
+   ],
+   "pane": [
+    71,
+    544,
+    1138,
+    20
+   ],
+   "sheet": [
+    340,
+    365,
+    600,
+    435
+   ],
+   "docH": 2440,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 800
+  },
+  "sheet_filter__1280__dark__before": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 442,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 55.3,
+   "pinned": true,
+   "block": [
+    16,
+    400,
+    1248,
+    468
+   ],
+   "above": 29,
+   "inView": 29,
+   "controls": 88,
+   "under44": 39,
+   "under44list": [
+    "Settings 103x34",
+    "Saved 67x34",
+    "Copy link 100x34",
+    "Help 57x34",
+    "Key 64x34",
+    "Major 63x30",
+    "Minor 63x30",
+    "Scale 201x34",
+    "Frets 134x34",
+    "CAGED 73x30",
+    "Neutral 73x30",
+    "Degrees 81x30",
+    "Notes 81x30",
+    "None 81x30",
+    "Filter: strings, highlight,  249x34",
+    "All 49x30",
+    "1–3 49x30",
+    "2–4 49x30",
+    "3–5 49x30",
+    "4–6 49x30",
+    "All 106x30",
+    "Chord tones 106x30",
+    "Pick 106x30",
+    "Hidden 73x30",
+    "Shown 73x30",
+    "Previous row 40x34",
+    "Next row 40x34",
+    "Saved view 81x34",
+    "Runs 85x30",
+    "Positions 85x30",
+    "Hidden 73x30",
+    "Shown 73x30",
+    "Rows 64x30",
+    "Cards 64x30",
+    "1 33x30",
+    "2 33x30",
+    "Strings 142x34",
+    "Span: less 34x34",
+    "Span: more 34x34"
+   ],
+   "under44list_rows": 45,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 77,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 80,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 91,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 85,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    1248,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    1248,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 2518,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 20px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600"
+   ],
+   "shotH": 800
+  },
+  "sheet_filter__1280__dark__after": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 106,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 13.3,
+   "pinned": true,
+   "block": [
+    16,
+    106,
+    1248,
+    426
+   ],
+   "above": 6,
+   "inView": 38,
+   "controls": 88,
+   "under44": 41,
+   "under44list": [
+    "Scale 72x34",
+    "Chord 72x34",
+    "Identify 72x34",
+    "Modes 72x34",
+    "Previous row 34x34",
+    "Next row 34x34",
+    "Saved view 89x34",
+    "Key 112x34",
+    "Major 58x34",
+    "Minor 58x34",
+    "Scale 215x34",
+    "Full neck 78x34",
+    "0–15 78x34",
+    "5 frets 78x34",
+    "7 frets 78x34",
+    "CAGED 69x34",
+    "Neutral 69x34",
+    "Degrees 74x34",
+    "Notes 74x34",
+    "None 74x34",
+    "Filter 64x34",
+    "Runs 81x34",
+    "Positions 81x34",
+    "Octave up 96x34",
+    "Rows 57x34",
+    "Cards 57x34",
+    "1 44x34",
+    "2 44x34",
+    "Strings 153x34",
+    "Span: less 34x34",
+    "Span: more 34x34",
+    "Done 64x34",
+    "All 114x34",
+    "1–3 114x34",
+    "2–4 114x34",
+    "3–5 114x34",
+    "4–6 114x34",
+    "All 189x34",
+    "Chord tones 189x34",
+    "Pick 189x34"
+   ],
+   "under44list_rows": 45,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "15px/600",
+    "15px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 72,
+     "cut": false
+    }
+   ],
+   "head": [
+    71,
+    0,
+    1138,
+    56
+   ],
+   "tabsBox": [
+    71,
+    56,
+    1138,
+    50
+   ],
+   "readout": [
+    16,
+    470,
+    1248,
+    58
+   ],
+   "pane": [
+    71,
+    544,
+    1138,
+    20
+   ],
+   "sheet": [
+    340,
+    365,
+    600,
+    435
+   ],
+   "docH": 2440,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 800
+  },
+  "sheet_settings__390__light__before": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 591,
+   "neckW": 358,
+   "neckScroll": false,
+   "pct": 70,
+   "pinned": true,
+   "block": [
+    16,
+    539,
+    358,
+    442
+   ],
+   "above": 32,
+   "inView": 32,
+   "controls": 57,
+   "under44": 9,
+   "under44list": [
+    "Window down a fret 34x44",
+    "Window up a fret 34x44",
+    "Previous row 36x44",
+    "Next row 36x44",
+    "Saved view 40x44",
+    "1 33x44",
+    "2 33x44",
+    "Span: less 34x44",
+    "Span: more 34x44"
+   ],
+   "under44list_rows": 5,
+   "frets": {
+    "n": 6,
+    "mean": 43.2,
+    "min": 40,
+    "max": 46.3
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 88,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    358,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    358,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": [
+    74,
+    66,
+    300,
+    439
+   ],
+   "docH": 1574,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 17px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600"
+   ],
+   "shotH": 844
+  },
+  "sheet_settings__390__light__after": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 116,
+   "neckW": 358,
+   "neckScroll": false,
+   "pct": 13.7,
+   "pinned": true,
+   "block": [
+    16,
+    116,
+    358,
+    384
+   ],
+   "above": 6,
+   "inView": 29,
+   "controls": 47,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 6,
+   "frets": {
+    "n": 6,
+    "mean": 43.2,
+    "min": 40,
+    "max": 46.3
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "13px/600",
+    "13px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 82,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 86,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 99,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 91,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": [
+    16,
+    438,
+    358,
+    58
+   ],
+   "pane": [
+    16,
+    512,
+    358,
+    95
+   ],
+   "sheet": [
+    0,
+    315,
+    390,
+    529
+   ],
+   "docH": 1374,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 844
+  },
+  "sheet_settings__390__dark__before": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 591,
+   "neckW": 358,
+   "neckScroll": false,
+   "pct": 70,
+   "pinned": true,
+   "block": [
+    16,
+    539,
+    358,
+    442
+   ],
+   "above": 32,
+   "inView": 32,
+   "controls": 57,
+   "under44": 9,
+   "under44list": [
+    "Window down a fret 34x44",
+    "Window up a fret 34x44",
+    "Previous row 36x44",
+    "Next row 36x44",
+    "Saved view 40x44",
+    "1 33x44",
+    "2 33x44",
+    "Span: less 34x44",
+    "Span: more 34x44"
+   ],
+   "under44list_rows": 5,
+   "frets": {
+    "n": 6,
+    "mean": 43.2,
+    "min": 40,
+    "max": 46.3
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 88,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    358,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    358,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": [
+    74,
+    66,
+    300,
+    439
+   ],
+   "docH": 1574,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 17px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600"
+   ],
+   "shotH": 844
+  },
+  "sheet_settings__390__dark__after": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 116,
+   "neckW": 358,
+   "neckScroll": false,
+   "pct": 13.7,
+   "pinned": true,
+   "block": [
+    16,
+    116,
+    358,
+    384
+   ],
+   "above": 6,
+   "inView": 29,
+   "controls": 47,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 6,
+   "frets": {
+    "n": 6,
+    "mean": 43.2,
+    "min": 40,
+    "max": 46.3
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "13px/600",
+    "13px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 82,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 86,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 99,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 91,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": [
+    16,
+    438,
+    358,
+    58
+   ],
+   "pane": [
+    16,
+    512,
+    358,
+    95
+   ],
+   "sheet": [
+    0,
+    315,
+    390,
+    529
+   ],
+   "docH": 1374,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 844
+  },
+  "sheet_settings__1280__light__before": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 325,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 40.6,
+   "pinned": true,
+   "block": [
+    16,
+    283,
+    1248,
+    468
+   ],
+   "above": 30,
+   "inView": 41,
+   "controls": 91,
+   "under44": 42,
+   "under44list": [
+    "Settings 103x34",
+    "Light 134x30",
+    "Dark 134x30",
+    "Stage 134x30",
+    "High contrast 134x30",
+    "Right-handed, nut on the lef 134x30",
+    "Left-handed, nut on the righ 134x30",
+    "Extra small 52x30",
+    "Small 52x30",
+    "Medium 52x30",
+    "Large 52x30",
+    "Extra large 52x30",
+    "Standard 134x30",
+    "Color-safe 134x30",
+    "Saved 67x34",
+    "Copy link 100x34",
+    "Help 57x34",
+    "Key 64x34",
+    "Major 63x30",
+    "Minor 63x30",
+    "Scale 201x34",
+    "Frets 134x34",
+    "CAGED 73x30",
+    "Neutral 73x30",
+    "Degrees 81x30",
+    "Notes 81x30",
+    "None 81x30",
+    "Filter: strings, highlight,  249x34",
+    "Previous row 40x34",
+    "Next row 40x34",
+    "Saved view 81x34",
+    "Runs 85x30",
+    "Positions 85x30",
+    "Hidden 73x30",
+    "Shown 73x30",
+    "Rows 64x30",
+    "Cards 64x30",
+    "1 33x30",
+    "2 33x30",
+    "Strings 142x34"
+   ],
+   "under44list_rows": 45,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 77,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 80,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 91,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 85,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    1248,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    1248,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": [
+    716,
+    61,
+    300,
+    369
+   ],
+   "docH": 2401,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 20px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600"
+   ],
+   "shotH": 800
+  },
+  "sheet_settings__1280__light__after": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 106,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 13.3,
+   "pinned": true,
+   "block": [
+    16,
+    106,
+    1248,
+    426
+   ],
+   "above": 6,
+   "inView": 39,
+   "controls": 89,
+   "under44": 42,
+   "under44list": [
+    "Scale 72x34",
+    "Chord 72x34",
+    "Identify 72x34",
+    "Modes 72x34",
+    "Previous row 34x34",
+    "Next row 34x34",
+    "Saved view 89x34",
+    "Key 112x34",
+    "Major 58x34",
+    "Minor 58x34",
+    "Scale 215x34",
+    "Full neck 78x34",
+    "0–15 78x34",
+    "5 frets 78x34",
+    "7 frets 78x34",
+    "CAGED 69x34",
+    "Neutral 69x34",
+    "Degrees 74x34",
+    "Notes 74x34",
+    "None 74x34",
+    "Filter 64x34",
+    "Runs 81x34",
+    "Positions 81x34",
+    "Octave up 96x34",
+    "Rows 57x34",
+    "Cards 57x34",
+    "1 44x34",
+    "2 44x34",
+    "Strings 153x34",
+    "Span: less 34x34",
+    "Span: more 34x34",
+    "Done 64x34",
+    "Theme 568x34",
+    "Right-handed, nut on the lef 284x34",
+    "Left-handed, nut on the righ 284x34",
+    "Extra small 114x34",
+    "Small 114x34",
+    "Medium 114x34",
+    "Large 114x34",
+    "Extra large 114x34"
+   ],
+   "under44list_rows": 45,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "15px/600",
+    "15px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 72,
+     "cut": false
+    }
+   ],
+   "head": [
+    71,
+    0,
+    1138,
+    56
+   ],
+   "tabsBox": [
+    71,
+    56,
+    1138,
+    50
+   ],
+   "readout": [
+    16,
+    470,
+    1248,
+    58
+   ],
+   "pane": [
+    71,
+    544,
+    1138,
+    20
+   ],
+   "sheet": [
+    340,
+    331,
+    600,
+    469
+   ],
+   "docH": 2440,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 800
+  },
+  "sheet_settings__1280__dark__before": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 325,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 40.6,
+   "pinned": true,
+   "block": [
+    16,
+    283,
+    1248,
+    468
+   ],
+   "above": 30,
+   "inView": 41,
+   "controls": 91,
+   "under44": 42,
+   "under44list": [
+    "Settings 103x34",
+    "Light 134x30",
+    "Dark 134x30",
+    "Stage 134x30",
+    "High contrast 134x30",
+    "Right-handed, nut on the lef 134x30",
+    "Left-handed, nut on the righ 134x30",
+    "Extra small 52x30",
+    "Small 52x30",
+    "Medium 52x30",
+    "Large 52x30",
+    "Extra large 52x30",
+    "Standard 134x30",
+    "Color-safe 134x30",
+    "Saved 67x34",
+    "Copy link 100x34",
+    "Help 57x34",
+    "Key 64x34",
+    "Major 63x30",
+    "Minor 63x30",
+    "Scale 201x34",
+    "Frets 134x34",
+    "CAGED 73x30",
+    "Neutral 73x30",
+    "Degrees 81x30",
+    "Notes 81x30",
+    "None 81x30",
+    "Filter: strings, highlight,  249x34",
+    "Previous row 40x34",
+    "Next row 40x34",
+    "Saved view 81x34",
+    "Runs 85x30",
+    "Positions 85x30",
+    "Hidden 73x30",
+    "Shown 73x30",
+    "Rows 64x30",
+    "Cards 64x30",
+    "1 33x30",
+    "2 33x30",
+    "Strings 142x34"
+   ],
+   "under44list_rows": 45,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "11px/800",
+    "11px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 77,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 80,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 91,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 85,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    1248,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    1248,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": [
+    716,
+    61,
+    300,
+    369
+   ],
+   "docH": 2401,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 20px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 11px/600",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/600"
+   ],
+   "shotH": 800
+  },
+  "sheet_settings__1280__dark__after": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 106,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 13.3,
+   "pinned": true,
+   "block": [
+    16,
+    106,
+    1248,
+    426
+   ],
+   "above": 6,
+   "inView": 39,
+   "controls": 89,
+   "under44": 42,
+   "under44list": [
+    "Scale 72x34",
+    "Chord 72x34",
+    "Identify 72x34",
+    "Modes 72x34",
+    "Previous row 34x34",
+    "Next row 34x34",
+    "Saved view 89x34",
+    "Key 112x34",
+    "Major 58x34",
+    "Minor 58x34",
+    "Scale 215x34",
+    "Full neck 78x34",
+    "0–15 78x34",
+    "5 frets 78x34",
+    "7 frets 78x34",
+    "CAGED 69x34",
+    "Neutral 69x34",
+    "Degrees 74x34",
+    "Notes 74x34",
+    "None 74x34",
+    "Filter 64x34",
+    "Runs 81x34",
+    "Positions 81x34",
+    "Octave up 96x34",
+    "Rows 57x34",
+    "Cards 57x34",
+    "1 44x34",
+    "2 44x34",
+    "Strings 153x34",
+    "Span: less 34x34",
+    "Span: more 34x34",
+    "Done 64x34",
+    "Theme 568x34",
+    "Right-handed, nut on the lef 284x34",
+    "Left-handed, nut on the righ 284x34",
+    "Extra small 114x34",
+    "Small 114x34",
+    "Medium 114x34",
+    "Large 114x34",
+    "Extra large 114x34"
+   ],
+   "under44list_rows": 45,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "15px/600",
+    "15px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 72,
+     "cut": false
+    }
+   ],
+   "head": [
+    71,
+    0,
+    1138,
+    56
+   ],
+   "tabsBox": [
+    71,
+    56,
+    1138,
+    50
+   ],
+   "readout": [
+    16,
+    470,
+    1248,
+    58
+   ],
+   "pane": [
+    71,
+    544,
+    1138,
+    20
+   ],
+   "sheet": [
+    340,
+    331,
+    600,
+    469
+   ],
+   "docH": 2440,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 800
+  },
+  "sheet_saved__390__light__before": {
+   "w": 390,
+   "h": 844,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 30,
+   "controls": 30,
+   "under44": 8,
+   "under44list": [
+    "Move All five positions up 40x44",
+    "Move All five positions down 40x44",
+    "Move Chord tones in the scal 40x44",
+    "Move Chord tones in the scal 40x44",
+    "Move ♭7 of a dominant 7th up 40x44",
+    "Move ♭7 of a dominant 7th do 40x44",
+    "Move Chords in the key up 40x44",
+    "Move Chords in the key down 40x44"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 88,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    358,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    358,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": [
+    16,
+    124,
+    358,
+    568
+   ],
+   "docH": 844,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 17px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 14px/700"
+   ],
+   "shotH": 844
+  },
+  "sheet_saved__390__light__after": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 116,
+   "neckW": 358,
+   "neckScroll": false,
+   "pct": 13.7,
+   "pinned": true,
+   "block": [
+    16,
+    116,
+    358,
+    384
+   ],
+   "above": 6,
+   "inView": 41,
+   "controls": 59,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 6,
+   "frets": {
+    "n": 6,
+    "mean": 43.2,
+    "min": 40,
+    "max": 46.3
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "13px/600",
+    "13px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 82,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 86,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 99,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 91,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": [
+    16,
+    438,
+    358,
+    58
+   ],
+   "pane": [
+    16,
+    512,
+    358,
+    95
+   ],
+   "sheet": [
+    0,
+    236,
+    390,
+    608
+   ],
+   "docH": 1374,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 844
+  },
+  "sheet_saved__390__dark__before": {
+   "w": 390,
+   "h": 844,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 30,
+   "controls": 30,
+   "under44": 8,
+   "under44list": [
+    "Move All five positions up 40x44",
+    "Move All five positions down 40x44",
+    "Move Chord tones in the scal 40x44",
+    "Move Chord tones in the scal 40x44",
+    "Move ♭7 of a dominant 7th up 40x44",
+    "Move ♭7 of a dominant 7th do 40x44",
+    "Move Chords in the key up 40x44",
+    "Move Chords in the key down 40x44"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 88,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    358,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    358,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": [
+    16,
+    124,
+    358,
+    568
+   ],
+   "docH": 844,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 17px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 14px/700"
+   ],
+   "shotH": 844
+  },
+  "sheet_saved__390__dark__after": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 116,
+   "neckW": 358,
+   "neckScroll": false,
+   "pct": 13.7,
+   "pinned": true,
+   "block": [
+    16,
+    116,
+    358,
+    384
+   ],
+   "above": 6,
+   "inView": 41,
+   "controls": 59,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 6,
+   "frets": {
+    "n": 6,
+    "mean": 43.2,
+    "min": 40,
+    "max": 46.3
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "13px/600",
+    "13px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 82,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 86,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 99,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 91,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": [
+    16,
+    438,
+    358,
+    58
+   ],
+   "pane": [
+    16,
+    512,
+    358,
+    95
+   ],
+   "sheet": [
+    0,
+    236,
+    390,
+    608
+   ],
+   "docH": 1374,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 844
+  },
+  "sheet_saved__1280__light__before": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 30,
+   "controls": 30,
+   "under44": 22,
+   "under44list": [
+    "Settings 103x34",
+    "Saved 68x34",
+    "Copy link 100x34",
+    "Help 57x34",
+    "Export 70x34",
+    "Import 70x34",
+    "Move All five positions up 40x34",
+    "Move All five positions down 40x34",
+    "Rename All five positions 80x34",
+    "Delete All five positions 69x34",
+    "Move Chord tones in the scal 40x34",
+    "Move Chord tones in the scal 40x34",
+    "Rename Chord tones in the sc 80x34",
+    "Delete Chord tones in the sc 69x34",
+    "Move ♭7 of a dominant 7th up 40x34",
+    "Move ♭7 of a dominant 7th do 40x34",
+    "Rename ♭7 of a dominant 7th 80x34",
+    "Delete ♭7 of a dominant 7th 69x34",
+    "Move Chords in the key up 40x34",
+    "Move Chords in the key down 40x34",
+    "Rename Chords in the key 80x34",
+    "Delete Chords in the key 69x34"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 76,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 80,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 91,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 85,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    1248,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    1248,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": [
+    16,
+    124,
+    760,
+    340
+   ],
+   "docH": 800,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 20px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 14px/700"
+   ],
+   "shotH": 800
+  },
+  "sheet_saved__1280__light__after": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 106,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 13.3,
+   "pinned": true,
+   "block": [
+    16,
+    106,
+    1248,
+    426
+   ],
+   "above": 6,
+   "inView": 51,
+   "controls": 101,
+   "under44": 50,
+   "under44list": [
+    "Scale 72x34",
+    "Chord 72x34",
+    "Identify 72x34",
+    "Modes 72x34",
+    "Previous row 34x34",
+    "Next row 34x34",
+    "Saved view 89x34",
+    "Key 112x34",
+    "Major 58x34",
+    "Minor 58x34",
+    "Scale 215x34",
+    "Full neck 78x34",
+    "0–15 78x34",
+    "5 frets 78x34",
+    "7 frets 78x34",
+    "CAGED 69x34",
+    "Neutral 69x34",
+    "Degrees 74x34",
+    "Notes 74x34",
+    "None 74x34",
+    "Filter 64x34",
+    "Runs 81x34",
+    "Positions 81x34",
+    "Octave up 96x34",
+    "Rows 57x34",
+    "Cards 57x34",
+    "1 44x34",
+    "2 44x34",
+    "Strings 153x34",
+    "Span: less 34x34",
+    "Span: more 34x34",
+    "Done 64x34",
+    "Export 74x34",
+    "Import 75x34",
+    "Move All five positions up 34x34",
+    "Move All five positions down 34x34",
+    "Rename All five positions 83x34",
+    "Delete All five positions 73x34",
+    "Move Chord tones in the scal 34x34",
+    "Move Chord tones in the scal 34x34"
+   ],
+   "under44list_rows": 45,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "15px/600",
+    "15px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 72,
+     "cut": false
+    }
+   ],
+   "head": [
+    71,
+    0,
+    1138,
+    56
+   ],
+   "tabsBox": [
+    71,
+    56,
+    1138,
+    50
+   ],
+   "readout": [
+    16,
+    470,
+    1248,
+    58
+   ],
+   "pane": [
+    71,
+    544,
+    1138,
+    20
+   ],
+   "sheet": [
+    340,
+    368,
+    600,
+    432
+   ],
+   "docH": 2440,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 800
+  },
+  "sheet_saved__1280__dark__before": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 30,
+   "controls": 30,
+   "under44": 22,
+   "under44list": [
+    "Settings 103x34",
+    "Saved 68x34",
+    "Copy link 100x34",
+    "Help 57x34",
+    "Export 70x34",
+    "Import 70x34",
+    "Move All five positions up 40x34",
+    "Move All five positions down 40x34",
+    "Rename All five positions 80x34",
+    "Delete All five positions 69x34",
+    "Move Chord tones in the scal 40x34",
+    "Move Chord tones in the scal 40x34",
+    "Rename Chord tones in the sc 80x34",
+    "Delete Chord tones in the sc 69x34",
+    "Move ♭7 of a dominant 7th up 40x34",
+    "Move ♭7 of a dominant 7th do 40x34",
+    "Rename ♭7 of a dominant 7th 80x34",
+    "Delete ♭7 of a dominant 7th 69x34",
+    "Move Chords in the key up 40x34",
+    "Move Chords in the key down 40x34",
+    "Rename Chords in the key 80x34",
+    "Delete Chords in the key 69x34"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 76,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 80,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 91,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 85,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    1248,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    1248,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": [
+    16,
+    124,
+    760,
+    340
+   ],
+   "docH": 800,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 20px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 14px/700"
+   ],
+   "shotH": 800
+  },
+  "sheet_saved__1280__dark__after": {
+   "w": 1280,
+   "h": 800,
+   "neckTop": 106,
+   "neckW": 1248,
+   "neckScroll": false,
+   "pct": 13.3,
+   "pinned": true,
+   "block": [
+    16,
+    106,
+    1248,
+    426
+   ],
+   "above": 6,
+   "inView": 51,
+   "controls": 101,
+   "under44": 50,
+   "under44list": [
+    "Scale 72x34",
+    "Chord 72x34",
+    "Identify 72x34",
+    "Modes 72x34",
+    "Previous row 34x34",
+    "Next row 34x34",
+    "Saved view 89x34",
+    "Key 112x34",
+    "Major 58x34",
+    "Minor 58x34",
+    "Scale 215x34",
+    "Full neck 78x34",
+    "0–15 78x34",
+    "5 frets 78x34",
+    "7 frets 78x34",
+    "CAGED 69x34",
+    "Neutral 69x34",
+    "Degrees 74x34",
+    "Notes 74x34",
+    "None 74x34",
+    "Filter 64x34",
+    "Runs 81x34",
+    "Positions 81x34",
+    "Octave up 96x34",
+    "Rows 57x34",
+    "Cards 57x34",
+    "1 44x34",
+    "2 44x34",
+    "Strings 153x34",
+    "Span: less 34x34",
+    "Span: more 34x34",
+    "Done 64x34",
+    "Export 74x34",
+    "Import 75x34",
+    "Move All five positions up 34x34",
+    "Move All five positions down 34x34",
+    "Rename All five positions 83x34",
+    "Delete All five positions 73x34",
+    "Move Chord tones in the scal 34x34",
+    "Move Chord tones in the scal 34x34"
+   ],
+   "under44list_rows": 45,
+   "frets": {
+    "n": 12,
+    "mean": 60,
+    "min": 51.2,
+    "max": 69.8
+   },
+   "tiles": [
+    24,
+    30
+   ],
+   "tileFont": [
+    "15px/600",
+    "15px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 72,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 72,
+     "cut": false
+    }
+   ],
+   "head": [
+    71,
+    0,
+    1138,
+    56
+   ],
+   "tabsBox": [
+    71,
+    56,
+    1138,
+    50
+   ],
+   "readout": [
+    16,
+    470,
+    1248,
+    58
+   ],
+   "pane": [
+    71,
+    544,
+    1138,
+    20
+   ],
+   "sheet": [
+    340,
+    368,
+    600,
+    432
+   ],
+   "docH": 2440,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 800
+  },
+  "menu_more__390__light__after": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 116,
+   "neckW": 358,
+   "neckScroll": false,
+   "pct": 13.7,
+   "pinned": true,
+   "block": [
+    16,
+    116,
+    358,
+    384
+   ],
+   "above": 7,
+   "inView": 21,
+   "controls": 39,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 6,
+   "frets": {
+    "n": 6,
+    "mean": 43.2,
+    "min": 40,
+    "max": 46.3
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "13px/600",
+    "13px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 82,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 86,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 99,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 91,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": [
+    16,
+    438,
+    358,
+    58
+   ],
+   "pane": [
+    16,
+    512,
+    358,
+    95
+   ],
+   "sheet": null,
+   "docH": 1374,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 844
+  },
+  "menu_more__390__dark__after": {
+   "w": 390,
+   "h": 844,
+   "neckTop": 116,
+   "neckW": 358,
+   "neckScroll": false,
+   "pct": 13.7,
+   "pinned": true,
+   "block": [
+    16,
+    116,
+    358,
+    384
+   ],
+   "above": 7,
+   "inView": 21,
+   "controls": 39,
+   "under44": 0,
+   "under44list": [],
+   "under44list_rows": 6,
+   "frets": {
+    "n": 6,
+    "mean": 43.2,
+    "min": 40,
+    "max": 46.3
+   },
+   "tiles": [
+    20,
+    26
+   ],
+   "tileFont": [
+    "13px/600",
+    "13px/500"
+   ],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 82,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 86,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 99,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 91,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": [
+    16,
+    438,
+    358,
+    58
+   ],
+   "pane": [
+    16,
+    512,
+    358,
+    95
+   ],
+   "sheet": null,
+   "docH": 1374,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans Condensed\" 12px/500"
+   ],
+   "shotH": 844
+  },
+  "help__390__light__before": {
+   "w": 390,
+   "h": 844,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 11,
+   "controls": 16,
+   "under44": 1,
+   "under44list": [
+    "troycaruanamusic@gmail.com 200x17"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 88,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    358,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    358,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 6770,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 17px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/400"
+   ],
+   "shotH": 1350
+  },
+  "help__390__light__after": {
+   "w": 390,
+   "h": 844,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 9,
+   "controls": 14,
+   "under44": 1,
+   "under44list": [
+    "troycaruanamusic@gmail.com 192x17"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 82,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 86,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 99,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 91,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 6604,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans\" 14px/500"
+   ],
+   "shotH": 1350
+  },
+  "help__390__dark__before": {
+   "w": 390,
+   "h": 844,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 11,
+   "controls": 16,
+   "under44": 1,
+   "under44list": [
+    "troycaruanamusic@gmail.com 200x17"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 88,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 88,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    16,
+    358,
+    44
+   ],
+   "tabsBox": [
+    16,
+    68,
+    358,
+    44
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 6770,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"FT Music\" 17px/700",
+    "\"FT Music\" 14px/500",
+    "\"FT Music\" 14px/700",
+    "\"FT Music\" 14px/400"
+   ],
+   "shotH": 1350
+  },
+  "help__390__dark__after": {
+   "w": 390,
+   "h": 844,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 9,
+   "controls": 14,
+   "under44": 1,
+   "under44list": [
+    "troycaruanamusic@gmail.com 192x17"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 82,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 86,
+     "cut": false
+    },
+    {
+     "t": "Identify",
+     "w": 99,
+     "cut": false
+    },
+    {
+     "t": "Modes",
+     "w": 91,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": null,
+   "pane": null,
+   "sheet": null,
+   "docH": 6604,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans\" 14px/500"
+   ],
+   "shotH": 1350
+  }
+ },
+ "errors": {}
+}

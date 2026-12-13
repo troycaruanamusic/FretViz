@@ -6,7 +6,7 @@ Docs only (9 Dec 2026). **The canonical spec lives in the ChordCharts repo:** `d
 - Mock-up board (Scale at first run, phone, before · after · Chord Paths): `https://github.com/troycaruanamusic/ChordCharts/blob/r399-family-design-system/docs/family/mockups/board_fretboard.webp`.
 - The shared check to re-run after a restyle: `tools/family_color.py` and `tools/family_tests.py` in that folder; this repo's own audit scripts stay in `docs/reviews/function_design_audit/scripts/`.
 
-Labels as in the spec: **[F]** fact, **[I]** inference, **[O]** opinion. Nothing here is built. HANDOFF §4 items 107–110 were settled on 12 Dec (item 118 a); §3's "gold for Key and Major / Minor only" and the 29 Nov tab look are reversed by them for the design build.
+Labels as in the spec: **[F]** fact, **[I]** inference, **[O]** opinion. **Built in v0.58** (13 Dec 2026, the design build; record `docs/reviews/Design_Build_2026-12-13.md`), on v0.57's four tabs; the structural pass (HANDOFF §4 item 91) and Learn are not built. HANDOFF §4 items 107–110 were settled on 12 Dec (item 118 a); §3's "gold for Key and Major / Minor only" and the 29 Nov tab look are reversed by them.
 
 ## What the spec sets for this app, in short
 - **Neutrals:** paper `#F6F7F4` / ink `#17212B` (Light), `#12181E` / `#E9EDEF` (Dark); Stage and High contrast keep today's neutrals. The board = `panel`; fret wires and inlays = `edge`.

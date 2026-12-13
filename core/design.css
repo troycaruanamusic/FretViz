@@ -110,13 +110,14 @@
      is each option's tap area (F20 a). .fit: options as wide as their labels. */
   .track{display:inline-grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:44px;padding:0;border-radius:8px;box-shadow:inset 0 0 0 var(--ew) var(--text);max-width:100%;min-width:0;vertical-align:middle;flex:none}
   .track.fit{grid-auto-columns:auto}
-  .seg{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;height:100%;min-width:44px;padding:0 12px;border-radius:8px;color:var(--text);font:600 16px/1.1 var(--fc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .seg[aria-checked="true"],.seg[aria-selected="true"]{color:var(--on-sel)}
-  .seg[aria-checked="true"]::before,.seg[aria-selected="true"]::before{content:"";position:absolute;inset:3px;z-index:-1;border-radius:6px;background:var(--sel)}
+  /* The pill: the option's own fill, clipped inside a transparent 3 px border, so the option keeps the frame's full height as
+     its tap area and the fill is a real background (measurable). */
+  .seg{position:relative;display:flex;align-items:center;justify-content:center;height:100%;min-width:44px;padding:0 9px;border:3px solid transparent;border-radius:8px;background-clip:padding-box;color:var(--text);font:600 16px/1.1 var(--fc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .seg[aria-checked="true"],.seg[aria-selected="true"]{background-color:var(--sel);color:var(--on-sel)}
   .seg:disabled{opacity:.35;cursor:default}
   .seg small{font:500 12px/1 var(--fc);margin-inline-end:3px}
   /* A position seg (Position, All positions): its window color as a bar under the label. */
-  .seg[data-pos]::after{content:"";position:absolute;left:8px;right:8px;bottom:5px;height:3px;border-radius:2px;background:var(--pos)}
+  .seg[data-pos]::after{content:"";position:absolute;left:5px;right:5px;bottom:2px;height:3px;border-radius:2px;background:var(--pos)}
   /* Buttons: no fill, a 1.5 px ink edge (quiet: edge); lit when pressed. */
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 14px;border-radius:8px;border:var(--ew) solid var(--text);color:var(--text);font:600 16px/1.1 var(--fc);white-space:nowrap;flex:none}
   .btn.quiet{border-color:var(--edge)}
@@ -149,7 +150,7 @@
   .ptile[aria-checked="true"]>small,.ptile[aria-pressed="true"]>small{color:var(--on-sel)}
   .ptile:disabled{opacity:.35;cursor:default}
   /* 34 px with a fine pointer (spec 4: the neck stays high on a laptop). */
-  @media (pointer:fine){.track,.btn,.sel,.tog,.chip{height:34px}.arrow{width:34px;height:34px}.seg{padding:0 10px}.btn.link{min-height:34px}.ptile{min-height:44px}}
+  @media (pointer:fine){.track,.btn,.sel,.tog,.chip{height:34px}.arrow{width:34px;height:34px}.seg{padding:0 7px}.btn.link{min-height:34px}.ptile{min-height:44px}}
 
   /* Control groups (3.8): a caption over its control. Under a picture on a phone each group is a row of the pane, 16 px above
      and below with a rule between; from 861 px the groups sit in wrapping rows under the neck (TC 13 Dec, item 120: a full-width
@@ -196,12 +197,14 @@
   @media (min-width:861px){.sheet{left:50%;right:auto;width:min(600px,calc(100vw - 32px));transform:translateX(-50%)}}
 
   /* The readout (3.8.4): one panel line directly under the picture. */
-  .readout{display:flex;align-items:center;gap:8px;min-height:56px;padding:6px 6px 6px 14px;background:var(--panel);border-top:1px solid var(--line);border-radius:0 0 12px 12px}
-  .rd-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  /* When the buttons leave the text under 150 px (a phone with a row or a voicing chosen), they drop to a second line at the
+     right, so the name keeps its width. */
+  .readout{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-height:56px;padding:6px 6px 6px 14px;background:var(--panel);border-top:1px solid var(--line);border-radius:0 0 12px 12px}
+  .rd-t{flex:1 1 150px;min-width:0;display:flex;flex-direction:column;gap:2px;padding:4px 0}
   .rd-m{font:600 16px/1.2 var(--fc);color:var(--text);overflow-wrap:anywhere}
   .rd-s{font:500 12px/1.3 var(--fc);color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .rd-d{font:600 24px/1.1 var(--fc);color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .rd-b{display:flex;align-items:center;gap:4px;flex:none}
+  .rd-b{display:flex;align-items:center;gap:4px;flex:none;margin-left:auto}
 
   /* Lists (3.8.5): on the bench with rules between rows; no card around a row. */
   .card{display:flex;flex-direction:column;gap:10px;min-width:0}

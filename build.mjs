@@ -4,7 +4,7 @@
 // manifest, the icons and a service worker (core/sw.js) that caches them all.
 //   npm run build              all apps
 //   npm run build -- fretboard one app
-// Output: dist/<app>/ (index.html, manifest.webmanifest, sw.js, icons/). The build fails if a core module imports app code, if
+// Output: dist/<app>/ (index.html, manifest.webmanifest, sw.js, icons/, fonts/). The build fails if a core module imports app code, if
 // the page would load anything from another site, or if an app's data check reports a problem (Fretboard Trainer: the
 // open-position list, apps/fretboard/data/open-voicings.csv, TC's scale patterns, apps/fretboard/data/scale-patterns.csv, and
 // Help's change list, apps/fretboard/about.js).
