@@ -185,11 +185,12 @@ New, all **Open** (recommended option first):
 140. Pick (Filter): the degrees as toggle tiles without the selector table's All pill, as Highlight: All already clears them. a) keep (recommended) · b) add the pill.
 141. Built while open: item 98 (labels half the marker; S 12, M 13, L 15, XL 17 px), as the spec and the mock-up drew it. a) confirm (recommended) · b) back to v0.57's sizes. Items 95, 96, 97, 103 keep v0.57's behavior.
 142. Links: a link with `more=1` (Filter open, v0.57) no longer opens Filter, as sheets do not open from a link. a) keep (recommended) · b) open the sheet from such a link.
-143. Favicon (13 Dec, built on branch `favicon-2026-12-13`): a) G·E split marker (built; recommended) · b) E·D · c) C·A. Board: `docs/reviews/favicon_2026-12-13/favicon-options.png`.
+143. Favicon: **a, settled (TC, 13 Dec)**: the G·E split marker (PR #45, branch `favicon-2026-12-13`). Not merged on its own: the next build round folds it in (branch from `favicon-2026-12-13`, or merge #45 into `main` first), so it ships with that wave. Board: `docs/reviews/favicon_2026-12-13/favicon-options.png`.
 
 Parked with no number: price model (item 3), the seven hands-on testers (item 4), fingering (BACKLOG §4). Still open from 30 Nov: the cut-off chord-spellings sentence (overlay review, 30 Nov).
 
 ## 5. Next
+13 Dec (favicon): item 143 = a. The next app round starts from `favicon-2026-12-13` (or with PR #45 merged into `main`) so favicon A ships with it; delete the B / C option SVGs only if TC asks.
 13 Dec: TC reviews the v0.58 PR's Deploy Preview (merge PR #43 first, or both together), runs the v0.58 device lines (D1–D10 in `docs/DEVICE_CHECKLIST.md`: Safari and Chrome on iPhone and iPad), and answers §4 items 136–142 and the still-open 93–98, 100, 103, 104 (and 72, 86–92). Then, by 137 a, the structural pass on the new kit, then Over, then Harmony · Intervals (91 a).
 12 Dec: TC answers §4 items 120–135 (and the open 93–98, 100, 103, 104; 72, 86–92), takes the canvas to the watch-first session with the student (items 56, 116), and reviews and merges the docs PR. Then the design build (record §6; prompt in the Project doc `claude/fretboard-trainer-conformity-mockup-2026-12-12.md`), after the steel app's design build in the family order.
 9 Dec: TC answers the family spec's Feedback needed (F1–F17 in the ChordCharts repo; here items 107–110) and the still-open 93–98, 100, 103, 104. Build order across the family: ChordCharts, Chord Paths, the steel app, then this app's design build (after the watch-first session, item 56), which reads `docs/family/README.md`.
