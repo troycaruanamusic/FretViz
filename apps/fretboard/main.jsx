@@ -20,7 +20,7 @@ import { storedHand, applyHand } from "../../core/hand.js";
 import { storedPalette, applyPalette } from "../../core/dots.js";
 import { registerOffline } from "../../core/offline.js";
 import { STANDARD } from "./tunings.js";
-import { rangeOf, storedNeckSize, saveNeckSize, screenView } from "./guitar.js";
+import { rangeOf, storedNeckSize, saveNeckSize, screenView, FULL_RANGE } from "./guitar.js";
 import { stateToQuery, queryToState, URL_INIT, qualPatch } from "./url.js";
 import { chTon } from "./chordshapes.js";
 import { CH_FILTER_DEFAULT } from "./atlaschords.jsx";
@@ -29,10 +29,25 @@ import { CH_FILTER_DEFAULT } from "./atlaschords.jsx";
 const SCREEN = screenView(STANDARD);
 // A bare address (no link state), read before the app writes its state to the URL.
 const BARE = !location.search;
+// A link with no Frets value (v0.60, audit item 100 a): the Frets that fit the screen now, as a bare address gets at load.
+const fitRange = () => screenView(STANDARD).range;
+const withFit = (st) => (st.top.range ? st : { ...st, top: { ...st.top, range: fitRange() } });
+// Read a link as the app opens it: url.js, then Frets from the screen when the link names none.
+const readLink = (q) => withFit(queryToState(q));
+// First run (v0.60, audit item 96 a, mock-up C): until Learn is built (decision 51), a bare address opens Position 1 C, the
+// open C shape the students know, in one color with its window named on the ruler; All positions is a tap away.
+const FIRST_POS = 1;
 
 // Saved views (v0.54): a view's link in the form the app writes it, "" when nothing in it is read. The starter views (TC
 // 29 Nov): the four Help Examples from the default view, with this screen's first-run Frets.
 const canon = (q) => stateToQuery(queryToState(q));
+// v0.60: up to v0.59 the app left Full neck (then the default) out of the link, so a saved view with no Frets value was saved
+// on Full neck: it takes range=0-21 once, so it keeps opening there rather than fitting the screen (url.js, item 100 a).
+const keepFull = (v) => {
+  if (/[?&]range=/.test(v.q)) return v;
+  const st = queryToState(v.q);
+  return { ...v, q: canon(stateToQuery({ ...st, top: { ...st.top, range: FULL_RANGE } })) };
+};
 const starters = () => {
   const base = queryToState("");
   base.top.range = SCREEN.range;
@@ -63,18 +78,25 @@ function FretboardTrainer() {
   // The pane tab on a phone (design build, item 132 a: the tab's name · View): 1 the tab's own controls, 2 View.
   const [paneTab, setPaneTab] = useState(1);
   // Frets (Build C): the part of the neck shown on Scale and Chord, in the link. Neck size: per browser, as Theme (Settings).
-  // Phone fit (v0.51): a bare address opens Frets for the screen, and Neck size follows the screen until one is picked.
-  const [rangeKey, setRange] = useState(() => (BARE ? SCREEN.range : URL_INIT.top.range));
+  // Phone fit (v0.51): a bare address opens Frets for the screen, and Neck size follows the screen until one is picked. v0.60
+  // (item 100 a): a link with no Frets value fits the screen too (URL_INIT's null).
+  const [rangeKey, setRangeRaw] = useState(() => URL_INIT.top.range || SCREEN.range);
+  // Fitted: Frets came from the screen (a bare address or a link with no Frets), not from the reader or the link. While it is,
+  // a window slides to hold the link's Position rather than drop it (neck.jsx); any Frets the reader picks ends it.
+  const [fitted, setFitted] = useState(() => !URL_INIT.top.range);
+  const setRange = (v) => { setFitted(false); setRangeRaw(v); };
+  const fitTo = (v) => setRangeRaw(v);
   const [neckSize, setNeckSizeRaw] = useState(() => storedNeckSize() || SCREEN.size);
   const setNeckSize = (v) => { saveNeckSize(v); setNeckSizeRaw(v); };
   const range = rangeOf(tuning, rangeKey);
   // Help (a page in place of the tab) or Saved (a sheet over it); null: neither.
   const [pane, setPane] = useState(null);
   const help = pane === "help";
-  // Phone on its side (v0.52, HANDOFF §4 item 7 a): the head and bar take most of a screen under 500 px tall, so a bare address
-  // scrolls the neck's block (summary line and neck) to the top once. A link, and every later visit to the tab, stay put.
+  // Phone on its side (v0.52, HANDOFF §4 item 7 a): the head and bar take most of a screen under 500 px tall, so the page
+  // scrolls the neck's block (the neck and its readout) to the top once at load: a bare address and, since v0.60 (audit item
+  // 100 a: the lesson pilot sends links to phones), a link too. Every later visit to the tab stays put.
   useEffect(() => {
-    if (!BARE || SCREEN.kind !== "phone on its side") return undefined;
+    if (SCREEN.kind !== "phone on its side") return undefined;
     const id = requestAnimationFrame(() => { const b = document.querySelector(".boardwrap"); if (b) b.scrollIntoView({ block: "start" }); });
     return () => cancelAnimationFrame(id);
   }, []);
@@ -104,7 +126,7 @@ function FretboardTrainer() {
   // is, so the ruler, lists and cards keep the reader's colors.
   const [palette, setPaletteRaw] = useState(() => applyPalette(storedPalette(), false));
   const setPalette = (p) => setPaletteRaw(applyPalette(p));
-  const [cfg, setCfgRaw] = useState(URL_INIT.cfg);
+  const [cfg, setCfgRaw] = useState(() => (BARE ? { ...URL_INIT.cfg, pos: FIRST_POS } : URL_INIT.cfg));
   // Every cfg change passes through normSpell, so a carried root letter is dropped when it no longer applies (Round 9).
   const setCfg = (f) => setCfgRaw((c) => normSpell(typeof f === "function" ? f(c) : f));
   // Harmony · Chords (the v0.41 Chords page; Chord → In key to v0.58): chosen degree, string set, inversion. Key lives in cfg.
@@ -129,13 +151,13 @@ function FretboardTrainer() {
   }, [page, cshow, hv, labelMode, isolate, ghost, dotColour, rangeKey, cfg, ch, md, at]);
   // The whole state at once, as a link reads it (Back and Forward, an Example, a saved view). The pane closes.
   const applyState = (st) => {
-    setPage(st.top.page); setCshow(st.top.cshow); setHv(st.top.hv); setLabelMode(st.top.labelMode); setIsolate(st.top.isolate); setGhost(st.top.ghost); setDotColour(st.top.dotColour); setMore(false); setRange(st.top.range);
+    setPage(st.top.page); setCshow(st.top.cshow); setHv(st.top.hv); setLabelMode(st.top.labelMode); setIsolate(st.top.isolate); setGhost(st.top.ghost); setDotColour(st.top.dotColour); setMore(false); setRangeRaw(st.top.range || fitRange()); setFitted(!st.top.range);
     setCfgRaw(st.cfg); setCh(st.ch); setMd(st.md); setAt(st.at); setPane(null);
   };
   const liveState = () => ({ top: { page, cshow, hv, labelMode, isolate, ghost, dotColour, more: false, range: rangeKey }, cfg, ch, md, at });
   useEffect(() => {
     const onPop = () => {
-      const st = queryToState(location.search);
+      const st = readLink(location.search);
       lastView.current = viewOf(st);
       applyState(st);
     };
@@ -164,7 +186,7 @@ function FretboardTrainer() {
   // NNS labels (TC, 26 Nov) exist on Harmony · Chords only (Chord → In key to v0.58); every other neck reads a stored NNS as
   // Degrees / Intervals, and the setting comes back when Harmony · Chords is opened again.
   const lm = labelMode === "nns" && !(page === "harmony" && hv === "chords") ? "degree" : labelMode;
-  const globals = { labelMode: lm, isolate, ghost, dotColour, more, setLabelMode, setIsolate, setGhost, setDotColour, setMore, range, setRange, neckSize, hand, pane: paneTab, setPane: setPaneTab };
+  const globals = { labelMode: lm, isolate, ghost, dotColour, more, setLabelMode, setIsolate, setGhost, setDotColour, setMore, range, setRange, fitted, fitTo, neckSize, hand, pane: paneTab, setPane: setPaneTab };
   // Key and Major / Minor (state.js keyPatch): a carried root letter goes with another key (Round 9); the Chord tab's chord
   // follows the key only when it is picked from the key (In key degrees).
   // Build B: a chosen path belongs to its key and scale, and takes Position's place, so a Key, Major / Minor, Scale or Mode
@@ -211,7 +233,7 @@ function FretboardTrainer() {
   };
 
   // Saved views (v0.54). The view on screen, in link form, is what ☆ saves and what ★ marks.
-  const sv = useSavedViews({ canon, starters, migrate: (v) => migrateStarter(v, queryToState, (st) => canon(stateToQuery(st))) });
+  const sv = useSavedViews({ canon, starters, migrate: (v) => keepFull(migrateStarter(v, queryToState, (st) => canon(stateToQuery(st)))) });
   const cur = canon(stateToQuery(liveState()));
   const [focusId, setFocusId] = useState(null);
   const showSaved = (id) => { setFocusId(id); setPane("saved"); };
@@ -221,7 +243,7 @@ function FretboardTrainer() {
   const saved = { cur, idOf: sv.idOf, save: (name) => { setToast(false); if (!sv.save(cur, name)) showSaved(null); }, unsave: (id) => { sv.del(id, true); setToast(true); }, show: showSaved };
   // A saved view opens as a link does, with a history step, so Back returns to the view before it.
   const openSaved = (q) => {
-    const st = queryToState(q);
+    const st = readLink(q);
     const url = location.pathname + stateToQuery(st) + location.hash;
     if (url !== location.pathname + location.search + location.hash) try { history.pushState(null, "", url); } catch (e) { /* a sandboxed frame */ }
     lastView.current = viewOf(st);

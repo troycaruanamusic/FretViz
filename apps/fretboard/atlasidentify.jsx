@@ -13,6 +13,7 @@ import { ChordNeck, tonesOf, formLine, frame, voicingRows } from "./atlaschords.
 import { PLAIN, shapeInfo, readings, oneOver } from "./identify.js";
 import { SaveStar } from "./savestar.jsx";
 import { DESC } from "./desc.jsx";
+import { StrLab } from "./neck.jsx";
 
 // Undo (mock-up frames): the shapes before each tap, for this visit to the app; not in the link.
 const HIST = [];
@@ -48,7 +49,7 @@ function TapBoard({ tuning, shape, setShape, dotOf }) {
     out.push(
       <button key={"b" + s} data-strbtn={s} onClick={() => strBtn(s)} aria-label={`String ${s + 1} ${tuning.labels[s]}, ${st}. Tap for ${v === null ? "open" : "muted"}`}
         className="itb-str" style={{ height: rowH }}>
-        <span>{tuning.labels[s]}</span>
+        <StrLab tuning={tuning} s={s} />
         <span className="itb-badge" data-open={v === 0 ? "1" : undefined}>{v === null ? "×" : v === 0 ? "○" : v}</span>
       </button>
     );

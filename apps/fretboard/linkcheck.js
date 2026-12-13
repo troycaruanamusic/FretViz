@@ -33,6 +33,11 @@ export const LINKS = [
   ["?p=scale&more=1", "v0.57", "Scale", {}],
   ["?p=harmony&hv=modes&key=G", "v0.59", "Harmony · Modes", { "cfg.keyRoot": 7 }],
   ["?p=harmony", "v0.59 (no view named)", "Harmony · Chords", {}],
+  // v0.60 (audit item 100 a): a link with no Frets value reads as "fit" (null; main.jsx takes the screen's Frets); one with
+  // Frets keeps them, Full neck included, as the app now writes it.
+  ["?key=G&show=scale", "v0.41–v0.59 (no Frets: fits the screen)", "Scale", { "top.range": null }],
+  ["?key=G&show=scale&range=0-21", "v0.60 (Full neck, written)", "Scale", { "top.range": "0-21" }],
+  ["?key=G&range=w7-5&pos=2", "v0.50–v0.60 (a window)", "Scale", { "top.range": "w7-5", "cfg.pos": 2 }],
 ];
 
 const get = (st, path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), st);

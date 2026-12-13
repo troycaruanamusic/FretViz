@@ -88,29 +88,35 @@ export function rangeOf(tuning, key) {
   const hi = key === "0-15" ? Math.min(15, tuning.frets) : tuning.frets;
   return { key: hi === tuning.frets ? FULL_RANGE : key, n: 0, lo: 0, hi, top: tuning.frets, full: hi === tuning.frets, label: `0–${hi}` };
 }
-// First run (v0.51, review §6.3): Frets and Neck size from the screen. Frets applies to a bare address only (a link keeps
-// its own, with no range read as Full neck); Neck size until one is picked (in Settings since v0.57). vw: the page width without a desktop
-// scroll bar; vh: the window height.
+// First run (v0.51, review §6.3): Frets and Neck size from the screen. Frets applies to a bare address and, since v0.60 (audit
+// item 100 a), to a link with no Frets value; Neck size until one is picked (in Settings since v0.57). vw: the page width
+// without a desktop scroll bar; vh: the window height; ww: the window's own width (the 1,600 px rule reads it, as a desktop
+// scroll bar must not move a 1,600 px window under it).
 // v0.57: the same physical sizes under the new names (the upright phone's S before v0.57 is M now).
 //   Upright phone (under 700 px wide, taller than wide): the 7-fret window 0–6 at M.
 //   Phone on its side (under 500 px tall): Full neck, else 0–15, at S; the six strings and fret numbers then fit the height.
-//   Anything else (tablet, laptop, projector): the first that fits the width of Full neck at L, Full neck at M, 0–15 at L,
-//   0–15 at M; else the 7-fret window at M.
+//   A room's screen (v0.60, audit item 95 b, the interim step before Present): 1,600 px wide or more, 0–15 at XL, the largest
+//   labels the app draws (17 px), so a projector or classroom display opens at the size that reads farthest.
+//   Anything else (tablet, laptop): the first that fits the width of Full neck at L, Full neck at M, 0–15 at L, 0–15 at M;
+//   else the 7-fret window at M.
 export const SHORT_H = 500;
-export function firstView(tuning, vw, vh) {
+export const WIDE_W = 1600;
+export function firstView(tuning, vw, vh, ww = vw) {
   const w7 = windowKey(7, 0);
   if (vw < 700 && vh >= vw) return { range: w7, size: "M", kind: "upright phone" };
   const fits = ([key, size]) => { const r = rangeOf(tuning, key); return NECK_PAD + neckMinWidth(tuning, NECK[size], r.lo, r.hi) <= vw; };
   const short = vh < SHORT_H;
-  const order = short ? [[FULL_RANGE, "S"], ["0-15", "S"], [w7, "S"]] : [[FULL_RANGE, "L"], [FULL_RANGE, "M"], ["0-15", "L"], ["0-15", "M"], [w7, "M"]];
+  const wide = !short && ww >= WIDE_W;
+  const order = short ? [[FULL_RANGE, "S"], ["0-15", "S"], [w7, "S"]]
+    : [...(wide ? [["0-15", "XL"]] : []), [FULL_RANGE, "L"], [FULL_RANGE, "M"], ["0-15", "L"], ["0-15", "M"], [w7, "M"]];
   const [range, size] = order.find(fits) || order[order.length - 1];
-  return { range, size, kind: short ? "phone on its side" : "wide screen" };
+  return { range, size, kind: short ? "phone on its side" : wide && size === "XL" ? "room screen" : "wide screen" };
 }
 // The screen at load: a desktop scroll bar (up to 17 px) is kept free where the pointer is a mouse.
 export function screenView(tuning) {
   try {
     const fine = window.matchMedia("(pointer: fine)").matches;
-    return firstView(tuning, document.documentElement.clientWidth - (fine ? 17 : 0), window.innerHeight);
+    return firstView(tuning, document.documentElement.clientWidth - (fine ? 17 : 0), window.innerHeight, window.innerWidth);
   } catch (e) { return { range: FULL_RANGE, size: "L", kind: "unknown" }; }
 }
 // Cells inside the range.

@@ -8,8 +8,8 @@ import { DEG_LABEL, DEG_OVERRIDE, MODE_NAME, modeTitle, KEY_DEG, MODE_IV, MODE_Q
 import { accs, spellAt, keySpelling, autoLetter, neckLetter } from "../../core/spelling.js";
 import { QUAL_NAME } from "../../core/chords.js";
 import { Seg, Track, SegCtl, Btn, Bar, Grp, Sel, LabelsGrp, Chip, ClearAll, Toggle, ArrowBtn, Sheet, PaneTabs, Icon } from "../../core/ui.jsx";
-import { MARKERS, inlayAt, neckOf, neckCols, fretKind, windowKey, labelPx } from "./guitar.js";
-import { NEUTRAL_CT, NEUTRAL_OTHER, POS_COLOR, POS_TINT, HATCH, POS_MAJOR, POS_MINOR, CAGED_ANCHOR } from "./caged.js";
+import { MARKERS, inlayAt, neckOf, neckCols, fretKind, windowKey, labelPx, rangeOf } from "./guitar.js";
+import { NEUTRAL_CT, NEUTRAL_OTHER, POS_COLOR, POS_TINT, POS_MAJOR, POS_MINOR, CAGED_ANCHOR } from "./caged.js";
 import { TILE, ROOT, labOn } from "../../core/marker.js";
 import { isMirrored } from "../../core/hand.js";
 import { keyPatch } from "./state.js";
@@ -249,6 +249,12 @@ export function rulerSpans(posList, root, lo, hi, top = null) {
 }
 // The ruler's grid cells under a neck's fret numbers: names each window span in text, always in two or more lanes so spans
 // never overlap (A11y-W3). on(span): lit in its window colour, else low-key grey.
+// String labels on a neck (v0.60, audit item 103 a): the string's number over its letter, as lists and filters name strings by
+// number (TC 29 Nov) and players read the letter. The letter as a capital, since the number now tells 1 from 6 and a small "e"
+// reads smallest of all (audit §4). Two 12 px lines in the label column, so the column and the neck keep their widths.
+export function StrLab({ tuning, s }) {
+  return <span className="sl"><b className="sln">{s + 1}</b><span className="sll">{tuning.labels[s].toUpperCase()}</span></span>;
+}
 export function rulerCells(tuning, ruler, lo, hi, on) {
   return [
     ...Array.from({ length: ruler.lanes }, (_, l) => <div key={"rl" + l} style={{ gridRow: tuning.strings + 2 + l, gridColumn: 1, height: 22 }} />),
@@ -316,9 +322,20 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
   }
   const activeFocus = interlock ? [] : focus.filter((iv) => litSet.has(iv));
   useEffect(() => { if (!interlock && activeFocus.length !== focus.length) update({ focus: activeFocus }); });
-  // A Position none of whose copies lies inside the fret range is dropped (Build C), as Focus drops a degree.
+  // A Position none of whose copies lies inside the fret range is dropped (Build C), as Focus drops a degree. v0.60 (audit item
+  // 100 a): while Frets is fitted to the screen (a link with no Frets value), a window slides up to the lowest place that holds
+  // the link's Position instead, so a lesson link's position opens whole on a phone.
   const posFits = (p) => range.full || winFits(tuning, root, scopeSet, p, FILL_LAYERS.includes(scope), range);
-  useEffect(() => { if (activePos && !posFits(activePos)) update({ pos: null }); });
+  useEffect(() => {
+    if (!activePos || posFits(activePos)) return;
+    if (globals.fitted && range.n) {
+      for (let l = 0; l + range.n - 1 <= range.top; l++) {
+        const r = rangeOf(tuning, windowKey(range.n, l));
+        if (winFits(tuning, root, scopeSet, activePos, FILL_LAYERS.includes(scope), r)) { globals.fitTo(r.key); return; }
+      }
+    }
+    update({ pos: null });
+  });
   const focusSet = new Set(activeFocus);
   const anyFocus = activeFocus.length > 0;
   // Highlight (v0.57, TC 30 Nov, HANDOFF §4 items 32–33): Tones and Focus merged into one choice, All · Chord tones · Pick.
@@ -430,15 +447,17 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
       }
       const fill = posFill || (isCT ? NEUTRAL_CT : NEUTRAL_OTHER);
       const sz = isRoot || isCT ? dotBig : dotBase;
-      // A nut substitute is hatched in its position colour; on a root the hatch runs through the centre and the ring.
+      // A nut substitute (a window note moved from below the nut to the next lower string). v0.60 (audit item 104 a): the hatch
+      // is cut, as its two stripes cannot reach 3 : 1 against each other while the label keeps 4.5 : 1 on both; the note keeps
+      // its window's fill and takes a dashed ring outside its edge in the text color, the dash an open square off the filter
+      // already has (DS-01), so the cue holds in every theme and either CAGED set.
       const isSub = !interlock && subs !== null && subs.has(s * 100 + f);
-      const hatch = (c) => `repeating-linear-gradient(var(--d135), ${c} 0 3px, ${HATCH[activePos.letter]} 3px 6px)`;
       // Filtered-out notes are monochrome open squares, not faded tiles (DS-01): edge outline, muted label. The root keeps a
       // heavier outline; a nut substitute keeps a dashed one.
       const ring = (w) => `${w}px ${isSub ? "dashed" : "solid"} ${THEME.edge}`;
       const face = dim
         ? { background: "transparent", border: ring(isRoot ? 3 : 1.5), color: THEME.muted }
-        : { background: isSub ? hatch(fill) : fill, color: labOn(fill) };
+        : { background: fill, color: labOn(fill), ...(isSub ? { outline: `2px dashed ${THEME.text}`, outlineOffset: 2 } : null) };
       // Build B: notes off the chosen path are open squares (mock-up call 3); since the labels round (TC 26 Nov, option A) they
       // keep their label in the muted colour, as every filtered-out note does. The step ‹ › stands on has an outer ring in the
       // text colour, a gap of the board's colour between (call 4). The tile keeps its own inset edge or frame.
@@ -462,9 +481,9 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
           {inlayAt(tuning.strings, s, f) && <span className="inlay" style={{ width: G.inlay, height: G.inlay }} />}
           <div className="absolute left-0 right-0" style={{ top: "50%", transform: "translateY(-50%)", height: tuning.gauges[s], background: THEME.edge }} />
           {inScope && (isRoot && !dim ? (
-            <button tabIndex={-1} disabled={interlock} data-root="1" data-step={stepOn ? "1" : undefined} className={"fdot mk " + ROOT + " relative flex items-center justify-center transition-all"} style={{ width: sz, height: sz, background: face.background, color: face.color, fontSize: fontPx, zIndex: 5, cursor: interlock ? "default" : "pointer", ...ringStyle }} title={title}>{lab}</button>
+            <button tabIndex={-1} disabled={interlock} data-root="1" data-step={stepOn ? "1" : undefined} className={"fdot mk " + ROOT + " relative flex items-center justify-center transition-all"} style={{ width: sz, height: sz, background: face.background, color: face.color, outline: face.outline, outlineOffset: face.outlineOffset, fontSize: fontPx, zIndex: 5, cursor: interlock ? "default" : "pointer", ...ringStyle }} data-sub={isSub ? "1" : undefined} title={title}>{lab}</button>
           ) : (
-            <button tabIndex={-1} disabled={interlock} data-step={stepOn ? "1" : undefined} className={(dim ? "mk " : "fdot mk ") + TILE + " relative flex items-center justify-center transition-all"} style={{ width: sz, height: sz, fontSize: fontPx, fontWeight: isRoot || isCT ? 600 : 500, ...face, zIndex: stepOn ? 6 : isRoot ? 5 : isCT ? 3 : 2, cursor: interlock ? "default" : "pointer", ...ringStyle }} title={title}>{lab}</button>
+            <button tabIndex={-1} disabled={interlock} data-step={stepOn ? "1" : undefined} className={(dim ? "mk " : "fdot mk ") + TILE + " relative flex items-center justify-center transition-all"} style={{ width: sz, height: sz, fontSize: fontPx, fontWeight: isRoot || isCT ? 600 : 500, ...face, zIndex: stepOn ? 6 : isRoot ? 5 : isCT ? 3 : 2, cursor: interlock ? "default" : "pointer", ...ringStyle }} data-sub={isSub && !dim ? "1" : undefined} title={title}>{lab}</button>
           ))}
           {/* Chromatic notes are bare labels with no circle, so a circle always means "in the set" (DS-06). */}
           {!inScope && ghost && (
@@ -475,7 +494,7 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
     }
     return (
       <div key={s} className="contents">
-        <div className="slab flex items-center justify-center" style={{ height: cellH }}>{tuning.labels[s]}</div>
+        <div className="slab flex items-center justify-center" style={{ height: cellH }}><StrLab tuning={tuning} s={s} /></div>
         {cells}
       </div>
     );
@@ -513,9 +532,11 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
         <div />
         {/* Fret numbers: 12 px; marker frets in ink, the rest muted. */}
         {Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).map((f) => <div key={"n" + f} className={"fnum" + (MARKERS[f] ? " mark" : "")}>{f}</div>)}
-        {/* Position ruler (DS-03, A11y-W3): low-key gray where a position is not chosen; color for the chosen position and in
-            All (Round 6b), and for a chosen path's windows (Build B). */}
-        {rulerCells(tuning, ruler, lo, hi, (sp) => interlock || (activePos !== null && sp.p.num === activePos.num) || (path !== null && path.wins.includes(sp.p.num)))}
+        {/* Position ruler (DS-03, A11y-W3): color for the chosen position and in All (Round 6b), and for a chosen path's windows
+            (Build B). v0.60 (audit item 97 a, mock-up C): with no position or path chosen, each span takes its window's color
+            whenever the dots carry window colors (Dot color: CAGED), so the ruler is the key to the colors on the neck; gray
+            with Neutral dots, and for the windows a chosen position or path leaves out (their dots are open squares). */}
+        {rulerCells(tuning, ruler, lo, hi, (sp) => interlock || (activePos !== null && sp.p.num === activePos.num) || (path !== null && path.wins.includes(sp.p.num)) || (caged && activePos === null && path === null))}
       </div>
     </div>
   );

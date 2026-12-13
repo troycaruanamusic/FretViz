@@ -5,8 +5,8 @@ export const NEUTRAL_CT = "var(--n-ct)", NEUTRAL_OTHER = "var(--n-other)";
 const LETTERS5 = ["C", "A", "G", "E", "D"];
 // Calmer CAGED set (decision 7 = b), all with ink labels (DS-04); deeper shades in Light and High contrast.
 export const POS_COLOR = Object.fromEntries(LETTERS5.map((L) => [L, `var(--c-${L})`]));
-// Nut-substitute hatch: the second stripe per position colour.
-export const HATCH = Object.fromEntries(LETTERS5.map((L) => [L, `var(--h-${L})`]));
+// Nut-substitute hatch: cut in v0.60 (audit item 104 a; neck.jsx draws a dashed ring). The --h-* tokens stay in design.css
+// for now, unused, so the token read-back is unchanged; they go with the next token pass.
 // The All view's 12 % column tint, per position colour.
 export const POS_TINT = Object.fromEntries(LETTERS5.map((L) => [L, `color-mix(in srgb, var(--c-${L}) 12%, transparent)`]));
 // Window offsets count from the pitch class of standard tuning's low E (4). Kept as a CAGED constant, not read from the

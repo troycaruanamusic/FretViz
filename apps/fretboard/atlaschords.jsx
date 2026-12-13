@@ -10,7 +10,7 @@ import { MARKERS, inlayAt, neckOf, neckCols, inRange, FULL_RANGE, labelPx } from
 import { POS_COLOR, POS_MAJOR, POS_MINOR, formFill, formName, voicingWins } from "./caged.js";
 import { TILE, ROOT, labOn } from "../../core/marker.js";
 import { chordQ } from "./url.js";
-import { FretsGrp, rulerSpans, rulerCells } from "./neck.jsx";
+import { FretsGrp, rulerSpans, rulerCells, StrLab } from "./neck.jsx";
 import { CH_TYPES, CH_TYPE_KEYS, INV_LABEL, chAvail, chIvs, chName, chTon, chordCards, strLabel, openRows } from "./chordshapes.js";
 import { SaveStar } from "./savestar.jsx";
 import { DESC } from "./desc.jsx";
@@ -138,7 +138,7 @@ function VoicingNeck({ tuning, card, labelMode, range, size, hand }) {
   const rows = [];
   for (let s = 0; s < tuning.strings; s++) {
     const muted = card.frets[s] === null;
-    rows.push(<div key={"l" + s} className="slab flex items-center justify-center" style={{ height: cellH, color: muted ? THEME.muted : undefined }}>{tuning.labels[s]}{muted && lo > 0 && <span data-mute={s} aria-label="muted" style={{ marginLeft: 2 }}>×</span>}</div>);
+    rows.push(<div key={"l" + s} className="slab flex items-center justify-center" style={{ height: cellH, color: muted ? THEME.muted : undefined }}><StrLab tuning={tuning} s={s} />{muted && lo > 0 && <span data-mute={s} aria-label="muted" style={{ marginLeft: 2 }}>×</span>}</div>);
     for (let f = lo; f <= hi; f++) {
       const pc = (tuning.open[s] + f) % 12, iv = (((pc - card.root) % 12) + 12) % 12, c = hit[s * 100 + f];
       let dot = null;
