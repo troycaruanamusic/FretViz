@@ -1,4 +1,5 @@
-// Fretboard Trainer · Chord → In key (v0.41's Chords page, moved unchanged in Build A): triad and seventh ladders on string sets.
+// Fretboard Trainer · Harmony · Chords (v0.41's Chords page; Chord → In key from Build A to v0.58; moved to the Harmony tab in
+// the structural pass, v0.59, decision 59): triad and seventh ladders on string sets.
 import React, { useMemo, useEffect } from "../../core/react.js";
 import { THEME } from "../../core/theme.js";
 import { KEY_NAME } from "../../core/notes.js";
@@ -104,9 +105,10 @@ function ChordStrip({ ladder, deg, setDeg, nameOf, forms }) {
 
 const formUnderline = (fs) => (fs.length > 1 ? `linear-gradient(90deg, ${POS_COLOR[fs[0]]} 0 50%, ${POS_COLOR[fs[1]]} 50% 100%)` : `linear-gradient(${POS_COLOR[fs[0]]}, ${POS_COLOR[fs[0]]})`);
 
-// lead: the Chord tab's Show and the Key (Build A). Scale behind is cut (streamline cut 16, TC 25 Nov). tail: the bar's last
-// group (Neck size, Build C); size: the neck size.
-export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabelMode, lead = null, tail = null, size = "L", hand = "right", globals = {} }) {
+// lead: the Harmony views and the Key. Scale behind is cut (streamline cut 16, TC 25 Nov). tail: the View bar (Labels); size:
+// the neck size. paneName: the first pane tab's name (the tab's name · View, item 132 a). extra(cur, name): buttons in the
+// readout before ☆ (Harmony's Arpeggio, decision 76).
+export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabelMode, lead = null, tail = null, size = "L", hand = "right", globals = {}, paneName = "Harmony", extra = null }) {
   const { keyRoot, keyMode } = cfg;
   const { deg, strSet, inv, sev, strSet7, inv7, drop3, strSet3, inv3, harm } = ch;
   // Triads, drop-2 and drop-3 sevenths each keep their own string set and inversion (Rounds 8 and 10).
@@ -238,26 +240,27 @@ export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabel
             {Array.from({ length: tuning.frets + 1 }, (_, f) => <div key={"n" + f} className={"fnum" + (MARKERS[f] ? " mark" : "")} style={{ gridRow: tuning.strings + 2, gridColumn: f + 2 }}>{f}</div>)}
           </div>
         </div>
-        <div className="readout" data-readout>
+        <div className={"readout" + (extra ? " keep" : "")} data-readout>
           <div className="rd-t">
             <b className="rd-m" data-summary aria-live="polite">{cur.rn} · {accs(keySp[cur.root].name)} {CH_Q[cur.q][0]}</b>
             <span className="rd-s" data-named>{`${keyName} ${hm ? "harmonic minor" : keyMode} · ${d3 ? "drop 3, " : ""}strings ${(sev ? (d3 ? SET_NAME3 : SET_NAME7) : SET_NAME)[g]}, ${(sev ? INV_NAME7 : INV_NAME)[iv]}`}</span>
           </div>
-          <span className="rd-b"><SaveStar name={summary} /></span>
+          <span className="rd-b">{extra && extra(cur, nameOf(cur))}<SaveStar name={summary} /></span>
         </div>
         <ChordStrip ladder={ladder} deg={deg} setDeg={setDeg} nameOf={nameOf} forms={forms} />
       </div>
       <div className="cw">
         <div className="pane">
           <p className="vdesc" data-desc="inkey">{DESC.inkey}</p>
-          <PaneTabs names={["Chord", "View"]} value={pane} onChange={globals.setPane || (() => {})} />
+          <PaneTabs names={[paneName, "View"]} value={pane} onChange={globals.setPane || (() => {})} />
         </div>
-        {/* The Chord pane (Build A): the Chord view and the Key (lead), then the ladder's own controls; View: Labels. */}
+        {/* The Harmony pane: the Harmony views and the Key (lead), then the ladder's own controls; View: Labels. */}
         <Bar label="Choose" pane={1}>
           {lead}
           <Grp cap="Chords"><SegCtl label="Chords" items={[[false, "Triads"], [true, "Sevenths"]]} value={sev} onChange={(v) => opt("sev", v)} /></Grp>
-          {/* Round 10: Voicing (Drop 2 / Drop 3) and, in a minor key, Minor scale (Natural / Harmonic) for Sevenths only. */}
-          {sev && <Grp cap="Voicing"><SegCtl label="Voicing" items={[[false, "Drop 2"], [true, "Drop 3"]]} value={drop3} onChange={(v) => opt("drop3", v)} /></Grp>}
+          {/* Round 10: Type (Drop 2 / Drop 3; "Voicing" until v0.58, renamed by decision 80 so it does not repeat the Chord tab's
+            Voicing view) and, in a minor key, Minor scale (Natural / Harmonic), for Sevenths only. */}
+          {sev && <Grp cap="Type"><SegCtl label="Type" items={[[false, "Drop 2"], [true, "Drop 3"]]} value={drop3} onChange={(v) => opt("drop3", v)} /></Grp>}
           {sev && keyMode === "minor" && <Grp cap="Minor scale"><SegCtl label="Minor scale" items={[[false, "Natural"], [true, "Harmonic"]]} value={harm} onChange={(v) => opt("harm", v)} /></Grp>}
           <Grp cap="Strings"><SegCtl label="Strings" items={(sev ? (drop3 ? SET_NAME3 : SET_NAME7) : SET_NAME).map((l, j) => [j, l])} value={g} onChange={(j) => opt(sev ? (drop3 ? "strSet3" : "strSet7") : "strSet", j)} /></Grp>
           <Grp cap="Inversion"><SegCtl label="Inversion" items={["Root", "1st", "2nd", "3rd"].slice(0, sev ? 4 : 3).map((l, i) => [i, l])} value={iv} onChange={(i) => opt(sev ? (drop3 ? "inv3" : "inv7") : "inv", i)} /></Grp>

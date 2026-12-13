@@ -2,7 +2,8 @@
 
 State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; round records up to Round G live in the claude.ai Project "Guitar Fretboard Trainer App" as `claude/fretboard-trainer-*.md`). Keep this file short; detail goes in the round record or the review it names.
 
-## 1. State (13 Dec 2026, the v0.58 design build)
+## 1. State (13 Dec 2026, the v0.59 structural pass)
+- 13 Dec 2026, **v0.59 · structural pass** (item 91 a, step 1): PR into `main`, branch `structural-pass-2026-12-13`, on `main` 354e713 (PRs #43 and #44 merged, v0.58). Tabs Scale · Chord · Chord finder · Harmony; Chord = Voicing · Arpeggio (Pick by, Numbers from cut); Harmony = Chords (In key moved, caption Type, Arpeggio button) · Modes (shared Key); every v0.41–v0.58 link and saved view opens where its view now lives (`linkcheck.js`, run by the build). No new control. Record `docs/reviews/Structural_Pass_2026-12-13.md`; scripts in `docs/reviews/structural_2026-12-13/`. Device pass: not run (lines D11–D16 added).
 - 13 Dec 2026, **v0.58 · design build** to the family spec and the 12 Dec conformity mock-up: PR into `main`, branch `design-build-2026-12-13`, stacked on PR #43 (docs; the PR shows #43's commits until #43 merges). Family tokens in all four themes, Fira Sans Condensed + Fira Sans and Family Signs self-hosted (`core/fonts/`), the control kit in `core/ui.jsx` (segmented, dropdown, toggle, edge-only buttons, round ‹ › and − + steppers, pick tiles, chips, sheet, drawn icons), the neck first and pinned with a readout under it, pane tabs on phones, lay B on laptops, Filter / Settings / Saved as sheets, ⋯ menu. On v0.57's tabs: the structural pass (item 91) is not built. Record `docs/reviews/Design_Build_2026-12-13.md` (measures, values, labels, device checks); scripts in `docs/reviews/design_build_2026-12-13/`. TC's answers this round: §4 conformity section. Device pass: not run.
 - `main` = 4632423 (v0.56 app; PR #38, Feedback / privacy, merged).
 - v0.57 · Layout round on TC's 30 Nov feedback: PR #39 into `main`, branch `layout-v057-2026-11-30`. Settings menu (gear: Theme, Hand, Neck size XS–XL, CAGED colors Standard · Color-safe); Filter (Strings · Highlight · Other notes); Dot color in the bar; sticky neck at every width (60 % rule); one sentence per view; ★ un-saves with Undo; American spelling; feedback address set; left-handed researched (no rendering change). Record: `docs/CHANGELOG.md` v0.57.
@@ -16,6 +17,7 @@ State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; 
 
 ## 2. Where things are
 - App: `apps/fretboard/`, shared core `core/`, build `build.mjs` (README has the file map).
+- Structural pass (13 Dec, v0.59): `docs/reviews/Structural_Pass_2026-12-13.md`; its folder `docs/reviews/structural_2026-12-13/` (`capture_build.py`, `check_values_build.py`, `check_behavior.py`, `check_readout_names.py`, measures, boards). The link-redirect table: `apps/fretboard/linkcheck.js` (run by the build).
 - Family design system (9 Dec): `docs/family/README.md` points to the spec in the ChordCharts repo and holds this app's table.
 - Design build (13 Dec, v0.58): `docs/reviews/Design_Build_2026-12-13.md` (what is built, the controls on their types, measures, labels, values, device checks); its folder `docs/reviews/design_build_2026-12-13/` (`capture_build.py`, `check_values_build.py`, measures, values, boards). Faces: `core/fonts/` (`make_fonts.py`, `LICENSES.txt`).
 - Chord Paths conformity mock-up (12 Dec): `docs/reviews/Conformity_Mockup_2026-12-12.md`; its folder `docs/reviews/conformity_2026-12-12/` (harness patch to apply after `harmony_2026-12-03/harness.patch`, capture and check scripts, `measures.json`).
@@ -25,7 +27,7 @@ State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; 
 ## 3. Scope and standing decisions (TC)
 - Fingered guitar, standard tuning only (25 Nov; restated 29 Nov). Open and slide tunings go to the steel and dobro app.
 - Tuner and metronome are separate apps (26 and 29 Nov).
-- Four tabs: Scale · Chord · Identify · Modes, one neck with a sortable list under it (E9 Chord Finder model, 25 Nov).
+- Four tabs: Scale · Chord · Chord finder · Harmony (v0.59; Scale · Chord · Identify · Modes from 25 Nov to v0.58), one neck with a sortable list under it (E9 Chord Finder model, 25 Nov). Chord: Voicing · Arpeggio; Harmony: Chords · Modes, Intervals to come (91 a). Links keep their words: `p=identify`, `cv=all`; `p=harmony` always writes `hv`.
 - Markers: rounded squares, corner 20 %; the root an inner frame in the label's color; CAGED colors used directly; labels half the marker, 600 Condensed (XS 10 px).
 - Family values (TC, 12 Dec, items 107–110 via 118 a; built in v0.58): no gold (Key a plain dropdown, Major / Minor lit); the tabs as one segmented control; on = an ink fill; no filled action; marker corner 20 %; Fira Sans Condensed + Fira Sans at 12 · 14 · 16 · 20 (+24), self-hosted; drawn icons. They replaced "gold for Key and Major / Minor" and the 29 Nov tab look.
 - Layout (v0.58, TC 12–13 Dec, items 111–135): head = name, ⋯ (Saved, Copy link, Help) and ⚙; Learn · Explore joins it once the Learn engine exists. The Explore tabs one segmented control (widths to the labels under 600 px). The neck first, its readout directly under it (what is on the neck, the filters named, ‹ › through the list, ☆); then the view's sentence (133 a), then the controls: on a phone two pane tabs (the tab's name · View), from 861 px rows under a full-width neck (120 a, lay B; 121 a: the neck runs the window less 16 px a side, everything else the family 1,240 px page). Filter, Settings and Saved are sheets; Filter's chips (✕) and Clear all live in its sheet (124 a). Sub-views (Chord's three) are the first control of the pane (123 a).
@@ -52,6 +54,7 @@ State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; 
 - Earlier decisions: the Project's round records.
 
 ## 4. Decisions needed (cumulative; answered items are removed, except 45–92, kept with their status at TC's request, 2 Dec; 93–106 added 5 Dec)
+Answered 13 Dec (TC, "all as recommended"): 136–142 a; 91 a (this pass is step 1); audit 93 (contexts confirmed; the lesson display, projector or TV, size and farthest seat, still to say), 94 (built in v0.58), 95 c, 96 a, 97 a, 98 a (= 141 a), 100 a, 103 a, 104 a. 95 b, 96, 97, 100, 103 and 104 are settled, not built (item 150).
 Answered 30 Nov and built in v0.57: 5 (a, Claude runs the screenshot check: next round), 10 (research; see below), 17 (b), 25 (address), 29–37. Superseded by the Settings menu: 11, 22–24.
 
 1. Round G calls 1–5, Round F calls 1–5, Round E calls 1–4 (Claude's calls in those round records): confirm, or name the ones to change.
@@ -125,7 +128,7 @@ Numbering (3 Dec): three chats of 2 Dec each numbered from 73. The Harmony conce
 88. (Curriculum 76) Pilot links: a) Deploy Preview of PR #39 (merged; verify it still serves v0.57) · b) production; lessons in pairs after the watch-first session (recommended) or all four at once. **Open**.
 89. (Curriculum 77) Lesson voice: imperative, plain, about 40 words; "you" only in "Test yourself" (as drafted), or as TC prefers. **Open**.
 90. Claude's calls 1–10 in the Harmony record (Intervals labels from the lower note; on All only the chosen pairs labelled; Frets live with All only; numerals over the lower note; strip shows the interval size; pair color from the key's windows; both I pairs filled; Arpeggio button placement; Modes in a minor key; Over panel grays): confirm, or name changes. **Open**.
-91. Build split: a) three builds: structural pass (no new control) → Over → Harmony · Intervals with the workbook test file (recommended) · b) one build. **Open**.
+91. Build split: a) three builds: structural pass (no new control) → Over → Harmony · Intervals with the workbook test file. **Settled** (13 Dec, a; step 1 built in v0.59).
 92. Lessons 8.1–8.2 name a "Modes from: Parent key · Same root" control that the Modes chart does not have: a) teach parallel modes on the Scale tab's Mode menu; Harmony · Modes stays relative (recommended) · b) add Modes from to Harmony · Modes. **Open**.
 
 ### Function-first design audit (5 Dec; record `docs/reviews/Function_Design_Audit.md`)
@@ -186,9 +189,22 @@ New, all **Open** (recommended option first):
 141. Built while open: item 98 (labels half the marker; S 12, M 13, L 15, XL 17 px), as the spec and the mock-up drew it. a) confirm (recommended) · b) back to v0.57's sizes. Items 95, 96, 97, 103 keep v0.57's behavior.
 142. Links: a link with `more=1` (Filter open, v0.57) no longer opens Filter, as sheets do not open from a link. a) keep (recommended) · b) open the sheet from such a link.
 
+### Structural pass (13 Dec; record `docs/reviews/Structural_Pass_2026-12-13.md`)
+New, all **Open** (recommended option first):
+143. Harmony's first view until Intervals exists: a) Chords (built; Intervals becomes the first and opening view in its build, 78) · b) Modes.
+144. Chord finder: a) no pane tabs, its one row of controls as drawn 12 Dec (built) · b) Chord finder · View pane tabs (Labels alone in View; +52 px above its names).
+145. Harmony · Modes on a phone: a) pane tabs Harmony · View, the views control in the same place on both Harmony views (built; chart 57 px lower at 390) · b) no pane tabs, both groups shown, as v0.58's Modes.
+146. Harmony · Modes with the Scale tab on a mode (extends call 9): a) the mode's parent, the mode marked (built) · b) the Key alone (D Dorian on Scale: F major, Aeolian marked).
+147. Arpeggio for harmonic minor's i(maj7) and III+maj7: a) off (built) · b) open the triad (i minor, III augmented) · c) add m(maj7) and maj7♯5 to the Chord tab's qualities in a later round.
+148. Long names in Harmony · Chords' readout: a) the name on one line, the buttons on a second line when needed (built; 60 of 420 names at 360 px, 12 at 390) · b) Arpeggio as an icon button.
+149. The Chord tab's chord follows a Key change until Root or Quality is touched (v0.58 behavior; nothing on screen shows it now Pick by is cut): a) keep (built) · b) never: a Key change leaves the Chord tab's chord.
+150. The settled audit items 95 b, 96, 97, 100, 103, 104: a) one short round before Over (no new control; 96 and 100 change what the lesson-pilot links open) · b) with Over · c) after Harmony · Intervals.
+Still open from 3 Dec: 90 (calls 8 and 9 now built as drawn, 9 extended by 146).
+
 Parked with no number: price model (item 3), the seven hands-on testers (item 4), fingering (BACKLOG §4). Still open from 30 Nov: the cut-off chord-spellings sentence (overlay review, 30 Nov).
 
 ## 5. Next
+13 Dec (v0.59): TC reviews the structural-pass PR's Deploy Preview, runs D11–D16 (and D1–D10 if not yet run), answers 143–150 (and the still-open 1, 3, 4, 8, 12, 13, 26–28, 38, 40–42, 72, 86–90, 92, the lesson display under 93). Then, by 150 a, a short round for 95 b, 96, 97, 100, 103, 104; then Over (91 a, step 2), then Harmony · Intervals (step 3).
 13 Dec: TC reviews the v0.58 PR's Deploy Preview (merge PR #43 first, or both together), runs the v0.58 device lines (D1–D10 in `docs/DEVICE_CHECKLIST.md`: Safari and Chrome on iPhone and iPad), and answers §4 items 136–142 and the still-open 93–98, 100, 103, 104 (and 72, 86–92). Then, by 137 a, the structural pass on the new kit, then Over, then Harmony · Intervals (91 a).
 12 Dec: TC answers §4 items 120–135 (and the open 93–98, 100, 103, 104; 72, 86–92), takes the canvas to the watch-first session with the student (items 56, 116), and reviews and merges the docs PR. Then the design build (record §6; prompt in the Project doc `claude/fretboard-trainer-conformity-mockup-2026-12-12.md`), after the steel app's design build in the family order.
 9 Dec: TC answers the family spec's Feedback needed (F1–F17 in the ChordCharts repo; here items 107–110) and the still-open 93–98, 100, 103, 104. Build order across the family: ChordCharts, Chord Paths, the steel app, then this app's design build (after the watch-first session, item 56), which reads `docs/family/README.md`.

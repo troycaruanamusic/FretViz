@@ -112,7 +112,7 @@ export const sortVoicings = (rows, key, desc) => { const k = SORTS[key] || SORTS
 // other tones across the neck as open squares, and × at the nut on each string the shape leaves out (mock-up call 6); with
 // the nut outside the fret range (Build C), the × sits by the string's name. The neck scrolls to the shape when it is wider
 // than the screen. Frets and Neck size (Build C) as on the other necks. The window ruler (Round E, the E9-model mock-up; TC
-// 26 Nov) runs under the fret numbers as on Scale and All positions, the chord's windows by its Major / Minor, with the
+// 26 Nov) runs under the fret numbers as on Scale and Arpeggio, the chord's windows by its Major / Minor, with the
 // window(s) the voicing sits in lit on every copy (voicingWins).
 function VoicingNeck({ tuning, card, labelMode, range, size, hand }) {
   const G = neckOf(size), { lo, hi } = range;
@@ -175,7 +175,8 @@ function VoicingNeck({ tuning, card, labelMode, range, size, hand }) {
 const Swatch = ({ forms }) => <span className="vsw" aria-hidden="true" style={{ background: formFill(forms) }} />;
 
 // The readout under the voicing's neck (design build; was the panel under the neck): the voicing and its type, inversion,
-// strings, frets and form; ‹ › through the list, All positions on the chord at the voicing's window, and ☆. The chord-tones
+// strings, frets and form; ‹ › through the list, Arpeggio ("All positions" to v0.58, decision 74) on the chord at the voicing's
+// window, and ☆. The chord-tones
 // row is left out (TC 13 Dec, item 126 a): the title keeps "no 5th" and Labels: Notes names the tones on the neck.
 function VoicingPanel({ card, rows, onPick, onAll, nm }) {
   if (!card) return <div className="readout solo" data-readout><div className="rd-t"><b className="rd-m" data-summary>{nm}</b><span className="rd-s">No voicing matches</span></div></div>;
@@ -191,7 +192,7 @@ function VoicingPanel({ card, rows, onPick, onAll, nm }) {
       <span className="rd-b">
         <ArrowBtn icon="left" label="Previous voicing" onClick={() => go(-1)} disabled={!rows.length || idx === 0} />
         <ArrowBtn icon="right" label="Next voicing" onClick={() => go(1)} disabled={!rows.length || idx === rows.length - 1} />
-        <Btn quiet data-open={card.id} onClick={() => onAll(card)}>All positions</Btn>
+        <Btn quiet data-open={card.id} onClick={() => onAll(card)}>Arpeggio</Btn>
         <SaveStar name={[card.nameTxt + (card.no5 ? " no 5th" : ""), card.typeName, `strings ${card.strTxt}`].filter(Boolean).join(" · ")} />
       </span>
     </div>

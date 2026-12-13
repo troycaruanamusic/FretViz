@@ -13,20 +13,28 @@ const NOT_KEPT = "Not stored: this browser is not keeping data for this page (st
 const FULL = `${SAVED_MAX} saved views is the most kept here. Delete some to save more.`;
 const plural = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
 
-// Where a view opens: its tab, and on the Chord tab its view.
-const CHORD_VIEW = { voicing: "Voicing", all: "All positions", inkey: "In key" };
+// Where a view opens: its tab, and on the Chord and Harmony tabs its view (v0.59 names; a view saved before opens where its
+// view now lives, as links do, url.js).
+const CHORD_VIEW = { voicing: "Voicing", all: "Arpeggio" };
+const HARMONY_VIEW = { chords: "Chords", modes: "Modes" };
+const TAB_NAME = { scale: "Scale", chord: "Chord", identify: "Chord finder", harmony: "Harmony" };
 export function placeOf(q) {
-  const { page, cshow } = queryToState(q).top;
-  return page === "chord" ? "Chord · " + CHORD_VIEW[cshow] : page[0].toUpperCase() + page.slice(1);
+  const { page, cshow, hv } = queryToState(q).top;
+  return TAB_NAME[page] + (page === "chord" ? " · " + CHORD_VIEW[cshow] : page === "harmony" ? " · " + HARMONY_VIEW[hv] : "");
 }
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const dayTxt = (d) => { const [y, m, n] = d.split("-").map(Number); return `${n} ${MONTHS[m - 1]} ${y}`; };
 
 // The list and its edits. canon: the app's link form; starters: the first-run views (called once, on a browser with none).
-export function useSavedViews({ canon, starters }) {
+export function useSavedViews({ canon, starters, migrate = (v) => v }) {
   const [views, setViews] = useState(() => {
     const d = readSaved(SAVED_KEY, canon);
-    if (d) return d.views;
+    if (d) {
+      // A view the app itself wrote in an older form (examples.js migrateStarter): rewritten once, then kept.
+      const m = d.views.map(migrate);
+      if (m.some((v, i) => v !== d.views[i])) writeSaved(SAVED_KEY, m);
+      return m;
+    }
     const s = starters();
     writeSaved(SAVED_KEY, s);
     return s;
