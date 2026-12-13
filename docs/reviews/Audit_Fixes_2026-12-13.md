@@ -84,7 +84,7 @@ Headless Chrome on Linux only: no WebKit, no real device, no projector. On the P
 1. [F] Without a slide, a link's Position or run above fret 6 was dropped on a phone once links fit the screen (the frames showed it); built as item 153.
 2. [F] With Full neck as an unwritten default, fitting links would also have moved a phone's Full neck to the 7-fret window on every reload and reopened saved Full-neck views at 0–6; built as item 152.
 3. [F] Position 1 C on a phone pins 488 px of 844 (58 %): the readout's Whole neck takes a second line and the notes row comes with it. Still under the 60 % rule, which measures the neck and readout (322 + 106 = 428 px, 51 %); the first screen shows the neck, its readout, the notes row and the sentence.
-4. [I] Lesson-pilot links (item 88) with no Frets now open on a phone at the 7-fret window, and a bare-address step opens Position 1 C: the Project doc's Unit 1 links open differently from when they were drafted (96 and 100 change what the pilot links open, as item 150 said).
+4. [I] Lesson-pilot links (item 88) with no Frets now open on a phone at the 7-fret window, and a bare-address step opens Position 1 C. Moot for now: TC parked the lessons and the link pilot until after Beta testing (13 Dec, after this round was built); 100 a still serves any shared link.
 5. [F] The hatch could not meet 3 : 1 with legible labels (computed above); the dashed ring carries the cue by shape, not color.
 
 ## 5. Decisions for TC (HANDOFF §4, from 152)
