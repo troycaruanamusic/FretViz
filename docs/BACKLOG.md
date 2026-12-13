@@ -43,21 +43,22 @@ Planned and proposed work, in order. Source for §1–§3: `docs/reviews/Competi
 - Microphone features; tuner; metronome (separate apps).
 
 ## 6. Function-first design audit (5 Dec 2026): proposed changes
-Source: `docs/reviews/Function_Design_Audit.md` §5. All proposed; none accepted yet (HANDOFF §4 items 93–106). Layout items wait for the watch-first session (item 56); the type scale and gold wait for the combining pass across the four apps.
+Source: `docs/reviews/Function_Design_Audit.md` §5. Accepted 13 Dec (HANDOFF §4 items 93–104); items 1, 4, 6 built in v0.58, the rest in v0.60 except Present (item 2). Layout items wait for the watch-first session (item 56); the type scale and gold wait for the combining pass across the four apps.
 1. **Neck first on phones** (mock-up A; item 94). Head menu, Key and Scale on one row, Display button, summary line hidden while it repeats, sentence under the neck. Effort M.
-2. **Present** (mock-up B; item 95). The neck sized for a room; interim: first run at 1,600 px and wider picks XL and 0–15. Effort M (interim S).
-3. **One shape first; the ruler as the color key** (mock-up C; items 96–97). First run opens on Position 1 C; ruler spans colored whenever the dots are. Effort S.
+2. **Present** (mock-up B; item 95). The neck sized for a room; interim: first run at 1,600 px and wider picks XL and 0–15 (**built in v0.60**, 95 b). Present itself still to build. Effort M.
+3. **One shape first; the ruler as the color key** (mock-up C; items 96–97). **Built in v0.60.**
 4. **Marker labels half the marker** (mock-up D; item 98), then the type scale 12 · 14 · 16 · 20 with three weights (item 99). Effort S, then M. The family spec sets the scale and faces (9 Dec, §8 below).
-5. **Links open to fit the screen** (item 100). Effort S.
+5. **Links open to fit the screen** (item 100). **Built in v0.60** (with items 152–153).
 6. **Gold and CAGED apart** (items 101–102). Effort S once decided. The family spec's answer: no gold in this app (item 108, §8 below).
-7. **Touch widths to 44 px** (Position numbers, Octaves, numerals, ‹ ›, − +, ▲ ▼, ☆). Effort S.
-8. **Cut the repeats** (summary line, panel hint, Filter label). Effort S.
-9. **String numbers on the neck** (item 103). Effort S.
-10. **Small cues** (inlays, hatch, step-chip swatch letter, one highlighted-tone look). Effort S.
-11. **Saved rows, Help sections, Identify name, ▸** (item 104). Effort S.
+7. **Touch widths to 44 px** (Position numbers, Octaves, numerals, ‹ ›, − +, ▲ ▼, ☆). Met in v0.58.
+8. **Cut the repeats** (summary line, panel hint, Filter label). Superseded by v0.58's readout; Filter label met in v0.58.
+9. **String numbers on the neck** (item 103). **Built in v0.60** (number and open note on one line, "1 e"; item 155 c).
+10. **Small cues** (inlays, hatch, step-chip swatch letter, one highlighted-tone look). Inlays and the highlighted tone met in v0.58; hatch cut and the swatch letter **built in v0.60**.
+11. **Saved rows, Help sections, Identify name, ▸** (item 104). Saved rows, Identify name and ▸ met in v0.58; Help sections **built in v0.60**.
 Also for the list review (items 6 and 72): the runs list's first column reads "Three strings" on 28 of 38 rows for C major pentatonic.
 
 ## 7. Curriculum and lessons: tentative notes (TC, Dec 2026)
+**Parked until after Beta testing (TC, 13 Dec 2026):** the lessons plan, the curriculum guide and the link pilot (HANDOFF §3).
 Logged as TC asked on 4 Dec, to inform later steps. **Everything here is tentative;** none of it is a decision. The decided curriculum items are HANDOFF §4 items 49–57, 62–66 and 86–89.
 - **Larger project:** possibly a Patreon channel with a laid-out guitar curriculum; the app as the expository device for parts of it. Aim: a subscriber base and recurring income (Patreon, the app or both; pricing open), business for one-on-one teaching, and a way in for beginners who do not know what to look for. Lessons in sequence, with any lesson open for touch-ups.
 - **Doubts to weigh first:** a crowded market; time, development and hosting costs; filming and editing as the real time sink. Idea: build over the winter, push from spring 2027.

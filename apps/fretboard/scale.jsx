@@ -6,6 +6,7 @@ import { Grp, Sel } from "../../core/ui.jsx";
 import { Board, KeyGroup } from "./neck.jsx";
 import { usePathRows, stepsOf, PathPanel, PathSteps, PathList } from "./pathlist.jsx";
 import { keyPatch } from "./state.js";
+import { rangeOf, windowKey, inRange } from "./guitar.js";
 
 // Scale (mock-up call 5): the layers and the other scales in one menu. "Scale" is the seven modes, chosen under Mode. The
 // other scales: the two minor scales, then Build D's six (core OTHER_SCALES), each with its own state as the minor scales have.
@@ -46,7 +47,19 @@ export function ScalePage({ tuning, cfg, update, globals, at, setAt }) {
   const { chosen, current } = data;
   // A path in the link that this scale and key do not have (a hand-edited link), or one outside the fret range (Build C), is
   // dropped, as Focus drops a degree.
-  React.useEffect(() => { if (at.pid && !chosen) setAt((a) => ({ ...a, pid: null, pstep: 0 })); });
+  // v0.60 (audit item 100 a): while Frets is fitted to the screen (a link with no Frets value), a window slides up to the lowest
+  // place that holds the link's run instead, as it does for a Position (neck.jsx).
+  React.useEffect(() => {
+    if (!at.pid || chosen) return;
+    const r = globals.range;
+    if (globals.fitted && r.n && data.chosen0) {
+      for (let l = 0; l + r.n - 1 <= r.top; l++) {
+        const w = rangeOf(tuning, windowKey(r.n, l));
+        if (inRange(w, data.chosen0.cells)) { globals.fitTo(w.key); return; }
+      }
+    }
+    setAt((a) => ({ ...a, pid: null, pstep: 0 }));
+  });
   // A row: a window sets Position as the bar did (TC 25 Nov), All the five together; a path takes Position's place.
   // Choosing a Position clears the path (main.jsx).
   const pick = (r, scroll = false) => {

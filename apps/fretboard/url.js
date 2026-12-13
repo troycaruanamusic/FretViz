@@ -6,7 +6,7 @@ import { spellAt, normSpell } from "../../core/spelling.js";
 import { QUAL_COMMON, QUAL_MORE, QUAL_T } from "../../core/chords.js";
 import { NOTE_IN, noteTok, oneOf, intIn, listIn } from "../../core/link.js";
 import { CH_QUALS, CH_TYPE_KEYS, CH_FRETS, chIvs, chTon } from "./chordshapes.js";
-import { fretsIn, FULL_RANGE } from "./guitar.js";
+import { fretsIn } from "./guitar.js";
 import { STANDARD } from "./tunings.js";
 import { emptyShape, shapeTok, shapeIn } from "./identify.js";
 import { PATH_DEFAULTS, pathStrOk } from "./pathlist.jsx";
@@ -45,8 +45,12 @@ const URL_FIELDS = [
   ["notes", "top", "isolate", false, () => "ct", (v) => (v === "ct" ? true : undefined)],
   ["other", "top", "ghost", false, () => "shown", (v) => (v === "shown" ? true : undefined)],
   ["dots", "top", "dotColour", "caged", String, oneOf("caged", "neutral")],
-  // Frets (Build C): the part of the neck the Scale and Chord tabs show (Neck size is per browser, not here).
-  ["range", "top", "range", FULL_RANGE, String, fretsIn],
+  // Frets (Build C): the part of the neck the Scale and Chord tabs show (Neck size is per browser, not here). v0.60 (audit item
+  // 100 a): a link with no Frets value opens the Frets that fit the screen, as a bare address does, so the default is null
+  // ("fit"; main.jsx resolves it from the screen). The app leaves Frets out while it equals the writer's screen fit and writes
+  // any other value, Full neck (0-21) included (TC 13 Dec, item 152 c; PR #47 first wrote every value): a laptop link at Full
+  // neck fits a phone, and a phone link at its 7-fret window 0–6 opens a laptop at Full neck.
+  ["range", "top", "range", null, String, fretsIn],
   ["deg", "ch", "deg", 0, (v) => String(v + 1), (v) => { const n = intIn(1, 7)(v); return n === undefined ? undefined : n - 1; }],
   ["set", "ch", "strSet", 0, (v) => STR_TOK[v], (v) => (STR_TOK.includes(v) ? STR_TOK.indexOf(v) : undefined)],
   ["inv", "ch", "inv", 0, String, intIn(0, 2)],
@@ -124,7 +128,7 @@ const URL_FIELDS = [
   ["view", "at", "pview", "rows", String, oneOf("rows", "cards")],
 ];
 const URL_DEFAULT = {
-  top: { page: "scale", cshow: "voicing", hv: "chords", labelMode: "degree", isolate: false, ghost: false, dotColour: "caged", more: false, range: FULL_RANGE },
+  top: { page: "scale", cshow: "voicing", hv: "chords", labelMode: "degree", isolate: false, ghost: false, dotColour: "caged", more: false, range: null },
   cfg: { root: 0, tonality: "major", scope: "pentatonic", arp: "triad", pos: null, focus: [], keyRoot: 0, keyMode: "major", arpMode: "diatonic", diaLabel: "key", strGroup: null, mode: "ionian", keySpell: null },
   ch: { deg: 0, strSet: 0, inv: 0, sev: false, strSet7: 0, inv7: 0, drop3: false, strSet3: 0, inv3: 0, harm: false },
   md: { view: "notes", hit: null, lkRoot: "", lkMode: "", open: [] },

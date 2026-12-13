@@ -1,5 +1,14 @@
 # Fretboard Trainer · device checklist (v0.57; v0.58 lines first)
 
+## v0.60 audit fixes (13 Dec 2026): check these first
+D17. iPhone, bare address (a private tab, so nothing is stored): Scale on Position 1 C, frets 0–6, the 1 C span lit on the ruler; the readout and the notes row pinned with the neck.
+D18. iPhone, a link with no Frets (`?key=G&show=scale`): the 0–6 window; `?key=A&show=scale&pos=1`: frets 6–12 with Position 1 C; turned on its side, both open scrolled to the neck.
+D19. iPhone: choose Full neck, reload: still Full neck. Copy link, open it on the iPad: Full neck there too.
+D20. Projector, or a window 1,600 px wide or more (laptop on HDMI, a private window): 0–15 at XL. From the back of the room: can the labels be read, and from how far (for Present, item 95).
+D21. Any neck: string labels 1 e … 6 E on one line, nothing clipped at XS and XL. A link copied on a laptop at Full neck opens on an iPhone in the 7-fret window; Full neck picked on an iPhone survives a reload.
+D22. Scale, Major / Ionian in A, Position 1: notes moved from below the nut carry a dashed ring; with a run chosen, each note chip shows its window letter on its color.
+D23. Help on the iPhone: sections closed but Examples; a tap opens one; Feedback, Privacy and Changes at the top open theirs. The tab icon (Safari tab, bookmarks): the G·E split marker.
+
 ## v0.59 structural pass (13 Dec 2026): check these first
 D11. Tabs on an iPhone: Scale · Chord · Chord finder · Harmony, each on one line, none cut.
 D12. Harmony · Chords: the strip and ‹ › step the chords; Sevenths shows Type (Drop 2 · Drop 3); Arpeggio on V opens Chord → Arpeggio on G7; Back returns.

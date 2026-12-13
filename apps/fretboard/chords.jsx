@@ -13,6 +13,7 @@ import { chordForms } from "./chordshapes.js";
 import { TILE, ROOT, outlineMask, labOn } from "../../core/marker.js";
 import { SaveStar } from "./savestar.jsx";
 import { DESC } from "./desc.jsx";
+import { StrLab } from "./neck.jsx";
 
 const SET_NAME7 = ["1–4", "2–5", "3–6"];
 const SET_NAME3 = ["5 3 2 1", "6 4 3 2"];
@@ -215,7 +216,7 @@ export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabel
     }
     return (
       <div key={s} className="contents">
-        <div className="slab flex items-center justify-center" style={{ gridRow: s + 2, gridColumn: 1, height: cellH, color: onSet(s) ? THEME.text : undefined }}>{tuning.labels[s]}</div>
+        <div className="slab flex items-center justify-center" style={{ gridRow: s + 2, gridColumn: 1, height: cellH, color: onSet(s) ? THEME.text : undefined }}><StrLab tuning={tuning} s={s} /></div>
         {cells}
       </div>
     );

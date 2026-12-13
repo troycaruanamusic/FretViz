@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<!-- Fretboard Trainer, tab icon (13 Dec 2026; option A on docs/reviews/favicon_2026-12-13/favicon-options.png): one marker split on the
+     diagonal, as the neck splits a note two CAGED windows share, G window yellow and E window blue (Dark tokens), corner 20 % (family).
+     The sibling of Steel Navigator's favicon. Filled edge to edge so it reads at 16 px. favicon-32.png: rsvg-convert -w 32 -h 32. -->
+<defs><clipPath id="c"><rect x="2" y="2" width="60" height="60" rx="12"/></clipPath></defs>
+<g clip-path="url(#c)"><rect x="2" y="2" width="60" height="60" fill="#7FA8E6"/><path d="M2 2H62L2 62Z" fill="#DDD05A"/></g>
+</svg>

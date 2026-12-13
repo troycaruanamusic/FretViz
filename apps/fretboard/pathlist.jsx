@@ -162,7 +162,7 @@ export function usePathRows(tuning, cfg, at, range) {
     const out = list.slice().sort((a, b) => (cmpKey(k(a), k(b)) || a.lo - b.lo || a.hi - b.hi || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)) * d);
     return at.pl === "pos" ? [allRow, ...out] : out;
   }, [list, at.psort, at.pdesc, at.pl, allRow]);
-  return { sc, names, title, posList, rows: sorted, runsCount: list.length, chosen, current, strF, spans, wins: positions.filter((r) => r.win).length, nps: positions.filter((r) => !r.win).length };
+  return { sc, names, title, posList, rows: sorted, runsCount: list.length, chosen, chosen0, current, strF, spans, wins: positions.filter((r) => r.win).length, nps: positions.filter((r) => !r.win).length };
 }
 
 // The steps of the current item: a path's notes, or the lowest copy of a window (gap fill included), low to high.
@@ -185,8 +185,9 @@ export function PathPanel({ data, onPick, onWhole, saveName = "" }) {
   );
 }
 // The chosen row's notes, low to high, pinned under the readout (the 12 Dec mock-up pins Over's and Harmony's rows there):
-// ‹ › step through them; each note a tile (degree over note, string · fret) with its window color as a bar; the note in step is
-// lit and ringed on the neck.
+// ‹ › step through them; each note a tile (degree over note, string · fret) with its window as a tag; the note in step is lit
+// and ringed on the neck. v0.60 (audit item 104 a): the window's color was a bar with nothing else naming it; the tag now
+// carries the window's letter (two where the note sits in two windows) on its color, as the ruler names the spans.
 export function PathSteps({ tuning, data, at, setAt }) {
   const { current, names, posList } = data;
   const steps = stepsOf(current);
@@ -199,12 +200,18 @@ export function PathSteps({ tuning, data, at, setAt }) {
     <div className="psteps" data-psteps>
       <ArrowBtn icon="left" label="Previous note" onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} />
       <div className="pstep-chips" role="group" aria-label="Notes, low to high">
-        {steps.map((c, i) => (
-          <button key={i} type="button" data-step={i} aria-pressed={i === step} onClick={() => setStep(i)} className="pchip" style={{ "--pos": current.win ? POS_COLOR[current.win.letter] : winFill(winsAt(names.root, posList, c.f)) }}
-            title={`${names.name((tuning.open[c.s] + c.f) % 12)} · string ${strNo(c.s)}, fret ${c.f}`}>
-            <b>{names.deg(c.iv)}</b><small>{names.name((tuning.open[c.s] + c.f) % 12)} {strNo(c.s)}·{c.f}</small>
-          </button>
-        ))}
+        {steps.map((c, i) => {
+          const ws = current.win ? [current.win] : winsAt(names.root, posList, c.f).slice(0, 2);
+          const fill = current.win ? POS_COLOR[current.win.letter] : winFill(ws);
+          const wl = ws.map((w) => w.letter).join("");
+          return (
+            <button key={i} type="button" data-step={i} aria-pressed={i === step} onClick={() => setStep(i)} className="pchip"
+              title={`${names.name((tuning.open[c.s] + c.f) % 12)} · string ${strNo(c.s)}, fret ${c.f}${wl ? ` · window ${ws.map((w) => w.letter).join(" and ")}` : ""}`}>
+              <span className="pchip-t"><b>{names.deg(c.iv)}</b><small>{names.name((tuning.open[c.s] + c.f) % 12)} {strNo(c.s)}·{c.f}</small></span>
+              {wl && <span className="pwin" data-win={wl} style={{ background: fill, color: labOn(fill) }}>{wl}</span>}
+            </button>
+          );
+        })}
       </div>
       <ArrowBtn icon="right" label="Next note" onClick={() => setStep(Math.min(steps.length - 1, step + 1))} disabled={step >= steps.length - 1} />
       <p data-steptxt aria-live="polite" className="sr-only">Step {step + 1} of {steps.length} · {cur ? `${names.name((tuning.open[cur.s] + cur.f) % 12)} · string ${strNo(cur.s)}, fret ${cur.f}` : ""}</p>
