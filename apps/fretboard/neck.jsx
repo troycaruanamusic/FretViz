@@ -15,6 +15,7 @@ import { isMirrored } from "../../core/hand.js";
 import { keyPatch } from "./state.js";
 import { SaveStar } from "./savestar.jsx";
 import { DESC } from "./desc.jsx";
+import { overIvs, overDeg, overNote, overRootName, overTypeName, ctName, letterOf } from "./over.js";
 
 // The Key menu's 12 roots, each spelled as the neck would spell that root in the layer shown, so G♭ in Lydian (Round 9).
 export const keyOptions = (cfg) => { const li = neckLetter(cfg); return NOTES_SHARP.map((n, i) => [i, accs(spellAt(cfg.keyRoot === i ? li : autoLetter(i, cfg), i))]); };
@@ -54,8 +55,9 @@ export function FretsGrp({ globals }) {
 }
 // Dot color (v0.57, TC 30 Nov): CAGED colors each note by its window, split where two share it; Neutral makes chord tones ink
 // and other notes gray (family spec 7.2). The CAGED colors' palette (Standard or Color-safe) is in Settings. In links.
-export function DotGrp({ globals }) {
-  return <Grp cap="Dot color"><SegCtl label="Dot color" items={[["caged", "CAGED"], ["neutral", "Neutral"]]} value={globals.dotColour} onChange={globals.setDotColour} /></Grp>;
+// While Over is on (v0.61, call 3 of 2 Dec) the membership view draws the notes, so Dot color is grayed out with neither lit.
+export function DotGrp({ globals, off = false }) {
+  return <Grp cap="Dot color"><SegCtl label="Dot color" items={[["caged", "CAGED"], ["neutral", "Neutral"]]} value={off ? null : globals.dotColour} onChange={globals.setDotColour} disabled={off} /></Grp>;
 }
 // A Filter group (v0.57): the caption, the control, anything under it (Pick's tiles) and one muted line on what it does.
 function FGrp({ cap, id, desc, children, under = null }) {
@@ -282,15 +284,20 @@ export function rulerCells(tuning, ruler, lo, hi, on) {
 // stands on (ringed); onClearPath clears it. foot: the readout's buttons (given saveName; default ☆); under: a row pinned under
 // the readout (the chosen path's notes). desc: the view's sentence (desc.jsx); paneName: the first pane tab's name.
 // labelOpts: the Labels control's options (the Chord tab names Degrees Intervals).
+// nav (v0.61, TC 13 Dec): the readout's ‹ › through the list, at its left end directly under the neck, so stepping sits where
+// the eye leaves the neck; foot keeps the other buttons (Whole neck, ☆) at the right.
+// over (v0.61, Scale tab only; over.js overOf): the Over set, or null; overRow: Degree in key, pinned under the readout while
+// Over is on (items 82 a, 129 a).
 // lowCopies (v0.49, Scale tab, Octave up: Hidden): a Position, All and the ruler show each window's lowest copy inside the
 // fret range (and the part copy at the nut below it), not the copy 12 frets up. The whole neck with no position is unchanged.
-export function Board({ tuning, cfg, update, globals, lead = null, boardRef = null, children = null, posInBar = true, path = null, stepCell = null, onClearPath = null, foot = null, under = null, labelOpts, lowCopies = false, desc = "scale", paneName = "Scale" }) {
+export function Board({ tuning, cfg, update, globals, lead = null, boardRef = null, children = null, posInBar = true, path = null, stepCell = null, onClearPath = null, foot = null, under = null, labelOpts, lowCopies = false, desc = "scale", paneName = "Scale", nav = null, over: overIn = null, overRow = null }) {
   const { scope, arp, pos, focus, keyRoot, keyMode, arpMode, diaLabel, strGroup, mode } = cfg;
-  const { labelMode, isolate, ghost, dotColour, more, setLabelMode, setIsolate, setGhost, setMore, range, neckSize } = globals;
+  const { labelMode, ghost, dotColour, more, setLabelMode, setGhost, setMore, range, neckSize } = globals;
   // Frets and Neck size (Build C): the neck draws frets lo to hi at the chosen size.
   const { lo, hi } = range;
   const G = neckOf(neckSize);
-  const caged = dotColour === "caged";
+  // While Over is on, the membership view replaces the window colors (item 47): the dots and the ruler draw as with Neutral.
+  const caged = dotColour === "caged" && !overIn;
   // Only the Arpeggio layer reads the chord root and quality; every other layer uses the key (UX-10).
   const root = scope === "arpeggio" ? cfg.root : keyRoot;
   const tonality = scope === "arpeggio" ? cfg.tonality : keyMode;
@@ -314,11 +321,11 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
   const gaps = useMemo(() => (activePos && FILL_LAYERS.includes(scope) ? gapCells(tuning, root, scopeSet, activePos) : null), [tuning, activePos, scope, root, scopeSet]);
   // Nut substitutes apply to every layer in a single position; All is unchanged.
   const subs = useMemo(() => (activePos ? nutSubs(tuning, root, scopeSet, activePos, gaps) : null), [tuning, activePos, root, scopeSet, gaps]);
-  // Focus keeps only degrees that can be lit in the current position, strings and Isolate; one that leaves is dropped (UX-13). Interlock ignores focus (UX-14).
+  // Focus keeps only degrees that can be lit in the current position, and strings; one that leaves is dropped (UX-13). Interlock ignores focus (UX-14).
   const litSet = new Set();
   for (let s = 0; s < tuning.strings; s++) for (let f = lo; f <= hi; f++) {
     const iv = (((tuning.open[s] + f - root) % 12) + 12) % 12;
-    if (scopeSet.has(iv) && (interlock || !isolate || ctSet.has(iv)) && (strGroup === null || (s >= strGroup && s <= strGroup + 2)) && (!(activePos || path) || inWin(s, f))) litSet.add(iv);
+    if (scopeSet.has(iv) && (strGroup === null || (s >= strGroup && s <= strGroup + 2)) && (!(activePos || path) || inWin(s, f))) litSet.add(iv);
   }
   const activeFocus = interlock ? [] : focus.filter((iv) => litSet.has(iv));
   useEffect(() => { if (!interlock && activeFocus.length !== focus.length) update({ focus: activeFocus }); });
@@ -338,19 +345,17 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
   });
   const focusSet = new Set(activeFocus);
   const anyFocus = activeFocus.length > 0;
-  // Highlight (v0.57, TC 30 Nov, HANDOFF §4 items 32–33): Tones and Focus merged into one choice, All · Chord tones · Pick.
-  // The two link values stay as they were (isolate for Chord tones, focus for the picked degrees), so old links open; Pick with
-  // nothing picked yet is this board's own state. Chord tones is left out on the Chord tab, where every note is a chord tone.
-  // A tap on a dot picks its degree, so it leaves Chord tones for Pick.
+  // Highlight (v0.57, TC 30 Nov, HANDOFF §4 items 32–33): All · Pick (the picked degrees are the link's focus); Pick with
+  // nothing picked yet is this board's own state. v0.61 (items 45–48): Chord tones left Highlight on the Scale tab for Over's
+  // Scale's chord (an old notes=ct link opens as that, url.js), as the Chord tab already had no Chord tones. Off while Over is on.
   const [pickOn, setPickOn] = useState(false);
   const hasCT = scope !== "arpeggio";
-  const hl = interlock ? "all" : isolate && hasCT ? "ct" : anyFocus || pickOn ? "pick" : "all";
+  const hl = interlock || overIn ? "all" : anyFocus || pickOn ? "pick" : "all";
   const setHl = (v) => {
     setPickOn(v === "pick");
-    setIsolate(v === "ct");
     if (v !== "pick" && focus.length) update({ focus: [] });
   };
-  const pickDeg = (iv) => { if (isolate) setIsolate(false); setPickOn(true); update({ focus: toggle(activeFocus, iv) }); };
+  const pickDeg = (iv) => { setPickOn(true); update({ focus: toggle(activeFocus, iv) }); };
   // Degree names follow the scale or chord formula (TH-05); note names follow the key signature (TH-01).
   const degKey = scope === "scale" ? mode : scope === "arpeggio" ? arp : scope;
   const fdeg = (iv) => (DEG_OVERRIDE[degKey] && DEG_OVERRIDE[degKey][iv]) || DEG_LABEL[iv];
@@ -364,6 +369,21 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
     return spellAt(rootLetter + (d ? +d[1] : 1) - 1, pc);
   };
   const noteName = (pc) => accs(spellName(pc));
+  // Over (v0.61): the set's root, intervals and spelling. Scale's chord is the scale's own chord tones on its root (ctSet). A
+  // chosen set is spelled from its root's letter (over.js): Over-only notes take its names, as the 2 Dec record's call 5 says.
+  const ov = useMemo(() => {
+    if (!overIn) return null;
+    if (overIn.kind === "ct") return { ...overIn, root, ivs: ctSet };
+    return { ...overIn, ivs: new Set(overIvs(overIn.type)) };
+  }, [overIn && overIn.kind, overIn && overIn.type, overIn && overIn.root, overIn && overIn.num, root, ctSet]);
+  const ovPick = ov && ov.kind === "pick" ? ov.type : null;
+  const ovRootName = !ov ? "" : ovPick ? overRootName(cfg, ov.root, ovPick) : noteName(root);
+  const ovLi = ov ? (ovPick ? letterOf(ovRootName) : rootLetter) : 0;
+  const ovIv = (pc) => (((pc - ov.root) % 12) + 12) % 12;
+  const overHas = (pc) => !!ov && ov.ivs.has(ovIv(pc));
+  const overName = (pc) => (ovPick ? overNote(ovLi, ovPick, ovIv(pc), pc) : noteName(pc));
+  // A chosen run's strings and frets: Over-only notes show inside them, as inside a Position's window.
+  const pathBox = useMemo(() => (path ? { strs: new Set([...path.set].map((k) => Math.floor(k / 100))), lo: path.lo, hi: path.hi } : null), [path && path.id]);
 
   function inPos(f, p) {
     const base = (((root - CAGED_ANCHOR + p.off) % 12) + 12) % 12;
@@ -414,9 +434,11 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
     }
     return fdeg(iv);
   };
+  // Numbers from: Over root (item 84 a) numbers every note from the Over root, in the set's own degree names.
   const labelOf = (pc, iv) => {
     if (labelMode === "name") return noteName(pc, root);
     if (labelMode !== "degree") return "";
+    if (ovPick && ov.num === "over") return overDeg(ovPick, ovIv(pc));
     return degLabel(pc, iv);
   };
 
@@ -434,19 +456,26 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
       if (interlock && keepLow && !posList.some((p) => inPos(f, p))) dim = true;
       if (!interlock) {
         if ((activePos || path) && !inWin(s, f)) dim = true;
-        if (anyFocus && !focusSet.has(iv)) dim = true;
-        if (isolate && !ctSet.has(iv)) dim = true;
+        if (!ov && anyFocus && !focusSet.has(iv)) dim = true;
       }
+      // Over (v0.61, the membership view, item 47; calls 3 and 4 of 2 Dec): a scale note in the Over set is shared (the large,
+      // light tile: Neutral's chord-tone look), one not in it scale only (the small gray tile). A note of the Over set outside the
+      // scale is Over only, a dashed outline in the text color, shown inside the window, run or string set as the scale's notes
+      // are; elsewhere it is an other note (Show other notes). Neither: an other note, as without Over.
+      const both = !!ov && inScope && overHas(pc);
+      const oIn = !!ov && !inScope && overHas(pc) && (strGroup === null || (s >= strGroup && s <= strGroup + 2))
+        && (interlock ? !(keepLow && !posList.some((p) => inPos(f, p))) : path ? pathBox.strs.has(s) && f >= pathBox.lo && f <= pathBox.hi : !activePos || inWin(s, f));
       // Fill: the position colour inside a single position. With no position and in All, Dot colour decides (Round 6b):
       // CAGED gives each note its window's colour, half and half on a diagonal where two windows share it, the lower window
       // top left (as v0.25); Neutral gives the value step (DS-05). The root (Build A) is the same tile with an ink frame inside its edge.
-      let posFill = activePos && inWin(s, f) ? POS_COLOR[activePos.letter] : null;
+      let posFill = activePos && inWin(s, f) && !ov ? POS_COLOR[activePos.letter] : null;
       if (!activePos && caged) {
         const hits = posList.filter((p) => inPos(f, p)).sort((a, b) => phase(f, b) - phase(f, a)).map((p) => POS_COLOR[p.letter]);
         posFill = hits.length > 1 ? `linear-gradient(var(--d135), ${hits[0]} 0 50%, ${hits[1]} 50% 100%)` : hits[0] || null;
       }
-      const fill = posFill || (isCT ? NEUTRAL_CT : NEUTRAL_OTHER);
-      const sz = isRoot || isCT ? dotBig : dotBase;
+      const big = ov ? both : isCT;
+      const fill = posFill || (big ? NEUTRAL_CT : NEUTRAL_OTHER);
+      const sz = isRoot || big ? dotBig : dotBase;
       // A nut substitute (a window note moved from below the nut to the next lower string). v0.60 (audit item 104 a): the hatch
       // is cut, as its two stripes cannot reach 3 : 1 against each other while the label keeps 4.5 : 1 on both; the note keeps
       // its window's fill and takes a dashed ring outside its edge in the text color, the dash an open square off the filter
@@ -474,7 +503,7 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
       }
       const cellBg = [tint, f === 0 && THEME.track].filter(Boolean).join(", ") || undefined;
       // The whole fret cell is the dot's hit area (A11y-W2); dots leave the tab order, the Focus chips do the same job (A11y-W5).
-      const tappable = inScope && !interlock;
+      const tappable = inScope && !interlock && !ov;
       const title = `${noteName(pc)} · ${fdeg(iv)}`;
       cells.push(
         <div key={f} data-fret={s === 0 ? f : undefined} onClick={tappable ? () => pickDeg(iv) : undefined} className="fc relative flex items-center justify-center" style={{ height: cellH, borderInlineEnd: f === 0 ? `5px solid ${THEME.nut}` : `2px solid ${THEME.fret}`, borderInlineStart: f === lo && lo > 0 ? `2px solid ${THEME.fret}` : undefined, background: cellBg, cursor: tappable ? "pointer" : undefined }}>
@@ -483,10 +512,11 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
           {inScope && (isRoot && !dim ? (
             <button tabIndex={-1} disabled={interlock} data-root="1" data-step={stepOn ? "1" : undefined} className={"fdot mk " + ROOT + " relative flex items-center justify-center transition-all"} style={{ width: sz, height: sz, background: face.background, color: face.color, outline: face.outline, outlineOffset: face.outlineOffset, fontSize: fontPx, zIndex: 5, cursor: interlock ? "default" : "pointer", ...ringStyle }} data-sub={isSub ? "1" : undefined} title={title}>{lab}</button>
           ) : (
-            <button tabIndex={-1} disabled={interlock} data-step={stepOn ? "1" : undefined} className={(dim ? "mk " : "fdot mk ") + TILE + " relative flex items-center justify-center transition-all"} style={{ width: sz, height: sz, fontSize: fontPx, fontWeight: isRoot || isCT ? 600 : 500, ...face, zIndex: stepOn ? 6 : isRoot ? 5 : isCT ? 3 : 2, cursor: interlock ? "default" : "pointer", ...ringStyle }} data-sub={isSub && !dim ? "1" : undefined} title={title}>{lab}</button>
+            <button tabIndex={-1} disabled={interlock} data-step={stepOn ? "1" : undefined} className={(dim ? "mk " : "fdot mk ") + TILE + " relative flex items-center justify-center transition-all"} style={{ width: sz, height: sz, fontSize: fontPx, fontWeight: isRoot || big ? 600 : 500, ...face, zIndex: stepOn ? 6 : isRoot ? 5 : big ? 3 : 2, cursor: interlock ? "default" : "pointer", ...ringStyle }} data-sub={isSub && !dim ? "1" : undefined} title={title}>{lab}</button>
           ))}
           {/* Chromatic notes are bare labels with no circle, so a circle always means "in the set" (DS-06). */}
-          {!inScope && ghost && (
+          {oIn && <div data-overonly="1" className={"mk " + TILE + " relative flex items-center justify-center"} style={{ width: dotBig, height: dotBig, boxSizing: "border-box", border: `2px dashed ${THEME.text}`, color: THEME.text, fontSize: fontPx, zIndex: 2 }} title={`${overName(pc)} · Over only`}>{labelMode === "name" ? overName(pc) : lab}</div>}
+          {!inScope && !oIn && ghost && (
             <div className="absolute flex items-center justify-center mk" style={{ color: dim ? THEME.edge : THEME.muted, fontSize: Math.min(12, fontPx), zIndex: 1 }} title={noteName(pc, root)}>{labelOf(pc, iv) || <span style={{ width: 5, height: 5, borderRadius: 3, background: dim ? THEME.edge : THEME.muted }} />}</div>
           )}
         </div>
@@ -517,14 +547,29 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
     path && [path.chip, onClearPath],
     interlock ? ["All positions", () => update({ pos: null })] : activePos && [`Position ${activePos.num} ${activePos.letter}`, () => update({ pos: null })],
     strGroup !== null && [`Strings ${["1–3","2–4","3–5","4–6"][strGroup]}`, () => update({ strGroup: null })],
-    isolate && hasCT && !interlock && ["Chord tones", () => setIsolate(false)],
-    anyFocus && [`Picked ${activeFocus.slice().sort((a,b) => degrees.indexOf(a) - degrees.indexOf(b)).map((iv) => degLabel((root + iv) % 12, iv)).join(" ")}`, () => update({ focus: [] })],
+    anyFocus && !ov && [`Picked ${activeFocus.slice().sort((a,b) => degrees.indexOf(a) - degrees.indexOf(b)).map((iv) => degLabel((root + iv) % 12, iv)).join(" ")}`, () => update({ focus: [] })],
   ].filter(Boolean);
   // The Filter sheet's own filters: Strings, Highlight (Chord tones or Pick) and Other notes. Its Clear all clears them; a path
   // or a Position is cleared where it was chosen (Whole neck, Position: Off).
-  const fcount = (strGroup !== null ? 1 : 0) + (isolate && hasCT && !interlock ? 1 : 0) + (anyFocus ? 1 : 0) + (ghost ? 1 : 0);
-  const clearFilters = () => { update({ strGroup: null, focus: [] }); setIsolate(false); setPickOn(false); setGhost(false); };
-  const saveName = [summary, ...chips.map(([t]) => t)].join(" · ");
+  const fcount = (strGroup !== null ? 1 : 0) + (anyFocus && !ov ? 1 : 0) + (ghost ? 1 : 0);
+  const clearFilters = () => { update({ strGroup: null, focus: [] }); setPickOn(false); setGhost(false); };
+  // Over in the readout (item 124 a; the 2 Dec relation line): the title names the set ("E major pentatonic · over A major
+  // pentatonic"); a line under the title and buttons, the readout's full width, lists shared, scale only and Over only, each led
+  // by its mark, the names spelled as on the neck and the degrees numbered from the root Numbers from names (call 5).
+  const ovName = !ov ? "" : ovPick ? overTypeName(ovRootName, ovPick) : ctName(ovRootName, ctSet);
+  const summaryX = ov ? `${summary} · over ${ovName}` : summary;
+  let rel = null;
+  if (ov) {
+    const from = ov.num === "over" ? ov.root : root;
+    const deg = (pc) => (ovPick && ov.num === "over" ? overDeg(ovPick, ovIv(pc)) : fdeg((((pc - root) % 12) + 12) % 12));
+    const ord = (a) => a.sort((x, y) => ((((x - from) % 12) + 12) % 12) - ((((y - from) % 12) + 12) % 12));
+    const inS = (pc) => scopeSet.has((((pc - root) % 12) + 12) % 12);
+    const pcs = [...Array(12).keys()];
+    rel = [["both", "Shared", ord(pcs.filter((pc) => inS(pc) && overHas(pc))), noteName], ["so", "Scale only", ord(pcs.filter((pc) => inS(pc) && !overHas(pc))), noteName],
+      ["oo", "Over only", ord(pcs.filter((pc) => !inS(pc) && overHas(pc))), overName]]
+      .filter(([, , a]) => a.length).map(([k, t, a, nm]) => ({ k, t, names: a.map(nm).join(" "), degs: a.map(deg).join(" ") }));
+  }
+  const saveName = [summaryX, ...chips.map(([t]) => t)].join(" · ");
   const neckEl = (
     <div ref={scrollRef} className="neck overflow-x-auto" style={{ background: THEME.panel2 }}>
       <div className="grid ngrid" style={{ gridTemplateColumns: COLS, width: "100%", minWidth: "min-content" }}>
@@ -549,13 +594,29 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
           (a chosen path's notes) comes with them. */}
       <div ref={boardRef} className="boardwrap">
         {neckEl}
-        <div className="readout" data-readout>
+        <div className="readout" data-readout data-over={ov ? "1" : undefined}>
+          {nav && <span className="rd-n" data-rdnav>{nav}</span>}
           <div className="rd-t">
-            <b className="rd-m" data-summary>{summary}</b>
-            <span className="rd-s" data-named>{named || "Whole neck"}</span>
+            {/* With Over on, the set has a title line of its own under the scale's, so each fits a phone's readout. */}
+            <b className="rd-m" data-summary>{summary}{ov && <span className="sr-only"> · </span>}</b>
+            {ov && <b className="rd-m rd-o" data-oversum>over {ovName}</b>}
+            {/* With Over on, the filters are still named when any is on; "Whole neck" gives way to the relation line. */}
+            {(!ov || named) && <span className="rd-s" data-named>{named || "Whole neck"}</span>}
           </div>
           <span className="rd-b">{foot ? React.cloneElement(foot, { saveName }) : <SaveStar name={saveName} />}</span>
+          {rel && (
+            <p className="rd-rel" data-relline>
+              {rel.map((g, i) => (
+                <span key={g.k} className="relseg" data-rel={g.k}>
+                  {i > 0 && <span className="sr-only">; </span>}
+                  <span className={"relsw relsw-" + g.k} aria-hidden="true" />
+                  <span><b>{g.t}</b> {g.names} <span className="reldeg">({g.degs})</span></span>
+                </span>
+              ))}
+            </p>
+          )}
         </div>
+        {ov && overRow}
         {under}
       </div>
       <div className="cw">
@@ -567,7 +628,7 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
         <Bar label="View" pane={2}>
           {posInBar && <Grp cap="Position"><PosTiles posList={posList} pos={interlock ? "all" : pos} fits={posFits} onPick={(v) => update({ pos: v })} /></Grp>}
           <FretsGrp globals={globals} />
-          <DotGrp globals={globals} />
+          <DotGrp globals={globals} off={!!ov} />
           <LabelsGrp value={labelMode} set={setLabelMode} opts={labelOpts} />
           <Grp cap="Strings, highlight, other notes">
             <Btn onClick={() => setMore(true)} aria-haspopup="dialog" aria-expanded={!!more} data-filterbtn>Filter{fcount > 0 && <span className="badge" aria-label={`${fcount} on`}>{fcount}</span>}</Btn>
@@ -586,7 +647,7 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
               {/* Pick shows the degrees as toggle tiles (chord tones in ink, the rest muted); a tile or a dot on the neck picks
                   or releases a degree. In All, Highlight is off, as Tones and Focus were (IA-01). */}
               <FGrp cap="Highlight" id="fd-hl"
-                desc={interlock ? "Off in All: every window's notes are shown." : hasCT ? "Chord tones: the 1, 3, 5 and 7, or the chord the scale is played over. Pick: degrees chosen below or by tapping dots." : "Pick: chord tones chosen below or by tapping dots; the rest turn to open squares."}
+                desc={ov ? "Off while Over is on." : interlock ? "Off in All: every window's notes are shown." : hasCT ? "Pick: degrees chosen below or by tapping dots; the rest turn to open squares." : "Pick: chord tones chosen below or by tapping dots; the rest turn to open squares."}
                 under={hl === "pick" && (
                   <div className="picks" data-pick>
                     {degrees.map((iv) => {
@@ -600,9 +661,8 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
                   </div>
                 )}>
                 <Track label="Highlight">
-                  <Seg active={hl === "all"} disabled={interlock} onClick={() => setHl("all")}>All</Seg>
-                  {hasCT && <Seg active={hl === "ct"} disabled={interlock} onClick={() => setHl("ct")}>Chord tones</Seg>}
-                  <Seg active={hl === "pick"} disabled={interlock} onClick={() => setHl("pick")}>Pick</Seg>
+                  <Seg active={hl === "all"} disabled={interlock || !!ov} onClick={() => setHl("all")}>All</Seg>
+                  <Seg active={hl === "pick"} disabled={interlock || !!ov} onClick={() => setHl("pick")}>Pick</Seg>
                 </Track>
               </FGrp>
               <FGrp cap="Other notes" id="fd-oth" desc={`Notes outside the ${hasCT ? "scale" : "chord"}, as plain labels.`}>

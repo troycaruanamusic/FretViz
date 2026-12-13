@@ -38,6 +38,13 @@ export const LINKS = [
   ["?key=G&show=scale", "v0.41–v0.59 (no Frets: fits the screen)", "Scale", { "top.range": null }],
   ["?key=G&show=scale&range=0-21", "v0.60 (Full neck, written)", "Scale", { "top.range": "0-21" }],
   ["?key=G&range=w7-5&pos=2", "v0.50–v0.60 (a window)", "Scale", { "top.range": "w7-5", "cfg.pos": 2 }],
+  // v0.61 (Over, items 46 and 48): Highlight: Chord tones (notes=ct) opens as Over: Scale's chord; Over's own fields.
+  ["?key=E&show=scale&notes=ct", "v0.57–v0.60 (Highlight: Chord tones)", "Scale", { "cfg.over": "ct", "cfg.overNum": "scale" }],
+  ["?notes=ct&focus=4", "v0.21–v0.60 (Chord tones and a hand-added focus)", "Scale", { "cfg.over": "ct", "cfg.focus": [] }],
+  ["?key=E&over=pmaj&oroot=A", "v0.61", "Scale", { "cfg.over": "pmaj", "cfg.overRoot": 9 }],
+  ["?key=E&over=major&oroot=B&onum=over", "v0.61 (Numbers from: Over root)", "Scale", { "cfg.over": "major", "cfg.overRoot": 11, "cfg.overNum": "over" }],
+  ["?key=E&over=ct&notes=ct", "v0.61 (both: over wins)", "Scale", { "cfg.over": "ct" }],
+  ["?key=E&over=bebop&oroot=A&onum=over", "hand-edited (no such set)", "Scale", { "cfg.over": null, "cfg.overNum": "scale" }],
 ];
 
 const get = (st, path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), st);
@@ -53,7 +60,7 @@ export function linkProblems() {
     // The link the app writes for it reads back to the same view and writes the same link again.
     const w = stateToQuery(st), st2 = queryToState(w);
     if (placeOfState(st2) !== place || stateToQuery(st2) !== w) p.push(`linkcheck: ${q} rewritten as ${w} does not read back the same`);
-    if (/[?&](p=modes|cv=inkey|p=chords|num=|parent=)/.test(w)) p.push(`linkcheck: ${q} is rewritten as ${w}, which still holds an old word`);
+    if (/[?&](p=modes|cv=inkey|p=chords|num=|parent=|notes=)/.test(w)) p.push(`linkcheck: ${q} is rewritten as ${w}, which still holds an old word`);
   }
   return p;
 }

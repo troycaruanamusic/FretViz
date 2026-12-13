@@ -74,7 +74,6 @@ function FretboardTrainer() {
   // Harmony's view (v0.59): Chords or Modes (Intervals in its own build).
   const [hv, setHv] = useState(URL_INIT.top.hv);
   const [labelMode, setLabelMode] = useState(URL_INIT.top.labelMode);
-  const [isolate, setIsolate] = useState(URL_INIT.top.isolate);
   const [ghost, setGhost] = useState(URL_INIT.top.ghost);
   const [dotColour, setDotColour] = useState(URL_INIT.top.dotColour);
   // Filter (design build): a sheet, opened from the View pane; not kept in links (an old link's more=1 no longer opens it).
@@ -149,19 +148,19 @@ function FretboardTrainer() {
   // neck fits a phone; any other Frets is written. Reloads and Back keep the view, as no value reads as this screen's fit.
   const linkRange = (r) => (r === fitRange() ? null : r);
   useEffect(() => {
-    const st = { top: { page, cshow, hv, labelMode, isolate, ghost, dotColour, more: false, range: linkRange(rangeKey) }, cfg, ch, md, at };
+    const st = { top: { page, cshow, hv, labelMode, ghost, dotColour, more: false, range: linkRange(rangeKey) }, cfg, ch, md, at };
     const url = location.pathname + stateToQuery(st) + location.hash;
     const push = lastView.current !== view;
     lastView.current = view;
     if (url === location.pathname + location.search + location.hash && !push) return;
     try { history[push ? "pushState" : "replaceState"](null, "", url); } catch (e) { /* a sandboxed frame: the URL stays */ }
-  }, [page, cshow, hv, labelMode, isolate, ghost, dotColour, rangeKey, cfg, ch, md, at]);
+  }, [page, cshow, hv, labelMode, ghost, dotColour, rangeKey, cfg, ch, md, at]);
   // The whole state at once, as a link reads it (Back and Forward, an Example, a saved view). The pane closes.
   const applyState = (st) => {
-    setPage(st.top.page); setCshow(st.top.cshow); setHv(st.top.hv); setLabelMode(st.top.labelMode); setIsolate(st.top.isolate); setGhost(st.top.ghost); setDotColour(st.top.dotColour); setMore(false); setRangeRaw(st.top.range || fitRange()); setFitted(!st.top.range);
+    setPage(st.top.page); setCshow(st.top.cshow); setHv(st.top.hv); setLabelMode(st.top.labelMode); setGhost(st.top.ghost); setDotColour(st.top.dotColour); setMore(false); setRangeRaw(st.top.range || fitRange()); setFitted(!st.top.range);
     setCfgRaw(st.cfg); setCh(st.ch); setMd(st.md); setAt(st.at); setPane(null);
   };
-  const liveState = () => ({ top: { page, cshow, hv, labelMode, isolate, ghost, dotColour, more: false, range: linkRange(rangeKey) }, cfg, ch, md, at });
+  const liveState = () => ({ top: { page, cshow, hv, labelMode, ghost, dotColour, more: false, range: linkRange(rangeKey) }, cfg, ch, md, at });
   useEffect(() => {
     const onPop = () => {
       const st = readLink(location.search);
@@ -193,7 +192,7 @@ function FretboardTrainer() {
   // NNS labels (TC, 26 Nov) exist on Harmony · Chords only (Chord → In key to v0.58); every other neck reads a stored NNS as
   // Degrees / Intervals, and the setting comes back when Harmony · Chords is opened again.
   const lm = labelMode === "nns" && !(page === "harmony" && hv === "chords") ? "degree" : labelMode;
-  const globals = { labelMode: lm, isolate, ghost, dotColour, more, setLabelMode, setIsolate, setGhost, setDotColour, setMore, range, setRange, fitted, fitTo, neckSize, hand, pane: paneTab, setPane: setPaneTab };
+  const globals = { labelMode: lm, ghost, dotColour, more, setLabelMode, setGhost, setDotColour, setMore, range, setRange, fitted, fitTo, neckSize, hand, pane: paneTab, setPane: setPaneTab };
   // Key and Major / Minor (state.js keyPatch): a carried root letter goes with another key (Round 9); the Chord tab's chord
   // follows the key only when it is picked from the key (In key degrees).
   // Build B: a chosen path belongs to its key and scale, and takes Position's place, so a Key, Major / Minor, Scale or Mode
@@ -224,12 +223,10 @@ function FretboardTrainer() {
   };
   // A chord's arpeggio, from a voicing (Voicing's readout), a Chord finder card (Round 14 call 5, TC 19 Nov) or Harmony · Chords
   // (decision 76): the Chord tab on Arpeggio ("All positions" to v0.58) with the card's root and quality, and the card's CAGED
-  // window as Position where one window holds the whole shape (else no Position). Strings, Focus and Notes: Chord tones are
-  // cleared.
+  // window as Position where one window holds the whole shape (else no Position). Strings and Focus are cleared.
   const openChord = (card) => {
     dropPath();
     setCfg((c) => ({ ...c, arpMode: "quality", ...qualPatch(card.q, chTon(card.q)), root: card.root, pos: card.pos, strGroup: null, focus: [] }));
-    setIsolate(false);
     go("chord", "all");
   };
   // Chord finder's link to every voicing of its chord: Chord → Voicing on that chord, every type, the filters cleared.

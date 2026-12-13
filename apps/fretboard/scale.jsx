@@ -1,10 +1,13 @@
 // Fretboard Trainer · the Scale tab (Build A and B, E9 model): the neck, its readout (‹ › through the list, Whole neck, ☆) and
-// the chosen row's notes; Key, Scale and Mode in the Scale pane; the list of paths and positions (Build B) under them.
+// the chosen row's notes; Key, Scale, Mode and Over (v0.61) in the Scale pane; the list of paths and positions (Build B) under
+// them. Over's Degree in key is pinned under the readout while Over is on.
 import React from "../../core/react.js";
 import { MODE_MENU, OTHER_SCALES, MODE_Q } from "../../core/scales.js";
 import { Grp, Sel } from "../../core/ui.jsx";
 import { Board, KeyGroup } from "./neck.jsx";
-import { usePathRows, stepsOf, PathPanel, PathSteps, PathList } from "./pathlist.jsx";
+import { usePathRows, stepsOf, PathNav, PathPanel, PathSteps, PathList } from "./pathlist.jsx";
+import { OverGroups, DegreeRow } from "./over.jsx";
+import { overOf } from "./over.js";
 import { keyPatch } from "./state.js";
 import { rangeOf, windowKey, inRange } from "./guitar.js";
 
@@ -30,6 +33,8 @@ export function ScaleGroups({ cfg, update }) {
       <Grp cap="Scale"><Sel label="Scale" value={scaleValue(cfg)} options={SCALES} onChange={pick} /></Grp>
       {/* Mode: only for the seven-note scale of the modes (mock-up call 5). */}
       {scope === "scale" && !OTHER_KEYS.includes(mode) && <Grp cap="Mode"><Sel label="Mode" value={mode} options={MODE_MENU} onChange={(v) => update(modePatch(cfg, v))} /></Grp>}
+      {/* Over (item 46 b: the Scale tab's first row, now its pane, item 125 a). */}
+      <OverGroups cfg={cfg} update={update} />
     </React.Fragment>
   );
 }
@@ -76,7 +81,9 @@ export function ScalePage({ tuning, cfg, update, globals, at, setAt }) {
   return (
     <Board tuning={tuning} cfg={cfg} update={update} globals={globals} lead={<ScaleGroups cfg={cfg} update={update} />} boardRef={boardRef}
       posInBar={false} path={path} stepCell={stepCell} onClearPath={whole} lowCopies={at.pcopy !== "all"} desc="scale" paneName="Scale"
-      foot={<PathPanel data={data} onPick={(r) => pick(r)} onWhole={whole} />}
+      over={overOf(cfg)} overRow={<DegreeRow cfg={cfg} update={update} />}
+      nav={<PathNav data={data} onPick={(r) => pick(r)} />}
+      foot={<PathPanel data={data} onWhole={whole} />}
       under={<PathSteps tuning={tuning} data={data} at={at} setAt={setAt} />}>
       <PathList tuning={tuning} cfg={cfg} data={data} at={at} setAt={setAt} onPick={(r) => pick(r, true)} labelMode={globals.labelMode} range={globals.range} />
     </Board>

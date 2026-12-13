@@ -1,0 +1,301 @@
+{
+ "_note": "Family design system values (combining pass, 9 Dec 2026). Source of truth for family_tests.py. Light and Dark start from Chord Paths + Moves; a value marked in 'adjusted' differs from the baseline and the test report shows both.",
+ "themes": {
+  "light": {
+   "bg": "#F6F7F4",
+   "panel": "#ECEEE9",
+   "band": "#E2E7EA",
+   "rule": "#B4BDC3",
+   "edge": "#7B858B",
+   "gray": "#8B959B",
+   "ink": "#17212B",
+   "mute": "#55616B",
+   "warn": "#9B1C31",
+   "focus": "#0072B2",
+   "hl": "#F2D27C",
+   "edgeW": 1.5
+  },
+  "dark": {
+   "bg": "#12181E",
+   "panel": "#1B232A",
+   "band": "#24303A",
+   "rule": "#3A464F",
+   "edge": "#6D7982",
+   "gray": "#7D8992",
+   "ink": "#E9EDEF",
+   "mute": "#9AA6AE",
+   "warn": "#FF8F87",
+   "focus": "#1588C9",
+   "hl": "#E8C66E",
+   "edgeW": 1.5
+  },
+  "stage": {
+   "bg": "#0C0607",
+   "panel": "#150A0C",
+   "band": "#1E1013",
+   "rule": "#3F2227",
+   "edge": "#8E636A",
+   "gray": "#A07A80",
+   "ink": "#E6DAD3",
+   "mute": "#B9A39C",
+   "warn": "#FF7A70",
+   "focus": "#E9B98F",
+   "hl": "#E6A23C",
+   "edgeW": 1.5
+  },
+  "contrast": {
+   "bg": "#DCDCDC",
+   "panel": "#FFFFFF",
+   "band": "#ECECEC",
+   "rule": "#4A4A4A",
+   "edge": "#000000",
+   "gray": "#5A5A5A",
+   "ink": "#000000",
+   "mute": "#1E1E1E",
+   "warn": "#B00018",
+   "focus": "#0034A0",
+   "hl": "#FFC400",
+   "edgeW": 2
+  }
+ },
+ "baseline": {
+  "light": {
+   "bg": "#F6F7F4",
+   "panel": "#ECEEE9",
+   "band": "#E2E7EA",
+   "rule": "#B4BDC3",
+   "gray": "#8B959B",
+   "ink": "#17212B",
+   "mute": "#55616B",
+   "acc": "#BF3A08"
+  },
+  "dark": {
+   "bg": "#12181E",
+   "panel": "#1B232A",
+   "band": "#24303A",
+   "rule": "#3A464F",
+   "gray": "#7D8992",
+   "ink": "#E9EDEF",
+   "mute": "#9AA6AE",
+   "acc": "#F07A45"
+  }
+ },
+ "notes": {
+  "light": {
+   "1": "#17212B",
+   "2": "#0072B2",
+   "3": "#C04A00",
+   "4": "#009E73",
+   "5": "#CC79A7",
+   "6": "#56B4E9",
+   "7": "#E69F00"
+  },
+  "dark": {
+   "1": "#E9EDEF",
+   "2": "#1588C9",
+   "3": "#E2702A",
+   "4": "#1DB386",
+   "5": "#D98DB8",
+   "6": "#9AD7FB",
+   "7": "#EEB827"
+  },
+  "dark_baseline": {
+   "1": "#E9EDEF",
+   "2": "#3A9AE0",
+   "3": "#E2702A",
+   "4": "#1DB386",
+   "5": "#D98DB8",
+   "6": "#6CC2F0",
+   "7": "#EDB233"
+  },
+  "label_light": {
+   "1": "#FFFFFF",
+   "2": "#FFFFFF",
+   "3": "#FFFFFF",
+   "4": "#12181E",
+   "5": "#12181E",
+   "6": "#12181E",
+   "7": "#12181E"
+  },
+  "label_dark": "#12181E"
+ },
+ "paper": {
+  "ink": "#16232F",
+  "page": "#FFFFFF",
+  "page_dark_theme": "#F3F6FA",
+  "stage_dim": 0.8
+ },
+ "chordcharts": {
+  "kpDeg": {
+   "light": [
+    "#1F3A55",
+    "#FFFFFF"
+   ],
+   "dark": [
+    "#285A87",
+    "#EEF3F8"
+   ],
+   "stage": [
+    "#8C1C22",
+    "#FFF1EC"
+   ],
+   "contrast": [
+    "#FFFFFF",
+    "#000000"
+   ]
+  },
+  "status": {
+   "light": {
+    "green": "#256640",
+    "warn_orange": "#94420C",
+    "danger": "#A1121F"
+   },
+   "dark": {
+    "green": "#86C99E",
+    "warn_orange": "#E8A06A",
+    "danger": "#FF8F87"
+   },
+   "stage": {
+    "green": "#8FC9A0",
+    "warn_orange": "#F0A070",
+    "danger": "#FF7A70"
+   },
+   "contrast": {
+    "green": "#1A5530",
+    "warn_orange": "#8A3B00",
+    "danger": "#B00018"
+   }
+  }
+ },
+ "steel": {
+  "board": "#0E0F11",
+  "roles_today": {
+   "root": "#f0c96a",
+   "3rd": "#6fb1f0",
+   "5th": "#5fd0a0",
+   "7th": "#b9a4f0",
+   "other": "#aeb8c4",
+   "altered": "#ff7d5c"
+  },
+  "roles_5dec": {
+   "root": "#f0c96a",
+   "3rd": "#6fb1f0",
+   "5th": "#5fd0a0",
+   "7th": "#dcd5fc",
+   "other": "#aeb8c4",
+   "altered": "#ff7d5c"
+  },
+  "roles_spec": {
+   "root": "#E9EDEF",
+   "3rd": "#E2702A",
+   "5th": "#D98DB8",
+   "7th": "#EEB827",
+   "other": "#7D8992",
+   "altered": "#C4B5FD"
+  },
+  "position": {
+   "R-2": "#e6cf5c",
+   "Root": "#6fb1f0",
+   "R+2": "#5fd0a0",
+   "LR": "#f5935a",
+   "A+B": "#e67eb2"
+  },
+  "atlas": {
+   "Open": "#6fb1f0",
+   "A+B": "#e67eb2",
+   "A+LL": "#b9a4f0",
+   "LR": "#f5935a",
+   "B+C": "#5fd0a0",
+   "A": "#d9b38c"
+  },
+  "_note_r400": "TC 9 Dec (#400): every chord tone takes its number's wheel color, counted from the chord's root (9 = 2, 11 = 4, 13 = 6; the gray other role retires); the neck is light in Light, black in Dark.",
+  "board_dark": {
+   "fill": "#0E0F11",
+   "text": "#E9EDEF",
+   "sub": "rgba(233,237,239,.6)",
+   "faint": "rgba(233,237,239,.58)",
+   "ring": "#E9EDEF",
+   "fret": "rgba(233,237,239,.42)",
+   "nut": "rgba(233,237,239,.9)",
+   "string": "rgba(233,237,239,.36)",
+   "wound": "rgba(233,237,239,.55)",
+   "dim": 0.35
+  },
+  "board_light": {
+   "fill": "#ECEEE9",
+   "text": "#17212B",
+   "sub": "rgba(23,33,43,.7)",
+   "faint": "rgba(23,33,43,.66)",
+   "ring": "#17212B",
+   "fret": "rgba(23,33,43,.5)",
+   "nut": "rgba(23,33,43,.9)",
+   "string": "rgba(23,33,43,.38)",
+   "wound": "rgba(23,33,43,.55)",
+   "dim": 0.25,
+   "tile_edge": 0.65
+  },
+  "roles_dark": {
+   "r": "#E9EDEF",
+   "2": "#1588C9",
+   "3": "#E2702A",
+   "4": "#1DB386",
+   "5": "#D98DB8",
+   "6": "#9AD7FB",
+   "7": "#EEB827"
+  },
+  "roles_light": {
+   "r": "#17212B",
+   "2": "#0072B2",
+   "3": "#C04A00",
+   "4": "#009E73",
+   "5": "#CC79A7",
+   "6": "#56B4E9",
+   "7": "#E69F00"
+  }
+ },
+ "fretboard": {
+  "caged": {
+   "dark": {
+    "C": "#E5766B",
+    "A": "#E9A15C",
+    "G": "#DDD05A",
+    "E": "#7FA8E6",
+    "D": "#7CC68D"
+   },
+   "stage": {
+    "C": "#E5766B",
+    "A": "#E9A15C",
+    "G": "#DDD05A",
+    "E": "#7FA8E6",
+    "D": "#7CC68D"
+   },
+   "light": {
+    "C": "#DC6A5F",
+    "A": "#D98A3A",
+    "G": "#BFA91E",
+    "E": "#6690D8",
+    "D": "#4FA864"
+   },
+   "contrast": {
+    "C": "#E5483A",
+    "A": "#F08A00",
+    "G": "#E2C400",
+    "E": "#4A86E8",
+    "D": "#2FAE4E"
+   }
+  },
+  "caged_safe": {
+   "C": "#E57697",
+   "A": "#FFC08B",
+   "G": "#9E9001",
+   "E": "#6B9CF9",
+   "D": "#6FDDDC"
+  },
+  "gold_today": {
+   "dark": "#E8C66E",
+   "stage": "#E6A23C",
+   "light": "#F2D27C",
+   "contrast": "#FFC400"
+  }
+ }
+}

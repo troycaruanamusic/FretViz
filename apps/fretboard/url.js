@@ -11,6 +11,7 @@ import { STANDARD } from "./tunings.js";
 import { emptyShape, shapeTok, shapeIn } from "./identify.js";
 import { PATH_DEFAULTS, pathStrOk } from "./pathlist.jsx";
 import { parentPatch } from "./state.js";
+import { OVER_TYPES } from "./over.js";
 
 const STR_TOK = ["13", "24", "35", "46"];
 const STR7_TOK = ["14", "25", "36"];
@@ -42,7 +43,14 @@ const URL_FIELDS = [
   ["str", "cfg", "strGroup", null, (v) => STR_TOK[v], (v) => (STR_TOK.includes(v) ? STR_TOK.indexOf(v) : undefined)],
   ["focus", "cfg", "focus", [], (v) => v.join("."), listIn(0, 11)],
   ["labels", "top", "labelMode", "degree", String, oneOf("degree", "name", "nns", "none")],
-  ["notes", "top", "isolate", false, () => "ct", (v) => (v === "ct" ? true : undefined)],
+  // Highlight: Chord tones (to v0.60) became Over: Scale's chord (v0.61, items 46 and 48): notes=ct is read, never written, and
+  // opens as over=ct (queryToState).
+  ["notes", "lg", "isolate", false, () => "ct", (v) => (v === "ct" ? true : undefined)],
+  // Over (v0.61; the Scale tab): the set (ct = Scale's chord, a Chord-tab quality or a scale key: pmaj, dorian, altered), its
+  // root (only for a chosen set) and Numbers from (onum=over: the Over root). No over: None.
+  ["over", "cfg", "over", null, String, oneOf("ct", ...OVER_TYPES)],
+  ["oroot", "cfg", "overRoot", 0, (v) => noteTok(v), NOTE_IN],
+  ["onum", "cfg", "overNum", "scale", String, oneOf("scale", "over")],
   ["other", "top", "ghost", false, () => "shown", (v) => (v === "shown" ? true : undefined)],
   ["dots", "top", "dotColour", "caged", String, oneOf("caged", "neutral")],
   // Frets (Build C): the part of the neck the Scale and Chord tabs show (Neck size is per browser, not here). v0.60 (audit item
@@ -128,14 +136,15 @@ const URL_FIELDS = [
   ["view", "at", "pview", "rows", String, oneOf("rows", "cards")],
 ];
 const URL_DEFAULT = {
-  top: { page: "scale", cshow: "voicing", hv: "chords", labelMode: "degree", isolate: false, ghost: false, dotColour: "caged", more: false, range: null },
-  cfg: { root: 0, tonality: "major", scope: "pentatonic", arp: "triad", pos: null, focus: [], keyRoot: 0, keyMode: "major", arpMode: "diatonic", diaLabel: "key", strGroup: null, mode: "ionian", keySpell: null },
+  top: { page: "scale", cshow: "voicing", hv: "chords", labelMode: "degree", ghost: false, dotColour: "caged", more: false, range: null },
+  cfg: { root: 0, tonality: "major", scope: "pentatonic", arp: "triad", pos: null, focus: [], keyRoot: 0, keyMode: "major", arpMode: "diatonic", diaLabel: "key", strGroup: null, mode: "ionian", keySpell: null,
+    over: null, overRoot: 0, overNum: "scale" },
   ch: { deg: 0, strSet: 0, inv: 0, sev: false, strSet7: 0, inv7: 0, drop3: false, strSet3: 0, inv3: 0, harm: false },
   md: { view: "notes", hit: null, lkRoot: "", lkMode: "", open: [] },
   at: { ...PATH_DEFAULTS,
     ctype: "all", cinv: null, cset: null, clit: null, cview: "cards", csort: "lo", cdesc: false,
     ishape: emptyShape(STANDARD), iname: null },
-  lg: { diaLabel: "key", parent: 0, behind: false, am: "scales", show: "scale", str: null, ct: "larger", map: null, croot: 0, cq: "major", by: "position", apos: 2, from: "root", up: false, lit: null,
+  lg: { isolate: false, diaLabel: "key", parent: 0, behind: false, am: "scales", show: "scale", str: null, ct: "larger", map: null, croot: 0, cq: "major", by: "position", apos: 2, from: "root", up: false, lit: null,
     size: "standard", cby: "family", vt: null, cfrets: "any", copen: "allow", cspan: 4, cup: false },
 };
 // The Chord tab's quality as one key: the triads by their 3rd, else the Any chord quality.
@@ -149,6 +158,10 @@ export function stateToQuery(st) {
     const v = st[part][f];
     if (!same(v, d) || (k === "key" && st.cfg.keySpell)) q.set(k, enc ? enc(v) : st.cfg.keySpell ? spellAt(LETTERS.indexOf(st.cfg.keySpell), v).replace("#", "s") : noteTok(v, st.cfg.keyMode));
   });
+  // Over's root is written only for a chosen set, and Numbers from only while Over is on, so a link holds no Over field that
+  // draws nothing.
+  if (!st.cfg.over || st.cfg.over === "ct") q.delete("oroot");
+  if (!st.cfg.over) q.delete("onum");
   // A Harmony view is always named, so the default can change (Intervals, decision 78) without moving an older link.
   if (st.top.page === "harmony" && !q.has("hv")) q.set("hv", st.top.hv);
   // More (Build A): the bar's More panel, open or not.
@@ -199,6 +212,11 @@ export function queryToState(search) {
   // A hand-edited link: a quality with a 3rd takes its own Major / Minor, as a click would.
   if (st.cfg.arp !== "triad" && QUAL_T[st.cfg.arp]) st.cfg.tonality = QUAL_T[st.cfg.arp];
   st.top.more = q.get("more") === "1";
+  // Highlight: Chord tones (notes=ct, to v0.60) opens as Over: Scale's chord, unless the link names an Over (v0.61). While
+  // Over is on, Highlight is off, so a picked degree (focus) in the same link is dropped, as the control drops it.
+  if (st.lg.isolate && !q.has("over")) st.cfg.over = "ct";
+  if (st.cfg.over) st.cfg.focus = [];
+  if (!st.cfg.over) st.cfg.overNum = "scale";
   // A chosen path takes Position's place (Build B), so a hand-edited link with both keeps the path; the Strings filter
   // keeps only the string counts its Octaves can have, as the control does.
   if (st.at.pid) st.cfg.pos = null;
