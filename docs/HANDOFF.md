@@ -185,6 +185,7 @@ New, all **Open** (recommended option first):
 140. Pick (Filter): the degrees as toggle tiles without the selector table's All pill, as Highlight: All already clears them. a) keep (recommended) · b) add the pill.
 141. Built while open: item 98 (labels half the marker; S 12, M 13, L 15, XL 17 px), as the spec and the mock-up drew it. a) confirm (recommended) · b) back to v0.57's sizes. Items 95, 96, 97, 103 keep v0.57's behavior.
 142. Links: a link with `more=1` (Filter open, v0.57) no longer opens Filter, as sheets do not open from a link. a) keep (recommended) · b) open the sheet from such a link.
+143. Favicon (13 Dec, built on branch `favicon-2026-12-13`): a) G·E split marker (built; recommended) · b) E·D · c) C·A. Board: `docs/reviews/favicon_2026-12-13/favicon-options.png`.
 
 Parked with no number: price model (item 3), the seven hands-on testers (item 4), fingering (BACKLOG §4). Still open from 30 Nov: the cut-off chord-spellings sentence (overlay review, 30 Nov).
 
