@@ -51,5 +51,15 @@ From the spec's section 4.
 ## Layout mock-up (12 Dec)
 The structure drawn to this spec and Chord Paths' layout, with measures and the selector table: `docs/reviews/Conformity_Mockup_2026-12-12.md` (HANDOFF §4 items 120–135). Items 107–110 are settled (12 Dec, item 118 a).
 
+## Proposed spec changes from this app (FretViz v0.63, 14 Dec 2026)
+Built here only (TC 14 Dec, item 175: "FretViz + a spec note"); the spec in the ChordCharts repo, ChordCharts, TheoryViz and SteelViz are unchanged. For the next family pass. Record `docs/reviews/Device_Feedback_2026-12-14.md`.
+
+| Spec | Now (3.8.3 etc.) | Proposed (built in FretViz v0.63) | Why |
+|---|---|---|---|
+| 3.8.3 Pane tabs | Two equal 44 px boxed buttons, quiet edge, the open one lit (ink fill) | Underline tabs: the two names on one full-width 1 px `line` rule; the open name in `ink` with a 3 px `ink` bar on the rule under it, the other `muted`; no box, no fill; equal halves, 44 px tall (`core/design.css` `.ptabs`) | [F] On a phone four levels shared one look: Explore tabs, a view switch (Voicing · Arpeggio), the pane tabs and the options are all segmented or boxed. [O] Tabs that look like tabs separate "where the controls are" from "what is chosen" (TC's 14 Dec device run; his 29 Nov "tabs should read as tabs, not buttons") |
+| 3.8.4 Readout | One panel line under the picture; its buttons drop to a second line when they leave the name under 150 px | The button sits at the right of the title line; under the keep rule it drops to a second line only where the name would wrap. ☆ is gone in FretViz (Saved removed, item 180) | Item 181; [F] on a 390 px phone 199 of 240 Scale titles keep Whole neck beside them, none wraps |
+| 3.8.5 Lists | A list's filters as a row of controls under its header | A funnel button in the list's header row (the count as a badge on its corner); the filters on as chips with ✕ beside it; the filters in a sheet titled Filter, Clear all in its head (`core/ui.jsx` `ListFilter`). The neck's own Filter sheet is named Show | Item 178 a: one place per filter job, the list header carries its own state |
+| 3.8 Pinned picture | The picture and its readout pinned while they take 60 % of the window or less | FretViz: the neck and the readout's first row pinned in Rows and in views with no list; the rest pinned only within 60 %; nothing pinned in Cards or past 75 % | Items 174 a, 176 a, 184; app-specific until another app has a list under a tall picture |
+
 ## For the design build
 Order in the family: ChordCharts first, then Chord Paths, the steel app, then this app, after HANDOFF §4 items 93–104 are answered and the watch-first session (item 56). Prompt: the spec's section 11.

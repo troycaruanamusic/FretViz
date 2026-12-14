@@ -4,6 +4,19 @@ FretViz was Fretboard Trainer to v0.61.
 
 One entry per round, newest first. Rounds before this file was created (v0.21 to v0.50) are recorded in the claude.ai Project "Guitar Fretboard Trainer App" (`claude/fretboard-trainer-*.md`) and in the pull requests.
 
+## v0.63 · Device-feedback round (2026-12-14) — branch `device-feedback-2026-12-14`, on `main` 1a17f42 (PRs #48, #49 merged)
+HANDOFF §4 items 174–183, TC's 14 Dec device run. TC's answers: all as recommended; 175 in this app only, with a spec note. Record `docs/reviews/Device_Feedback_2026-12-14.md`; scripts, measures and boards in `docs/reviews/device_feedback_2026-12-14/`.
+- Pinned neck (174 a, 176 a; `main.jsx` fit, `neck.jsx` `NeckBlock`, `app.css` `.rdmore`): the neck and the readout's first row (`.boardwrap`) pinned in Rows and in views with no list; the rest of the readout and the rows under it (`.rdmore`: Over's relation line, a run's notes, Degree in key, In key's strip) pinned under it while the whole block takes 60 % of the window or less, else scrolling; nothing pinned in Cards (`data-cards`; a card tap already scrolled up to the neck) or when the neck and its first row pass 75 % (item 184). ResizeObserver re-measures. The relation line is its own panel band under the readout.
+- Pane tabs (175 a; `core/design.css` `.ptabs`): underline tabs, this app only; the proposed spec change is in `docs/family/README.md`.
+- Dot color gone (177): CAGED always; `dots` read, never written (`url.js` `lg`); `DotGrp` gone.
+- Lists' Filter (178 a; `core/ui.jsx` `ListFilter`, funnel icon, `.fbtn`): Scale's runs and positions (Octaves, Strings, Span, Copies: Octave up) and Voicing's (Type, Strings, Inversion) in a sheet behind a funnel in the list's header row, badge and ✕ chips beside it; the filter rows under the headers are gone. The View bar's Filter is Show (`data-showbtn`, sheet `show`).
+- Run note chips (179; `pathlist.jsx` `PathSteps`, `.pchip[style]::after`): the window letters (`.pwl`) gone; a 3 px bar in the window's color under the note, split for two; the window still named in `title`, `data-win` and a hidden line.
+- Saved gone (180): `saved.jsx`, `savestar.jsx` deleted; ⋯ = Copy link, Help; `migrateStarter`, `keepFull`, `ft:frets60` gone; `ft:saved` left unread. Help: tip line, Links and offline, Privacy.
+- Readout button on the title line (181; `.readout` top-aligned, `.keep` on every readout with a button, basis 0): Whole neck / Arpeggio beside the title wherever it fits, else under it at the right with the title on one line (item 185). Filter line clamp 2 → 3 lines (Voicing's line no longer cut).
+- 182 a kept (split fill and both letters). Harmony · Modes out (183): `harmony.jsx` Chords alone, no view switch; `md` state and Modes fields to `lg`; `hv=modes` opens Chords; `modes.jsx` kept out of the build; `desc.jsx` `hmodes` gone; BACKLOG §1.
+- `linkcheck.js`: Modes rows now open Harmony · Chords; new rows for `dots=neutral`, `hv=modes` with the finder, the four starter views and a saved Voicing view; `dots=`, `hv=modes`, `mview=`, `find=`, `findmode=`, `hit=`, `open=` join the words a rewritten link must not hold. Change list v0.63. Page 341.5 → 323.2 KB (52 modules, was 56).
+- Checks: see the record (§3). DEVICE_CHECKLIST D36–D43. HANDOFF §4: 174–183 settled; new 184–188.
+
 ## v0.62 · Help cut and FretViz (2026-12-14) — branch `help-cut-2026-12-14`, stacked on PR #48 (v0.61, open)
 HANDOFF §3 (Help) and item 169 a. TC's answers: 159–169 a. Record `docs/reviews/Help_Cut_2026-12-14.md`; scripts, measures and boards in `docs/reviews/help_cut_2026-12-14/`.
 - Help (`help.jsx`, `app.css` `.hlede` `.hl`): TheoryViz's form: lede and tip line; Legend (8 lines), Rules (9), Examples (open), Links, saving and offline (5), Feedback, Privacy, Changes; jump links (`.hjump`) cut; every paragraph that repeats a control, sheet or view sentence cut. 2,418 → 590 words; 674 px on a phone with the sections closed.

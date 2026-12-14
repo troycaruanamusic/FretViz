@@ -11,9 +11,8 @@ import { MARKERS, SET_NAME, inlayAt, neckOf, neckCols, labelPx } from "./guitar.
 import { POS_COLOR, formFill, formName } from "./caged.js";
 import { chordForms } from "./chordshapes.js";
 import { TILE, ROOT, outlineMask, labOn } from "../../core/marker.js";
-import { SaveStar } from "./savestar.jsx";
 import { DESC } from "./desc.jsx";
-import { StrLab } from "./neck.jsx";
+import { StrLab, NeckBlock } from "./neck.jsx";
 
 const SET_NAME7 = ["1–4", "2–5", "3–6"];
 const SET_NAME3 = ["5 3 2 1", "6 4 3 2"];
@@ -106,9 +105,9 @@ function ChordStrip({ ladder, deg, setDeg, nameOf, forms }) {
 
 const formUnderline = (fs) => (fs.length > 1 ? `linear-gradient(90deg, ${POS_COLOR[fs[0]]} 0 50%, ${POS_COLOR[fs[1]]} 50% 100%)` : `linear-gradient(${POS_COLOR[fs[0]]}, ${POS_COLOR[fs[0]]})`);
 
-// lead: the Harmony views and the Key. Scale behind is cut (streamline cut 16, TC 25 Nov). tail: the View bar (Labels); size:
-// the neck size. paneName: the first pane tab's name (the tab's name · View, item 132 a). extra(cur, name): buttons in the
-// readout before ☆ (Harmony's Arpeggio, decision 76).
+// lead: the Key (and, from Intervals' build, the Harmony views). Scale behind is cut (streamline cut 16, TC 25 Nov). tail: the
+// View bar (Labels); size: the neck size. paneName: the first pane tab's name (the tab's name · View, item 132 a). extra(cur,
+// name): the readout's button (Harmony's Arpeggio, decision 76; ☆ left with Saved in v0.63, item 180).
 export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabelMode, lead = null, tail = null, size = "L", hand = "right", globals = {}, paneName = "Harmony", extra = null }) {
   const { keyRoot, keyMode } = cfg;
   const { deg, strSet, inv, sev, strSet7, inv7, drop3, strSet3, inv3, harm } = ch;
@@ -223,13 +222,15 @@ export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabel
   };
 
   const keyName = uniAcc(KEY_NAME[keyMode][keyRoot]);
-  const summary = `${keyName} ${hm ? "harmonic minor" : keyMode} · ${cur.rn} · ${accs(keySp[cur.root].name)} ${CH_Q[cur.q][0]} · ${d3 ? "drop 3, " : ""}strings ${(sev ? (d3 ? SET_NAME3 : SET_NAME7) : SET_NAME)[g]}, ${(sev ? INV_NAME7 : INV_NAME)[iv]}`;
   const opt = (k, v) => setCh((c) => ({ ...c, [k]: v }));
 
   const pane = globals.pane || 1;
   return (
     <div className="view" data-pane={pane}>
-      <div className="boardwrap">
+      {/* The neck's block (v0.63, item 174 a): the strip is pinned under the readout while the whole block fits 60 % of the window,
+          and scrolls away past that (neck.jsx NeckBlock). */}
+      <NeckBlock
+        neck={
         <div ref={scrollRef} className="neck overflow-x-auto" style={{ background: THEME.panel2 }}>
           <div className="grid ngrid" style={{ gridTemplateColumns: COLS, width: "100%", minWidth: "min-content" }}>
             {/* Roman numerals above the neck, each centred over its shape's frets; the chosen one in ink. */}
@@ -240,16 +241,16 @@ export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabel
             {Array.from({ length: tuning.strings }, (_, s) => renderRow(s))}
             {Array.from({ length: tuning.frets + 1 }, (_, f) => <div key={"n" + f} className={"fnum" + (MARKERS[f] ? " mark" : "")} style={{ gridRow: tuning.strings + 2, gridColumn: f + 2 }}>{f}</div>)}
           </div>
-        </div>
+        </div>}
+        readout={
         <div className={"readout" + (extra ? " keep" : "")} data-readout>
           <div className="rd-t">
             <b className="rd-m" data-summary aria-live="polite">{cur.rn} · {accs(keySp[cur.root].name)} {CH_Q[cur.q][0]}</b>
             <span className="rd-s" data-named>{`${keyName} ${hm ? "harmonic minor" : keyMode} · ${d3 ? "drop 3, " : ""}strings ${(sev ? (d3 ? SET_NAME3 : SET_NAME7) : SET_NAME)[g]}, ${(sev ? INV_NAME7 : INV_NAME)[iv]}`}</span>
           </div>
-          <span className="rd-b">{extra && extra(cur, nameOf(cur))}<SaveStar name={summary} /></span>
-        </div>
-        <ChordStrip ladder={ladder} deg={deg} setDeg={setDeg} nameOf={nameOf} forms={forms} />
-      </div>
+          {extra && <span className="rd-b">{extra(cur, nameOf(cur))}</span>}
+        </div>}
+        more={<ChordStrip ladder={ladder} deg={deg} setDeg={setDeg} nameOf={nameOf} forms={forms} />} />
       <div className="cw">
         <div className="pane">
           <p className="vdesc" data-desc="inkey">{DESC.inkey}</p>

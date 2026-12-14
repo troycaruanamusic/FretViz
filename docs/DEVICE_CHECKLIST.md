@@ -1,4 +1,14 @@
-# FretViz · device checklist (v0.57; newer lines first; Fretboard Trainer to v0.61)
+# FretViz · device checklist (v0.57; newer lines first; Fretboard Trainer to v0.61; v0.63 lines D36–D43)
+
+## v0.63 device-feedback round (14 Dec 2026): check these first
+D36. iPhone, Safari with its bars showing, Scale with a run chosen (tap › under the neck), list in Rows: scroll the list. The neck and the readout's first line (‹ ›, the title, Whole neck) stay at the top; the run's notes stay under them when there is room, else they scroll away. Then the same with Over on (Over: Major pentatonic, Root A): the neck and the title lines stay; the relation line, Degree in key and the notes scroll away.
+D37. iPhone, Scale and Chord → Voicing in Cards: the neck scrolls away with the page; tap a card low in the list: it lights, the page scrolls up to the neck and the neck shows it.
+D38. iPhone and iPad: the pane tabs (Scale · View, Chord · View, Harmony · View) read as tabs, not buttons: text on a rule, the open one dark with a bar under it; a tap switches.
+D39. iPhone, Scale list: the funnel at the right of Runs · Positions and Rows · Cards opens Filter (Octaves, Strings, Span, Copies: Octave up); set two: a "2" on the funnel and two chips beside it; tap a chip's ✕; Clear all in the sheet. Chord → Voicing: the funnel holds Type, Strings, Inversion. View pane: the button reads Show and opens Show.
+D40. iPhone, a run chosen: each note chip shows the note with a color bar under it (two colors where two windows share it), no letters; the ruler under the neck still names the windows.
+D41. iPhone: ⋯ holds Copy link and Help only; no ☆ under any neck; an old link with `dots=neutral` opens with colored dots; Harmony has no Chords · Modes switch, and an old Harmony · Modes link opens Harmony on Chords.
+D42. iPhone 390 px wide, a row chosen: "G major pentatonic" has Whole neck beside it on its line; "E♭ major and minor pentatonic" stays on one line with Whole neck under it at the right. On a 375 px (SE, mini) or 360 px Android more titles put Whole neck under them (pentatonics, the dominant and diminished scales). Note whether either reads badly (item 185).
+D43. Phone on its side: nothing is pinned (as before); note whether that is right (item 184).
 
 ## v0.62 Help cut and FretViz (14 Dec 2026): check these first
 D31. iPhone, ⋯ → Help: one screen with the sections closed; Legend, Rules and Links, saving and offline open and close with a tap; Examples open.

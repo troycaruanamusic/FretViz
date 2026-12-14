@@ -1,0 +1,130 @@
+{
+ "360": {
+  "scale titles": 240,
+  "scale titles on 2 lines": 0,
+  "examples": [],
+  "Whole neck dropped to a second line": 116,
+  "dropped for": [
+   "A Lydian dominant",
+   "A Minor / Aeolian",
+   "A Phrygian dominant",
+   "A diminished (half-whole)",
+   "A diminished (whole-half)",
+   "A harmonic minor",
+   "A major and minor pentatonic",
+   "A major pentatonic",
+   "A minor pentatonic",
+   "A♭ Lydian dominant",
+   "A♭ Major / Ionian",
+   "A♭ diminished (half-whole)"
+  ],
+  "Over: Whole neck dropped": 456,
+  "readout px (min, max)": [
+   58,
+   106
+  ],
+  "Over title lines": 456,
+  "Over lines on 2 lines": 0,
+  "Over examples": [],
+  "Over readout px (min, max)": [
+   125,
+   125
+  ]
+ },
+ "375": {
+  "scale titles": 240,
+  "scale titles on 2 lines": 0,
+  "examples": [],
+  "Whole neck dropped to a second line": 75,
+  "dropped for": [
+   "A Phrygian dominant",
+   "A diminished (half-whole)",
+   "A diminished (whole-half)",
+   "A major and minor pentatonic",
+   "A major pentatonic",
+   "A minor pentatonic",
+   "A♭ Lydian dominant",
+   "A♭ diminished (half-whole)",
+   "A♭ major and minor pentatonic",
+   "A♭ major pentatonic",
+   "B Phrygian dominant",
+   "B diminished (half-whole)"
+  ],
+  "Over: Whole neck dropped": 456,
+  "readout px (min, max)": [
+   58,
+   106
+  ],
+  "Over title lines": 456,
+  "Over lines on 2 lines": 0,
+  "Over examples": [],
+  "Over readout px (min, max)": [
+   125,
+   125
+  ]
+ },
+ "390": {
+  "scale titles": 240,
+  "scale titles on 2 lines": 0,
+  "examples": [],
+  "Whole neck dropped to a second line": 41,
+  "dropped for": [
+   "A diminished (half-whole)",
+   "A diminished (whole-half)",
+   "A major and minor pentatonic",
+   "A♭ diminished (half-whole)",
+   "A♭ major and minor pentatonic",
+   "B diminished (half-whole)",
+   "B diminished (whole-half)",
+   "B major and minor pentatonic",
+   "B♭ Phrygian dominant",
+   "B♭ diminished (half-whole)",
+   "B♭ diminished (whole-half)",
+   "B♭ major and minor pentatonic"
+  ],
+  "Over: Whole neck dropped": 51,
+  "readout px (min, max)": [
+   58,
+   106
+  ],
+  "Over title lines": 456,
+  "Over lines on 2 lines": 0,
+  "Over examples": [],
+  "Over readout px (min, max)": [
+   77,
+   125
+  ]
+ },
+ "414": {
+  "scale titles": 240,
+  "scale titles on 2 lines": 0,
+  "examples": [],
+  "Whole neck dropped to a second line": 36,
+  "dropped for": [
+   "A diminished (half-whole)",
+   "A diminished (whole-half)",
+   "A major and minor pentatonic",
+   "A♭ diminished (half-whole)",
+   "A♭ major and minor pentatonic",
+   "B diminished (half-whole)",
+   "B diminished (whole-half)",
+   "B major and minor pentatonic",
+   "B♭ diminished (half-whole)",
+   "B♭ diminished (whole-half)",
+   "B♭ major and minor pentatonic",
+   "C diminished (half-whole)"
+  ],
+  "Over: Whole neck dropped": 24,
+  "readout px (min, max)": [
+   58,
+   106
+  ],
+  "Over title lines": 456,
+  "Over lines on 2 lines": 0,
+  "Over examples": [],
+  "Over readout px (min, max)": [
+   77,
+   125
+  ]
+ }
+}

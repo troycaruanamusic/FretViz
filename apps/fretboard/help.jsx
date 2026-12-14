@@ -11,8 +11,9 @@ import { FEEDBACK, CHANGES, showDate, feedbackHref } from "./about.js";
 // v0.62, the Help cut (TC 13 Dec, HANDOFF §3; item 169 a): only what the layout cannot say, in TheoryViz's form: a muted lede
 // and tip lines (TheoryViz's .lede and .lede.tip), a Legend of the marks (its Legend disclosure), and one-line hints (its .hint).
 // What a control, sheet or view sentence already says is left to it: the view sentences (desc.jsx), the Filter lines
-// (neck.jsx), the Settings and Saved notes (head.jsx, saved.jsx), Chord finder's line (atlasidentify.jsx). The jump links are
-// cut: with the sections closed Help is one screen on a phone.
+// (neck.jsx), the Settings note (head.jsx), Chord finder's line (atlasidentify.jsx). The jump links are cut: with the sections
+// closed Help is one screen on a phone. v0.63 (TC 14 Dec): Saved views (180), Dot color (177) and Harmony · Modes (183) left
+// the app, and with them their lines here; a run's notes mark their window by color alone (179).
 function Sec({ id, title, open = false, children }) {
   return (
     <details id={id} className="hsec" data-hsec={id} open={open || undefined}>
@@ -31,7 +32,7 @@ const LEGEND = [
   "Over on: large light square, in both; small gray square, the scale only; dashed outline, Over only.",
   "× a string left out; ○ an open string.",
   "Letters on the ruler: the CAGED windows, in their colors while the dots carry them.",
-  "A letter with a color bar under it: that window (Position, the list, a run's steps).",
+  "A letter with a color bar under it: that window (Position, the list). A color bar under a run's note: its window, split where two share it.",
 ];
 const RULES = [
   "Note names follow the key signature; notes outside it follow the scale or chord formula (C dim7: C E♭ G♭ B𝄫). A root takes the spelling with fewer accidentals for the scale shown (F♯ Ionian, G♭ Lydian).",
@@ -41,14 +42,12 @@ const RULES = [
   "Degree in key: the Key's major or minor triads, whatever the scale or mode.",
   "Harmony · Chords: a chord past fret 21 drops an octave; Frets does not apply.",
   "Chord finder: a name needs three different notes; a 4-note chord may lack its 5th (No 5th).",
-  "Harmony · Modes: avoid and resolve are a jazz guideline; country, blues and rock use those notes freely.",
   "Left-handed: the neck mirrors, string 1 still on top; text, Frets columns and steps keep reading order.",
 ];
 const LINKS = [
   "A link holds the view: tab, key, filters and the chosen row. It opens to fit each reader's screen unless Frets was set off the fit.",
   "A bare address opens Scale on Position 1 C, Frets and Neck size fitted to the screen.",
   "Links from earlier versions open where their view now lives.",
-  "Saved views stay in this browser: clearing the site's data or a private window loses them; an app installed on iPhone or iPad keeps its own list.",
   "Installs from the browser (Share → Add to Home Screen; Install app in Chrome or Edge) and runs offline after one visit. A new version runs from the next open.",
 ];
 
@@ -57,7 +56,7 @@ export function Help({ onExample }) {
   return (
     <div className="helpw" data-help>
       <p className="hlede">Scales, chords and the five CAGED positions on a standard-tuned neck, frets 0–21.</p>
-      <p className="hlede tip">Tap a row to put it on the neck; tap a heading to sort, again to reverse. ☆ saves the view; ★ removes it, with Undo.</p>
+      <p className="hlede tip">Tap a row or card to put it on the neck; tap a heading to sort, again to reverse. Copy link (⋯) keeps the view.</p>
       <Sec id="help-legend" title="Legend"><Lines rows={LEGEND} /></Sec>
       <Sec id="help-rules" title="Rules"><Lines rows={RULES} /></Sec>
       <Sec id="help-examples" title="Examples" open>
@@ -67,13 +66,13 @@ export function Help({ onExample }) {
         ))}
       </ul>
       </Sec>
-      <Sec id="help-links" title="Links, saving and offline"><Lines rows={LINKS} /></Sec>
+      <Sec id="help-links" title="Links and offline"><Lines rows={LINKS} /></Sec>
       {FEEDBACK && <Sec id="help-feedback" title="Feedback">
         <P>Mistakes (a wrong note, fret, spelling or chord name), problems and ideas: <a href={feedbackHref(VERSION, location.href)} className="hlink" data-feedback>{FEEDBACK}</a>. The mail opens with the version and the link to the view open before Help, so the view can be checked as it was seen.</P>
       </Sec>}
 
       <Sec id="help-privacy" title="Privacy">
-      <P>Nothing is collected: no account, no sign-in, no analytics, no ads, no cookies, and nothing is sent to another site. Theme, Hand, Neck size, CAGED colors and Saved views are kept in this browser's local storage, on this device only; they leave it only in a link made with Copy link or a file made with Export, and clearing the site's data removes them. A link holds musical settings only: tab, key, filters and the chosen run, voicing or shape. For offline use the browser also keeps a copy of the app's own files. The site's host receives the request any web page receives when the app loads or updates.{FEEDBACK ? " Feedback opens the device's mail app; nothing is sent until the mail is sent from there." : ""}</P>
+      <P>Nothing is collected: no account, no sign-in, no analytics, no ads, no cookies, and nothing is sent to another site. Theme, Hand, Neck size and CAGED colors are kept in this browser's local storage, on this device only, and clearing the site's data removes them; views saved by versions before v0.63 stay there unread until then. A link holds musical settings only: tab, key, filters and the chosen run, voicing or shape. For offline use the browser also keeps a copy of the app's own files. The site's host receives the request any web page receives when the app loads or updates.{FEEDBACK ? " Feedback opens the device's mail app; nothing is sent until the mail is sent from there." : ""}</P>
       </Sec>
 
       <Sec id="help-changes" title="Changes">

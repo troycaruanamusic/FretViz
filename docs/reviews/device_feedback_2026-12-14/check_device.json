@@ -1,0 +1,874 @@
+{
+ "results": [
+  [
+   "174 a: pinned parts follow the rule on 64 views × windows",
+   true,
+   "[]"
+  ],
+  [
+   "174 a: scrolled 400 px: the neck at the top; the rest under it while pinned, else scrolled up under the neck",
+   true,
+   "[]"
+  ],
+  [
+   "174 a: a 390 × 844 phone pins the neck on every pinned view; a phone on its side pins nothing",
+   true,
+   "{(390, 844, 'scale bare'): 'all', (390, 844, 'scale run'): 'all', (390, 844, 'scale Over'): 'neck', (390, 844, 'scale Over + run'): 'neck', (390, 844, 'voicing rows'): 'all', (390, 844, 'arpeggio'): 'all', (390, 844, 'harmony chords'): 'all', (390, 844, 'harmony sevenths'): 'all', (844, 390, 'scale "
+  ],
+  [
+   "174 a: a 390 × 664 window (Safari with its bars) pins the neck on every pinned view",
+   true,
+   "{(390, 664, 'scale bare'): 'neck', (390, 664, 'scale run'): 'neck', (390, 664, 'scale Over'): 'neck', (390, 664, 'scale Over + run'): 'neck', (390, 664, 'voicing rows'): 'neck', (390, 664, 'arpeggio'): 'all', (390, 664, 'harmony chords'): 'neck', (390, 664, 'harmony sevenths'): 'neck'}"
+  ],
+  [
+   "176 a: Scale cards: not pinned",
+   true,
+   "{'stick': '', 'mstick': False, 'top': 384, 'more': 0, 'H': 844, 'bTop': 116, 'bBot': 500, 'mTop': 500, 'mBot': 500, 'neckTop': 116, 'cards': True, 'scrollY': 0, 'docH': 3179}"
+  ],
+  [
+   "176 a: Scale cards: a card tap lights it and scrolls up to the neck",
+   true,
+   "(2047, 0, True, [])"
+  ],
+  [
+   "176 a: Voicing cards: not pinned",
+   true,
+   "{'stick': '', 'mstick': False, 'top': 415, 'more': 0, 'H': 844, 'bTop': 116, 'bBot': 531, 'mTop': 531, 'mBot': 531, 'neckTop': 116, 'cards': True, 'scrollY': 0, 'docH': 3818}"
+  ],
+  [
+   "176 a: Voicing cards: a card tap lights it and scrolls up to the neck",
+   true,
+   "(2090, 0, True, [])"
+  ],
+  [
+   "176 a: Rows (?key=G) pinned",
+   true,
+   "{'stick': 'all', 'mstick': True, 'top': 384, 'more': 0, 'H': 844, 'bTop': 116, 'bBot': 500, 'mTop': 500, 'mBot': 500, 'neckTop': 116, 'cards': False, 'scrollY': 0, 'docH': 1423}"
+  ],
+  [
+   "176 a: Rows (?p=chord&cv=voicing&cview=rows) pinned",
+   true,
+   "{'stick': 'all', 'mstick': True, 'top': 415, 'more': 0, 'H': 844, 'bTop': 116, 'bBot': 531, 'mTop': 531, 'mBot': 531, 'neckTop': 116, 'cards': False, 'scrollY': 0, 'docH': 1449}"
+  ],
+  [
+   "175 a: pane tabs: one 1 px rule, the open tab ink with a 3 px ink bar its full width, the other muted, no box or fill",
+   true,
+   "{'names': ['Scale', 'View'], 'rule': '1px true', 'bar': ['3px', True, True], 'onColor': True, 'offColor': True, 'boxes': [['0px', 'rgba(0, 0, 0, 0)'], ['0px', 'rgba(0, 0, 0, 0)']], 'h': [44, 44], 'w': [179, 179], 'boxW': 358}"
+  ],
+  [
+   "175 a: a tap opens View",
+   true,
+   ""
+  ],
+  [
+   "177: no Dot color; a Neutral link draws every dot in its window color (CAGED)",
+   true,
+   "(56, [], 'http://localhost:8881/?key=G')"
+  ],
+  [
+   "178 a: Runs: a funnel in the list's header row, no filter row under it",
+   true,
+   "['Filter runs', True, '']"
+  ],
+  [
+   "178 a: its sheet: Filter, with Octaves, Strings, Span and Copies (Octave up)",
+   true,
+   "['Octaves', 'Strings', 'Span', 'Copies']"
+  ],
+  [
+   "178 a: Clear all in the sheet's head once a filter is on",
+   true,
+   ""
+  ],
+  [
+   "178 a: the filters on as chips beside the funnel, the count on its badge",
+   true,
+   "(['Octaves 2', 'Octave up'], '2', 'http://localhost:8881/?key=G&oct=2&octup=shown')"
+  ],
+  [
+   "178 a: a chip's ✕ clears its filter",
+   true,
+   "(['Octave up'], 'http://localhost:8881/?key=G&octup=shown')"
+  ],
+  [
+   "178 a: Positions: the same funnel, Copies (Octave up) alone",
+   true,
+   "['Copies']"
+  ],
+  [
+   "178 a: Clear all clears them",
+   true,
+   "http://localhost:8881/?key=G&list=pos"
+  ],
+  [
+   "178 a: the bar's Filter reads Show; its sheet is Show",
+   true,
+   "Show"
+  ],
+  [
+   "178 a: no errors (Scale)",
+   true,
+   "[]"
+  ],
+  [
+   "178 a: Voicings: funnel → Type, Strings, Inversion; a Type chip",
+   true,
+   "(['Type', 'Strings', 'Inversion'], ['Type: Closed triads'])"
+  ],
+  [
+   "178 a: no errors (Voicing)",
+   true,
+   "[]"
+  ],
+  [
+   "181: Whole neck at the right of the title line where the title fits; else under it at the right; no title wraps",
+   true,
+   "[]"
+  ],
+  [
+   "181: on the title line from 390 px for C major pentatonic and E major pentatonic over A major pentatonic",
+   true,
+   "[[390, '', 'title line', 58], [390, '?key=E&over=pmaj&oroot=A', 'title line', 77], [834, '', 'title line', 58], [834, '?key=E&over=pmaj&oroot=A', 'title line', 77], [1280, '', 'title line', 58], [1280, '?key=E&over=pmaj&oroot=A', 'title line', 77]]"
+  ],
+  [
+   "182 a: a shape in two CAGED forms: split fill on the neck, both letters in the strip (kept)",
+   true,
+   "('C', '&inv=2', 0, 'ICD/C form')"
+  ]
+ ],
+ "measures": {
+  "pin": [
+   [
+    390,
+    844,
+    "scale bare",
+    "all",
+    384,
+    52,
+    52
+   ],
+   [
+    390,
+    844,
+    "scale run",
+    "all",
+    384,
+    52,
+    52
+   ],
+   [
+    390,
+    844,
+    "scale Over",
+    "neck",
+    385,
+    128,
+    61
+   ],
+   [
+    390,
+    844,
+    "scale Over + run",
+    "neck",
+    403,
+    184,
+    70
+   ],
+   [
+    390,
+    844,
+    "voicing rows",
+    "all",
+    415,
+    0,
+    49
+   ],
+   [
+    390,
+    844,
+    "arpeggio",
+    "all",
+    384,
+    0,
+    45
+   ],
+   [
+    390,
+    844,
+    "harmony chords",
+    "all",
+    362,
+    132,
+    59
+   ],
+   [
+    390,
+    844,
+    "harmony sevenths",
+    "all",
+    362,
+    132,
+    59
+   ],
+   [
+    390,
+    664,
+    "scale bare",
+    "neck",
+    384,
+    52,
+    66
+   ],
+   [
+    390,
+    664,
+    "scale run",
+    "neck",
+    384,
+    52,
+    66
+   ],
+   [
+    390,
+    664,
+    "scale Over",
+    "neck",
+    385,
+    128,
+    77
+   ],
+   [
+    390,
+    664,
+    "scale Over + run",
+    "neck",
+    403,
+    184,
+    88
+   ],
+   [
+    390,
+    664,
+    "voicing rows",
+    "neck",
+    415,
+    0,
+    62
+   ],
+   [
+    390,
+    664,
+    "arpeggio",
+    "all",
+    384,
+    0,
+    58
+   ],
+   [
+    390,
+    664,
+    "harmony chords",
+    "neck",
+    362,
+    132,
+    74
+   ],
+   [
+    390,
+    664,
+    "harmony sevenths",
+    "neck",
+    362,
+    132,
+    74
+   ],
+   [
+    360,
+    780,
+    "scale bare",
+    "neck",
+    432,
+    52,
+    62
+   ],
+   [
+    360,
+    780,
+    "scale run",
+    "neck",
+    432,
+    52,
+    62
+   ],
+   [
+    360,
+    780,
+    "scale Over",
+    "neck",
+    385,
+    128,
+    66
+   ],
+   [
+    360,
+    780,
+    "scale Over + run",
+    "neck",
+    451,
+    184,
+    81
+   ],
+   [
+    360,
+    780,
+    "voicing rows",
+    "all",
+    415,
+    0,
+    53
+   ],
+   [
+    360,
+    780,
+    "arpeggio",
+    "all",
+    384,
+    0,
+    49
+   ],
+   [
+    360,
+    780,
+    "harmony chords",
+    "neck",
+    362,
+    132,
+    63
+   ],
+   [
+    360,
+    780,
+    "harmony sevenths",
+    "neck",
+    362,
+    132,
+    63
+   ],
+   [
+    375,
+    667,
+    "scale bare",
+    "neck",
+    432,
+    52,
+    73
+   ],
+   [
+    375,
+    667,
+    "scale run",
+    "neck",
+    432,
+    52,
+    73
+   ],
+   [
+    375,
+    667,
+    "scale Over",
+    "neck",
+    385,
+    128,
+    77
+   ],
+   [
+    375,
+    667,
+    "scale Over + run",
+    "neck",
+    451,
+    184,
+    95
+   ],
+   [
+    375,
+    667,
+    "voicing rows",
+    "neck",
+    415,
+    0,
+    62
+   ],
+   [
+    375,
+    667,
+    "arpeggio",
+    "all",
+    384,
+    0,
+    58
+   ],
+   [
+    375,
+    667,
+    "harmony chords",
+    "neck",
+    362,
+    132,
+    74
+   ],
+   [
+    375,
+    667,
+    "harmony sevenths",
+    "neck",
+    362,
+    132,
+    74
+   ],
+   [
+    834,
+    1194,
+    "scale bare",
+    "all",
+    384,
+    52,
+    37
+   ],
+   [
+    834,
+    1194,
+    "scale run",
+    "all",
+    384,
+    52,
+    37
+   ],
+   [
+    834,
+    1194,
+    "scale Over",
+    "all",
+    385,
+    77,
+    39
+   ],
+   [
+    834,
+    1194,
+    "scale Over + run",
+    "all",
+    403,
+    133,
+    45
+   ],
+   [
+    834,
+    1194,
+    "voicing rows",
+    "all",
+    384,
+    0,
+    32
+   ],
+   [
+    834,
+    1194,
+    "arpeggio",
+    "all",
+    384,
+    0,
+    32
+   ],
+   [
+    834,
+    1194,
+    "harmony chords",
+    "all",
+    362,
+    66,
+    36
+   ],
+   [
+    834,
+    1194,
+    "harmony sevenths",
+    "all",
+    362,
+    66,
+    36
+   ],
+   [
+    1280,
+    800,
+    "scale bare",
+    "all",
+    426,
+    52,
+    60
+   ],
+   [
+    1280,
+    800,
+    "scale run",
+    "all",
+    426,
+    52,
+    60
+   ],
+   [
+    1280,
+    800,
+    "scale Over",
+    "neck",
+    427,
+    77,
+    63
+   ],
+   [
+    1280,
+    800,
+    "scale Over + run",
+    "neck",
+    445,
+    133,
+    72
+   ],
+   [
+    1280,
+    800,
+    "voicing rows",
+    "all",
+    426,
+    0,
+    53
+   ],
+   [
+    1280,
+    800,
+    "arpeggio",
+    "all",
+    426,
+    0,
+    53
+   ],
+   [
+    1280,
+    800,
+    "harmony chords",
+    "all",
+    404,
+    66,
+    59
+   ],
+   [
+    1280,
+    800,
+    "harmony sevenths",
+    "all",
+    404,
+    66,
+    59
+   ],
+   [
+    1280,
+    720,
+    "scale bare",
+    "neck",
+    426,
+    52,
+    66
+   ],
+   [
+    1280,
+    720,
+    "scale run",
+    "neck",
+    426,
+    52,
+    66
+   ],
+   [
+    1280,
+    720,
+    "scale Over",
+    "neck",
+    427,
+    77,
+    70
+   ],
+   [
+    1280,
+    720,
+    "scale Over + run",
+    "neck",
+    445,
+    133,
+    80
+   ],
+   [
+    1280,
+    720,
+    "voicing rows",
+    "all",
+    426,
+    0,
+    59
+   ],
+   [
+    1280,
+    720,
+    "arpeggio",
+    "all",
+    426,
+    0,
+    59
+   ],
+   [
+    1280,
+    720,
+    "harmony chords",
+    "neck",
+    404,
+    66,
+    65
+   ],
+   [
+    1280,
+    720,
+    "harmony sevenths",
+    "neck",
+    404,
+    66,
+    65
+   ],
+   [
+    844,
+    390,
+    "scale bare",
+    "none",
+    348,
+    52,
+    103
+   ],
+   [
+    844,
+    390,
+    "scale run",
+    "none",
+    348,
+    52,
+    103
+   ],
+   [
+    844,
+    390,
+    "scale Over",
+    "none",
+    349,
+    87,
+    112
+   ],
+   [
+    844,
+    390,
+    "scale Over + run",
+    "none",
+    367,
+    143,
+    131
+   ],
+   [
+    844,
+    390,
+    "voicing rows",
+    "none",
+    348,
+    0,
+    89
+   ],
+   [
+    844,
+    390,
+    "arpeggio",
+    "none",
+    348,
+    0,
+    89
+   ],
+   [
+    844,
+    390,
+    "harmony chords",
+    "none",
+    326,
+    66,
+    101
+   ],
+   [
+    844,
+    390,
+    "harmony sevenths",
+    "none",
+    326,
+    66,
+    101
+   ]
+  ],
+  "ptabs": {
+   "names": [
+    "Scale",
+    "View"
+   ],
+   "rule": "1px true",
+   "bar": [
+    "3px",
+    true,
+    true
+   ],
+   "onColor": true,
+   "offColor": true,
+   "boxes": [
+    [
+     "0px",
+     "rgba(0, 0, 0, 0)"
+    ],
+    [
+     "0px",
+     "rgba(0, 0, 0, 0)"
+    ]
+   ],
+   "h": [
+    44,
+    44
+   ],
+   "w": [
+    179,
+    179
+   ],
+   "boxW": 358
+  },
+  "wholeneck": [
+   [
+    360,
+    "",
+    "second line",
+    106
+   ],
+   [
+    360,
+    "?key=Eb&show=blended&list=pos",
+    "second line",
+    106
+   ],
+   [
+    360,
+    "?key=E&over=pmaj&oroot=A",
+    "second line",
+    125
+   ],
+   [
+    360,
+    "?key=Fs&show=scale&scale=dimhw&list=pos",
+    "second line",
+    106
+   ],
+   [
+    375,
+    "",
+    "second line",
+    106
+   ],
+   [
+    375,
+    "?key=Eb&show=blended&list=pos",
+    "second line",
+    106
+   ],
+   [
+    375,
+    "?key=E&over=pmaj&oroot=A",
+    "second line",
+    125
+   ],
+   [
+    375,
+    "?key=Fs&show=scale&scale=dimhw&list=pos",
+    "second line",
+    106
+   ],
+   [
+    390,
+    "",
+    "title line",
+    58
+   ],
+   [
+    390,
+    "?key=Eb&show=blended&list=pos",
+    "second line",
+    106
+   ],
+   [
+    390,
+    "?key=E&over=pmaj&oroot=A",
+    "title line",
+    77
+   ],
+   [
+    390,
+    "?key=Fs&show=scale&scale=dimhw&list=pos",
+    "second line",
+    106
+   ],
+   [
+    834,
+    "",
+    "title line",
+    58
+   ],
+   [
+    834,
+    "?key=Eb&show=blended&list=pos",
+    "title line",
+    58
+   ],
+   [
+    834,
+    "?key=E&over=pmaj&oroot=A",
+    "title line",
+    77
+   ],
+   [
+    834,
+    "?key=Fs&show=scale&scale=dimhw&list=pos",
+    "title line",
+    58
+   ],
+   [
+    1280,
+    "",
+    "title line",
+    58
+   ],
+   [
+    1280,
+    "?key=Eb&show=blended&list=pos",
+    "title line",
+    58
+   ],
+   [
+    1280,
+    "?key=E&over=pmaj&oroot=A",
+    "title line",
+    77
+   ],
+   [
+    1280,
+    "?key=Fs&show=scale&scale=dimhw&list=pos",
+    "title line",
+    58
+   ]
+  ]
+ }
+}

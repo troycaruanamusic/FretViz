@@ -9,6 +9,8 @@ const PATHS = {
   left: "M14.5 6l-6 6 6 6", right: "M9.5 6l6 6-6 6", down: "M6 9.5l6 6 6-6", up: "M6 14.5l6-6 6 6",
   x: "M6.5 6.5l11 11M17.5 6.5l-11 11", plus: "M12 5.5v13M5.5 12h13", minus: "M5.5 12h13",
   star: "M12 3.8l2.5 5.2 5.6.8-4.1 4 1 5.6L12 16.8l-5 2.6 1-5.6-4.1-4 5.6-.8z",
+  // A list's Filter (v0.63, item 178 a): a funnel.
+  funnel: "M4.5 5.5h15l-5.8 7v5.6l-3.4 1.6v-7.2z",
   gear: "M19.08 9.84L21.85 10.26L21.85 13.74L19.08 14.16L18.53 15.47L20.19 17.74L17.74 20.19L15.47 18.53L14.16 19.08L13.74 21.85L10.26 21.85L9.84 19.08L8.53 18.53L6.26 20.19L3.81 17.74L5.47 15.47L4.92 14.16L2.15 13.74L2.15 10.26L4.92 9.84L5.47 8.53L3.81 6.26L6.26 3.81L8.53 5.47L9.84 4.92L10.26 2.15L13.74 2.15L14.16 4.92L15.47 5.47L17.74 3.81L20.19 6.26L18.53 8.53ZM15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0Z",
 };
 export function Icon({ name, size = 20, filled = false }) {
@@ -139,6 +141,24 @@ export const Chip = ({ text, onClear }) => (
 );
 // Clear all: a quiet action, beside the filters it clears.
 export const ClearAll = ({ onClick }) => <Btn quiet data-clearall onClick={onClick} className="clearall">Clear all</Btn>;
+
+// A list's Filter (v0.63, TC 14 Dec, item 178 a): a funnel button in the list's header row, the number of filters on as a badge
+// on its corner; the filters on as chips with ✕ beside it; the filters themselves in a sheet titled Filter, Clear all in its
+// head. chips: [[text, clear], …] for the filters that differ from their default.
+export function ListFilter({ id, label, chips, onClear, children }) {
+  const [open, setOpen] = useState(false);
+  const n = chips.length;
+  return (
+    <React.Fragment>
+      <button type="button" className="btn quiet fbtn" aria-haspopup="dialog" aria-expanded={open} data-listfilter={id}
+        aria-label={`Filter ${label}${n ? `, ${n} on` : ""}`} title={`Filter ${label}`} onClick={() => setOpen(true)}>
+        <Icon name="funnel" />{n > 0 && <span className="badge" aria-hidden="true">{n}</span>}
+      </button>
+      {chips.map(([t, clear]) => <Chip key={t} text={t} onClear={clear} />)}
+      {open && <Sheet title="Filter" id={id} onDone={() => setOpen(false)} head={n ? <ClearAll onClick={onClear} /> : null}>{children}</Sheet>}
+    </React.Fragment>
+  );
+}
 
 // A media query as state.
 export function useMedia(q) {

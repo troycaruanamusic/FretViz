@@ -1,6 +1,6 @@
 // FretViz · the head's two icon buttons (design build, 13 Dec 2026; family spec 3.8.1: the name at the left, at most
 // two icon buttons at the right; TC 12 Dec, items 111–119).
-//   ⋯ opens a menu: Saved (a sheet), Copy link, Help (a page in place of the view).
+//   ⋯ opens a menu: Copy link and Help (a page in place of the view). Saved left the menu with Saved views (v0.63, item 180).
 //   ⚙ opens Settings as a sheet: Theme, Hand, Neck size and CAGED colors, the settings kept in this browser and not in links
 //   (v0.57, TC 30 Nov). Theme is a dropdown (item 127 a); Hand, Neck size and CAGED colors are segmented controls.
 import React, { useState, useEffect } from "../../core/react.js";
@@ -31,7 +31,7 @@ export function SettingsMenu({ theme, setTheme, hand, setHand, neckSize, setNeck
 }
 
 // The ⋯ menu: a tap outside or Escape closes it (Escape returns focus to ⋯).
-export function MoreMenu({ onSaved, onCopy, onHelp, help }) {
+export function MoreMenu({ onCopy, onHelp, help }) {
   const [open, setOpen] = useState(false);
   const ref = React.useRef(null);
   useEffect(() => {
@@ -45,8 +45,8 @@ export function MoreMenu({ onSaved, onCopy, onHelp, help }) {
   const item = (l, f, data) => <button type="button" role="menuitem" className="hmitem" data-mi={data} onClick={() => { setOpen(false); f(); }}>{l}</button>;
   return (
     <div ref={ref} className="hmore">
-      <IconBtn icon="more" label="More: Saved, Copy link, Help" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)} data-more />
-      {open && <div role="menu" className="hmenu" data-menu>{item("Saved", onSaved, "saved")}{item("Copy link", onCopy, "copy")}{item(help ? "Close Help" : "Help", onHelp, "help")}</div>}
+      <IconBtn icon="more" label="More: Copy link, Help" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)} data-more />
+      {open && <div role="menu" className="hmenu" data-menu>{item("Copy link", onCopy, "copy")}{item(help ? "Close Help" : "Help", onHelp, "help")}</div>}
     </div>
   );
 }

@@ -13,7 +13,6 @@ import { NEUTRAL_CT, NEUTRAL_OTHER, POS_COLOR, POS_TINT, POS_MAJOR, POS_MINOR, C
 import { TILE, ROOT, labOn } from "../../core/marker.js";
 import { isMirrored } from "../../core/hand.js";
 import { keyPatch } from "./state.js";
-import { SaveStar } from "./savestar.jsx";
 import { DESC } from "./desc.jsx";
 import { overIvs, overDeg, overNote, overRootName, overTypeName, ctName, letterOf } from "./over.js";
 
@@ -53,12 +52,8 @@ export function FretsGrp({ globals }) {
     </Grp>
   );
 }
-// Dot color (v0.57, TC 30 Nov): CAGED colors each note by its window, split where two share it; Neutral makes chord tones ink
-// and other notes gray (family spec 7.2). The CAGED colors' palette (Standard or Color-safe) is in Settings. In links.
-// While Over is on (v0.61, call 3 of 2 Dec) the membership view draws the notes, so Dot color is grayed out with neither lit.
-export function DotGrp({ globals, off = false }) {
-  return <Grp cap="Dot color"><SegCtl label="Dot color" items={[["caged", "CAGED"], ["neutral", "Neutral"]]} value={off ? null : globals.dotColour} onChange={globals.setDotColour} disabled={off} /></Grp>;
-}
+// Dot color (v0.57–v0.62: CAGED · Neutral) is gone (TC 14 Dec, item 177): the dots always carry their window's CAGED color, split
+// where two windows share a note; the palette (Standard or Color-safe) stays in Settings. Over keeps its membership view.
 // A Filter group (v0.57): the caption, the control, anything under it (Pick's tiles) and one muted line on what it does.
 function FGrp({ cap, id, desc, children, under = null }) {
   return (
@@ -275,29 +270,48 @@ export function rulerCells(tuning, ruler, lo, hi, on) {
   ];
 }
 
+// The neck's block (v0.63, TC 14 Dec, items 174 a and 176 a), shared by every pinned view (Scale, Chord · Arpeggio, Chord ·
+// Voicing, Harmony · Chords): .boardwrap holds the neck and the readout's first row (‹ › at its left, the title with its filter
+// line, the button at the right, item 181); .rdmore, right after it, holds the rest of the readout (Over's relation line) and the
+// rows pinned under it (a run's notes, Degree in key, In key's strip). main.jsx pins them in Rows and in the views with no list:
+// both while the whole block takes 60 % of the window height or less; past that only .boardwrap, so the rest scrolls; neither
+// in Cards (176 a: a card tap scrolls up to the neck) or when the neck and its first row alone pass 75 % (a phone on its side,
+// item 184).
+export function NeckBlock({ boardRef = null, neck, readout, more = null }) {
+  return (
+    <React.Fragment>
+      <div ref={boardRef} className="boardwrap">{neck}{readout}</div>
+      <div className="rdmore" data-rdmore>{more}</div>
+    </React.Fragment>
+  );
+}
+
 // The board (design build, 13 Dec 2026; family spec 3.8 and the 12 Dec conformity mock-up): the neck first, pinned with its
 // readout directly under it (one panel line: what is on the neck, the active filters named, the readout's buttons); then the
 // view's sentence and, on a phone, the pane tabs (the tab's name · View); then the two control bars, Choose (lead: the tab's
-// own groups) and View (Position on the Chord tab, Frets, Dot color, Labels, Filter); the list under all of them (children).
-// Filter is a sheet; its filters are named in the readout and cleared in the sheet (TC 13 Dec, item 124 a).
+// own groups) and View (Position on the Chord tab, Frets, Labels, Show); the list under all of them (children).
+// Show (Filter to v0.62, renamed by item 178 a now the lists have their own Filter) is a sheet; its filters are named in the
+// readout and cleared in the sheet (TC 13 Dec, item 124 a).
 // Build B (Scale tab): path, a chosen path on the neck ({ set of s * 100 + fret, wins, lo, hi, chip }); stepCell, the note ‹ ›
-// stands on (ringed); onClearPath clears it. foot: the readout's buttons (given saveName; default ☆); under: a row pinned under
-// the readout (the chosen path's notes). desc: the view's sentence (desc.jsx); paneName: the first pane tab's name.
+// stands on (ringed); onClearPath clears it. foot: the readout's button at the right of its title line (Whole neck, item 181;
+// ☆ left with Saved, item 180); under: a row pinned under the readout (the chosen path's notes). desc: the view's sentence
+// (desc.jsx); paneName: the first pane tab's name. cards: the list is in Cards, so the neck is not pinned (item 176 a).
 // labelOpts: the Labels control's options (the Chord tab names Degrees Intervals).
 // nav (v0.61, TC 13 Dec): the readout's ‹ › through the list, at its left end directly under the neck, so stepping sits where
-// the eye leaves the neck; foot keeps the other buttons (Whole neck, ☆) at the right.
+// the eye leaves the neck; foot keeps Whole neck at the right.
 // over (v0.61, Scale tab only; over.js overOf): the Over set, or null; overRow: Degree in key, pinned under the readout while
 // Over is on (items 82 a, 129 a).
 // lowCopies (v0.49, Scale tab, Octave up: Hidden): a Position, All and the ruler show each window's lowest copy inside the
 // fret range (and the part copy at the nut below it), not the copy 12 frets up. The whole neck with no position is unchanged.
-export function Board({ tuning, cfg, update, globals, lead = null, boardRef = null, children = null, posInBar = true, path = null, stepCell = null, onClearPath = null, foot = null, under = null, labelOpts, lowCopies = false, desc = "scale", paneName = "Scale", nav = null, over: overIn = null, overRow = null }) {
+export function Board({ tuning, cfg, update, globals, lead = null, boardRef = null, children = null, posInBar = true, path = null, stepCell = null, onClearPath = null, foot = null, under = null, labelOpts, lowCopies = false, desc = "scale", paneName = "Scale", nav = null, over: overIn = null, overRow = null, cards = false }) {
   const { scope, arp, pos, focus, keyRoot, keyMode, arpMode, diaLabel, strGroup, mode } = cfg;
-  const { labelMode, ghost, dotColour, more, setLabelMode, setGhost, setMore, range, neckSize } = globals;
+  const { labelMode, ghost, more, setLabelMode, setGhost, setMore, range, neckSize } = globals;
   // Frets and Neck size (Build C): the neck draws frets lo to hi at the chosen size.
   const { lo, hi } = range;
   const G = neckOf(neckSize);
-  // While Over is on, the membership view replaces the window colors (item 47): the dots and the ruler draw as with Neutral.
-  const caged = dotColour === "caged" && !overIn;
+  // The dots carry their window colors (item 177: always CAGED), except while Over is on: the membership view replaces them
+  // (item 47) and the ruler is gray.
+  const caged = !overIn;
   // Only the Arpeggio layer reads the chord root and quality; every other layer uses the key (UX-10).
   const root = scope === "arpeggio" ? cfg.root : keyRoot;
   const tonality = scope === "arpeggio" ? cfg.tonality : keyMode;
@@ -549,7 +563,7 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
     strGroup !== null && [`Strings ${["1–3","2–4","3–5","4–6"][strGroup]}`, () => update({ strGroup: null })],
     anyFocus && !ov && [`Picked ${activeFocus.slice().sort((a,b) => degrees.indexOf(a) - degrees.indexOf(b)).map((iv) => degLabel((root + iv) % 12, iv)).join(" ")}`, () => update({ focus: [] })],
   ].filter(Boolean);
-  // The Filter sheet's own filters: Strings, Highlight (Chord tones or Pick) and Other notes. Its Clear all clears them; a path
+  // The Show sheet's own filters (Filter to v0.62): Strings, Highlight (Pick) and Other notes. Its Clear all clears them; a path
   // or a Position is cleared where it was chosen (Whole neck, Position: Off).
   const fcount = (strGroup !== null ? 1 : 0) + (anyFocus && !ov ? 1 : 0) + (ghost ? 1 : 0);
   const clearFilters = () => { update({ strGroup: null, focus: [] }); setPickOn(false); setGhost(false); };
@@ -557,7 +571,6 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
   // pentatonic"); a line under the title and buttons, the readout's full width, lists shared, scale only and Over only, each led
   // by its mark, the names spelled as on the neck and the degrees numbered from the root Numbers from names (call 5).
   const ovName = !ov ? "" : ovPick ? overTypeName(ovRootName, ovPick) : ctName(ovRootName, ctSet);
-  const summaryX = ov ? `${summary} · over ${ovName}` : summary;
   let rel = null;
   if (ov) {
     const from = ov.num === "over" ? ov.root : root;
@@ -569,7 +582,6 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
       ["oo", "Over only", ord(pcs.filter((pc) => !inS(pc) && overHas(pc))), overName]]
       .filter(([, , a]) => a.length).map(([k, t, a, nm]) => ({ k, t, names: a.map(nm).join(" "), degs: a.map(deg).join(" ") }));
   }
-  const saveName = [summaryX, ...chips.map(([t]) => t)].join(" · ");
   const neckEl = (
     <div ref={scrollRef} className="neck overflow-x-auto" style={{ background: THEME.panel2 }}>
       <div className="grid ngrid" style={{ gridTemplateColumns: COLS, width: "100%", minWidth: "min-content" }}>
@@ -579,8 +591,9 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
         {Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).map((f) => <div key={"n" + f} className={"fnum" + (MARKERS[f] ? " mark" : "")}>{f}</div>)}
         {/* Position ruler (DS-03, A11y-W3): color for the chosen position and in All (Round 6b), and for a chosen path's windows
             (Build B). v0.60 (audit item 97 a, mock-up C): with no position or path chosen, each span takes its window's color
-            whenever the dots carry window colors (Dot color: CAGED), so the ruler is the key to the colors on the neck; gray
-            with Neutral dots, and for the windows a chosen position or path leaves out (their dots are open squares). */}
+            whenever the dots carry window colors (always since v0.63, item 177, except while Over is on), so the ruler is the
+            key to the colors on the neck; gray while Over is on, and for the windows a chosen position or path leaves out (their
+            dots are open squares). */}
         {rulerCells(tuning, ruler, lo, hi, (sp) => interlock || (activePos !== null && sp.p.num === activePos.num) || (path !== null && path.wins.includes(sp.p.num)) || (caged && activePos === null && path === null))}
       </div>
     </div>
@@ -588,37 +601,41 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
   const named = [...chips.map(([t]) => t), ghost && "Other notes"].filter(Boolean).join(" · ");
   const pane = globals.pane || 1;
   const filterChips = chips.filter(([t]) => !(path && t === path.chip) && !/^Position |^All positions$/.test(t));
-  return (
-    <div className="view" data-pane={pane}>
-      {/* The neck and its readout, pinned while they take 60 % of the window height or less (main.jsx); the row under the readout
-          (a chosen path's notes) comes with them. */}
-      <div ref={boardRef} className="boardwrap">
-        {neckEl}
-        <div className="readout" data-readout data-over={ov ? "1" : undefined}>
-          {nav && <span className="rd-n" data-rdnav>{nav}</span>}
-          <div className="rd-t">
-            {/* With Over on, the set has a title line of its own under the scale's, so each fits a phone's readout. */}
-            <b className="rd-m" data-summary>{summary}{ov && <span className="sr-only"> · </span>}</b>
-            {ov && <b className="rd-m rd-o" data-oversum>over {ovName}</b>}
-            {/* With Over on, the filters are still named when any is on; "Whole neck" gives way to the relation line. */}
-            {(!ov || named) && <span className="rd-s" data-named>{named || "Whole neck"}</span>}
-          </div>
-          <span className="rd-b">{foot ? React.cloneElement(foot, { saveName }) : <SaveStar name={saveName} />}</span>
-          {rel && (
-            <p className="rd-rel" data-relline>
-              {rel.map((g, i) => (
-                <span key={g.k} className="relseg" data-rel={g.k}>
-                  {i > 0 && <span className="sr-only">; </span>}
-                  <span className={"relsw relsw-" + g.k} aria-hidden="true" />
-                  <span><b>{g.t}</b> {g.names} <span className="reldeg">({g.degs})</span></span>
-                </span>
-              ))}
-            </p>
-          )}
-        </div>
-        {ov && overRow}
-        {under}
+  const readout = (
+    <div className={"readout" + (foot ? " keep" : "")} data-readout data-over={ov ? "1" : undefined}>
+      {nav && <span className="rd-n" data-rdnav>{nav}</span>}
+      <div className="rd-t">
+        {/* With Over on, the set has a title line of its own under the scale's, so each fits a phone's readout. */}
+        <b className="rd-m" data-summary>{summary}{ov && <span className="sr-only"> · </span>}</b>
+        {ov && <b className="rd-m rd-o" data-oversum>over {ovName}</b>}
+        {/* With Over on, the filters are still named when any is on; "Whole neck" gives way to the relation line. */}
+        {(!ov || named) && <span className="rd-s" data-named>{named || "Whole neck"}</span>}
       </div>
+      {foot && <span className="rd-b">{foot}</span>}
+    </div>
+  );
+  // Over's relation line (v0.61), the readout's full width under its first row; since v0.63 in .rdmore, so it scrolls away
+  // when the whole block would pass 60 % of the window (item 174 a).
+  const more2 = (rel || (ov && overRow) || under) && (
+    <React.Fragment>
+      {rel && (
+        <p className="rd-rel" data-relline>
+          {rel.map((g, i) => (
+            <span key={g.k} className="relseg" data-rel={g.k}>
+              {i > 0 && <span className="sr-only">; </span>}
+              <span className={"relsw relsw-" + g.k} aria-hidden="true" />
+              <span><b>{g.t}</b> {g.names} <span className="reldeg">({g.degs})</span></span>
+            </span>
+          ))}
+        </p>
+      )}
+      {ov && overRow}
+      {under}
+    </React.Fragment>
+  );
+  return (
+    <div className="view" data-pane={pane} data-cards={cards ? "" : undefined}>
+      <NeckBlock boardRef={boardRef} neck={neckEl} readout={readout} more={more2} />
       <div className="cw">
         <div className="pane">
           <p className="vdesc" data-desc={desc}>{DESC[desc]}</p>
@@ -628,16 +645,15 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
         <Bar label="View" pane={2}>
           {posInBar && <Grp cap="Position"><PosTiles posList={posList} pos={interlock ? "all" : pos} fits={posFits} onPick={(v) => update({ pos: v })} /></Grp>}
           <FretsGrp globals={globals} />
-          <DotGrp globals={globals} off={!!ov} />
           <LabelsGrp value={labelMode} set={setLabelMode} opts={labelOpts} />
           <Grp cap="Strings, highlight, other notes">
-            <Btn onClick={() => setMore(true)} aria-haspopup="dialog" aria-expanded={!!more} data-filterbtn>Filter{fcount > 0 && <span className="badge" aria-label={`${fcount} on`}>{fcount}</span>}</Btn>
+            <Btn onClick={() => setMore(true)} aria-haspopup="dialog" aria-expanded={!!more} data-showbtn>Show{fcount > 0 && <span className="badge" aria-label={`${fcount} on`}>{fcount}</span>}</Btn>
           </Grp>
         </Bar>
         {more && (
-          <Sheet title="Filter" id="filter" onDone={() => setMore(false)} head={fcount > 0 ? <ClearAll onClick={clearFilters} /> : null}>
+          <Sheet title="Show" id="show" onDone={() => setMore(false)} head={fcount > 0 ? <ClearAll onClick={clearFilters} /> : null}>
             {filterChips.length > 0 && <div className="schips" data-fchips>{filterChips.map(([t, clear]) => <Chip key={t} text={t} onClear={clear} />)}</div>}
-            <Bar label="Filter">
+            <Bar label="Show">
               <FGrp cap="Strings" id="fd-str" desc="One three-string set; notes on the other strings turn to open squares.">
                 <Track label="Strings">
                   <Seg active={strGroup === null} onClick={() => update({ strGroup: null })}>All</Seg>

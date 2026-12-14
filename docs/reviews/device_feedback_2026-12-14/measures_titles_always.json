@@ -1,0 +1,170 @@
+{
+ "360": {
+  "scale titles": 240,
+  "scale titles on 2 lines": 116,
+  "examples": [
+   "A Lydian dominant",
+   "A Minor / Aeolian",
+   "A Phrygian dominant",
+   "A diminished (half-whole)",
+   "A diminished (whole-half)",
+   "A harmonic minor",
+   "A major and minor pentatonic",
+   "A major pentatonic",
+   "A minor pentatonic",
+   "A♭ Lydian dominant",
+   "A♭ Major / Ionian",
+   "A♭ diminished (half-whole)"
+  ],
+  "readout px (min, max)": [
+   58,
+   96
+  ],
+  "Over title lines": 456,
+  "Over lines on 2 lines": 107,
+  "Over examples": [
+   "over A Lydian dominant",
+   "over A Phrygian dominant",
+   "over A diminished (half-whole)",
+   "over A diminished (whole-half)",
+   "over A harmonic minor",
+   "over A major pentatonic",
+   "over A melodic minor",
+   "over A minor pentatonic",
+   "over A♭ Lydian dominant",
+   "over A♭ Phrygian dominant",
+   "over A♭ diminished (half-whole)",
+   "over A♭ major blues"
+  ],
+  "Over readout px (min, max)": [
+   96,
+   113
+  ]
+ },
+ "375": {
+  "scale titles": 240,
+  "scale titles on 2 lines": 75,
+  "examples": [
+   "A Phrygian dominant",
+   "A diminished (half-whole)",
+   "A diminished (whole-half)",
+   "A major and minor pentatonic",
+   "A major pentatonic",
+   "A minor pentatonic",
+   "A♭ Lydian dominant",
+   "A♭ diminished (half-whole)",
+   "A♭ major and minor pentatonic",
+   "A♭ major pentatonic",
+   "B Phrygian dominant",
+   "B diminished (half-whole)"
+  ],
+  "readout px (min, max)": [
+   58,
+   77
+  ],
+  "Over title lines": 456,
+  "Over lines on 2 lines": 89,
+  "Over examples": [
+   "over A Lydian dominant",
+   "over A Phrygian dominant",
+   "over A diminished (half-whole)",
+   "over A diminished (whole-half)",
+   "over A harmonic minor",
+   "over A major pentatonic",
+   "over A minor pentatonic",
+   "over A♭ Lydian dominant",
+   "over A♭ Phrygian dominant",
+   "over A♭ diminished (half-whole)",
+   "over A♭ major pentatonic",
+   "over B Lydian dominant"
+  ],
+  "Over readout px (min, max)": [
+   96,
+   113
+  ]
+ },
+ "390": {
+  "scale titles": 240,
+  "scale titles on 2 lines": 41,
+  "examples": [
+   "A diminished (half-whole)",
+   "A diminished (whole-half)",
+   "A major and minor pentatonic",
+   "A♭ diminished (half-whole)",
+   "A♭ major and minor pentatonic",
+   "B diminished (half-whole)",
+   "B diminished (whole-half)",
+   "B major and minor pentatonic",
+   "B♭ Phrygian dominant",
+   "B♭ diminished (half-whole)",
+   "B♭ diminished (whole-half)",
+   "B♭ major and minor pentatonic"
+  ],
+  "readout px (min, max)": [
+   58,
+   77
+  ],
+  "Over title lines": 456,
+  "Over lines on 2 lines": 51,
+  "Over examples": [
+   "over A Phrygian dominant",
+   "over A diminished (half-whole)",
+   "over A diminished (whole-half)",
+   "over A♭ Lydian dominant",
+   "over A♭ Phrygian dominant",
+   "over A♭ diminished (half-whole)",
+   "over A♭ major pentatonic",
+   "over B Phrygian dominant",
+   "over B diminished (half-whole)",
+   "over B diminished (whole-half)",
+   "over B♭ Lydian dominant",
+   "over B♭ Phrygian dominant"
+  ],
+  "Over readout px (min, max)": [
+   77,
+   93
+  ]
+ },
+ "414": {
+  "scale titles": 240,
+  "scale titles on 2 lines": 36,
+  "examples": [
+   "A diminished (half-whole)",
+   "A diminished (whole-half)",
+   "A major and minor pentatonic",
+   "A♭ diminished (half-whole)",
+   "A♭ major and minor pentatonic",
+   "B diminished (half-whole)",
+   "B diminished (whole-half)",
+   "B major and minor pentatonic",
+   "B♭ diminished (half-whole)",
+   "B♭ diminished (whole-half)",
+   "B♭ major and minor pentatonic",
+   "C diminished (half-whole)"
+  ],
+  "readout px (min, max)": [
+   58,
+   77
+  ],
+  "Over title lines": 456,
+  "Over lines on 2 lines": 24,
+  "Over examples": [
+   "over A diminished (half-whole)",
+   "over A diminished (whole-half)",
+   "over A♭ diminished (half-whole)",
+   "over B diminished (half-whole)",
+   "over B diminished (whole-half)",
+   "over B♭ diminished (half-whole)",
+   "over B♭ diminished (whole-half)",
+   "over C diminished (half-whole)",
+   "over C diminished (whole-half)",
+   "over C♯ diminished (whole-half)",
+   "over D diminished (half-whole)",
+   "over D diminished (whole-half)"
+  ],
+  "Over readout px (min, max)": [
+   77,
+   93
+  ]
+ }
+}
