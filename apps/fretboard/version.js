@@ -1,3 +1,3 @@
 // FretViz · version label.
-export const VERSION = "v0.62";
+export const VERSION = "v0.63";
 document.title = `FretViz · ${VERSION}`;

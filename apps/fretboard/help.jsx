@@ -11,7 +11,7 @@ import { FEEDBACK, CHANGES, showDate, feedbackHref } from "./about.js";
 // v0.62, the Help cut (TC 13 Dec, HANDOFF §3; item 169 a): only what the layout cannot say, in TheoryViz's form: a muted lede
 // and tip lines (TheoryViz's .lede and .lede.tip), a Legend of the marks (its Legend disclosure), and one-line hints (its .hint).
 // What a control, sheet or view sentence already says is left to it: the view sentences (desc.jsx), the Filter lines
-// (neck.jsx), the Settings and Saved notes (head.jsx, saved.jsx), Chord finder's line (atlasidentify.jsx). The jump links are
+// (neck.jsx), the Settings note (head.jsx), Chord finder's line (atlasidentify.jsx). The jump links are
 // cut: with the sections closed Help is one screen on a phone.
 function Sec({ id, title, open = false, children }) {
   return (
@@ -30,8 +30,8 @@ const LEGEND = [
   "Dashed ring: a window's note from below the nut, moved to the next lower string.",
   "Over on: large light square, in both; small gray square, the scale only; dashed outline, Over only.",
   "× a string left out; ○ an open string.",
-  "Letters on the ruler: the CAGED windows, in their colors while the dots carry them.",
-  "A letter with a color bar under it: that window (Position, the list, a run's steps).",
+  "Letters on the ruler: the CAGED windows, in their colors (gray while Over is on).",
+  "A color bar under a letter or a run's note: that window; split in two colors, two windows.",
 ];
 const RULES = [
   "Note names follow the key signature; notes outside it follow the scale or chord formula (C dim7: C E♭ G♭ B𝄫). A root takes the spelling with fewer accidentals for the scale shown (F♯ Ionian, G♭ Lydian).",
@@ -41,15 +41,19 @@ const RULES = [
   "Degree in key: the Key's major or minor triads, whatever the scale or mode.",
   "Harmony · Chords: a chord past fret 21 drops an octave; Frets does not apply.",
   "Chord finder: a name needs three different notes; a 4-note chord may lack its 5th (No 5th).",
-  "Harmony · Modes: avoid and resolve are a jazz guideline; country, blues and rock use those notes freely.",
   "Left-handed: the neck mirrors, string 1 still on top; text, Frets columns and steps keep reading order.",
 ];
+// v0.63 (item 180): Saved views are gone; a link keeps a view. Item 13 a: one install line per platform.
 const LINKS = [
-  "A link holds the view: tab, key, filters and the chosen row. It opens to fit each reader's screen unless Frets was set off the fit.",
+  "A link holds the view: tab, key, filters and the chosen row. It opens to fit each reader's screen unless Frets was set off the fit. Copy link (⋯) keeps or sends a view.",
   "A bare address opens Scale on Position 1 C, Frets and Neck size fitted to the screen.",
   "Links from earlier versions open where their view now lives.",
-  "Saved views stay in this browser: clearing the site's data or a private window loses them; an app installed on iPhone or iPad keeps its own list.",
-  "Installs from the browser (Share → Add to Home Screen; Install app in Chrome or Edge) and runs offline after one visit. A new version runs from the next open.",
+];
+const INSTALL = [
+  "iPhone and iPad, Safari: Share → Add to Home Screen.",
+  "Android, Chrome: ⋮ → Add to Home screen (or Install app).",
+  "Computer, Chrome or Edge: the install button in the address bar, or the browser menu → Install FretViz. Mac, Safari: File → Add to Dock.",
+  "Runs offline after one visit. A new version runs from the next open.",
 ];
 
 export function Help({ onExample }) {
@@ -57,7 +61,7 @@ export function Help({ onExample }) {
   return (
     <div className="helpw" data-help>
       <p className="hlede">Scales, chords and the five CAGED positions on a standard-tuned neck, frets 0–21.</p>
-      <p className="hlede tip">Tap a row to put it on the neck; tap a heading to sort, again to reverse. ☆ saves the view; ★ removes it, with Undo.</p>
+      <p className="hlede tip">Tap a row to put it on the neck; tap a heading to sort, again to reverse. The funnel above a list filters it.</p>
       <Sec id="help-legend" title="Legend"><Lines rows={LEGEND} /></Sec>
       <Sec id="help-rules" title="Rules"><Lines rows={RULES} /></Sec>
       <Sec id="help-examples" title="Examples" open>
@@ -67,13 +71,14 @@ export function Help({ onExample }) {
         ))}
       </ul>
       </Sec>
-      <Sec id="help-links" title="Links, saving and offline"><Lines rows={LINKS} /></Sec>
+      <Sec id="help-links" title="Links"><Lines rows={LINKS} /></Sec>
+      <Sec id="help-install" title="Install and offline"><Lines rows={INSTALL} /></Sec>
       {FEEDBACK && <Sec id="help-feedback" title="Feedback">
         <P>Mistakes (a wrong note, fret, spelling or chord name), problems and ideas: <a href={feedbackHref(VERSION, location.href)} className="hlink" data-feedback>{FEEDBACK}</a>. The mail opens with the version and the link to the view open before Help, so the view can be checked as it was seen.</P>
       </Sec>}
 
       <Sec id="help-privacy" title="Privacy">
-      <P>Nothing is collected: no account, no sign-in, no analytics, no ads, no cookies, and nothing is sent to another site. Theme, Hand, Neck size, CAGED colors and Saved views are kept in this browser's local storage, on this device only; they leave it only in a link made with Copy link or a file made with Export, and clearing the site's data removes them. A link holds musical settings only: tab, key, filters and the chosen run, voicing or shape. For offline use the browser also keeps a copy of the app's own files. The site's host receives the request any web page receives when the app loads or updates.{FEEDBACK ? " Feedback opens the device's mail app; nothing is sent until the mail is sent from there." : ""}</P>
+      <P>Nothing is collected: no account, no sign-in, no analytics, no ads, no cookies, and nothing is sent to another site. Theme, Hand, Neck size and CAGED colors are kept in this browser's local storage, on this device only, and clearing the site's data removes them. Saved views from versions before v0.63 stay there unread. A link holds musical settings only: tab, key, filters and the chosen run, voicing or shape. For offline use the browser also keeps a copy of the app's own files. The site's host receives the request any web page receives when the app loads or updates.{FEEDBACK ? " Feedback opens the device's mail app; nothing is sent until the mail is sent from there." : ""}</P>
       </Sec>
 
       <Sec id="help-changes" title="Changes">

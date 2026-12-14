@@ -11,7 +11,6 @@ import { MARKERS, SET_NAME, inlayAt, neckOf, neckCols, labelPx } from "./guitar.
 import { POS_COLOR, formFill, formName } from "./caged.js";
 import { chordForms } from "./chordshapes.js";
 import { TILE, ROOT, outlineMask, labOn } from "../../core/marker.js";
-import { SaveStar } from "./savestar.jsx";
 import { DESC } from "./desc.jsx";
 import { StrLab } from "./neck.jsx";
 
@@ -107,8 +106,10 @@ function ChordStrip({ ladder, deg, setDeg, nameOf, forms }) {
 const formUnderline = (fs) => (fs.length > 1 ? `linear-gradient(90deg, ${POS_COLOR[fs[0]]} 0 50%, ${POS_COLOR[fs[1]]} 50% 100%)` : `linear-gradient(${POS_COLOR[fs[0]]}, ${POS_COLOR[fs[0]]})`);
 
 // lead: the Harmony views and the Key. Scale behind is cut (streamline cut 16, TC 25 Nov). tail: the View bar (Labels); size:
-// the neck size. paneName: the first pane tab's name (the tab's name · View, item 132 a). extra(cur, name): buttons in the
-// readout before ☆ (Harmony's Arpeggio, decision 76).
+// the neck size. paneName: the first pane tab's name (the tab's name · View, item 132 a). extra(cur, name): buttons at the
+// right of the readout's title line (Harmony's Arpeggio, decision 76; ☆ left in v0.63, item 180).
+// v0.63 (item 174 a): the title line stays with the neck; the key line and the chord strip under it are .rdx, pinned with it
+// while both fit 60 % of the window, else they scroll.
 export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabelMode, lead = null, tail = null, size = "L", hand = "right", globals = {}, paneName = "Harmony", extra = null }) {
   const { keyRoot, keyMode } = cfg;
   const { deg, strSet, inv, sev, strSet7, inv7, drop3, strSet3, inv3, harm } = ch;
@@ -223,7 +224,6 @@ export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabel
   };
 
   const keyName = uniAcc(KEY_NAME[keyMode][keyRoot]);
-  const summary = `${keyName} ${hm ? "harmonic minor" : keyMode} · ${cur.rn} · ${accs(keySp[cur.root].name)} ${CH_Q[cur.q][0]} · ${d3 ? "drop 3, " : ""}strings ${(sev ? (d3 ? SET_NAME3 : SET_NAME7) : SET_NAME)[g]}, ${(sev ? INV_NAME7 : INV_NAME)[iv]}`;
   const opt = (k, v) => setCh((c) => ({ ...c, [k]: v }));
 
   const pane = globals.pane || 1;
@@ -242,12 +242,20 @@ export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabel
           </div>
         </div>
         <div className={"readout" + (extra ? " keep" : "")} data-readout>
+          {/* ‹ › through the key's chords at the title line's left (v0.63, item 174 a: the line that stays pinned on a phone when
+              the strip scrolls away), as the Scale and Voicing readouts step their lists. */}
+          <span className="rd-n" data-rdnav>
+            <ArrowBtn icon="left" label="Previous chord" onClick={() => setDeg((deg + 6) % 7)} />
+            <ArrowBtn icon="right" label="Next chord" onClick={() => setDeg((deg + 1) % 7)} />
+          </span>
           <div className="rd-t">
             <b className="rd-m" data-summary aria-live="polite">{cur.rn} · {accs(keySp[cur.root].name)} {CH_Q[cur.q][0]}</b>
-            <span className="rd-s" data-named>{`${keyName} ${hm ? "harmonic minor" : keyMode} · ${d3 ? "drop 3, " : ""}strings ${(sev ? (d3 ? SET_NAME3 : SET_NAME7) : SET_NAME)[g]}, ${(sev ? INV_NAME7 : INV_NAME)[iv]}`}</span>
           </div>
-          <span className="rd-b">{extra && extra(cur, nameOf(cur))}<SaveStar name={summary} /></span>
+          {extra && <span className="rd-b">{extra(cur, nameOf(cur))}</span>}
         </div>
+      </div>
+      <div className="rdx">
+        <div className="rdx-p"><span className="rd-s" data-named>{`${keyName} ${hm ? "harmonic minor" : keyMode} · ${d3 ? "drop 3, " : ""}strings ${(sev ? (d3 ? SET_NAME3 : SET_NAME7) : SET_NAME)[g]}, ${(sev ? INV_NAME7 : INV_NAME)[iv]}`}</span></div>
         <ChordStrip ladder={ladder} deg={deg} setDeg={setDeg} nameOf={nameOf} forms={forms} />
       </div>
       <div className="cw">

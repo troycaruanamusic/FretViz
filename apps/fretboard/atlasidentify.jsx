@@ -11,7 +11,6 @@ import { POS_COLOR, NEUTRAL_CT, formName } from "./caged.js";
 import { CH_TYPES, CH_TYPE_KEYS, chAvail, chName, chordCards, chSort, shapeCard } from "./chordshapes.js";
 import { ChordNeck, tonesOf, formLine, frame, voicingRows } from "./atlaschords.jsx";
 import { PLAIN, shapeInfo, readings, oneOver } from "./identify.js";
-import { SaveStar } from "./savestar.jsx";
 import { DESC } from "./desc.jsx";
 import { StrLab } from "./neck.jsx";
 
@@ -161,7 +160,6 @@ export function IdentifyPage({ tuning, at, setAt, labelMode, setLabelMode, onOpe
             <b className={chosen ? "rd-d" : "rd-m"} data-iname data-summary>{main}</b>
             <span className="rd-s" data-ifrets>{sub}</span>
           </div>
-          <span className="rd-b">{!empty && <SaveStar name={(chosen ? chName(chosen.root, chosen.q) + " · " : "Shape · ") + fretsStr} />}</span>
         </div>
       </section>
       <div className="cw">

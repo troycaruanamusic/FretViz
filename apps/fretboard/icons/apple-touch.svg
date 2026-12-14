@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+<!-- FretViz, Apple touch icon (v0.63, HANDOFF item 13 a): favicon A's split marker on the Dark bench (#12181E), opaque and full
+     bleed as iOS and iPadOS want it (they round the corners themselves). The marker is 120 of 180 units (two thirds), clear of
+     the system's corner mask. apple-touch-icon.png (180 × 180): rsvg-convert -w 180 -h 180 apple-touch.svg. -->
+<rect width="180" height="180" fill="#12181E"/>
+<defs><clipPath id="c"><rect x="30" y="30" width="120" height="120" rx="24"/></clipPath></defs>
+<g clip-path="url(#c)"><rect x="30" y="30" width="120" height="120" fill="#7FA8E6"/><path d="M30 30H150L30 150Z" fill="#DDD05A"/></g>
+</svg>

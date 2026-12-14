@@ -2,10 +2,23 @@
 
   /* The phone head keeps the short name: under 460 px "Trainer" is read by screen readers, not shown (v0.54). */
 
-  /* The neck's block: the neck and its readout, full width (the window less 16 px a side, item 121 a), pinned while they take
-     60 % of the window height or less (main.jsx sets data-stick). The row under the readout comes with them. */
+  /* The neck's block (v0.63, item 174 a): .boardwrap, the neck and the readout's title line, full width (the window less 16 px a
+     side, item 121 a); .rdx, the rest of the readout and the rows under it. In Rows both are pinned while together they take 60 %
+     of the window height or less; past that .boardwrap alone (data-compact on the view) and .rdx scrolls. Cards pin neither
+     (item 176 a). main.jsx sets data-stick and .rdx's top. */
   .boardwrap{background:var(--bg);padding-bottom:4px}
+  .boardwrap:has(+ .rdx > .rdx-p){padding-bottom:0}
+  .boardwrap:has(+ .rdx > .rdx-p) > .readout{border-radius:0}
   .boardwrap[data-stick]{position:sticky;top:0;z-index:10}
+  .rdx{background:var(--bg);padding-bottom:4px}
+  .rdx:empty{display:none}
+  .rdx[data-stick]{position:sticky;z-index:10}
+  .rdx-p{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;padding:0 6px 8px 14px;margin-top:-2px;background:var(--panel);border-radius:0 0 12px 12px}
+  .rdx-p>.rd-s{flex:1 1 100%;min-width:0}
+  /* Compact (the neck and the title line pinned alone): the title line's panel closes, and the rest is a panel of its own as it
+     scrolls under it. Corners only: no size changes, so the measure (main.jsx) reads the same in both states. */
+  .view[data-compact] > .boardwrap > .readout{border-radius:0 0 12px 12px}
+  .view[data-compact] > .rdx > .rdx-p{border-radius:12px}
   .neck{border-radius:12px 12px 0 0;background:var(--panel2)}
   .ngrid{padding:12px 12px 8px}
   .readout.solo{border-radius:12px;border-top:0}
@@ -17,8 +30,7 @@
      marks as on the neck (shared: the large light tile; scale only: the small gray one; Over only: the dashed outline). */
   /* The Over title line: the set, 14 px under the scale's 16 px title (a qualifier of it), one line on a 390 px phone. */
   .rd-o{font-size:14px}
-  .rd-rel{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:2px 16px;margin:0;padding:0 8px 4px;font:500 14px/1.35 var(--fc);color:var(--text)}
-  .readout:has(>.rd-n) .rd-rel{padding-left:8px}
+  .rd-rel{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:2px 16px;margin:0;padding:0 0 4px;font:500 14px/1.35 var(--fc);color:var(--text)}
   .relseg{display:inline-flex;align-items:baseline;gap:6px}
   .relseg b{font-weight:600}
   .reldeg{color:var(--muted)}
@@ -52,14 +64,11 @@
   .psteps,.strip{display:flex;align-items:center;gap:6px;margin-top:8px}
   /* The notes take their own width, so › follows the last one (v0.61, TC 13 Dec); past the row's width they scroll. */
   .pstep-chips{display:flex;gap:4px;flex:0 1 auto;min-width:0;overflow-x:auto;padding:2px}
-  .pchip{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;flex:none;min-width:44px;height:44px;padding:0 6px 0 8px;border-radius:8px;border:var(--ew) solid var(--edge);color:var(--text);white-space:nowrap}
+  .pchip{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;flex:none;min-width:44px;height:44px;padding:0 8px 4px;border-radius:8px;border:var(--ew) solid var(--edge);color:var(--text);white-space:nowrap}
+  /* The note's window (v0.63, item 179): a 3 px underline in its color, split half and half where two windows share the note. */
+  .pchip[style]::after{content:"";position:absolute;left:6px;right:6px;bottom:3px;height:3px;border-radius:2px;background:var(--pos)}
   .pchip-t{display:flex;flex-direction:column;align-items:center;gap:2px}
   .pchip b{font:600 14px/1 var(--fc)}
-  /* The step's window (v0.61, TC 13 Dec): its letter with its color as a bar under it, as Position's tiles and the list's
-     Position column mark a window (v0.60 drew the letter on a block of the color). */
-  .pwins{display:inline-flex;align-items:center;gap:3px}
-  .pwl{position:relative;padding:0 1px 5px;font:600 12px/1 var(--fc)}
-  .pwl::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;background:var(--pos)}
   .pchip small{font:500 11px/1 var(--fc);color:var(--muted)}
   .ptile[data-pos]::after{content:"";position:absolute;left:6px;right:6px;bottom:3px;height:3px;border-radius:2px;background:var(--pos)}
   .pchip[aria-pressed="true"]{background:var(--sel);color:var(--on-sel);border-color:var(--sel)}
@@ -81,9 +90,6 @@
   .bclr{justify-content:flex-end}
   .bclr .btn{align-self:flex-start}
   @media (min-width:861px){.bclr{padding:0}}
-  /* ☆ in the readout: a round icon button under 700 px. */
-  .star.round{width:44px;padding:0;border-radius:50%}
-  @media (pointer:fine){.star.round{width:34px}}
 
   /* Lists (spec 3.8.5): the heading, its count and the list's own controls; rows on the bench with rules. */
   .plist{margin-top:20px}
@@ -91,8 +97,12 @@
   .lhead{margin:0;font:600 14px/1.4 var(--fs);color:var(--text);display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
   .plist-c{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-left:auto}
   @media (max-width:699px){.plist-c{margin-left:0;width:100%}}
-  .plist>.bar{margin-bottom:4px}
-  @media (max-width:860px){.plist>.bar{flex-direction:row;flex-wrap:wrap;gap:0 16px;align-items:flex-end}.plist>.bar>.bgrp+.bgrp{border-top:0}.plist>.bar>.bgrp{padding:8px 0}}
+  /* The list's Filter (v0.63, item 178 a): the funnel, a square button with the count badge at its corner, then the filters on
+     as chips; they wrap with the header's controls. */
+  .lfilt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+  .lfbtn{position:relative;width:44px;padding:0}
+  @media (pointer:fine){.lfbtn{width:34px}}
+  .lfbtn .badge{position:absolute;top:-8px;right:-8px}
   .pall{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;width:100%;min-height:44px;margin:0 0 12px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);color:var(--text);font:400 14px/1.4 var(--fs);text-align:left}
   .pall.lit{border-color:transparent;box-shadow:0 0 0 2px var(--text);background:var(--band)}
   .ptable-w{overflow-x:auto;margin-top:8px}
@@ -153,7 +163,8 @@
   .iover{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
   .iover .atag{height:30px;gap:6px;font-size:13px}
 
-  /* Modes: the status line and the chart (below 1,024 px each mode is a card). */
+  /* Modes: the status line and the chart (below 1,024 px each mode is a card). Out of the build since v0.63 (item 183,
+     modes.jsx); kept for its return. */
   .mstatus{margin:12px 0;font:400 14px/1.4 var(--fs);color:var(--muted)}
   .mstatus.on{color:var(--text);font-weight:600}
   .mtab{width:100%;border-collapse:collapse;font:400 14px/1.4 var(--fs);color:var(--text)}
@@ -188,28 +199,6 @@
     .mtab .mdet td{padding-top:8px}.mdl{background:var(--bg)}
   }
 
-  /* Saved views, in their sheet: the count, Export and Import; the status line; the views as list rows. */
-  .svhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-top:8px}
-  .svhead .svbtns{margin-left:auto}
-  .svbtns{display:flex;flex-wrap:wrap;gap:6px;flex:none}
-  .svstatus{margin:0 0 8px;min-height:20px;font:400 14px/1.45 var(--fs)}
-  .svstatus:empty{min-height:0;margin:0}
-  .svlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-  .svrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 0;border-bottom:1px solid var(--line)}
-  .svrow:first-child{border-top:1px solid var(--line)}
-  .svrow.on{background:var(--band);box-shadow:inset 4px 0 0 var(--text);padding-left:8px}
-  .svopen{flex:1;min-width:min(240px,100%);display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:44px;padding:4px 8px;border-radius:6px;text-align:left;color:var(--text);font:inherit}
-  @media (hover:hover){.svopen:hover{background:var(--panel)}}
-  .svname{font:600 16px/1.2 var(--fc);overflow-wrap:anywhere}
-  .svmeta{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
-  .svnote{overflow-wrap:anywhere}
-  .svnow{height:20px}
-  .svedit{flex:1;display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 12px;padding:4px}
-  .svfield{display:flex;flex-direction:column;gap:3px;flex:1;min-width:min(220px,100%)}
-  .svin{height:44px;padding:0 12px;border-radius:8px;background:var(--bg);border:var(--ew) solid var(--edge);color:var(--text);font:400 16px/1.2 var(--fs);min-width:0}
-  @media (pointer:fine){.svin{height:34px}}
-  @media (max-width:699px){.svrow .svbtns{width:100%;justify-content:flex-end}}
-
   /* Help: a page in place of the view. */
   .helpw{max-width:760px;padding:4px 0 24px}
   /* v0.62 Help cut: TheoryViz's .lede / .lede.tip and .hint (14 px, muted); the Legend and Rules lines as its Legend rows. */
@@ -231,7 +220,7 @@
   .hlist{margin:0;padding-left:18px}
   .hlink{color:var(--link);text-decoration:underline}
 
-  /* A line at the foot of the window: Undo after an un-save, Link copied. */
+  /* A line at the foot of the window: Link copied. */
   .toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);min-height:44px;padding:6px 6px 6px 14px;border-radius:12px;background:var(--bg);border:var(--ew) solid var(--text);box-shadow:0 8px 24px var(--shadow);font:400 14px/1.4 var(--fs);color:var(--text)}
   .toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
   .toast[data-copied]{padding-right:14px}

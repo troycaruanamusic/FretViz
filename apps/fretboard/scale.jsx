@@ -1,4 +1,4 @@
-// FretViz · the Scale tab (Build A and B, E9 model): the neck, its readout (‹ › through the list, Whole neck, ☆) and
+// FretViz · the Scale tab (Build A and B, E9 model): the neck, its readout (‹ › through the list, Whole neck) and
 // the chosen row's notes; Key, Scale, Mode and Over (v0.61) in the Scale pane; the list of paths and positions (Build B) under
 // them. Over's Degree in key is pinned under the readout while Over is on.
 import React from "../../core/react.js";
@@ -84,7 +84,7 @@ export function ScalePage({ tuning, cfg, update, globals, at, setAt }) {
       over={overOf(cfg)} overRow={<DegreeRow cfg={cfg} update={update} />}
       nav={<PathNav data={data} onPick={(r) => pick(r)} />}
       foot={<PathPanel data={data} onWhole={whole} />}
-      under={<PathSteps tuning={tuning} data={data} at={at} setAt={setAt} />}>
+      under={<PathSteps tuning={tuning} data={data} at={at} setAt={setAt} />} list={at.pview}>
       <PathList tuning={tuning} cfg={cfg} data={data} at={at} setAt={setAt} onPick={(r) => pick(r, true)} labelMode={globals.labelMode} range={globals.range} />
     </Board>
   );

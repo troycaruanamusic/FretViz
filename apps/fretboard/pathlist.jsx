@@ -6,13 +6,13 @@ import React, { useMemo, useEffect, useState } from "../../core/react.js";
 import { THEME } from "../../core/theme.js";
 import { modeTitle, scopeIntervals } from "../../core/scales.js";
 import { atScale } from "../../core/atlas.jsx";
-import { Seg, Track, SegCtl, Btn, Bar, Grp, Sel, ClearAll, Stepper, ArrowBtn, Toggle, Icon } from "../../core/ui.jsx";
+import { SegCtl, Btn, Bar, Grp, Sel, Stepper, ArrowBtn, Toggle, Icon } from "../../core/ui.jsx";
+import { ListFilter } from "./listfilter.jsx";
 import { TILE, ROOT, labOn } from "../../core/marker.js";
 import { MARKERS, inlayAt, inRange } from "./guitar.js";
 import { POS_COLOR, POS_MAJOR, POS_MINOR, CAGED_ANCHOR, NEUTRAL_CT, winsAt, coverWins } from "./caged.js";
 import { FILL_LAYERS, windowCopies } from "./neck.jsx";
 import { pathScale, scalePaths, scale3nps } from "./paths.js";
-import { SaveStar } from "./savestar.jsx";
 
 // v0.49 (TC 29 Nov): pspan is an exact span in frets ("any" or a number; was "≤ 5"); pcopy Octave up: "low" hides a copy 12
 // frets above another that is shown, "all" shows every copy.
@@ -184,20 +184,17 @@ export function PathNav({ data, onPick }) {
     </React.Fragment>
   );
 }
-export function PathPanel({ data, onWhole, saveName = "" }) {
-  return (
-    <React.Fragment>
-      {data.current && <Btn quiet onClick={onWhole} data-whole>Whole neck</Btn>}
-      <SaveStar name={saveName} />
-    </React.Fragment>
-  );
+// v0.63 (item 181): with ☆ gone, Whole neck sits alone at the right of the readout's title line.
+export function PathPanel({ data, onWhole }) {
+  return data.current ? <Btn quiet onClick={onWhole} data-whole>Whole neck</Btn> : null;
 }
 // The chosen row's notes, low to high, pinned under the readout (the 12 Dec mock-up pins Over's and Harmony's rows there):
 // ‹ › step through them; each note a tile (degree over note, string · fret) with its window named; the note in step is lit
 // and ringed on the neck. v0.60 (audit item 104 a) named the window by its letter on a block of its color. v0.61 (TC 13 Dec):
-// the letter with its color as a bar under it, as Position's tiles, the list's Position column and the ruler mark a window;
-// two letters where the note sits in two windows. The › follows the last note (the notes take their own width), so the
-// arrows read as one stepper with the notes between them.
+// the letter with its color as a bar under it. v0.63 (item 179, TC 14 Dec): the letters are dropped; the tile's own underline
+// carries the window color, split half and half where two windows share the note; the ruler under the neck still names the
+// windows, and the tile's label and title name them for a screen reader. The › follows the last note (the notes take their
+// own width), so the arrows read as one stepper with the notes between them.
 export function PathSteps({ tuning, data, at, setAt }) {
   const { current, names, posList } = data;
   const steps = stepsOf(current);
@@ -213,11 +210,13 @@ export function PathSteps({ tuning, data, at, setAt }) {
         {steps.map((c, i) => {
           const ws = current.win ? [current.win] : winsAt(names.root, posList, c.f).slice(0, 2);
           const wl = ws.map((w) => w.letter).join("");
+          const nm = names.name((tuning.open[c.s] + c.f) % 12);
+          const line = ws.length > 1 ? `linear-gradient(90deg, ${POS_COLOR[ws[0].letter]} 0 50%, ${POS_COLOR[ws[1].letter]} 50% 100%)` : ws.length ? POS_COLOR[ws[0].letter] : null;
+          const said = `${names.deg(c.iv)}, ${nm}, string ${strNo(c.s)}, fret ${c.f}${wl ? `, window ${ws.map((w) => w.letter).join(" and ")}` : ""}`;
           return (
-            <button key={i} type="button" data-step={i} aria-pressed={i === step} onClick={() => setStep(i)} className="pchip"
-              title={`${names.name((tuning.open[c.s] + c.f) % 12)} · string ${strNo(c.s)}, fret ${c.f}${wl ? ` · window ${ws.map((w) => w.letter).join(" and ")}` : ""}`}>
-              <span className="pchip-t"><b>{names.deg(c.iv)}</b><small>{names.name((tuning.open[c.s] + c.f) % 12)} {strNo(c.s)}·{c.f}</small></span>
-              {wl && <span className="pwins" data-win={wl}>{ws.map((w) => <span key={w.num} className="pwl" style={{ "--pos": POS_COLOR[w.letter] }}>{w.letter}</span>)}</span>}
+            <button key={i} type="button" data-step={i} data-win={wl || undefined} aria-pressed={i === step} onClick={() => setStep(i)} className="pchip"
+              style={line ? { "--pos": line } : undefined} aria-label={said} title={said}>
+              <span className="pchip-t" aria-hidden="true"><b>{names.deg(c.iv)}</b><small>{nm} {strNo(c.s)}·{c.f}</small></span>
             </button>
           );
         })}
@@ -278,7 +277,15 @@ export function PathList({ tuning, cfg, data, at, setAt, onPick, labelMode, rang
   // Span: Any, then each span the list holds; a chosen span the list no longer holds keeps its place.
   const spanVals = [...new Set([...spans, ...(at.pspan === "any" ? [] : [at.pspan])])].sort((a, b) => a - b);
   const stepVals = [["any", "Any"], ...spanVals.map((n) => [n, `${n} fret${n === 1 ? "" : "s"}`])];
-  const clear = () => set(Object.fromEntries(FILTER_KEYS.map((k) => [k, PATH_DEFAULTS[k]])));
+  const clear = () => set({ ...Object.fromEntries(FILTER_KEYS.map((k) => [k, PATH_DEFAULTS[k]])), pcopy: PATH_DEFAULTS.pcopy });
+  // The list's filters (v0.63, item 178 a): Octaves, Strings and Span for runs, and Octave up for both lists, in the Filter sheet;
+  // each one on as a chip beside the funnel. Octave up moved in from the header row with them.
+  const chips = [
+    runsTab && sc && at.poct !== PATH_DEFAULTS.poct && [`${at.poct} octaves`, () => set({ poct: PATH_DEFAULTS.poct, pstr: pathStrOk(PATH_DEFAULTS.poct, at.pstr, tuning.strings) ? at.pstr : "all" })],
+    runsTab && sc && strF !== "all" && [`Strings ${strF[0] === "n" ? "any " + strF.slice(1) : strF.replace("-", "–")}`, () => set({ pstr: "all" })],
+    runsTab && sc && at.pspan !== "any" && [`Span ${at.pspan} fret${at.pspan === 1 ? "" : "s"}`, () => set({ pspan: "any" })],
+    at.pcopy === "all" && ["Octave up", () => set({ pcopy: "low" })],
+  ].filter(Boolean);
   const count = runsTab ? `${rows.length} ${rows.length === 1 ? "path" : "paths"}` : `${data.wins} windows${data.nps ? ` · ${data.nps} patterns` : ""}`;
   const isOn = (r) => current !== null && r.id === current.id;
   const head = (k, l) => {
@@ -298,20 +305,21 @@ export function PathList({ tuning, cfg, data, at, setAt, onPick, labelMode, rang
         <span data-pcount aria-live="polite" className="text-xs text-muted">{none ? "" : count}</span>
         <div className="plist-c">
           <SegCtl label="List" items={[["runs", "Runs"], ["pos", "Positions"]]} value={runsTab ? "runs" : "pos"} onChange={(k) => set({ pl: k })} />
-          {/* Octave up (v0.49, TC 29 Nov): off lists one copy of each run, window and pattern, and the neck shows a Position or All
-              once; on lists and shows the copy 12 frets up as well. A toggle (selector table: one thing on or off). */}
-          <Toggle on={at.pcopy === "all"} onClick={() => set({ pcopy: at.pcopy === "all" ? "low" : "all" })} data-octup>Octave up</Toggle>
           <SegCtl label="Show as" items={[["rows", "Rows"], ["cards", "Cards"]]} value={view} onChange={(k) => set({ pview: k })} />
+          <span className="lfilt">
+          <ListFilter what={runsTab ? "runs" : "positions"} chips={chips} onClear={clear}>
+            <Bar label="Filter">
+              {runsTab && sc && <Grp cap="Octaves"><SegCtl label="Octaves" items={[[1, "1"], [2, "2"]]} value={at.poct} onChange={(k) => set({ poct: k, pstr: pathStrOk(k, at.pstr, tuning.strings) ? at.pstr : "all" })} /></Grp>}
+              {runsTab && sc && <Grp cap="Strings"><Sel label="Strings" value={strF} options={strMenu(tuning.strings, at.poct)} onChange={(v) => set({ pstr: v })} /></Grp>}
+              {runsTab && sc && <Grp cap="Span"><Stepper label="Span" value={at.pspan} values={stepVals} onChange={(v) => set({ pspan: v })} /></Grp>}
+              {/* Octave up (v0.49, TC 29 Nov): off lists one copy of each run, window and pattern, and the neck shows a Position or
+                  All once; on lists and shows the copy 12 frets up as well. A toggle (selector table: one thing on or off). */}
+              <Grp cap="Copies 12 frets up"><Toggle on={at.pcopy === "all"} onClick={() => set({ pcopy: at.pcopy === "all" ? "low" : "all" })} data-octup>Octave up</Toggle></Grp>
+            </Bar>
+          </ListFilter>
+          </span>
         </div>
       </div>
-      {runsTab && sc && (
-        <Bar label="Path filters">
-          <Grp cap="Octaves"><SegCtl label="Octaves" items={[[1, "1"], [2, "2"]]} value={at.poct} onChange={(k) => set({ poct: k, pstr: pathStrOk(k, at.pstr, tuning.strings) ? at.pstr : "all" })} /></Grp>
-          <Grp cap="Strings"><Sel label="Strings" value={strF} options={strMenu(tuning.strings, at.poct)} onChange={(v) => set({ pstr: v })} /></Grp>
-          <Grp cap="Span"><Stepper label="Span" value={at.pspan} values={stepVals} onChange={(v) => set({ pspan: v })} /></Grp>
-          {filtered && <div className="bgrp bclr"><ClearAll onClick={clear} /></div>}
-        </Bar>
-      )}
       {none && <p data-nopaths className="text-sm text-muted" style={{ margin: "8px 0 0" }}>Paths cover every scale but Major and minor. Its five windows are under Positions.</p>}
       {!runsTab && <p className="text-xs text-muted" style={{ margin: "8px 0" }}>The five CAGED windows, All{sc && sc.seven ? ", and the seven 3-notes-per-string patterns." : ". 3 per string: 7-note scales only."}</p>}
       {!none && (view === "rows" ? (
