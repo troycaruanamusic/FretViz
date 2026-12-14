@@ -1,4 +1,4 @@
-// Fretboard Trainer · the Scale tab's list (Build B, E9 model; mock-up of 25 Nov, calls 1, 3 and 4): Runs | Positions, sortable
+// FretViz · the Scale tab's list (Build B, E9 model; mock-up of 25 Nov, calls 1, 3 and 4): Runs | Positions, sortable
 // columns, the Runs filters (Strings, Set, Octaves, Starts on, Span), Rows | Cards, Octave up (v0.49), and the panel under the neck with ▲ ▼ (the
 // row before or after) and ‹ › (the chosen path's notes, low to high). Position left the bar for this list (call 1):
 // a window row sets the board's Position as the bar did (all copies, gap fill; TC 25 Nov), All keeps the five together.

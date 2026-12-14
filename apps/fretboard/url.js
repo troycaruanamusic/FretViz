@@ -1,4 +1,4 @@
-// Fretboard Trainer · URL state: the parameter table, reading and writing.
+// FretViz · URL state: the parameter table, reading and writing.
 import { same } from "../../core/util.js";
 import { LETTERS, LETTER_PC } from "../../core/notes.js";
 import { MODES, OTHER_SCALES } from "../../core/scales.js";

@@ -1,4 +1,4 @@
-# Fretboard Trainer site. Netlify builds the app from core/ and apps/fretboard/ (npm run build) and publishes dist/fretboard:
+# FretViz site. Netlify builds the app from core/ and apps/fretboard/ (npm run build) and publishes dist/fretboard:
 # the page, the web app manifest, the icons and the service worker. Deploy Previews build the same way. Production publishes
 # from the `production` branch (site settings).
 [build]

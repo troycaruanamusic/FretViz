@@ -1,4 +1,4 @@
-// Fretboard Trainer · Chord → Voicing (Build C, E9 model; mock-up of 25 Nov): one voicing on the neck, the panel under it
+// FretViz · Chord → Voicing (Build C, E9 model; mock-up of 25 Nov): one voicing on the neck, the panel under it
 // (what is on the neck, ▲ ▼, the chord's tones) and the list of every voicing of the chord under that: Rows | Cards (cards
 // by default, TC 25 Nov), sortable columns, the filters Type, Strings and Inversion. The bar's Frets range keeps the voicings
 // that fit inside it, every copy (TC 25 Nov); Lay out by, Open strings, Max span, Card size and the type definitions went

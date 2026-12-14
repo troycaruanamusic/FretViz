@@ -1,4 +1,4 @@
-// Fretboard Trainer · shared state rules.
+// FretViz · shared state rules.
 import { QUAL_T } from "../../core/chords.js";
 import { MODES, MODE_Q } from "../../core/scales.js";
 

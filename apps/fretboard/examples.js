@@ -1,4 +1,4 @@
-// Fretboard Trainer · the four Examples (Help) as a pure step from one state to the next, so Help and the starter saved
+// FretViz · the four Examples (Help) as a pure step from one state to the next, so Help and the starter saved
 // views (v0.54, TC 29 Nov: they appear in Saved on first run and stay in Help) give the same view.
 // An Example sets trainer state only, Strings included; Labels, View and Other notes stay (UX-15, decision 13 = a). A chosen
 // path goes, as on any Key or Position change (Build B). st: { top, cfg, ch, md, at }, as url.js reads it.

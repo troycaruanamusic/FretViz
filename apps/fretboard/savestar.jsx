@@ -1,4 +1,4 @@
-// Fretboard Trainer · ☆ in the readout under a neck (v0.54, Saved views). Its own file, with only core imports, as the boards
+// FretViz · ☆ in the readout under a neck (v0.54, Saved views). Its own file, with only core imports, as the boards
 // that draw it are imported by url.js (saved.jsx reads links, so it cannot be imported by a board).
 import { useContext, createContext } from "../../core/react.js";
 import { Icon, useMedia } from "../../core/ui.jsx";

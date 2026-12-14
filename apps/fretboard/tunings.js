@@ -1,4 +1,4 @@
-// Fretboard Trainer · guitar tunings as data (tunings layer, app-structure plan step 5). Standard only: drop, open and
+// FretViz · guitar tunings as data (tunings layer, app-structure plan step 5). Standard only: drop, open and
 // custom tunings are out of this app (TC, 25 Nov; build plan step 8 dropped). The tunings layer stays for the shared core.
 import { makeTuning } from "../../core/tuning.js";
 

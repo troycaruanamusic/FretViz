@@ -1,4 +1,4 @@
-# Fretboard Trainer · backlog
+# FretViz · backlog (Fretboard Trainer to v0.61)
 
 Planned and proposed work, in order. Source for §1–§3: `docs/reviews/Competitor_User_Voice_2026-11-29.md` (pattern ids U1–U16, section numbers as cited). Accepted by TC 29 Nov (HANDOFF §3) unless marked otherwise.
 
@@ -9,7 +9,7 @@ Planned and proposed work, in order. Source for §1–§3: `docs/reviews/Competi
 4. **Saved paths → Saved views v1** (U11, with U6 and U8; §5). **Built in v0.54** as scoped in §2. Left: the Saved lines of `docs/DEVICE_CHECKLIST.md` (iPhone 19–26) on real devices. Open: HANDOFF §4 items 15–16. ★ un-saves since v0.57 (item 17 b).
 5. **Color-vision-safe CAGED option** (U13; §6.1). Added Dot colour choice; default palette unchanged. **Mock-up done** (29 Nov, docs only): `docs/reviews/CVD_CAGED_Mockup_2026-11-29.md`, canvas https://claude.ai/artifact/SQcUaNcPuHYzFcrm8edKs8. Proposed Colour-blind set, one for all four themes: C `#E57697` · A `#FFC08B` · G `#9E9001` · E `#6B9CF9` · D `#6FDDDC`; lowest pair ΔE in any theme 19.6 deuteranopia, 19.3 protanopia, 14.4 tritanopia (today 3.5–7.0, 5.8–8.7, 6.8–12.5); every label 4.6 : 1 or more. **Built in v0.55** (TC 29 Nov: items 18–21 = b, a, a, a): More → Dot colour = CAGED · Colour-blind · Neutral, per browser, not in links; every place CAGED colours appear; shipped figures = mock-up's. Left: the device pass's v0.55 lines (iPhone 27–29, projector 10); a color-blind tester in the hands-on test. Since v0.57 it is Settings → CAGED colors: Color-safe (items 22–24 superseded). Effort S–M.
 6. **Feedback address, dated change list, privacy paragraph** (U12, U16; §6.7). **Built in v0.56** (Help: Feedback, Privacy, Changes, with jump links at the top). Feedback address set in v0.57 (troycaruanamusic@gmail.com, mail only). Left: the Help lines of `docs/DEVICE_CHECKLIST.md` (iPhone 30–31) on real devices. Open: HANDOFF §4 items 26–28. Effort S.
-7. **Naming and clearance round** (§6.6), docs only. Price model (U1) still open (HANDOFF §4). The app icon is a placeholder until then (v0.53); the manifest name is Fretboard Trainer, short name Fretboard.
+7. **Naming and clearance round** (§6.6), docs only. Price model (U1) still open (HANDOFF §4). The app icon is a placeholder until then (v0.53); the name is FretViz since v0.62 (TC 13 Dec, item 169 a; name and short name in the manifest); clearance of the name is still this round's job.
 8. **Hands-on test**, seven users, five tasks (§7), after items 1–4 unless TC says otherwise.
 9. **Competitor screenshot check** (§6.8), docs only. Claude runs it (TC 30 Nov, item 5 a), next round, against the v0.57 layout.
 10. **Layout round on TC's 30 Nov feedback.** **Built in v0.57**: Settings menu, five neck sizes, Filter with Highlight, Dot color in the bar, sticky neck at every width, view descriptions, ★ un-saves, American spelling. Left: the v0.57 lines of `docs/DEVICE_CHECKLIST.md` (iPhone 32–38, projector 12–13). Open: HANDOFF §4 items 39–42.

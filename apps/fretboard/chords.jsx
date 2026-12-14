@@ -1,4 +1,4 @@
-// Fretboard Trainer · Harmony · Chords (v0.41's Chords page; Chord → In key from Build A to v0.58; moved to the Harmony tab in
+// FretViz · Harmony · Chords (v0.41's Chords page; Chord → In key from Build A to v0.58; moved to the Harmony tab in
 // the structural pass, v0.59, decision 59): triad and seventh ladders on string sets.
 import React, { useMemo, useEffect } from "../../core/react.js";
 import { THEME } from "../../core/theme.js";

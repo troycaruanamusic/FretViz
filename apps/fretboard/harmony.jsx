@@ -1,4 +1,4 @@
-// Fretboard Trainer · the Harmony tab (structural pass, v0.59; decisions 58, 59, 73–80 and the 3 Dec mock-up's structure,
+// FretViz · the Harmony tab (structural pass, v0.59; decisions 58, 59, 73–80 and the 3 Dec mock-up's structure,
 // docs/reviews/Harmony_Mockup_2026-12-03.md, built on the v0.58 kit). It takes the Modes tab's place.
 //   Chords: Chord → In key moved unchanged (chords.jsx), its Drop 2 / Drop 3 caption now Type, with Arpeggio in the readout.
 //   Modes: the Modes chart on the shared Key (modes.jsx).

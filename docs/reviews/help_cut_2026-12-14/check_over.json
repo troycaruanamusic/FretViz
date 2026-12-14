@@ -1,0 +1,237 @@
+[
+ {
+  "check": "A. model: every tile on 5856 states (772992 cells): class, size, label",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "check": "A. model: relation line groups and degrees on every state",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "check": "A. no errors (model run)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "check": "B1. Over: None: neck markup identical to v0.60 (32 links × widths)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "check": "B2. notes=ct opens as over=ct",
+  "pass": true,
+  "info": "http://localhost:8861/?key=E&show=scale&over=ct"
+ },
+ {
+  "check": "B2. readout names the scale's chord",
+  "pass": true,
+  "info": "over Emaj7"
+ },
+ {
+  "check": "B2. Over menu reads Scale's chord; Root disabled on the scale root; Numbers from shown",
+  "pass": true,
+  "info": "None"
+ },
+ {
+  "check": "B3. Example \"Chord tones in the scale\" → over=ct",
+  "pass": true,
+  "info": "http://localhost:8861/?key=G&show=scale&over=ct"
+ },
+ {
+  "check": "B4. Highlight on the Scale tab: All · Pick (Chord tones went into Over)",
+  "pass": true,
+  "info": "[['All', False], ['Pick', False]]"
+ },
+ {
+  "check": "B5. Dot color: live with Over: None; grayed out, neither lit, with Over on",
+  "pass": true,
+  "info": "([[False, 'true'], [False, 'false']], [[True, 'false'], [True, 'false']])"
+ },
+ {
+  "check": "B6. ruler: window colors with Over: None (97 a); gray with Over on",
+  "pass": true,
+  "info": "(11, 0)"
+ },
+ {
+  "check": "B6. a set from None takes the key's root (E)",
+  "pass": true,
+  "info": "http://localhost:8861/?key=E&over=pmaj&oroot=E"
+ },
+ {
+  "check": "B4. Highlight off while Over is on",
+  "pass": true,
+  "info": "[True, True]"
+ },
+ {
+  "check": "B9. a dot tap picks nothing while Over is on",
+  "pass": true,
+  "info": "('http://localhost:8861/?key=E&over=pmaj&oroot=E', 'http://localhost:8861/?key=E&over=pmaj&oroot=E')"
+ },
+ {
+  "check": "B6. Over with Position 2: the A window lit; Over-only notes only inside it",
+  "pass": true,
+  "info": "(['2 A'], {'sp': [[8, 12]], 'oo': [7]})"
+ },
+ {
+  "check": "B7. Degree in key: I–vii° with names, none lit for a scale",
+  "pass": true,
+  "info": "[['I', 'I: E major', 'false'], ['ii', 'ii: F♯ minor', 'false'], ['iii', 'iii: G♯ minor', 'false'], ['IV', 'IV: A major', 'false'], ['V', 'V: B major', 'false'], ['vi', 'vi: C♯ minor', 'false'], ['vii°', 'vii°: D♯ diminished', 'false']]"
+ },
+ {
+  "check": "B7. V sets Over to B major, lit",
+  "pass": true,
+  "info": "http://localhost:8861/?key=E&over=major&oroot=B"
+ },
+ {
+  "check": "B7. readout: E major pentatonic · over B major",
+  "pass": true,
+  "info": "over B major"
+ },
+ {
+  "check": "B16. pinned at 390 × 844 with Over on",
+  "pass": true,
+  "info": "None"
+ },
+ {
+  "check": "B7. minor key: i ii° III iv v VI ♭VII; iv lit for D minor",
+  "pass": true,
+  "info": "[['i', 'false'], ['ii°', 'false'], ['III', 'false'], ['iv', 'true'], ['v', 'false'], ['VI', 'false'], ['♭VII', 'false']]"
+ },
+ {
+  "check": "B7. a root in the key is spelled as the key spells it (D♭: IV is G♭)",
+  "pass": true,
+  "info": "over G♭ major"
+ },
+ {
+  "check": "B7. Degree in key absent with Over: None; Root and Numbers from hidden",
+  "pass": true,
+  "info": "None"
+ },
+ {
+  "check": "B8. Over on clears Pick (focus)",
+  "pass": true,
+  "info": "http://localhost:8861/?key=E&over=dom7&oroot=E"
+ },
+ {
+  "check": "B11. a Key change keeps Over (A7 over G)",
+  "pass": true,
+  "info": "http://localhost:8861/?key=G&croot=G&over=dom7&oroot=A"
+ },
+ {
+  "check": "B19. onum=over written",
+  "pass": true,
+  "info": "http://localhost:8861/?key=G&croot=G&over=dom7&oroot=A&onum=over"
+ },
+ {
+  "check": "B19. Over: None writes no Over field",
+  "pass": true,
+  "info": "http://localhost:8861/?key=G&croot=G"
+ },
+ {
+  "check": "B13. Back to the Scale tab restores Over",
+  "pass": true,
+  "info": "http://localhost:8861/?key=E&over=pmin&oroot=E"
+ },
+ {
+  "check": "B17. no errors (behavior pages)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "check": "B12. ☆ saves Over in the view; its name names the set",
+  "pass": true,
+  "info": "[{'id': 'mxmithyx44irs', 'name': 'E major pentatonic · over A major pentatonic', 'note': '', 'q': '?key=E&over=pmaj&oroot=A', 'date': '2026-12-14'}]"
+ },
+ {
+  "check": "B12. the saved view reopens with Over",
+  "pass": true,
+  "info": "http://localhost:8861/?key=E&over=pmaj&oroot=A"
+ },
+ {
+  "check": "B18. relation line ?key=E&over=pmaj&oroot=A",
+  "pass": true,
+  "info": "('Shared E F♯ B C♯ (R 2 5 6); Scale only G♯ (3); Over only A (4)', 'Shared E F♯ B C♯ (R 2 5 6); Scale only G♯ (3); Over only A (4)')"
+ },
+ {
+  "check": "B18. relation line ?key=A&over=pmin&oroot=A",
+  "pass": true,
+  "info": "('Shared A E (R 5); Scale only B C♯ F♯ (2 3 6); Over only C D G (♭3 4 ♭7)', 'Shared A E (R 5); Scale only B C♯ F♯ (2 3 6); Over only C D G (♭3 4 ♭7)')"
+ },
+ {
+  "check": "B18. relation line ?key=E&over=major&oroot=B&onum=over",
+  "pass": true,
+  "info": "('Shared B F♯ (R 5); Scale only C♯ E G♯ (2 4 6); Over only D♯ (3)', 'Shared B F♯ (R 5); Scale only C♯ E G♯ (2 4 6); Over only D♯ (3)')"
+ },
+ {
+  "check": "B18. relation line ?key=E&over=major&oroot=A&onum=over",
+  "pass": true,
+  "info": "('Shared C♯ E (3 5); Scale only B F♯ G♯ (2 6 7); Over only A (R)', 'Shared C♯ E (3 5); Scale only B F♯ G♯ (2 6 7); Over only A (R)')"
+ },
+ {
+  "check": "B14. Previous row at the readout's left, 390 px",
+  "pass": true,
+  "info": "{'first': True, 'dx': 6, 'dt': 7}"
+ },
+ {
+  "check": "B14. Previous voicing at the readout's left, 390 px",
+  "pass": true,
+  "info": "{'first': True, 'dx': 6, 'dt': 15}"
+ },
+ {
+  "check": "B14. Previous row at the readout's left, 1280 px",
+  "pass": true,
+  "info": "{'first': True, 'dx': 6, 'dt': 12}"
+ },
+ {
+  "check": "B14. Previous voicing at the readout's left, 1280 px",
+  "pass": true,
+  "info": "{'first': True, 'dx': 6, 'dt': 12}"
+ },
+ {
+  "check": "B15. step chips at 390: › within 12 px of the notes; window letters underlined in their color; no color block",
+  "pass": true,
+  "info": "{'fits': False, 'gap': 6, 'tags': [[['A', True, '3px'], ['G', True, '3px']], [['G', True, '3px'], ['E', True, '3px']], [['A', True, '3px'], ['G', True, '3px']], [['G', True, '3px'], ['E', True, '3px']], [['A', True, '3px'], ['G', True, '3px']], [['G', True, '3px'], ['E', True, '3px']]], 'box': 0}"
+ },
+ {
+  "check": "B15. step chips at 1280: › within 12 px of the notes; window letters underlined in their color; no color block",
+  "pass": true,
+  "info": "{'fits': True, 'gap': 8, 'tags': [[['A', True, '3px'], ['G', True, '3px']], [['G', True, '3px'], ['E', True, '3px']], [['A', True, '3px'], ['G', True, '3px']], [['G', True, '3px'], ['E', True, '3px']], [['A', True, '3px'], ['G', True, '3px']], [['G', True, '3px'], ['E', True, '3px']]], 'box': 0}"
+ },
+ {
+  "check": "D. Over title line on one line at 360 px (474 names; the diminished scales wrap at 360, as their scale titles do)",
+  "pass": true,
+  "info": "['over A diminished (half-whole)', 'over A diminished (whole-half)', 'over A♭ diminished (half-whole)', 'over B diminished (half-whole)']"
+ },
+ {
+  "check": "D. Over title line on one line at 390 px (474 names)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "check": "B20. Over menu: None, Scale's chord, Chords 19, Scales 19",
+  "pass": true,
+  "info": "[40, [['Chords', 19], ['Scales', 19]]]"
+ },
+ {
+  "check": "C. contrast, light: dash/board 13.94, Over-only label/board 13.94, shared label 15.15, scale-only label 5.85, relation text/readout 13.94, degrees/readout 5.43, shared swatch/readout 13.94, scale-only swatch/readout 3.56, dashed swatch/readout 13.94",
+  "pass": true,
+  "info": "{}"
+ },
+ {
+  "check": "C. contrast, dark: dash/board 13.50, Over-only label/board 13.50, shared label 15.17, scale-only label 4.99, relation text/readout 13.50, degrees/readout 6.39, shared swatch/readout 13.50, scale-only swatch/readout 4.44, dashed swatch/readout 13.50",
+  "pass": true,
+  "info": "{}"
+ },
+ {
+  "check": "C. contrast, stage: dash/board 14.19, Over-only label/board 14.19, shared label 13.05, scale-only label 4.76, relation text/readout 14.19, degrees/readout 8.13, shared swatch/readout 14.19, scale-only swatch/readout 5.17, dashed swatch/readout 14.19",
+  "pass": true,
+  "info": "{}"
+ },
+ {
+  "check": "C. contrast, contrast: dash/board 21.00, Over-only label/board 21.00, shared label 21.00, scale-only label 6.90, relation text/readout 21.00, degrees/readout 16.67, shared swatch/readout 21.00, scale-only swatch/readout 21.00, dashed swatch/readout 21.00",
+  "pass": true,
+  "info": "{}"
+ }
+]

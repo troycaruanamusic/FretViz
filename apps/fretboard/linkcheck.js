@@ -1,4 +1,4 @@
-// Fretboard Trainer · the link-redirect check (structural pass, v0.59). Links written by v0.41 to v0.58, and saved views (read
+// FretViz · the link-redirect check (structural pass, v0.59). Links written by v0.41 to v0.58, and saved views (read
 // through the same link reader), must open where their view now lives. Run by the build's data check (build.mjs): any problem
 // fails the build. Each row: [a link as an older version wrote it, the version, the place it must open, fields that must hold].
 // A place is the tab and, on Chord and Harmony, the view, in the app's names. Fields are read from the state url.js gives.

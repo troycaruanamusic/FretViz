@@ -1,4 +1,4 @@
-// Fretboard Trainer · the board: gap fill, nut substitutes, the neck with its summary row, and the bar's filter groups. The
+// FretViz · the board: gap fill, nut substitutes, the neck with its summary row, and the bar's filter groups. The
 // Scale tab draws it with the scale layers, the Chord tab's All positions with the chord (Build A).
 import React, { useMemo, useEffect, useState } from "../../core/react.js";
 import { THEME } from "../../core/theme.js";

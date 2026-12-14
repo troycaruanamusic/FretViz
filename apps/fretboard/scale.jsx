@@ -1,4 +1,4 @@
-// Fretboard Trainer · the Scale tab (Build A and B, E9 model): the neck, its readout (‹ › through the list, Whole neck, ☆) and
+// FretViz · the Scale tab (Build A and B, E9 model): the neck, its readout (‹ › through the list, Whole neck, ☆) and
 // the chosen row's notes; Key, Scale, Mode and Over (v0.61) in the Scale pane; the list of paths and positions (Build B) under
 // them. Over's Degree in key is pinned under the readout while Over is on.
 import React from "../../core/react.js";

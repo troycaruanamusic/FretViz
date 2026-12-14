@@ -1,6 +1,14 @@
-# Fretboard Trainer · changelog
+# FretViz · changelog
+
+FretViz was Fretboard Trainer to v0.61.
 
 One entry per round, newest first. Rounds before this file was created (v0.21 to v0.50) are recorded in the claude.ai Project "Guitar Fretboard Trainer App" (`claude/fretboard-trainer-*.md`) and in the pull requests.
+
+## v0.62 · Help cut and FretViz (2026-12-14) — branch `help-cut-2026-12-14`, stacked on PR #48 (v0.61, open)
+HANDOFF §3 (Help) and item 169 a. TC's answers: 159–169 a. Record `docs/reviews/Help_Cut_2026-12-14.md`; scripts, measures and boards in `docs/reviews/help_cut_2026-12-14/`.
+- Help (`help.jsx`, `app.css` `.hlede` `.hl`): TheoryViz's form: lede and tip line; Legend (8 lines), Rules (9), Examples (open), Links, saving and offline (5), Feedback, Privacy, Changes; jump links (`.hjump`) cut; every paragraph that repeats a control, sheet or view sentence cut. 2,418 → 590 words; 674 px on a phone with the sections closed.
+- FretViz: head (`main.jsx`, `.ttl2` gone), page title (`version.js`, `index.html`), manifest name and short name (`id` unchanged), Apple title, share title, Help foot, Feedback mail, Saved export (`app` field, `fretviz-saved-views-*.json`), file headers, `build.mjs`, `netlify.toml`, `package.json` description, README and docs. Kept: `apps/fretboard`, `ft:` keys, cache `ft-fretboard-*`, package name (item 173). Change list v0.62.
+- Checks: `check_over.py` 47 / 47; `check_round.py` 54 / 54 (Help block moved); `check_behavior.py` 39 / 39 (Help copy and name checks); `measure_help.py`; Help frames at 390 and 1,280 px, 16, no errors, no wraps or cuts. DEVICE_CHECKLIST D31–D35.
 
 ## v0.61 · Over (2026-12-13) — branch `over-2026-12-13`, on `main` 49becdc (PRs #46 and #47 merged; #45 closed)
 HANDOFF §4 item 91 a, step 2; items 45–48, 82–85, 125, 129. TC's answers: 153–158 a; TheoryViz located; Help's Examples kept, Help cut its own round; app names FretViz, SteelViz, TheoryViz (not applied, item 169). Record `docs/reviews/Over_2026-12-13.md`; scripts and measures in `docs/reviews/over_2026-12-13/`.

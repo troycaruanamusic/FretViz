@@ -1,4 +1,4 @@
-// Fretboard Trainer · Over (v0.61; HANDOFF §4 items 45–48, 82–85, 125, 129; mock-ups of 2, 3 and 12 Dec): one reference set
+// FretViz · Over (v0.61; HANDOFF §4 items 45–48, 82–85, 125, 129; mock-ups of 2, 3 and 12 Dec): one reference set
 // against the Scale tab's scale, a chord or a second scale on its own root. Every note on the neck is then shared, scale only,
 // Over only or neither (the membership view, item 47). This file holds the data: the menu, each set's intervals and names,
 // the root's spelling and the link tokens. The controls are over.jsx; the neck's marks are neck.jsx.

@@ -1,0 +1,1265 @@
+{
+ "frames": {
+  "help__390__light__before": {
+   "w": 390,
+   "h": 844,
+   "scrollY": 0,
+   "url": "?pos=1",
+   "ruler": "",
+   "boardTop": null,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 12,
+   "controls": 14,
+   "under44": 1,
+   "under44list": [
+    "troycaruanamusic@gmail.com 192x17"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 71,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 75,
+     "cut": false
+    },
+    {
+     "t": "Chord finder",
+     "w": 118,
+     "cut": false
+    },
+    {
+     "t": "Harmony",
+     "w": 95,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": null,
+   "pane": null,
+   "chart": null,
+   "ptabs": "",
+   "lookup": null,
+   "sheet": null,
+   "docH": 1143,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans\" 14px/500"
+   ],
+   "shotH": 1143
+  },
+  "help__390__light__after": {
+   "w": 390,
+   "h": 844,
+   "scrollY": 0,
+   "url": "?pos=1",
+   "ruler": "",
+   "boardTop": null,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 11,
+   "controls": 11,
+   "under44": 1,
+   "under44list": [
+    "troycaruanamusic@gmail.com 192x17"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 71,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 75,
+     "cut": false
+    },
+    {
+     "t": "Chord finder",
+     "w": 118,
+     "cut": false
+    },
+    {
+     "t": "Harmony",
+     "w": 95,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": null,
+   "pane": null,
+   "chart": null,
+   "ptabs": "",
+   "lookup": null,
+   "sheet": null,
+   "docH": 844,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans\" 14px/500"
+   ],
+   "shotH": 844
+  },
+  "help__390__dark__before": {
+   "w": 390,
+   "h": 844,
+   "scrollY": 0,
+   "url": "?pos=1",
+   "ruler": "",
+   "boardTop": null,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 12,
+   "controls": 14,
+   "under44": 1,
+   "under44list": [
+    "troycaruanamusic@gmail.com 192x17"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 71,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 75,
+     "cut": false
+    },
+    {
+     "t": "Chord finder",
+     "w": 118,
+     "cut": false
+    },
+    {
+     "t": "Harmony",
+     "w": 95,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": null,
+   "pane": null,
+   "chart": null,
+   "ptabs": "",
+   "lookup": null,
+   "sheet": null,
+   "docH": 1143,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans\" 14px/500"
+   ],
+   "shotH": 1143
+  },
+  "help__390__dark__after": {
+   "w": 390,
+   "h": 844,
+   "scrollY": 0,
+   "url": "?pos=1",
+   "ruler": "",
+   "boardTop": null,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 11,
+   "controls": 11,
+   "under44": 1,
+   "under44list": [
+    "troycaruanamusic@gmail.com 192x17"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 71,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 75,
+     "cut": false
+    },
+    {
+     "t": "Chord finder",
+     "w": 118,
+     "cut": false
+    },
+    {
+     "t": "Harmony",
+     "w": 95,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": null,
+   "pane": null,
+   "chart": null,
+   "ptabs": "",
+   "lookup": null,
+   "sheet": null,
+   "docH": 844,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans\" 14px/500"
+   ],
+   "shotH": 844
+  },
+  "help__1280__light__before": {
+   "w": 1280,
+   "h": 800,
+   "scrollY": 0,
+   "url": "?pos=1",
+   "ruler": "",
+   "boardTop": null,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 14,
+   "controls": 14,
+   "under44": 12,
+   "under44list": [
+    "Scale 102x34",
+    "Chord 102x34",
+    "Chord finder 102x34",
+    "Harmony 102x34",
+    "Feedback 68x34",
+    "Privacy 54x34",
+    "Changes 61x34",
+    "All five positions 114x34",
+    "Chord tones in the scale 161x34",
+    "♭7 of a dominant 7th 135x34",
+    "Chords in the key 118x34",
+    "troycaruanamusic@gmail.com 192x17"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 102,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 102,
+     "cut": false
+    },
+    {
+     "t": "Chord finder",
+     "w": 102,
+     "cut": false
+    },
+    {
+     "t": "Harmony",
+     "w": 102,
+     "cut": false
+    }
+   ],
+   "head": [
+    71,
+    0,
+    1138,
+    56
+   ],
+   "tabsBox": [
+    71,
+    56,
+    1138,
+    50
+   ],
+   "readout": null,
+   "pane": null,
+   "chart": null,
+   "ptabs": "",
+   "lookup": null,
+   "sheet": null,
+   "docH": 936,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans\" 14px/500"
+   ],
+   "shotH": 936
+  },
+  "help__1280__light__after": {
+   "w": 1280,
+   "h": 800,
+   "scrollY": 0,
+   "url": "?pos=1",
+   "ruler": "",
+   "boardTop": null,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 11,
+   "controls": 11,
+   "under44": 9,
+   "under44list": [
+    "Scale 102x34",
+    "Chord 102x34",
+    "Chord finder 102x34",
+    "Harmony 102x34",
+    "All five positions 114x34",
+    "Chord tones in the scale 161x34",
+    "♭7 of a dominant 7th 135x34",
+    "Chords in the key 118x34",
+    "troycaruanamusic@gmail.com 192x17"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 102,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 102,
+     "cut": false
+    },
+    {
+     "t": "Chord finder",
+     "w": 102,
+     "cut": false
+    },
+    {
+     "t": "Harmony",
+     "w": 102,
+     "cut": false
+    }
+   ],
+   "head": [
+    71,
+    0,
+    1138,
+    56
+   ],
+   "tabsBox": [
+    71,
+    56,
+    1138,
+    50
+   ],
+   "readout": null,
+   "pane": null,
+   "chart": null,
+   "ptabs": "",
+   "lookup": null,
+   "sheet": null,
+   "docH": 800,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans\" 14px/500"
+   ],
+   "shotH": 800
+  },
+  "help__1280__dark__before": {
+   "w": 1280,
+   "h": 800,
+   "scrollY": 0,
+   "url": "?pos=1",
+   "ruler": "",
+   "boardTop": null,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 14,
+   "controls": 14,
+   "under44": 12,
+   "under44list": [
+    "Scale 102x34",
+    "Chord 102x34",
+    "Chord finder 102x34",
+    "Harmony 102x34",
+    "Feedback 68x34",
+    "Privacy 54x34",
+    "Changes 61x34",
+    "All five positions 114x34",
+    "Chord tones in the scale 161x34",
+    "♭7 of a dominant 7th 135x34",
+    "Chords in the key 118x34",
+    "troycaruanamusic@gmail.com 192x17"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 102,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 102,
+     "cut": false
+    },
+    {
+     "t": "Chord finder",
+     "w": 102,
+     "cut": false
+    },
+    {
+     "t": "Harmony",
+     "w": 102,
+     "cut": false
+    }
+   ],
+   "head": [
+    71,
+    0,
+    1138,
+    56
+   ],
+   "tabsBox": [
+    71,
+    56,
+    1138,
+    50
+   ],
+   "readout": null,
+   "pane": null,
+   "chart": null,
+   "ptabs": "",
+   "lookup": null,
+   "sheet": null,
+   "docH": 936,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans\" 14px/500"
+   ],
+   "shotH": 936
+  },
+  "help__1280__dark__after": {
+   "w": 1280,
+   "h": 800,
+   "scrollY": 0,
+   "url": "?pos=1",
+   "ruler": "",
+   "boardTop": null,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 11,
+   "controls": 11,
+   "under44": 9,
+   "under44list": [
+    "Scale 102x34",
+    "Chord 102x34",
+    "Chord finder 102x34",
+    "Harmony 102x34",
+    "All five positions 114x34",
+    "Chord tones in the scale 161x34",
+    "♭7 of a dominant 7th 135x34",
+    "Chords in the key 118x34",
+    "troycaruanamusic@gmail.com 192x17"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 102,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 102,
+     "cut": false
+    },
+    {
+     "t": "Chord finder",
+     "w": 102,
+     "cut": false
+    },
+    {
+     "t": "Harmony",
+     "w": 102,
+     "cut": false
+    }
+   ],
+   "head": [
+    71,
+    0,
+    1138,
+    56
+   ],
+   "tabsBox": [
+    71,
+    56,
+    1138,
+    50
+   ],
+   "readout": null,
+   "pane": null,
+   "chart": null,
+   "ptabs": "",
+   "lookup": null,
+   "sheet": null,
+   "docH": 800,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans\" 14px/500"
+   ],
+   "shotH": 800
+  },
+  "help_open__390__light__before": {
+   "w": 390,
+   "h": 844,
+   "scrollY": 0,
+   "url": "?pos=1",
+   "ruler": "",
+   "boardTop": null,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 9,
+   "controls": 14,
+   "under44": 1,
+   "under44list": [
+    "troycaruanamusic@gmail.com 192x17"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 71,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 75,
+     "cut": false
+    },
+    {
+     "t": "Chord finder",
+     "w": 118,
+     "cut": false
+    },
+    {
+     "t": "Harmony",
+     "w": 95,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": null,
+   "pane": null,
+   "chart": null,
+   "ptabs": "",
+   "lookup": null,
+   "sheet": null,
+   "docH": 8084,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans\" 14px/500"
+   ],
+   "shotH": 1350
+  },
+  "help_open__390__light__after": {
+   "w": 390,
+   "h": 844,
+   "scrollY": 0,
+   "url": "?pos=1",
+   "ruler": "",
+   "boardTop": null,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 6,
+   "controls": 11,
+   "under44": 1,
+   "under44list": [
+    "troycaruanamusic@gmail.com 192x17"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 71,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 75,
+     "cut": false
+    },
+    {
+     "t": "Chord finder",
+     "w": 118,
+     "cut": false
+    },
+    {
+     "t": "Harmony",
+     "w": 95,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": null,
+   "pane": null,
+   "chart": null,
+   "ptabs": "",
+   "lookup": null,
+   "sheet": null,
+   "docH": 4072,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans\" 14px/500"
+   ],
+   "shotH": 1350
+  },
+  "help_open__390__dark__before": {
+   "w": 390,
+   "h": 844,
+   "scrollY": 0,
+   "url": "?pos=1",
+   "ruler": "",
+   "boardTop": null,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 9,
+   "controls": 14,
+   "under44": 1,
+   "under44list": [
+    "troycaruanamusic@gmail.com 192x17"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 71,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 75,
+     "cut": false
+    },
+    {
+     "t": "Chord finder",
+     "w": 118,
+     "cut": false
+    },
+    {
+     "t": "Harmony",
+     "w": 95,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": null,
+   "pane": null,
+   "chart": null,
+   "ptabs": "",
+   "lookup": null,
+   "sheet": null,
+   "docH": 8084,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans\" 14px/500"
+   ],
+   "shotH": 1350
+  },
+  "help_open__390__dark__after": {
+   "w": 390,
+   "h": 844,
+   "scrollY": 0,
+   "url": "?pos=1",
+   "ruler": "",
+   "boardTop": null,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 6,
+   "controls": 11,
+   "under44": 1,
+   "under44list": [
+    "troycaruanamusic@gmail.com 192x17"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 71,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 75,
+     "cut": false
+    },
+    {
+     "t": "Chord finder",
+     "w": 118,
+     "cut": false
+    },
+    {
+     "t": "Harmony",
+     "w": 95,
+     "cut": false
+    }
+   ],
+   "head": [
+    16,
+    0,
+    358,
+    56
+   ],
+   "tabsBox": [
+    16,
+    56,
+    358,
+    60
+   ],
+   "readout": null,
+   "pane": null,
+   "chart": null,
+   "ptabs": "",
+   "lookup": null,
+   "sheet": null,
+   "docH": 4072,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans\" 14px/500"
+   ],
+   "shotH": 1350
+  },
+  "help_open__1280__light__before": {
+   "w": 1280,
+   "h": 800,
+   "scrollY": 0,
+   "url": "?pos=1",
+   "ruler": "",
+   "boardTop": null,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 9,
+   "controls": 14,
+   "under44": 12,
+   "under44list": [
+    "Scale 102x34",
+    "Chord 102x34",
+    "Chord finder 102x34",
+    "Harmony 102x34",
+    "Feedback 68x34",
+    "Privacy 54x34",
+    "Changes 61x34",
+    "All five positions 114x34",
+    "Chord tones in the scale 161x34",
+    "♭7 of a dominant 7th 135x34",
+    "Chords in the key 118x34",
+    "troycaruanamusic@gmail.com 192x17"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 102,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 102,
+     "cut": false
+    },
+    {
+     "t": "Chord finder",
+     "w": 102,
+     "cut": false
+    },
+    {
+     "t": "Harmony",
+     "w": 102,
+     "cut": false
+    }
+   ],
+   "head": [
+    71,
+    0,
+    1138,
+    56
+   ],
+   "tabsBox": [
+    71,
+    56,
+    1138,
+    50
+   ],
+   "readout": null,
+   "pane": null,
+   "chart": null,
+   "ptabs": "",
+   "lookup": null,
+   "sheet": null,
+   "docH": 4643,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans\" 14px/500"
+   ],
+   "shotH": 1280
+  },
+  "help_open__1280__light__after": {
+   "w": 1280,
+   "h": 800,
+   "scrollY": 0,
+   "url": "?pos=1",
+   "ruler": "",
+   "boardTop": null,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 7,
+   "controls": 11,
+   "under44": 9,
+   "under44list": [
+    "Scale 102x34",
+    "Chord 102x34",
+    "Chord finder 102x34",
+    "Harmony 102x34",
+    "All five positions 114x34",
+    "Chord tones in the scale 161x34",
+    "♭7 of a dominant 7th 135x34",
+    "Chords in the key 118x34",
+    "troycaruanamusic@gmail.com 192x17"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 102,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 102,
+     "cut": false
+    },
+    {
+     "t": "Chord finder",
+     "w": 102,
+     "cut": false
+    },
+    {
+     "t": "Harmony",
+     "w": 102,
+     "cut": false
+    }
+   ],
+   "head": [
+    71,
+    0,
+    1138,
+    56
+   ],
+   "tabsBox": [
+    71,
+    56,
+    1138,
+    50
+   ],
+   "readout": null,
+   "pane": null,
+   "chart": null,
+   "ptabs": "",
+   "lookup": null,
+   "sheet": null,
+   "docH": 2545,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans\" 14px/500"
+   ],
+   "shotH": 1280
+  },
+  "help_open__1280__dark__before": {
+   "w": 1280,
+   "h": 800,
+   "scrollY": 0,
+   "url": "?pos=1",
+   "ruler": "",
+   "boardTop": null,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 9,
+   "controls": 14,
+   "under44": 12,
+   "under44list": [
+    "Scale 102x34",
+    "Chord 102x34",
+    "Chord finder 102x34",
+    "Harmony 102x34",
+    "Feedback 68x34",
+    "Privacy 54x34",
+    "Changes 61x34",
+    "All five positions 114x34",
+    "Chord tones in the scale 161x34",
+    "♭7 of a dominant 7th 135x34",
+    "Chords in the key 118x34",
+    "troycaruanamusic@gmail.com 192x17"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 102,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 102,
+     "cut": false
+    },
+    {
+     "t": "Chord finder",
+     "w": 102,
+     "cut": false
+    },
+    {
+     "t": "Harmony",
+     "w": 102,
+     "cut": false
+    }
+   ],
+   "head": [
+    71,
+    0,
+    1138,
+    56
+   ],
+   "tabsBox": [
+    71,
+    56,
+    1138,
+    50
+   ],
+   "readout": null,
+   "pane": null,
+   "chart": null,
+   "ptabs": "",
+   "lookup": null,
+   "sheet": null,
+   "docH": 4643,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans\" 14px/500"
+   ],
+   "shotH": 1280
+  },
+  "help_open__1280__dark__after": {
+   "w": 1280,
+   "h": 800,
+   "scrollY": 0,
+   "url": "?pos=1",
+   "ruler": "",
+   "boardTop": null,
+   "neckTop": null,
+   "neckW": null,
+   "neckScroll": null,
+   "pct": null,
+   "pinned": false,
+   "block": null,
+   "above": null,
+   "inView": 7,
+   "controls": 11,
+   "under44": 9,
+   "under44list": [
+    "Scale 102x34",
+    "Chord 102x34",
+    "Chord finder 102x34",
+    "Harmony 102x34",
+    "All five positions 114x34",
+    "Chord tones in the scale 161x34",
+    "♭7 of a dominant 7th 135x34",
+    "Chords in the key 118x34",
+    "troycaruanamusic@gmail.com 192x17"
+   ],
+   "under44list_rows": 0,
+   "frets": null,
+   "tiles": [],
+   "tileFont": [],
+   "tabs": [
+    {
+     "t": "Scale",
+     "w": 102,
+     "cut": false
+    },
+    {
+     "t": "Chord",
+     "w": 102,
+     "cut": false
+    },
+    {
+     "t": "Chord finder",
+     "w": 102,
+     "cut": false
+    },
+    {
+     "t": "Harmony",
+     "w": 102,
+     "cut": false
+    }
+   ],
+   "head": [
+    71,
+    0,
+    1138,
+    56
+   ],
+   "tabsBox": [
+    71,
+    56,
+    1138,
+    50
+   ],
+   "readout": null,
+   "pane": null,
+   "chart": null,
+   "ptabs": "",
+   "lookup": null,
+   "sheet": null,
+   "docH": 2545,
+   "overflowX": false,
+   "labels": [],
+   "fonts": [
+    "\"Fira Sans Condensed\" 20px/600",
+    "\"Fira Sans Condensed\" 16px/600",
+    "\"Fira Sans\" 14px/500"
+   ],
+   "shotH": 1280
+  }
+ },
+ "errors": {}
+}

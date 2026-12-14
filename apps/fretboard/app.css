@@ -1,7 +1,6 @@
-  /* Fretboard Trainer · the app's own styles (design build, 13 Dec 2026). The kit and the tokens are core/design.css. */
+  /* FretViz · the app's own styles (design build, 13 Dec 2026). The kit and the tokens are core/design.css. */
 
   /* The phone head keeps the short name: under 460 px "Trainer" is read by screen readers, not shown (v0.54). */
-  @media (max-width:459px){.ttl2{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}}
 
   /* The neck's block: the neck and its readout, full width (the window less 16 px a side, item 121 a), pinned while they take
      60 % of the window height or less (main.jsx sets data-stick). The row under the readout comes with them. */
@@ -213,7 +212,9 @@
 
   /* Help: a page in place of the view. */
   .helpw{max-width:760px;padding:4px 0 24px}
-  .hjump{margin:0 0 8px;color:var(--muted)}
+  /* v0.62 Help cut: TheoryViz's .lede / .lede.tip and .hint (14 px, muted); the Legend and Rules lines as its Legend rows. */
+  .hlede{margin:0 0 2px;font:400 14px/1.4 var(--fs);color:var(--muted)}.hlede.tip{margin-bottom:10px}
+  .hl{margin:0;padding:0;list-style:none}.hl li{margin:0 0 6px;font:400 14px/1.4 var(--fs);color:var(--muted)}
   .hhd{margin:20px 0 6px;font:600 16px/1.2 var(--fc);color:var(--text);scroll-margin-top:12px}
   /* Help sections (v0.60, audit item 104 a): a disclosure per section, its summary a 44 px row with the family chevron at the
      right, turned while open, as Harmony · Modes' row details. */

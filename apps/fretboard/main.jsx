@@ -1,4 +1,4 @@
-// Fretboard Trainer · the app: state, head and tabs.
+// FretViz · the app: state, head and tabs.
 import React, { useState, useEffect } from "../../core/react.js";
 import { createRoot } from "react-dom/client";
 import { THEME, storedTheme, applyTheme } from "../../core/theme.js";
@@ -177,7 +177,7 @@ function FretboardTrainer() {
     const url = location.href;
     const done = (t) => { setCopied(t === "Copied" ? "Link copied" : "Link not copied"); setTimeout(() => setCopied(""), 2000); };
     if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
-      try { await navigator.share({ title: "Fretboard Trainer", url }); } catch (e) { /* dismissed */ }
+      try { await navigator.share({ title: "FretViz", url }); } catch (e) { /* dismissed */ }
       return;
     }
     try { await navigator.clipboard.writeText(url); done("Copied"); return; } catch (e) { /* fall back below */ }
@@ -263,12 +263,12 @@ function FretboardTrainer() {
   return (
     <SavedCtx.Provider value={saved}>
     <div className="page">
-      {/* The head (design build, spec 3.8.1): the name at the left (Fretboard under 460 px; screen readers hear Fretboard
-          Trainer), ⋯ (Saved, Copy link, Help) and ⚙ (Settings) at the right; the Explore tabs under it. Learn · Explore joins the
+      {/* The head (design build, spec 3.8.1): the name at the left (FretViz since v0.62, item 169 a; one word at every width, so
+          the under-460 px short name is gone), ⋯ (Saved, Copy link, Help) and ⚙ (Settings) at the right; the Explore tabs under it. Learn · Explore joins the
           head once the Learn engine exists (TC 19 Nov). */}
       <div className="cw">
         <header className="head">
-          <h1 className="hname">Fretboard<span className="ttl2"> Trainer</span></h1>
+          <h1 className="hname">FretViz</h1>
           <div className="hicons">
             <MoreMenu onSaved={() => showSaved(null)} onCopy={copyLink} onHelp={() => setPane((p) => (p === "help" ? null : "help"))} help={help} />
             <SettingsMenu theme={theme} setTheme={setTheme} hand={hand} setHand={setHand} neckSize={neckSize} setNeckSize={setNeckSize} palette={palette} setPalette={setPalette} />

@@ -1,4 +1,4 @@
-// Fretboard Trainer · the Chord finder tab ("Identify" to v0.58, renamed by decision 80; the link keeps p=identify; build plan
+// FretViz · the Chord finder tab ("Identify" to v0.58, renamed by decision 80; the link keeps p=identify; build plan
 // step 7, Identify mock-up of 19 Nov; TC's answers of 19 and 20 Nov; its own tab since Build A): tap a shape on a 21-fret board, read its names, and see its shapes as voicing cards. The matcher is
 // identify.js.
 import React, { useMemo, useEffect } from "../../core/react.js";
