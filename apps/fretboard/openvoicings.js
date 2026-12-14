@@ -1,4 +1,4 @@
-// Fretboard Trainer · open-position voicings (Round 17): TC's list, data/open-voicings.csv, bundled into the page at build
+// FretViz · open-position voicings (Round 17): TC's list, data/open-voicings.csv, bundled into the page at build
 // time. Columns: root (C, F#, Bb), quality (the app's key: major, minor, dom7, min7, add13 …), frets low E to high e
 // (x muted, spaces between), note (TC's, not shown in the app). Notes, degrees, name, inversion and window are worked out
 // from the frets. The build checks every row (identify.js, openProblems) and fails on a bad one.

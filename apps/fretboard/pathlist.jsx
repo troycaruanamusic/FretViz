@@ -1,4 +1,4 @@
-// Fretboard Trainer · the Scale tab's list (Build B, E9 model; mock-up of 25 Nov, calls 1, 3 and 4): Runs | Positions, sortable
+// FretViz · the Scale tab's list (Build B, E9 model; mock-up of 25 Nov, calls 1, 3 and 4): Runs | Positions, sortable
 // columns, the Runs filters (Strings, Set, Octaves, Starts on, Span), Rows | Cards, Octave up (v0.49), and the panel under the neck with ▲ ▼ (the
 // row before or after) and ‹ › (the chosen path's notes, low to high). Position left the bar for this list (call 1):
 // a window row sets the board's Position as the bar did (all copies, gap fill; TC 25 Nov), All keeps the five together.
@@ -171,7 +171,9 @@ export const stepsOf = (item) => (item && !item.all ? item.cells : []);
 // The readout's buttons on the Scale tab (design build, 13 Dec; was the panel under the neck, mock-up call 4): ‹ › through the
 // list (the row before or after), Whole neck while a row is chosen, and ☆. saveName (from the board): the summary line and its
 // filters, as a saved view's name.
-export function PathPanel({ data, onPick, onWhole, saveName = "" }) {
+// v0.61 (TC 13 Dec): ‹ › through the list sit at the readout's left end, directly under the neck (PathNav, the Board's nav);
+// Whole neck and ☆ stay at its right (PathPanel, the Board's foot).
+export function PathNav({ data, onPick }) {
   const { current, rows } = data;
   const idx = current ? rows.findIndex((r) => r.id === current.id) : -1;
   const go = (d) => { if (!rows.length) return; const i = idx < 0 ? (d > 0 ? 0 : rows.length - 1) : Math.max(0, Math.min(rows.length - 1, idx + d)); onPick(rows[i]); };
@@ -179,15 +181,23 @@ export function PathPanel({ data, onPick, onWhole, saveName = "" }) {
     <React.Fragment>
       <ArrowBtn icon="left" label="Previous row" onClick={() => go(-1)} disabled={!rows.length || idx === 0} data-prow="prev" />
       <ArrowBtn icon="right" label="Next row" onClick={() => go(1)} disabled={!rows.length || idx === rows.length - 1} data-prow="next" />
-      {current && <Btn quiet onClick={onWhole} data-whole>Whole neck</Btn>}
+    </React.Fragment>
+  );
+}
+export function PathPanel({ data, onWhole, saveName = "" }) {
+  return (
+    <React.Fragment>
+      {data.current && <Btn quiet onClick={onWhole} data-whole>Whole neck</Btn>}
       <SaveStar name={saveName} />
     </React.Fragment>
   );
 }
 // The chosen row's notes, low to high, pinned under the readout (the 12 Dec mock-up pins Over's and Harmony's rows there):
-// ‹ › step through them; each note a tile (degree over note, string · fret) with its window as a tag; the note in step is lit
-// and ringed on the neck. v0.60 (audit item 104 a): the window's color was a bar with nothing else naming it; the tag now
-// carries the window's letter (two where the note sits in two windows) on its color, as the ruler names the spans.
+// ‹ › step through them; each note a tile (degree over note, string · fret) with its window named; the note in step is lit
+// and ringed on the neck. v0.60 (audit item 104 a) named the window by its letter on a block of its color. v0.61 (TC 13 Dec):
+// the letter with its color as a bar under it, as Position's tiles, the list's Position column and the ruler mark a window;
+// two letters where the note sits in two windows. The › follows the last note (the notes take their own width), so the
+// arrows read as one stepper with the notes between them.
 export function PathSteps({ tuning, data, at, setAt }) {
   const { current, names, posList } = data;
   const steps = stepsOf(current);
@@ -202,13 +212,12 @@ export function PathSteps({ tuning, data, at, setAt }) {
       <div className="pstep-chips" role="group" aria-label="Notes, low to high">
         {steps.map((c, i) => {
           const ws = current.win ? [current.win] : winsAt(names.root, posList, c.f).slice(0, 2);
-          const fill = current.win ? POS_COLOR[current.win.letter] : winFill(ws);
           const wl = ws.map((w) => w.letter).join("");
           return (
             <button key={i} type="button" data-step={i} aria-pressed={i === step} onClick={() => setStep(i)} className="pchip"
               title={`${names.name((tuning.open[c.s] + c.f) % 12)} · string ${strNo(c.s)}, fret ${c.f}${wl ? ` · window ${ws.map((w) => w.letter).join(" and ")}` : ""}`}>
               <span className="pchip-t"><b>{names.deg(c.iv)}</b><small>{names.name((tuning.open[c.s] + c.f) % 12)} {strNo(c.s)}·{c.f}</small></span>
-              {wl && <span className="pwin" data-win={wl} style={{ background: fill, color: labOn(fill) }}>{wl}</span>}
+              {wl && <span className="pwins" data-win={wl}>{ws.map((w) => <span key={w.num} className="pwl" style={{ "--pos": POS_COLOR[w.letter] }}>{w.letter}</span>)}</span>}
             </button>
           );
         })}

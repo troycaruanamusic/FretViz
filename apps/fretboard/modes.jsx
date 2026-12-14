@@ -1,4 +1,4 @@
-// Fretboard Trainer · Harmony · Modes (the Modes tab until v0.58; in the Harmony tab since the structural pass, v0.59, decisions
+// FretViz · Harmony · Modes (the Modes tab until v0.58; in the Harmony tab since the structural pass, v0.59, decisions
 // 59 and 75): the chart of the seven modes of one parent major key, on the shared Key (no Parent key menu of its own).
 import React from "../../core/react.js";
 import { MODES, MODE_REF, MODE_REF_OFF, MODE_ORD } from "../../core/scales.js";

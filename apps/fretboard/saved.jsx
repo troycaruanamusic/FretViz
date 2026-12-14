@@ -1,4 +1,4 @@
-// Fretboard Trainer · Saved views (v0.54, BACKLOG §1 item 4 and §2; review §5.3). ☆ by the line under each neck saves the
+// FretViz · Saved views (v0.54, BACKLOG §1 item 4 and §2; review §5.3). ☆ by the line under each neck saves the
 // view on it (its link, named from that line); Saved, in the head beside Copy link, opens the list in place of the tab, as
 // Help does: open, rename (with an optional note), delete (with Undo), reorder, export to a file and import from one. The
 // store is core/saved.js; this browser only. The four Help Examples are the starter views on first run. ☆ is savestar.jsx.
@@ -73,10 +73,10 @@ export function useSavedViews({ canon, starters, migrate = (v) => v }) {
     },
     move: (id, d) => commit(moveView(ref.current, id, d)),
     rename: (id, name, note) => commit(renameView(ref.current, id, name, note)),
-    exportText: () => exportText(ref.current, "Fretboard Trainer"),
+    exportText: () => exportText(ref.current, "FretViz"),
     importText(text) {
       const r = importText(ref.current, text, canon);
-      if (r.error) { setStatus({ text: "Nothing imported: the file is not a Fretboard Trainer saved-views file." }); return; }
+      if (r.error) { setStatus({ text: "Nothing imported: the file is not a FretViz saved-views file." }); return; }
       const parts = [r.added ? `Added ${plural(r.added, "view")}` : "Nothing added", r.same && `${r.same} already in the list`, r.bad && `${r.bad} not read`, r.over && `${r.over} not added (${SAVED_MAX} is the most kept here)`].filter(Boolean);
       if (r.added) commit(r.views, { text: parts.join(" · ") + "." });
       else setStatus({ text: parts.join(" · ") + "." });
@@ -87,13 +87,13 @@ export function useSavedViews({ canon, starters, migrate = (v) => v }) {
 
 // Export: the share sheet with the file on a touch device that can share files (iPhone: Save to Files), else a download.
 async function exportFile(sv) {
-  const text = sv.exportText(), name = exportName("fretboard-trainer"), n = sv.views.length;
+  const text = sv.exportText(), name = exportName("fretviz"), n = sv.views.length;
   const blob = new Blob([text], { type: "application/json" });
   const done = () => sv.setStatus({ text: `Exported ${plural(n, "view")} to ${name}.` });
   try {
     const file = new File([blob], name, { type: "application/json" });
     if (navigator.canShare && navigator.canShare({ files: [file] }) && window.matchMedia("(pointer: coarse)").matches) {
-      await navigator.share({ files: [file], title: "Fretboard Trainer saved views" });
+      await navigator.share({ files: [file], title: "FretViz saved views" });
       done();
       return;
     }

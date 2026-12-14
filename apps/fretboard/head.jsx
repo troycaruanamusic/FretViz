@@ -1,4 +1,4 @@
-// Fretboard Trainer · the head's two icon buttons (design build, 13 Dec 2026; family spec 3.8.1: the name at the left, at most
+// FretViz · the head's two icon buttons (design build, 13 Dec 2026; family spec 3.8.1: the name at the left, at most
 // two icon buttons at the right; TC 12 Dec, items 111–119).
 //   ⋯ opens a menu: Saved (a sheet), Copy link, Help (a page in place of the view).
 //   ⚙ opens Settings as a sheet: Theme, Hand, Neck size and CAGED colors, the settings kept in this browser and not in links

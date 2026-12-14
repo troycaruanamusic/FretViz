@@ -1,4 +1,4 @@
-// Fretboard Trainer · Chord → Voicing (Build C, E9 model; mock-up of 25 Nov): one voicing on the neck, the panel under it
+// FretViz · Chord → Voicing (Build C, E9 model; mock-up of 25 Nov): one voicing on the neck, the panel under it
 // (what is on the neck, ▲ ▼, the chord's tones) and the list of every voicing of the chord under that: Rows | Cards (cards
 // by default, TC 25 Nov), sortable columns, the filters Type, Strings and Inversion. The bar's Frets range keeps the voicings
 // that fit inside it, every copy (TC 25 Nov); Lay out by, Open strings, Max span, Card size and the type definitions went
@@ -185,13 +185,16 @@ function VoicingPanel({ card, rows, onPick, onAll, nm }) {
   const sub = [card.typeName, card.invName, `strings ${card.strTxt}`, card.sub, card.formTxt].filter(Boolean).join(" · ");
   return (
     <div className="readout" data-readout data-vpanel>
+      {/* v0.61 (TC 13 Dec): ‹ › at the readout's left end, under the neck, as on the Scale tab. */}
+      <span className="rd-n" data-rdnav>
+        <ArrowBtn icon="left" label="Previous voicing" onClick={() => go(-1)} disabled={!rows.length || idx === 0} />
+        <ArrowBtn icon="right" label="Next voicing" onClick={() => go(1)} disabled={!rows.length || idx === rows.length - 1} />
+      </span>
       <div className="rd-t">
         <b className="rd-m" data-summary data-vtitle>{card.nameTxt}{card.no5 ? " · no 5th" : ""}</b>
         <span className="rd-s" data-vsub aria-live="polite">{sub}</span>
       </div>
       <span className="rd-b">
-        <ArrowBtn icon="left" label="Previous voicing" onClick={() => go(-1)} disabled={!rows.length || idx === 0} />
-        <ArrowBtn icon="right" label="Next voicing" onClick={() => go(1)} disabled={!rows.length || idx === rows.length - 1} />
         <Btn quiet data-open={card.id} onClick={() => onAll(card)}>Arpeggio</Btn>
         <SaveStar name={[card.nameTxt + (card.no5 ? " no 5th" : ""), card.typeName, `strings ${card.strTxt}`].filter(Boolean).join(" · ")} />
       </span>

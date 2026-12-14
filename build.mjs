@@ -5,7 +5,7 @@
 //   npm run build              all apps
 //   npm run build -- fretboard one app
 // Output: dist/<app>/ (index.html, manifest.webmanifest, sw.js, icons/, fonts/). The build fails if a core module imports app code, if
-// the page would load anything from another site, or if an app's data check reports a problem (Fretboard Trainer: the
+// the page would load anything from another site, or if an app's data check reports a problem (FretViz: the
 // open-position list, apps/fretboard/data/open-voicings.csv, TC's scale patterns, apps/fretboard/data/scale-patterns.csv, and
 // Help's change list, apps/fretboard/about.js).
 import fs from "node:fs";
@@ -33,7 +33,7 @@ const APPS = {
 };
 
 const fail = (msg) => { console.error("build: " + msg); process.exit(1); };
-// Data files: CSV is read as text (Fretboard Trainer's open-position list).
+// Data files: CSV is read as text (FretViz's open-position list).
 const LOADER = { ".js": "jsx", ".csv": "text" };
 // Browsers the compiled script is written for: the newest syntax it may use (iOS and iPadOS Safari 15 is the oldest).
 const TARGET = ["chrome100", "edge100", "firefox100", "safari15"];

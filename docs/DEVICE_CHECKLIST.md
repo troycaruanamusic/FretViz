@@ -1,4 +1,21 @@
-# Fretboard Trainer · device checklist (v0.57; v0.58 lines first)
+# FretViz · device checklist (v0.57; newer lines first; Fretboard Trainer to v0.61)
+
+## v0.62 Help cut and FretViz (14 Dec 2026): check these first
+D31. iPhone, ⋯ → Help: one screen with the sections closed; Legend, Rules and Links, saving and offline open and close with a tap; Examples open.
+D32. iPhone, Help → Legend beside a Scale view with a position and Over on: each line matches a mark on the neck.
+D33. iPhone and iPad: the head reads FretViz; Safari's tab reads "FretViz · v0.62".
+D34. iPhone or iPad with the app already on the Home Screen: it opens and updates in place with the same Saved views, theme and hand; note whether the Home Screen label still reads "Fretboard" (iOS may keep the name given at install).
+D35. Android Chrome, installed app: the same Saved views and settings after the update; note when the app's name changes to FretViz.
+From v0.62, older lines below that name Fretboard Trainer (or Fretboard), Help's jump links or `fretboard-trainer-saved-views-<date>.json` read FretViz, no jump links and `fretviz-saved-views-<date>.json`.
+
+## v0.61 Over (13 Dec 2026): check these first
+D24. iPhone, `?key=E&over=pmaj&oroot=A` (or Scale → Over: Major pentatonic, Root A): shared notes large light squares, G♯ small gray squares, A in dashed outlines; the readout reads "E major pentatonic", then "over A major pentatonic", then the relation line; Degree in key under it; all of it stays at the top while the list scrolls.
+D25. iPhone, the same view: tap IV, V and vi in Degree in key with the thumb: the neck and the relation line change; the tapped cell is lit; no cell is hard to hit.
+D26. iPhone and iPad, Safari: the Over menu's picker lists None, Scale's chord, Chords and Scales, long names ("Diminished (half-whole)") readable; the Root menu beside it; Numbers from switches the neck's numbers to the Over root.
+D27. An old link with Highlight: Chord tones, `?key=E&show=scale&notes=ct`: opens Over: Scale's chord ("over Emaj7"); Help → Examples → "Chord tones in the scale" does the same.
+D28. iPhone and iPad, Scale with a run chosen: the readout's ‹ › at its left, under the neck; the note chips' window letters underlined in their colors; › right after the last note chip when the chips fit.
+D29. Chord → Voicing on the iPhone: ‹ › at the readout's left; step through voicings with the thumb.
+D30. Projector or a window 1,600 px wide, Over on: from the back of the room, the dashed outlines and the light / gray difference read (they carry no hue).
 
 ## v0.60 audit fixes (13 Dec 2026): check these first
 D17. iPhone, bare address (a private tab, so nothing is stored): Scale on Position 1 C, frets 0–6, the 1 C span lit on the ruler; the readout and the notes row pinned with the neck.

@@ -1,4 +1,4 @@
-// Fretboard Trainer · the Atlas's chord shapes (Chords mode, app-structure plan step 6): every shape of one chord, root and
+// FretViz · the Atlas's chord shapes (Chords mode, app-structure plan step 6): every shape of one chord, root and
 // quality, as cards. Shape kinds: CAGED forms, open-position voicings (TC's list, Round 17), closed triads, drop 2 and drop 3
 // voicings, and shells. Closed, drop 2 and
 // drop 3 shapes are placed as the Chords page places its ladders (v0.34 rules: each tone the next one above the string

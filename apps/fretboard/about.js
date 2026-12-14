@@ -1,4 +1,4 @@
-// Fretboard Trainer · Help's Feedback, Privacy and Changes (v0.56, BACKLOG §1 item 6; review U12, U16, §6.7).
+// FretViz · Help's Feedback, Privacy and Changes (v0.56, BACKLOG §1 item 6; review U12, U16, §6.7).
 // FEEDBACK: the address Help's Feedback link writes to (TC 30 Nov, "for now"; mail only). Emptied, the Feedback paragraph and
 // its jump link are left out of Help (nothing unbuilt is shown, TC 19 Nov) and the build prints a warning. Set it here only.
 export const FEEDBACK = "troycaruanamusic@gmail.com";
@@ -6,6 +6,8 @@ export const FEEDBACK = "troycaruanamusic@gmail.com";
 // The dated change list, newest first: [date (YYYY-MM-DD), version, what changed]. One line per version a reader would notice;
 // detail lives in docs/CHANGELOG.md and the round records. The build checks the order and that the first entry is VERSION.
 export const CHANGES = [
+  ["2026-12-14", "v0.62", "The app is now FretViz (Fretboard Trainer to v0.61). Help is cut to what the screen cannot say: a Legend of the marks, the Rules behind the notes, the Examples, and links, saving and offline."],
+  ["2026-12-13", "v0.61", "Over, on the Scale tab: a chord or a second scale against the scale, each note marked shared, scale only or Over only, with Degree in key to step through the key's triads. Highlight: Chord tones is now Over: Scale's chord. The readout's arrows sit at its left, under the neck; a run's note arrows sit beside its notes, whose windows are named by a colored underline."],
   ["2026-12-13", "v0.60", "A bare address opens on Position 1 C; a screen 1,600 px wide or more opens 0–15 at XL; a link with no Frets fits the screen. The ruler names the window colors whenever the dots carry them. Strings are labeled by number and letter. A dashed ring replaces the hatch on a note moved from below the nut; run steps name their window; Help opens by section. New tab icon."],
   ["2026-12-13", "v0.59", "Tabs: Scale, Chord, Chord finder (was Identify) and Harmony (in Modes' place). Harmony holds Chords (was Chord → In key) and Modes, which now follows the shared Key. Chord → All positions is now Arpeggio, without Pick by and Numbers from; Arpeggio in Harmony · Chords opens the chosen chord there. Links and saved views from earlier versions open where their view now lives."],
   ["2026-12-13", "v0.58", "The family look: new colors in Light and Dark, Fira Sans type, drawn icons, no gold. The neck comes first with a line under it naming what is on it; the controls sit under the neck (in two tabs on a phone). Settings, Filter and Saved open as sheets; Saved, Copy link and Help are in the ⋯ menu."],
@@ -35,8 +37,8 @@ export const showDate = (iso) => { const [y, m, d] = iso.split("-").map(Number);
 // The Feedback link: a mail to FEEDBACK with the version in the subject and the view's link in the body, so a reported
 // mistake can be opened as it was seen. Nothing else about the device goes in it.
 export function feedbackHref(version, link) {
-  const subject = `Fretboard Trainer ${version}`;
-  const body = `\n\n---\nFretboard Trainer ${version}\nView: ${link}\n`;
+  const subject = `FretViz ${version}`;
+  const body = `\n\n---\nFretViz ${version}\nView: ${link}\n`;
   return `mailto:${FEEDBACK}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 

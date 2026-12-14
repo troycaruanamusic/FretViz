@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Fretboard Trainer",
-  "short_name": "Fretboard",
+  "name": "FretViz",
+  "short_name": "FretViz",
   "description": "Scales, chords, chord identification and modes on the guitar neck, in standard tuning.",
   "start_url": "./",
   "scope": "./",

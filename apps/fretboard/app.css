@@ -1,7 +1,6 @@
-  /* Fretboard Trainer · the app's own styles (design build, 13 Dec 2026). The kit and the tokens are core/design.css. */
+  /* FretViz · the app's own styles (design build, 13 Dec 2026). The kit and the tokens are core/design.css. */
 
   /* The phone head keeps the short name: under 460 px "Trainer" is read by screen readers, not shown (v0.54). */
-  @media (max-width:459px){.ttl2{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}}
 
   /* The neck's block: the neck and its readout, full width (the window less 16 px a side, item 121 a), pinned while they take
      60 % of the window height or less (main.jsx sets data-stick). The row under the readout comes with them. */
@@ -10,6 +9,30 @@
   .neck{border-radius:12px 12px 0 0;background:var(--panel2)}
   .ngrid{padding:12px 12px 8px}
   .readout.solo{border-radius:12px;border-top:0}
+  /* The readout's ‹ › (v0.61, TC 13 Dec): at its left end, directly under the neck; the readout's left inset shrinks to match
+     its right one, so the arrows sit at the neck's edge. */
+  .rd-n{display:flex;align-items:center;gap:4px;flex:none}
+  .readout:has(>.rd-n){padding-left:6px}
+  /* Over (v0.61): the relation line, the readout's full width under its title and buttons; each part led by its mark, the
+     marks as on the neck (shared: the large light tile; scale only: the small gray one; Over only: the dashed outline). */
+  /* The Over title line: the set, 14 px under the scale's 16 px title (a qualifier of it), one line on a 390 px phone. */
+  .rd-o{font-size:14px}
+  .rd-rel{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:2px 16px;margin:0;padding:0 8px 4px;font:500 14px/1.35 var(--fc);color:var(--text)}
+  .readout:has(>.rd-n) .rd-rel{padding-left:8px}
+  .relseg{display:inline-flex;align-items:baseline;gap:6px}
+  .relseg b{font-weight:600}
+  .reldeg{color:var(--muted)}
+  .relsw{flex:none;align-self:center;width:12px;height:12px;border-radius:20%;box-sizing:border-box}
+  .relsw-both{background:var(--n-ct);box-shadow:inset 0 0 0 1px var(--dot-edge)}
+  .relsw-so{width:9px;height:9px;background:var(--n-other);box-shadow:inset 0 0 0 1px var(--dot-edge)}
+  .relsw-oo{border:2px dashed var(--text)}
+  /* Degree in key (items 82 a, 129 a): seven equal segments pinned under the readout while Over is on; the caption on its own
+     line on a phone. */
+  .degrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:8px}
+  .degrow .track{display:grid;flex:1 1 320px;max-width:560px}
+  .degrow .seg{min-width:0;padding:0 4px}
+  /* Over's root in the Scale pane: a short menu beside the set's. */
+  .bar .bctl>.sel.oroot{flex:0 0 96px;min-width:96px}
   /* The neck drawing (spec 4, values re-pointed, 7.2): string labels, fret numbers and marker labels in Condensed. */
   .slab{font:600 12px/1 var(--fc);color:var(--muted)}
   /* String labels on a neck (v0.60, audit item 103 a; item 155 c): the number and the open note on one line, 12 px. */
@@ -27,12 +50,16 @@
   /* Rows pinned under the readout. The chosen path's notes (Scale): ‹ tiles › ; each note a tile with its window color as a
      bar. In key's strip: ‹ seven pick tiles ›. */
   .psteps,.strip{display:flex;align-items:center;gap:6px;margin-top:8px}
-  .pstep-chips{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;padding:2px}
+  /* The notes take their own width, so › follows the last one (v0.61, TC 13 Dec); past the row's width they scroll. */
+  .pstep-chips{display:flex;gap:4px;flex:0 1 auto;min-width:0;overflow-x:auto;padding:2px}
   .pchip{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;flex:none;min-width:44px;height:44px;padding:0 6px 0 8px;border-radius:8px;border:var(--ew) solid var(--edge);color:var(--text);white-space:nowrap}
   .pchip-t{display:flex;flex-direction:column;align-items:center;gap:2px}
   .pchip b{font:600 14px/1 var(--fc)}
-  /* The step's window (v0.60, audit item 104 a): its letter on its color, a small marker-shaped tag. */
-  .pwin{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 3px;border-radius:4px;font:600 12px/1 var(--fc);box-shadow:inset 0 0 0 1px var(--dot-edge)}
+  /* The step's window (v0.61, TC 13 Dec): its letter with its color as a bar under it, as Position's tiles and the list's
+     Position column mark a window (v0.60 drew the letter on a block of the color). */
+  .pwins{display:inline-flex;align-items:center;gap:3px}
+  .pwl{position:relative;padding:0 1px 5px;font:600 12px/1 var(--fc)}
+  .pwl::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;background:var(--pos)}
   .pchip small{font:500 11px/1 var(--fc);color:var(--muted)}
   .ptile[data-pos]::after{content:"";position:absolute;left:6px;right:6px;bottom:3px;height:3px;border-radius:2px;background:var(--pos)}
   .pchip[aria-pressed="true"]{background:var(--sel);color:var(--on-sel);border-color:var(--sel)}
@@ -185,7 +212,9 @@
 
   /* Help: a page in place of the view. */
   .helpw{max-width:760px;padding:4px 0 24px}
-  .hjump{margin:0 0 8px;color:var(--muted)}
+  /* v0.62 Help cut: TheoryViz's .lede / .lede.tip and .hint (14 px, muted); the Legend and Rules lines as its Legend rows. */
+  .hlede{margin:0 0 2px;font:400 14px/1.4 var(--fs);color:var(--muted)}.hlede.tip{margin-bottom:10px}
+  .hl{margin:0;padding:0;list-style:none}.hl li{margin:0 0 6px;font:400 14px/1.4 var(--fs);color:var(--muted)}
   .hhd{margin:20px 0 6px;font:600 16px/1.2 var(--fc);color:var(--text);scroll-margin-top:12px}
   /* Help sections (v0.60, audit item 104 a): a disclosure per section, its summary a 44 px row with the family chevron at the
      right, turned while open, as Harmony · Modes' row details. */

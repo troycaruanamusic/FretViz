@@ -1,4 +1,4 @@
-// Fretboard Trainer · the Chord tab (Build A, E9 model; mock-up call 6): Voicing | Arpeggio, a segmented control at the head
+// FretViz · the Chord tab (Build A, E9 model; mock-up call 6): Voicing | Arpeggio, a segmented control at the head
 // of the Chord pane since the design build (TC 13 Dec, item 123 a; sub-tabs above the view from v0.50).
 //   Voicing: one voicing on the neck, the list of the chord's voicings under it (Build C).
 //   Arpeggio: the chord's tones across the neck (v0.41's Neck, Show: Chord; "All positions" until v0.58, renamed by decision

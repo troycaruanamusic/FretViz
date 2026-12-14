@@ -2,7 +2,7 @@
   "name": "fretboard-visualization-tool",
   "private": true,
   "type": "module",
-  "description": "Fretboard Trainer and the shared core for the string-instrument trainer apps",
+  "description": "FretViz (Fretboard Trainer to v0.61) and the shared core for the string-instrument trainer apps",
   "scripts": {
     "build": "node build.mjs"
   },

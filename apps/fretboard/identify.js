@@ -1,4 +1,4 @@
-// Fretboard Trainer · the Atlas's Identify mode (build plan step 7, Identify mock-up of 19 Nov, TC's answers): name a tapped
+// FretViz · the Atlas's Identify mode (build plan step 7, Identify mock-up of 19 Nov, TC's answers): name a tapped
 // shape. A shape is one entry per string, string 1 first: null (muted) or a fret. Names come from the Neck's chord list
 // (CH_QUALS); the matcher allows one omission, the 5th of a 4-note chord, and never the root (no-root names wait for the
 // 9th chords, TC 19 Nov).

@@ -1,4 +1,4 @@
-// Fretboard Trainer · the guitar neck: fret markers, column widths and string-set names. Strings, open pitches, labels,
+// FretViz · the guitar neck: fret markers, column widths and string-set names. Strings, open pitches, labels,
 // gauges and the fret count are the tuning's (tunings.js).
 export const MARKERS = {3:1,5:1,7:1,9:1,12:2,15:1,17:1,19:1,21:1};
 // Column widths at full size: the open column, then frets 1 to the last tapering 60 → 34 px, so a 30 px dot fits every fret.

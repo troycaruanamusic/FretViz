@@ -1,4 +1,4 @@
-// Fretboard Trainer · the app: state, head and tabs.
+// FretViz · the app: state, head and tabs.
 import React, { useState, useEffect } from "../../core/react.js";
 import { createRoot } from "react-dom/client";
 import { THEME, storedTheme, applyTheme } from "../../core/theme.js";
@@ -74,7 +74,6 @@ function FretboardTrainer() {
   // Harmony's view (v0.59): Chords or Modes (Intervals in its own build).
   const [hv, setHv] = useState(URL_INIT.top.hv);
   const [labelMode, setLabelMode] = useState(URL_INIT.top.labelMode);
-  const [isolate, setIsolate] = useState(URL_INIT.top.isolate);
   const [ghost, setGhost] = useState(URL_INIT.top.ghost);
   const [dotColour, setDotColour] = useState(URL_INIT.top.dotColour);
   // Filter (design build): a sheet, opened from the View pane; not kept in links (an old link's more=1 no longer opens it).
@@ -149,19 +148,19 @@ function FretboardTrainer() {
   // neck fits a phone; any other Frets is written. Reloads and Back keep the view, as no value reads as this screen's fit.
   const linkRange = (r) => (r === fitRange() ? null : r);
   useEffect(() => {
-    const st = { top: { page, cshow, hv, labelMode, isolate, ghost, dotColour, more: false, range: linkRange(rangeKey) }, cfg, ch, md, at };
+    const st = { top: { page, cshow, hv, labelMode, ghost, dotColour, more: false, range: linkRange(rangeKey) }, cfg, ch, md, at };
     const url = location.pathname + stateToQuery(st) + location.hash;
     const push = lastView.current !== view;
     lastView.current = view;
     if (url === location.pathname + location.search + location.hash && !push) return;
     try { history[push ? "pushState" : "replaceState"](null, "", url); } catch (e) { /* a sandboxed frame: the URL stays */ }
-  }, [page, cshow, hv, labelMode, isolate, ghost, dotColour, rangeKey, cfg, ch, md, at]);
+  }, [page, cshow, hv, labelMode, ghost, dotColour, rangeKey, cfg, ch, md, at]);
   // The whole state at once, as a link reads it (Back and Forward, an Example, a saved view). The pane closes.
   const applyState = (st) => {
-    setPage(st.top.page); setCshow(st.top.cshow); setHv(st.top.hv); setLabelMode(st.top.labelMode); setIsolate(st.top.isolate); setGhost(st.top.ghost); setDotColour(st.top.dotColour); setMore(false); setRangeRaw(st.top.range || fitRange()); setFitted(!st.top.range);
+    setPage(st.top.page); setCshow(st.top.cshow); setHv(st.top.hv); setLabelMode(st.top.labelMode); setGhost(st.top.ghost); setDotColour(st.top.dotColour); setMore(false); setRangeRaw(st.top.range || fitRange()); setFitted(!st.top.range);
     setCfgRaw(st.cfg); setCh(st.ch); setMd(st.md); setAt(st.at); setPane(null);
   };
-  const liveState = () => ({ top: { page, cshow, hv, labelMode, isolate, ghost, dotColour, more: false, range: linkRange(rangeKey) }, cfg, ch, md, at });
+  const liveState = () => ({ top: { page, cshow, hv, labelMode, ghost, dotColour, more: false, range: linkRange(rangeKey) }, cfg, ch, md, at });
   useEffect(() => {
     const onPop = () => {
       const st = readLink(location.search);
@@ -178,7 +177,7 @@ function FretboardTrainer() {
     const url = location.href;
     const done = (t) => { setCopied(t === "Copied" ? "Link copied" : "Link not copied"); setTimeout(() => setCopied(""), 2000); };
     if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
-      try { await navigator.share({ title: "Fretboard Trainer", url }); } catch (e) { /* dismissed */ }
+      try { await navigator.share({ title: "FretViz", url }); } catch (e) { /* dismissed */ }
       return;
     }
     try { await navigator.clipboard.writeText(url); done("Copied"); return; } catch (e) { /* fall back below */ }
@@ -193,7 +192,7 @@ function FretboardTrainer() {
   // NNS labels (TC, 26 Nov) exist on Harmony · Chords only (Chord → In key to v0.58); every other neck reads a stored NNS as
   // Degrees / Intervals, and the setting comes back when Harmony · Chords is opened again.
   const lm = labelMode === "nns" && !(page === "harmony" && hv === "chords") ? "degree" : labelMode;
-  const globals = { labelMode: lm, isolate, ghost, dotColour, more, setLabelMode, setIsolate, setGhost, setDotColour, setMore, range, setRange, fitted, fitTo, neckSize, hand, pane: paneTab, setPane: setPaneTab };
+  const globals = { labelMode: lm, ghost, dotColour, more, setLabelMode, setGhost, setDotColour, setMore, range, setRange, fitted, fitTo, neckSize, hand, pane: paneTab, setPane: setPaneTab };
   // Key and Major / Minor (state.js keyPatch): a carried root letter goes with another key (Round 9); the Chord tab's chord
   // follows the key only when it is picked from the key (In key degrees).
   // Build B: a chosen path belongs to its key and scale, and takes Position's place, so a Key, Major / Minor, Scale or Mode
@@ -224,12 +223,10 @@ function FretboardTrainer() {
   };
   // A chord's arpeggio, from a voicing (Voicing's readout), a Chord finder card (Round 14 call 5, TC 19 Nov) or Harmony · Chords
   // (decision 76): the Chord tab on Arpeggio ("All positions" to v0.58) with the card's root and quality, and the card's CAGED
-  // window as Position where one window holds the whole shape (else no Position). Strings, Focus and Notes: Chord tones are
-  // cleared.
+  // window as Position where one window holds the whole shape (else no Position). Strings and Focus are cleared.
   const openChord = (card) => {
     dropPath();
     setCfg((c) => ({ ...c, arpMode: "quality", ...qualPatch(card.q, chTon(card.q)), root: card.root, pos: card.pos, strGroup: null, focus: [] }));
-    setIsolate(false);
     go("chord", "all");
   };
   // Chord finder's link to every voicing of its chord: Chord → Voicing on that chord, every type, the filters cleared.
@@ -266,12 +263,12 @@ function FretboardTrainer() {
   return (
     <SavedCtx.Provider value={saved}>
     <div className="page">
-      {/* The head (design build, spec 3.8.1): the name at the left (Fretboard under 460 px; screen readers hear Fretboard
-          Trainer), ⋯ (Saved, Copy link, Help) and ⚙ (Settings) at the right; the Explore tabs under it. Learn · Explore joins the
+      {/* The head (design build, spec 3.8.1): the name at the left (FretViz since v0.62, item 169 a; one word at every width, so
+          the under-460 px short name is gone), ⋯ (Saved, Copy link, Help) and ⚙ (Settings) at the right; the Explore tabs under it. Learn · Explore joins the
           head once the Learn engine exists (TC 19 Nov). */}
       <div className="cw">
         <header className="head">
-          <h1 className="hname">Fretboard<span className="ttl2"> Trainer</span></h1>
+          <h1 className="hname">FretViz</h1>
           <div className="hicons">
             <MoreMenu onSaved={() => showSaved(null)} onCopy={copyLink} onHelp={() => setPane((p) => (p === "help" ? null : "help"))} help={help} />
             <SettingsMenu theme={theme} setTheme={setTheme} hand={hand} setHand={setHand} neckSize={neckSize} setNeckSize={setNeckSize} palette={palette} setPalette={setPalette} />

@@ -1,4 +1,4 @@
-// Fretboard Trainer · CAGED windows, dot colours and chord forms.
+// FretViz · CAGED windows, dot colours and chord forms.
 // Colours are theme variables (Round 15; values per theme in design.css). Neutral dots (DS-05): a value step, chord tones
 // light and other scale tones muted, both with ink labels.
 export const NEUTRAL_CT = "var(--n-ct)", NEUTRAL_OTHER = "var(--n-other)";

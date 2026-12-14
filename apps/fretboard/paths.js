@@ -1,4 +1,4 @@
-// Fretboard Trainer · scale paths (Build B, E9 model, TC 25 Nov): the rows of the Scale tab's list.
+// FretViz · scale paths (Build B, E9 model, TC 25 Nov): the rows of the Scale tab's list.
 //   Runs: one octave on 1, 2 or 3 adjacent strings, from the root or any scale note; two octaves on 5 or 6 adjacent strings
 //   within a 5-fret span. Positions: the 7 three-notes-per-string patterns (7-note scales only); the CAGED windows are the
 //   board's own (cfg.pos) and are listed beside them in the list.
