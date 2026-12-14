@@ -4,7 +4,7 @@ FretViz was Fretboard Trainer to v0.61.
 
 One entry per round, newest first. Rounds before this file was created (v0.21 to v0.50) are recorded in the claude.ai Project "Guitar Fretboard Trainer App" (`claude/fretboard-trainer-*.md`) and in the pull requests.
 
-## v0.63 · Device-feedback round (2026-12-14) — branch `device-feedback-2026-12-14`, on `main` 1a17f42 (PRs #48 and #49 merged)
+## v0.63 · Device-feedback round (2026-12-14) — PR #50, branch `device-feedback-2026-12-14`, on `main` 1a17f42 (PRs #48 and #49 merged)
 TC's device run; items 174–183 all as recommended and 13 a (home-screen install, the current favicon). Record `docs/reviews/Device_Feedback_2026-12-14.md`; scripts, measures and boards in `docs/reviews/device_feedback_2026-12-14/`.
 - Pinned neck (174 a; `main.jsx`, `neck.jsx`, `atlaschords.jsx`, `chords.jsx`, `app.css` `.rdx` `.rdx-p` `[data-compact]`): the neck and the readout's title line always pinned in Rows; the rest with them while both take 60 % of the window, else it scrolls; refit by ResizeObserver and on the faces arriving. Cards unpin (176 a; `data-list`), a card tap scrolls up to the neck. Harmony's title line gains ‹ › (item 184).
 - Pane tabs underlined (175 a; `core/design.css` `.ptabs`). Dot color removed (177; `dots` read only). The list's funnel (178 a; `listfilter.jsx`, `core/ui.jsx` icon `filter`): badge, chips, a Filter sheet; Octave up moved into it (item 186); the bar's Filter is Show. Run note tiles: a color underline, split for two windows, no letters (179). Whole neck on the readout's title line (181; buttons drop under a title that needs the row). Readout: the title takes the row first (`core/design.css` `.readout`, `.rd-t`).
