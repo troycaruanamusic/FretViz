@@ -4,7 +4,7 @@ FretViz was Fretboard Trainer to v0.61.
 
 One entry per round, newest first. Rounds before this file was created (v0.21 to v0.50) are recorded in the claude.ai Project "Guitar Fretboard Trainer App" (`claude/fretboard-trainer-*.md`) and in the pull requests.
 
-## v0.63 · Device-feedback round (2026-12-14) — branch `device-feedback-2026-12-14`, on `main` 1a17f42 (PRs #48, #49 merged)
+## v0.63 · Device-feedback round, second build (2026-12-14) — branch `device-feedback-2026-12-14-b` (draft PR), on `main` 1a17f42 (PRs #48, #49 merged); the first build is PR #50 (branch `device-feedback-2026-12-14`); merge one
 HANDOFF §4 items 174–183, TC's 14 Dec device run. TC's answers: all as recommended; 175 in this app only, with a spec note. Record `docs/reviews/Device_Feedback_2026-12-14.md`; scripts, measures and boards in `docs/reviews/device_feedback_2026-12-14/`.
 - Pinned neck (174 a, 176 a; `main.jsx` fit, `neck.jsx` `NeckBlock`, `app.css` `.rdmore`): the neck and the readout's first row (`.boardwrap`) pinned in Rows and in views with no list; the rest of the readout and the rows under it (`.rdmore`: Over's relation line, a run's notes, Degree in key, In key's strip) pinned under it while the whole block takes 60 % of the window or less, else scrolling; nothing pinned in Cards (`data-cards`; a card tap already scrolled up to the neck) or when the neck and its first row pass 75 % (item 184). ResizeObserver re-measures. The relation line is its own panel band under the readout.
 - Pane tabs (175 a; `core/design.css` `.ptabs`): underline tabs, this app only; the proposed spec change is in `docs/family/README.md`.

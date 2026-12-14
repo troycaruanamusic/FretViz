@@ -1,6 +1,8 @@
 # FretViz · device-feedback round (14 Dec 2026), v0.63
 
-HANDOFF §4 items 174–183, from TC's 14 Dec device run (Project doc `claude/fretviz-device-feedback-2026-12-14.md`). Branch `device-feedback-2026-12-14`, on `main` 1a17f42 (v0.62; PRs #48 and #49 merged). One PR into `main`.
+HANDOFF §4 items 174–183, from TC's 14 Dec device run (Project doc `claude/fretviz-device-feedback-2026-12-14.md`). Branch `device-feedback-2026-12-14-b`, on `main` 1a17f42 (v0.62; PRs #48 and #49 merged); a draft PR into `main`.
+
+**A second build of this round.** When this branch was pushed, another chat had already built the same round as PR #50 (branch `device-feedback-2026-12-14`, 18:08 UTC, items 174–183 and 13 a: install icons; its record has this file's name on that branch). The two were built independently from the same prompt. Merge one, not both: they touch the same files. This branch's item numbers 184–188 collide with PR #50's 184–190 and mean different things; if anything here is ported to #50, renumber it there. The differences are in §5.
 
 Labels: **[F]** fact (measured, computed or read from the code) · **[I]** inference · **[O]** opinion (Claude's call).
 
@@ -69,3 +71,18 @@ The pinned parts (`check_device.json`): state, first block + rest in px, the who
 
 ## 4. Device lines for TC (DEVICE_CHECKLIST D36–D43)
 D36 pinned neck while Rows scroll (Over off and on, a run chosen) · D37 Cards scroll the neck away, a card tap brings it back · D38 underline pane tabs · D39 the lists' funnel, chips, Clear all and Show · D40 run note color bars · D41 ⋯, no ☆, Neutral and Modes links · D42 Whole neck beside or under long titles on 390, 375 and 360 px phones (item 185) · D43 a phone on its side pins nothing (item 184).
+
+## 5. This build beside PR #50 [F from both branches' records; O where marked]
+Same structure in both: the neck block split in two parts (here `.rdmore`, there `.rdx`) pinned by `main.jsx` with a ResizeObserver; Cards unpinned; underline pane tabs in this repo's core; Dot color gone; a funnel `ListFilter` with chips and Octave up moved into the sheet; Saved removed and `ft:saved` left unread; the keep rule for Whole neck; Modes out with `modes.jsx` kept. Differences:
+
+| | This build (`-b`) | PR #50 |
+|---|---|---|
+| What stays pinned past 60 % | The readout's first row with its filter line and Over's "over …" line (they sit beside ‹ ›) (item 186 here) | The title line alone; the filter line scrolls with the rest |
+| No-pin guard | Neck and first row over 75 % (item 184 here) | Over 85 % (its 185) |
+| Harmony · Chords readout | Unchanged (no ‹ ›; the strip's arrows) | ‹ › added on its title line (its 184) |
+| 175 a scope | TC's answer in this chat: FretViz only, a spec note in `docs/family/README.md` | Read as family-wide; proposes the spec and TheoryViz change (its 187) |
+| 13 a install icons | Not in this prompt; not built | Built (icons, manifest and page colors, Help lines) |
+| Checks | `check_device.py` 27 / 27; `check_over.py` 47 / 47; `check_round.py` 53 / 53; `check_behavior.py` 35 / 35; `measure_titles.py`; 160 frames | `check_device.py` 46 / 46 (with installability and an offline launch); `check_over.py` 46 / 46; `check_round.py` 54 / 54; `check_behavior.py` 30 / 30; 152 frames |
+| Device lines | D36–D43 | D36–D47 |
+
+[O] PR #50 covers more (13 a, installability checks) and came first; merging it and porting any of this build's calls TC prefers (the filter line kept pinned, the 75 % guard) is less work for TC than the reverse.
