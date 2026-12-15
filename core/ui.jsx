@@ -8,7 +8,8 @@ import { createPortal } from "react-dom";
 const PATHS = {
   left: "M14.5 6l-6 6 6 6", right: "M9.5 6l6 6-6 6", down: "M6 9.5l6 6 6-6", up: "M6 14.5l6-6 6 6",
   x: "M6.5 6.5l11 11M17.5 6.5l-11 11", plus: "M12 5.5v13M5.5 12h13", minus: "M5.5 12h13",
-  star: "M12 3.8l2.5 5.2 5.6.8-4.1 4 1 5.6L12 16.8l-5 2.6 1-5.6-4.1-4 5.6-.8z",
+  // The list's filter (v0.63, item 178 a): a funnel.
+  filter: "M4.5 5.5h15l-5.75 7v5.25l-3.5 1.75v-7z",
   gear: "M19.08 9.84L21.85 10.26L21.85 13.74L19.08 14.16L18.53 15.47L20.19 17.74L17.74 20.19L15.47 18.53L14.16 19.08L13.74 21.85L10.26 21.85L9.84 19.08L8.53 18.53L6.26 20.19L3.81 17.74L5.47 15.47L4.92 14.16L2.15 13.74L2.15 10.26L4.92 9.84L5.47 8.53L3.81 6.26L6.26 3.81L8.53 5.47L9.84 4.92L10.26 2.15L13.74 2.15L14.16 4.92L15.47 5.47L17.74 3.81L20.19 6.26L18.53 8.53ZM15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0Z",
 };
 export function Icon({ name, size = 20, filled = false }) {
@@ -125,7 +126,9 @@ export function Tabs({ label, items, value, onChange, fit = false, className = "
     </div>
   );
 }
-// Pane tabs (3.8.3): on a phone, the controls under the picture in two tabs (the tab's name · View).
+// Pane tabs (3.8.3): on a phone, the controls under the picture in two tabs (the tab's name · View). v0.63 (item 175 a, TC 14
+// Dec): underline tabs, text on a full-width rule with an ink bar under the open one, so they no longer look like the segmented
+// controls above and below them (proposed to the family spec, 3.8.3).
 export function PaneTabs({ names, value, onChange }) {
   return (
     <div className="ptabs" role="tablist" aria-label="Controls">

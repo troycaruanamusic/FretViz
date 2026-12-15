@@ -5,14 +5,14 @@
 // (TC 25 Nov: as mocked). Shapes come from chordshapes.js; the tuning is an input.
 import React, { useState, useMemo, useEffect } from "../../core/react.js";
 import { THEME } from "../../core/theme.js";
-import { Seg, Track, SegCtl, Sel, Btn, Bar, Grp, LabelsGrp, ClearAll, ArrowBtn, PaneTabs, Icon, useMedia, PHONE_Q, CHORD_LABELS } from "../../core/ui.jsx";
+import { SegCtl, Sel, Btn, Bar, Grp, LabelsGrp, ArrowBtn, PaneTabs, Icon, CHORD_LABELS } from "../../core/ui.jsx";
+import { ListFilter } from "./listfilter.jsx";
 import { MARKERS, inlayAt, neckOf, neckCols, inRange, FULL_RANGE, labelPx } from "./guitar.js";
 import { POS_COLOR, POS_MAJOR, POS_MINOR, formFill, formName, voicingWins } from "./caged.js";
 import { TILE, ROOT, labOn } from "../../core/marker.js";
 import { chordQ } from "./url.js";
 import { FretsGrp, rulerSpans, rulerCells, StrLab } from "./neck.jsx";
 import { CH_TYPES, CH_TYPE_KEYS, INV_LABEL, chAvail, chIvs, chName, chTon, chordCards, strLabel, openRows } from "./chordshapes.js";
-import { SaveStar } from "./savestar.jsx";
 import { DESC } from "./desc.jsx";
 
 // The list's filters and their defaults, so Clear all and Identify's link agree. Type: All or one voicing type.
@@ -176,13 +176,14 @@ const Swatch = ({ forms }) => <span className="vsw" aria-hidden="true" style={{ 
 
 // The readout under the voicing's neck (design build; was the panel under the neck): the voicing and its type, inversion,
 // strings, frets and form; ‹ › through the list, Arpeggio ("All positions" to v0.58, decision 74) on the chord at the voicing's
-// window, and ☆. The chord-tones
+// window (☆ left in v0.63, item 180). The chord-tones
 // row is left out (TC 13 Dec, item 126 a): the title keeps "no 5th" and Labels: Notes names the tones on the neck.
+// v0.63 (items 174 a and 181): the title line (‹ ›, the name, Arpeggio) stays with the neck; the line under it (type, inversion,
+// strings, frets, form) is VoicingSub, in the block under the neck's (.rdx).
 function VoicingPanel({ card, rows, onPick, onAll, nm }) {
   if (!card) return <div className="readout solo" data-readout><div className="rd-t"><b className="rd-m" data-summary>{nm}</b><span className="rd-s">No voicing matches</span></div></div>;
   const idx = rows.findIndex((r) => r.id === card.id);
   const go = (d) => { if (!rows.length) return; const i = idx < 0 ? (d > 0 ? 0 : rows.length - 1) : Math.max(0, Math.min(rows.length - 1, idx + d)); onPick(rows[i]); };
-  const sub = [card.typeName, card.invName, `strings ${card.strTxt}`, card.sub, card.formTxt].filter(Boolean).join(" · ");
   return (
     <div className="readout" data-readout data-vpanel>
       {/* v0.61 (TC 13 Dec): ‹ › at the readout's left end, under the neck, as on the Scale tab. */}
@@ -192,15 +193,14 @@ function VoicingPanel({ card, rows, onPick, onAll, nm }) {
       </span>
       <div className="rd-t">
         <b className="rd-m" data-summary data-vtitle>{card.nameTxt}{card.no5 ? " · no 5th" : ""}</b>
-        <span className="rd-s" data-vsub aria-live="polite">{sub}</span>
       </div>
       <span className="rd-b">
         <Btn quiet data-open={card.id} onClick={() => onAll(card)}>Arpeggio</Btn>
-        <SaveStar name={[card.nameTxt + (card.no5 ? " no 5th" : ""), card.typeName, `strings ${card.strTxt}`].filter(Boolean).join(" · ")} />
       </span>
     </div>
   );
 }
+const voicingSub = (card) => [card.typeName, card.invName, `strings ${card.strTxt}`, card.sub, card.formTxt].filter(Boolean).join(" · ");
 
 // lead: the Chord tab's Show, Root and Quality (Build A). The chord is the Chord tab's one chord (TC, 25 Nov).
 export function VoicingView({ tuning, cfg, at, setAt, globals, onAll, lead }) {
@@ -244,6 +244,8 @@ export function VoicingView({ tuning, cfg, at, setAt, globals, onAll, lead }) {
 
   const nm = chName(croot, cq);
   const filtered = ctype !== "all" || cinv !== null || cset !== null;
+  // The list's filters (v0.63, item 178 a): Type, Strings and Inversion in the Filter sheet, each one on as a chip beside the
+  // funnel in the list's header row.
   const clear = () => set({ ...CH_FILTER_DEFAULT });
   const typeOpts = [["all", "All"], ...CH_TYPES.filter(([k]) => avail.includes(k)).map(([k, full]) => [k, full])];
   const invOpts = INV_SEG.filter(([v]) => !(v === 3 && n3));
@@ -272,11 +274,13 @@ export function VoicingView({ tuning, cfg, at, setAt, globals, onAll, lead }) {
 
   const pane = globals.pane || 1;
   return (
-    <div className="view" data-pane={pane}>
+    <div className="view" data-pane={pane} data-list={view}>
+      {/* Cards unpin the neck (v0.63, item 176 a): a card tap lights the voicing there and scrolls up to it (pick). */}
       <div ref={boardRef} className="boardwrap">
         {onNeck && <VoicingNeck tuning={tuning} card={onNeck} labelMode={labelMode} range={range} size={neckSize} hand={hand} />}
         <VoicingPanel card={onNeck} rows={rows} onPick={(c) => pick(c)} onAll={onAll} nm={nm} />
       </div>
+      {onNeck && <div className="rdx"><div className="rdx-p"><span className="rd-s" data-vsub aria-live="polite">{voicingSub(onNeck)}</span></div></div>}
       <div className="cw">
         <div className="pane">
           <p className="vdesc" data-desc="voicing">{DESC.voicing}</p>
@@ -292,15 +296,20 @@ export function VoicingView({ tuning, cfg, at, setAt, globals, onAll, lead }) {
         <div className="plist-h">
           <h2 className="lhead">Voicings · {nm}</h2>
           <span data-vcount aria-live="polite" className="text-xs text-muted">{rows.length} voicing{rows.length === 1 ? "" : "s"}</span>
-          <div className="plist-c"><SegCtl label="Show as" items={[["rows", "Rows"], ["cards", "Cards"]]} value={view} onChange={(k) => set({ cview: k })} /></div>
+          <div className="plist-c">
+            <SegCtl label="Show as" items={[["rows", "Rows"], ["cards", "Cards"]]} value={view} onChange={(k) => set({ cview: k })} />
+            <span className="lfilt">
+            <ListFilter what="voicings" chips={removes} onClear={clear}>
+              {/* The list's filters (selector table): Type and Strings as dropdowns (six or more values), Inversion segmented. */}
+              <Bar label="Filter">
+                <Grp cap="Type"><Sel label="Type" value={ctype} options={typeOpts} onChange={(v) => set({ ctype: v, clit: null })} /></Grp>
+                <Grp cap="Strings"><Sel label="Strings" value={cset === null ? "" : cset} options={[["", "All"], ...setOpts.map((t) => [t, strLabel(t)])]} onChange={(v) => set({ cset: v === "" ? null : v })} /></Grp>
+                <Grp cap="Inversion"><SegCtl label="Inversion" items={invOpts} value={cinv} onChange={(v) => set({ cinv: v })} /></Grp>
+              </Bar>
+            </ListFilter>
+            </span>
+          </div>
         </div>
-        {/* The list's filters (selector table): Type and Strings as dropdowns (six or more values), Inversion segmented. */}
-        <Bar label="Voicing filters">
-          <Grp cap="Type"><Sel label="Type" value={ctype} options={typeOpts} onChange={(v) => set({ ctype: v, clit: null })} /></Grp>
-          <Grp cap="Strings"><Sel label="Strings" value={cset === null ? "" : cset} options={[["", "All"], ...setOpts.map((t) => [t, strLabel(t)])]} onChange={(v) => set({ cset: v === "" ? null : v })} /></Grp>
-          <Grp cap="Inversion"><SegCtl label="Inversion" items={invOpts} value={cinv} onChange={(v) => set({ cinv: v })} /></Grp>
-          {filtered && <div className="bgrp bclr"><ClearAll onClick={clear} /></div>}
-        </Bar>
 
         {rows.length === 0 ? (
           <div role="status" className="card empty" data-empty>

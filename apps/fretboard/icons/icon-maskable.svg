@@ -1,21 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="0" fill="#0D131A"/>
-<rect x="104" y="130" width="304" height="252" rx="10" fill="#1B2530"/>
-<rect x="104" y="130" width="12" height="252" fill="#C5D0DC"/>
-<rect x="172.4" y="130" width="4" height="252" fill="#5E6F82"/>
-<rect x="230.8" y="130" width="4" height="252" fill="#5E6F82"/>
-<rect x="289.2" y="130" width="4" height="252" fill="#5E6F82"/>
-<rect x="347.6" y="130" width="4" height="252" fill="#5E6F82"/>
-<rect x="104" y="147.0" width="304" height="2.0" fill="#A9B6C4"/>
-<rect x="104" y="189.9" width="304" height="2.6" fill="#A9B6C4"/>
-<rect x="104" y="232.8" width="304" height="3.2" fill="#A9B6C4"/>
-<rect x="104" y="275.7" width="304" height="3.8" fill="#A9B6C4"/>
-<rect x="104" y="318.6" width="304" height="4.4" fill="#A9B6C4"/>
-<rect x="104" y="361.5" width="304" height="5.0" fill="#A9B6C4"/>
-<rect x="123.2" y="298.8" width="44" height="44" rx="11.9" fill="#E5766B"/>
-<rect x="181.6" y="255.6" width="44" height="44" rx="11.9" fill="#E9A15C"/>
-<rect x="240.0" y="212.4" width="44" height="44" rx="11.9" fill="#DDD05A"/>
-<rect x="245.0" y="217.4" width="34" height="34" rx="7.9" fill="none" stroke="#16232F" stroke-width="4"/>
-<rect x="298.4" y="169.2" width="44" height="44" rx="11.9" fill="#7FA8E6"/>
-<rect x="356.8" y="126.0" width="44" height="44" rx="11.9" fill="#7CC68D"/>
+<!-- FretViz, maskable home-screen icon (v0.63, HANDOFF item 13 a): favicon A's split marker on the Dark bench (#12181E, the v0.58
+     Dark token), full bleed. The marker is 280 units square, so its corners sit inside the 80 % safe circle (its diagonal 396 of
+     409.6) and no launcher mask cuts it. icon-maskable-512.png is rendered from it; apple-touch-icon.png from apple-touch.svg. -->
+<rect width="512" height="512" fill="#12181E"/>
+<defs><clipPath id="c"><rect x="116" y="116" width="280" height="280" rx="56"/></clipPath></defs>
+<g clip-path="url(#c)"><rect x="116" y="116" width="280" height="280" fill="#7FA8E6"/><path d="M116 116H396L116 396Z" fill="#DDD05A"/></g>
 </svg>

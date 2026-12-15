@@ -175,9 +175,14 @@
   /* The view's sentence and, on a phone, the pane tabs (3.8.3): equal 44 px buttons, a quiet edge, the open one lit. */
   .pane{margin:12px 0 0}
   .vdesc{margin:0 0 12px;font:400 14px/1.4 var(--fs);color:var(--muted)}
-  .ptabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .ptabs>button{height:44px;border:var(--ew) solid var(--edge);border-radius:8px;color:var(--text);font:600 16px/1.1 var(--fc);padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ptabs>button[aria-selected="true"]{background:var(--sel);color:var(--on-sel);border-color:var(--sel)}
+  /* v0.63 (item 175 a): underline tabs. The labels in text on a 1 px full-width rule; the open one in ink with a 3 px ink bar
+     under it over the rule, the other muted. No frame and no fill, so the four levels (tabs, views, pane tabs, options) no longer
+     share one look. Proposed to the family spec, 3.8.3. */
+  .ptabs{display:grid;grid-template-columns:1fr 1fr;gap:0;box-shadow:inset 0 -1px 0 var(--line)}
+  .ptabs>button{position:relative;height:44px;color:var(--muted);font:600 16px/1.1 var(--fc);padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ptabs>button[aria-selected="true"]{color:var(--text)}
+  .ptabs>button[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px 2px 0 0;background:var(--text)}
+  @media (hover:hover){.ptabs>button:not([aria-selected="true"]):hover{color:var(--text)}}
   @media (min-width:861px){.ptabs{display:none}.pane .vdesc{margin:0}}
   @media (max-width:860px){[data-pane="1"] .bar[data-pane2],[data-pane="2"] .bar[data-pane1]{display:none}}
 
@@ -196,11 +201,12 @@
   .snote{margin:8px 0 0;font:400 14px/1.4 var(--fs);color:var(--muted)}
   @media (min-width:861px){.sheet{left:50%;right:auto;width:min(600px,calc(100vw - 32px));transform:translateX(-50%)}}
 
-  /* The readout (3.8.4): one panel line directly under the picture. */
-  /* When the buttons leave the text under 150 px (a phone with a row or a voicing chosen), they drop to a second line at the
-     right, so the name keeps its width. */
+  /* The readout (3.8.4): one panel line directly under the picture. v0.63 (FretViz items 174 a, 181): the title line holds the
+     arrows, the title and the buttons on one row; the lines under it are .rdx-p, a panel joined to it. The title takes its whole
+     width first: when it and the buttons do not fit one row (a 360 px phone, a long scale name), the buttons drop under it at
+     the right, so the title keeps one line. */
   .readout{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-height:56px;padding:6px 6px 6px 14px;background:var(--panel);border-top:1px solid var(--line);border-radius:0 0 12px 12px}
-  .rd-t{flex:1 1 150px;min-width:0;display:flex;flex-direction:column;gap:2px;padding:4px 0}
+  .rd-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;padding:4px 0}
   .rd-m{font:600 16px/1.2 var(--fc);color:var(--text);overflow-wrap:anywhere}
   .rd-s{font:500 12px/1.3 var(--fc);color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .rd-d{font:600 24px/1.1 var(--fc);color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -208,7 +214,8 @@
   /* keep: the name stays on one line; when the buttons leave it too little room they drop to a second line instead (Harmony ·
      Chords, v0.59: Arpeggio and ☆ beside names as long as "III+maj7 · B augmented major 7th"). Only for a readout whose names
      are a known set that fits one line of the narrowest phone. */
-  .readout.keep .rd-t{min-width:auto}
+  .readout.keep{flex-wrap:wrap}
+  .readout.keep .rd-t{flex:1 1 auto;min-width:auto}
   .readout.keep .rd-m{white-space:nowrap}
 
   /* Lists (3.8.5): on the bench with rules between rows; no card around a row. */

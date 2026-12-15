@@ -1,6 +1,21 @@
 # FretViz · device checklist (v0.57; newer lines first; Fretboard Trainer to v0.61)
 
-## v0.62 Help cut and FretViz (14 Dec 2026): check these first
+## v0.63 device-feedback round (14 Dec 2026): check these first
+D36. iPhone, Scale, Rows, a run chosen: scroll the list with the thumb: the neck, the readout's title line (‹ › and the title, Whole neck at its right), the filters line and the run's notes stay at the top; ‹ › on that line still step the runs while scrolled.
+D37. iPhone, `?key=E&show=scale&over=pmaj&oroot=A`, then a run: scroll: the neck and the title line ("E Major / Ionian", "over A major pentatonic") stay; the relation line, Degree in key and the notes scroll away under them. Note whether this reads as intended or the notes row should stay.
+D38. iPhone, Harmony with Sevenths in a minor key: scroll: the neck and "‹ › iii · …  Arpeggio" stay; the strip scrolls away; ‹ › step the chord.
+D39. iPhone and iPad, Chord → Voicing (Cards, the default): scroll down the cards: the neck scrolls away; tap a card: it lights, and the page scrolls back up to the neck with that voicing on it. Switch to Rows: the neck stays pinned again.
+D40. iPhone, the pane tabs (Scale · View, Chord · View, Harmony · View): read as underlined text, not as a third segmented control; the open one is clear in Light, Dark, Stage and High contrast.
+D41. iPhone, Scale and Voicing lists: the funnel sits in the list's header row; set Octaves 2 and Strings: a badge reads 2 and two chips with ✕ sit beside the funnel; ✕ on a chip clears that one; the funnel's sheet has Clear all. The View pane's button reads Show.
+D42. iPhone, a run's note tiles: no letters; the color underline under each note, split in two colors where two windows share it.
+D43. iPhone and iPad: no ☆ or Saved anywhere; ⋯ holds Copy link and Help. A browser that had Saved views: nothing breaks.
+D44. An old Neutral link, `?key=G&dots=neutral`: opens with CAGED colors; no Dot color control. An old Modes link, `?p=harmony&hv=modes&key=G`: opens Harmony (Chords) in G.
+D45. iPhone (Safari): Share → Add to Home Screen: the icon is the split marker on the dark ground, named FretViz; open it from the Home Screen: no Safari bars; then turn on airplane mode, close the app fully, open it again: it opens and draws the neck. Same on an iPad.
+D46. Android (Chrome): ⋮ → Install app (or Add to Home screen): the icon is the split marker inside the launcher's shape, nothing cut off; open it: its own window, dark title bar; then airplane mode, close it fully, open again: it opens and draws the neck.
+D47. iPhone or iPad with an older FretViz (or Fretboard) already on the Home Screen: note whether the icon changes to the split marker after an update (iOS often keeps the icon taken at install; removing and adding it again takes the new one).
+From v0.63, older lines below that name ☆, Saved, Dot color, Harmony · Modes or the bar's Filter read: none of these (Saved, Dot color and Modes are gone; Filter is Show); lines about window letters on a run's notes read the colored underline.
+
+## v0.62 Help cut and FretViz (14 Dec 2026)
 D31. iPhone, ⋯ → Help: one screen with the sections closed; Legend, Rules and Links, saving and offline open and close with a tap; Examples open.
 D32. iPhone, Help → Legend beside a Scale view with a position and Over on: each line matches a mark on the neck.
 D33. iPhone and iPad: the head reads FretViz; Safari's tab reads "FretViz · v0.62".
