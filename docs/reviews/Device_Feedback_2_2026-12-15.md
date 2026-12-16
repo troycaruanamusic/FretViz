@@ -42,7 +42,7 @@ On a light neck no paler fill can reach 3 : 1 (the full colors measure 1.4–2.9
 ## 3. Checks (built page, Chrome)
 - `check_feedback2.py` (new): **79 / 79**. An independent model of the tint (windows, shapes and formulas typed in the script) against the page: 1,200 positions (12 keys × 10 scales × 5 windows, Octave up off and on), 0 differences. Contrast as above. 191–201 and 172 b.
 - `check_device.py` **46 / 46**, `check_round.py` **54 / 54**, `check_behavior.py` **30 / 30**, `check_over.py` **46 / 46** against v0.63 (with a position's tint taken back out, the neck's markup is identical to v0.63 on 32 link × width pairs). Expectations moved: the Show sheet (196); the form's name read from the tile's label (194); a link's run or position outside its Frets is kept (191); Highlight's tiles (195); the version.
-- `linkcheck.js` in the build: 38 links (three added), and `more=` joins the words a rewritten link must not hold.
+- `linkcheck.js` in the build: 39 links (three added), and `more=` joins the words a rewritten link must not hold.
 - Frames (`capture_feedback2.py`): 158 of v0.64 beside 130 of v0.63, Light and Dark, 360, 390, 834, 1,280 px and a phone on its side: 0 page errors, **0 label wraps or cuts**, 0 sideways page scroll; touch targets under 44 px: only Help's mail link, as before.
 
 ## 4. Measures [F]

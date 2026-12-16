@@ -11,7 +11,7 @@ TC's phone notes on v0.63; 191–201 as recommended, 202 a with the scale-positi
 - View holds Strings (dropdown), Highlight (degree tiles) and Other notes; the Show sheet, its chips and Clear all gone (195 a, 196 a, 197 a). `more` left the state; `more=1` is read past.
 - List foot (192 a, 193 a; `listfoot.jsx`). Harmony tiles without the form name (194 a). Intervals on Chord finder (198 a). Scale menu: Modes; singular counts (199 a).
 - Welcome card and tour (200 a; `intro.jsx`, `ft:welcome`); Help: Take the tour, Show the welcome card; the Legend with its marks drawn (172 b); Rules and Privacy lines. Change list v0.64.
-- Checks: `check_feedback2.py` 79 / 79 (tint model: 1,200 positions, 0 differences; contrast in four themes × two sets); `check_device.py` 46 / 46; `check_round.py` 54 / 54; `check_behavior.py` 30 / 30; `check_over.py` 46 / 46 against v0.63; `linkcheck.js` 38 links; 158 frames, 0 errors, 0 label wraps or cuts. DEVICE_CHECKLIST D48–D58. HANDOFF §4: 170–173, 184–202 settled; new 203–207.
+- Checks: `check_feedback2.py` 79 / 79 (tint model: 1,200 positions, 0 differences; contrast in four themes × two sets); `check_device.py` 46 / 46; `check_round.py` 54 / 54; `check_behavior.py` 30 / 30; `check_over.py` 46 / 46 against v0.63; `linkcheck.js` 39 links; 158 frames, 0 errors, 0 label wraps or cuts. DEVICE_CHECKLIST D48–D58. HANDOFF §4: 170–173, 184–202 settled; new 203–207.
 
 ## v0.63 · Device-feedback round (2026-12-14) — PR #50, branch `device-feedback-2026-12-14`, on `main` 1a17f42 (PRs #48 and #49 merged)
 TC's device run; items 174–183 all as recommended and 13 a (home-screen install, the current favicon). Record `docs/reviews/Device_Feedback_2026-12-14.md`; scripts, measures and boards in `docs/reviews/device_feedback_2026-12-14/`.
