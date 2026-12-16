@@ -1,5 +1,18 @@
 # FretViz · device checklist (v0.57; newer lines first; Fretboard Trainer to v0.61)
 
+## v0.64 device-feedback round 2 (15 Dec 2026): check these first
+D48. iPhone, first open in a private tab: the welcome card sits over the neck. Take a quick tour: four cards, the tab behind changes with each, the whole neck stays in view; Harmony's card says to turn the phone. Done goes back to Scale. Reload: no card.
+D49. iPhone, ⋯ → Help: Take the tour and Show the welcome card both work. Skip leaves the tour in the tab it is on.
+D50. iPhone, Scale, C, Modes, Position 1 C: string 6's E F G and string 5's A B are lighter and flatter, so are D, F and G on strings 2 and 1; the open high E is full. Step ‹ › through the five positions in each theme: the tint reads at arm's length, and the labels on it are clear.
+D51. Same with Settings → CAGED colors: Color-safe. Light is the one to watch for positions 2 A and 5 D.
+D52. iPhone, Chord → Arpeggio with a Position, and Voicing: every chord note is full, none flat.
+D53. iPhone, Scale at 7 frets: the list reads 38 paths (C major pentatonic). Tap a run high on the neck: the window slides to it. Tap a one-string run: Frets widens and the neck scrolls sideways. Note whether staying wide for the next run is a nuisance (item 205).
+D54. iPhone, with a run chosen, slide the Frets window away with ‹ ›: the run stays chosen and the window does not jump back; tap the row again: it comes back.
+D55. iPhone, the foot of a long list (runs, voicing cards): Show 24 more / Show all, and Back to top. Back to top lands at the tabs.
+D56. iPhone, View pane on Scale and on Arpeggio: Strings, Highlight, Other notes in one order; tap degree tiles and dots; the line under the title names each one that is on.
+D57. iPhone, Harmony: the chord tiles stay under the neck while the page scrolls (they scrolled away in v0.63); no form name on them; the line above names the form.
+D58. iPad and laptop: the second row of controls under the neck (Frets, Labels, Strings, Highlight, Other notes) reads in order; Help → Legend: each mark matches the neck, in Light and Dark.
+
 ## v0.63 device-feedback round (14 Dec 2026): check these first
 D36. iPhone, Scale, Rows, a run chosen: scroll the list with the thumb: the neck, the readout's title line (‹ › and the title, Whole neck at its right), the filters line and the run's notes stay at the top; ‹ › on that line still step the runs while scrolled.
 D37. iPhone, `?key=E&show=scale&over=pmaj&oroot=A`, then a run: scroll: the neck and the title line ("E Major / Ionian", "over A major pentatonic") stay; the relation line, Degree in key and the notes scroll away under them. Note whether this reads as intended or the notes row should stay.

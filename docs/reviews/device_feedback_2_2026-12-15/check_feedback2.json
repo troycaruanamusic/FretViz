@@ -1,0 +1,697 @@
+{
+ "checks": [
+  {
+   "check": "202. model: 1200 positions, 9030 tinted notes: the app tints the same notes; each is flat and in the tint, every other full",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "202. C form in C: tinted E F G (6), A B (5), D (2), F G (1); the open high E full",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "202. no tint: Arpeggio with a position",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "202. no tint: Voicing",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "202. no tint: Harmony",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "202. no tint: All",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "202. no tint: a run",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "202. no tint: no position",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "202. no tint: Over on",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "202. the Position 1 C card is tinted as the neck is",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "202. contrast, dark, Standard: tint against the neck 3.28 or more (fill alone), label 4.83 or more, height ≤ 0.72 of the width",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "202. contrast, dark, Color-safe: tint against the neck 3.27 or more (fill alone), label 4.82 or more, height ≤ 0.72 of the width",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "202. contrast, light, Standard: tint against the neck 4.40 or more (edge), label 9.67 or more, height ≤ 0.72 of the width",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "202. contrast, light, Color-safe: tint against the neck 3.95 or more (edge), label 9.95 or more, height ≤ 0.72 of the width",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "202. contrast, stage, Standard: tint against the neck 4.01 or more (fill alone), label 4.83 or more, height ≤ 0.72 of the width",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "202. contrast, stage, Color-safe: tint against the neck 3.99 or more (fill alone), label 4.82 or more, height ≤ 0.72 of the width",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "202. contrast, contrast, Standard: tint against the neck 21.00 or more (edge), label 11.34 or more, height ≤ 0.72 of the width",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "202. contrast, contrast, Color-safe: tint against the neck 21.00 or more (edge), label 12.89 or more, height ≤ 0.72 of the width",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "191. ?show=pentatonic&range=w7-0: 38 paths",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "191. ?show=pentatonic&range=w5-0: 38 paths",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "191. ?show=pentatonic&range=0-21: 38 paths",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "191. ?show=scale&range=w7-0: 54 paths",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "191. ?list=pos&range=w5-0: 5 windows",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "191. a run outside the window slides it to the lowest place that holds it",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "191. Frets slid by hand stay put; the run stays chosen",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "191. tapping the chosen row again brings it back",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "191. a run wider than the window, ending by 15 ([0, 8]): 0–15",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "191. a run past 15 and wider than the window ([5, 17]): Full neck",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "191. both widths found; no errors",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "191. a position outside the window slides it (A: Position 1 C)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "191. a Key change keeps the position and brings it into view",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "191. Voicing: the same list at 5 frets and Full neck (33 voicings); a row outside moves Frets, the whole voicing in view",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "191. Arpeggio: no Position tile is off; one outside the window moves it",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "191. a link that names its Frets opens as written, and Back keeps it",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "192. ?key=G&range=w7-0 at 390: Back to top under the list; a tap goes to the top",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "192. ?key=G&view=cards at 390: Back to top under the list; a tap goes to the top",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "192. ?p=chord&cv=voicing at 390: Back to top under the list; a tap goes to the top",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "192. ?p=chord&cv=voicing&cview=rows at 1280: Back to top under the list; a tap goes to the top",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "192. ?p=chord&cv=voicing at 834: Back to top under the list; a tap goes to the top",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "192. a short list (five positions) has none",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "193. 38 runs as cards: \"Show all 38\", then every card and no button",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "193. 54 runs as cards: \"Show 24 more\", then \"Show all 54\"",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "194. tiles: no form name, the bar kept, the form in the spoken label; the readout names it",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "196. View on ?show=scale: Frets · Labels · Strings · Highlight · Other notes; no Show button, sheet or chips",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "197. Strings: a dropdown, All strings · 1–3 · 2–4 · 3–5 · 4–6",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "195. Highlight: degree tiles, none lit, every note shown, no All · Pick; 44 px or more",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "195. a tile picks a degree, a dot drops it again",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "195–197. a key press picks too; the readout names Strings, Picked and Other notes",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "196. View on ?p=chord&cv=all: Position · Frets · Labels · Strings · Highlight · Other notes; no Show button, sheet or chips",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "197. Strings: a dropdown, All strings · 1–3 · 2–4 · 3–5 · 4–6",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "195. Highlight: degree tiles, none lit, every note shown, no All · Pick; 44 px or more",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "195. a tile picks a degree, a dot drops it again",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "195–197. a key press picks too; the readout names Strings, Picked and Other notes",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "195. off in All, with its line",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "198. Labels on ?show=scale: Degrees; NNS on Harmony only",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "198. Labels on ?p=chord: Intervals; NNS on Harmony only",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "198. Labels on ?p=chord&cv=all: Intervals; NNS on Harmony only",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "198. Labels on ?p=identify: Intervals; NNS on Harmony only",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "198. Labels on ?p=harmony: Intervals; NNS on Harmony only",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "199. the Scale menu's first entry is Modes",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "201. Frets keeps the 5-fret window",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "200. 360 × 780: welcome card, tour through the four tabs (card and tab agree), focus on its button, back to Scale, no history steps",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "200. 360 × 780: the tour card leaves the whole neck in view; Harmony's says to turn the phone",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "200. 360 × 780: not shown again",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "200. 390 × 844: welcome card, tour through the four tabs (card and tab agree), focus on its button, back to Scale, no history steps",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "200. 390 × 844: the tour card leaves the whole neck in view; Harmony's says to turn the phone",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "200. 390 × 844: not shown again",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "200. 834 × 1194: welcome card, tour through the four tabs (card and tab agree), focus on its button, back to Scale, no history steps",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "200. 834 × 1194: the tour card leaves the whole neck in view",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "200. 834 × 1194: not shown again",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "200. 1280 × 800: welcome card, tour through the four tabs (card and tab agree), focus on its button, back to Scale, no history steps",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "200. 1280 × 800: the tour card is on screen",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "200. 1280 × 800: not shown again",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "200. 844 × 390: welcome card, tour through the four tabs (card and tab agree), focus on its button, back to Scale, no history steps",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "200. 844 × 390: the tour card is on screen",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "200. 844 × 390: not shown again",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "200. Start exploring closes it; Help reopens the card (focus on it) and the tour; a tapped tab takes the tour there; Escape stays in the tab",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "172. Legend at 360: 12 lines, each with its mark drawn beside it; Help closed is 771 px tall",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "check": "172. Legend at 1280: 12 lines, each with its mark drawn beside it; Help closed is 662 px tall",
+   "pass": true,
+   "info": ""
+  }
+ ],
+ "contrast": {
+  "dark, Standard": {
+   "C": {
+    "fill": 3.29,
+    "edge": null,
+    "label": 4.83,
+    "full_vs_tint": 1.64,
+    "flat": 0.71
+   },
+   "A": {
+    "fill": 3.28,
+    "edge": null,
+    "label": 4.84,
+    "full_vs_tint": 2.24,
+    "flat": 0.71
+   },
+   "G": {
+    "fill": 3.29,
+    "edge": null,
+    "label": 4.84,
+    "full_vs_tint": 3.05,
+    "flat": 0.71
+   },
+   "E": {
+    "fill": 3.28,
+    "edge": null,
+    "label": 4.85,
+    "full_vs_tint": 2.0,
+    "flat": 0.71
+   },
+   "D": {
+    "fill": 3.28,
+    "edge": null,
+    "label": 4.85,
+    "full_vs_tint": 2.38,
+    "flat": 0.71
+   }
+  },
+  "dark, Color-safe": {
+   "C": {
+    "fill": 3.28,
+    "edge": null,
+    "label": 4.85,
+    "full_vs_tint": 1.7,
+    "flat": 0.71
+   },
+   "A": {
+    "fill": 3.29,
+    "edge": null,
+    "label": 4.84,
+    "full_vs_tint": 3.03,
+    "flat": 0.71
+   },
+   "G": {
+    "fill": 3.3,
+    "edge": null,
+    "label": 4.82,
+    "full_vs_tint": 1.48,
+    "flat": 0.71
+   },
+   "E": {
+    "fill": 3.27,
+    "edge": null,
+    "label": 4.86,
+    "full_vs_tint": 1.79,
+    "flat": 0.71
+   },
+   "D": {
+    "fill": 3.27,
+    "edge": null,
+    "label": 4.86,
+    "full_vs_tint": 3.02,
+    "flat": 0.71
+   }
+  },
+  "light, Standard": {
+   "C": {
+    "fill": 1.58,
+    "edge": 4.86,
+    "label": 9.67,
+    "full_vs_tint": 1.81,
+    "flat": 0.71
+   },
+   "A": {
+    "fill": 1.45,
+    "edge": 4.6,
+    "label": 10.52,
+    "full_vs_tint": 1.62,
+    "flat": 0.71
+   },
+   "G": {
+    "fill": 1.36,
+    "edge": 4.4,
+    "label": 11.26,
+    "full_vs_tint": 1.49,
+    "flat": 0.71
+   },
+   "E": {
+    "fill": 1.52,
+    "edge": 4.7,
+    "label": 10.07,
+    "full_vs_tint": 1.81,
+    "flat": 0.71
+   },
+   "D": {
+    "fill": 1.49,
+    "edge": 4.65,
+    "label": 10.24,
+    "full_vs_tint": 1.69,
+    "flat": 0.71
+   }
+  },
+  "light, Color-safe": {
+   "C": {
+    "fill": 1.48,
+    "edge": 4.66,
+    "label": 10.31,
+    "full_vs_tint": 1.64,
+    "flat": 0.71
+   },
+   "A": {
+    "fill": 1.16,
+    "edge": 3.95,
+    "label": 13.24,
+    "full_vs_tint": 1.18,
+    "flat": 0.71
+   },
+   "G": {
+    "fill": 1.54,
+    "edge": 4.76,
+    "label": 9.95,
+    "full_vs_tint": 1.82,
+    "flat": 0.71
+   },
+   "E": {
+    "fill": 1.44,
+    "edge": 4.53,
+    "label": 10.64,
+    "full_vs_tint": 1.61,
+    "flat": 0.71
+   },
+   "D": {
+    "fill": 1.17,
+    "edge": 3.96,
+    "label": 13.08,
+    "full_vs_tint": 1.18,
+    "flat": 0.71
+   }
+  },
+  "stage, Standard": {
+   "C": {
+    "fill": 4.02,
+    "edge": null,
+    "label": 4.83,
+    "full_vs_tint": 1.64,
+    "flat": 0.71
+   },
+   "A": {
+    "fill": 4.01,
+    "edge": null,
+    "label": 4.84,
+    "full_vs_tint": 2.24,
+    "flat": 0.71
+   },
+   "G": {
+    "fill": 4.02,
+    "edge": null,
+    "label": 4.84,
+    "full_vs_tint": 3.05,
+    "flat": 0.71
+   },
+   "E": {
+    "fill": 4.01,
+    "edge": null,
+    "label": 4.85,
+    "full_vs_tint": 2.0,
+    "flat": 0.71
+   },
+   "D": {
+    "fill": 4.01,
+    "edge": null,
+    "label": 4.85,
+    "full_vs_tint": 2.38,
+    "flat": 0.71
+   }
+  },
+  "stage, Color-safe": {
+   "C": {
+    "fill": 4.0,
+    "edge": null,
+    "label": 4.85,
+    "full_vs_tint": 1.7,
+    "flat": 0.71
+   },
+   "A": {
+    "fill": 4.02,
+    "edge": null,
+    "label": 4.84,
+    "full_vs_tint": 3.03,
+    "flat": 0.71
+   },
+   "G": {
+    "fill": 4.04,
+    "edge": null,
+    "label": 4.82,
+    "full_vs_tint": 1.48,
+    "flat": 0.71
+   },
+   "E": {
+    "fill": 4.0,
+    "edge": null,
+    "label": 4.86,
+    "full_vs_tint": 1.79,
+    "flat": 0.71
+   },
+   "D": {
+    "fill": 3.99,
+    "edge": null,
+    "label": 4.86,
+    "full_vs_tint": 3.02,
+    "flat": 0.71
+   }
+  },
+  "contrast, Standard": {
+   "C": {
+    "fill": 1.85,
+    "edge": 21.0,
+    "label": 11.34,
+    "full_vs_tint": 2.13,
+    "flat": 0.71
+   },
+   "A": {
+    "fill": 1.52,
+    "edge": 21.0,
+    "label": 13.82,
+    "full_vs_tint": 1.66,
+    "flat": 0.71
+   },
+   "G": {
+    "fill": 1.29,
+    "edge": 21.0,
+    "label": 16.25,
+    "full_vs_tint": 1.34,
+    "flat": 0.71
+   },
+   "E": {
+    "fill": 1.68,
+    "edge": 21.0,
+    "label": 12.47,
+    "full_vs_tint": 2.13,
+    "flat": 0.71
+   },
+   "D": {
+    "fill": 1.58,
+    "edge": 21.0,
+    "label": 13.27,
+    "full_vs_tint": 1.82,
+    "flat": 0.71
+   }
+  },
+  "contrast, Color-safe": {
+   "C": {
+    "fill": 1.57,
+    "edge": 21.0,
+    "label": 13.35,
+    "full_vs_tint": 1.81,
+    "flat": 0.71
+   },
+   "A": {
+    "fill": 1.23,
+    "edge": 21.0,
+    "label": 17.1,
+    "full_vs_tint": 1.3,
+    "flat": 0.71
+   },
+   "G": {
+    "fill": 1.63,
+    "edge": 21.0,
+    "label": 12.89,
+    "full_vs_tint": 2.0,
+    "flat": 0.71
+   },
+   "E": {
+    "fill": 1.53,
+    "edge": 21.0,
+    "label": 13.76,
+    "full_vs_tint": 1.78,
+    "flat": 0.71
+   },
+   "D": {
+    "fill": 1.24,
+    "edge": 21.0,
+    "label": 16.9,
+    "full_vs_tint": 1.29,
+    "flat": 0.71
+   }
+  }
+ }
+}

@@ -140,7 +140,7 @@ const URL_FIELDS = [
   ["view", "at", "pview", "rows", String, oneOf("rows", "cards")],
 ];
 const URL_DEFAULT = {
-  top: { page: "scale", cshow: "voicing", hv: "chords", labelMode: "degree", ghost: false, more: false, range: null },
+  top: { page: "scale", cshow: "voicing", hv: "chords", labelMode: "degree", ghost: false, range: null },
   cfg: { root: 0, tonality: "major", scope: "pentatonic", arp: "triad", pos: null, focus: [], keyRoot: 0, keyMode: "major", arpMode: "diatonic", diaLabel: "key", strGroup: null, mode: "ionian", keySpell: null,
     over: null, overRoot: 0, overNum: "scale" },
   ch: { deg: 0, strSet: 0, inv: 0, sev: false, strSet7: 0, inv7: 0, drop3: false, strSet3: 0, inv3: 0, harm: false },
@@ -168,8 +168,6 @@ export function stateToQuery(st) {
   if (!st.cfg.over) q.delete("onum");
   // A Harmony view is always named, so the default can change (Intervals, decision 78) without moving an older link.
   if (st.top.page === "harmony" && !q.has("hv")) q.set("hv", st.top.hv);
-  // More (Build A): the bar's More panel, open or not.
-  if (st.top.more) q.set("more", "1");
   const t = q.toString();
   return t ? "?" + t : "";
 }
@@ -217,7 +215,7 @@ export function queryToState(search) {
   st.cfg = normSpell(st.cfg);
   // A hand-edited link: a quality with a 3rd takes its own Major / Minor, as a click would.
   if (st.cfg.arp !== "triad" && QUAL_T[st.cfg.arp]) st.cfg.tonality = QUAL_T[st.cfg.arp];
-  st.top.more = q.get("more") === "1";
+  // more=1 (the More panel, then the Filter sheet, v0.42–v0.57) names nothing now: its filters are in View (v0.64, item 196 a).
   // Highlight: Chord tones (notes=ct, to v0.60) opens as Over: Scale's chord, unless the link names an Over (v0.61). While
   // Over is on, Highlight is off, so a picked degree (focus) in the same link is dropped, as the control drops it.
   if (st.lg.isolate && !q.has("over")) st.cfg.over = "ct";

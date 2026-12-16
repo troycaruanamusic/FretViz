@@ -5,6 +5,8 @@ export const NEUTRAL_CT = "var(--n-ct)", NEUTRAL_OTHER = "var(--n-other)";
 const LETTERS5 = ["C", "A", "G", "E", "D"];
 // Calmer CAGED set (decision 7 = b), all with ink labels (DS-04); deeper shades in Light and High contrast.
 export const POS_COLOR = Object.fromEntries(LETTERS5.map((L) => [L, `var(--c-${L})`]));
+// The tint of each window color (v0.64, item 202): a position's notes outside its root-to-root span. Values in design.css.
+export const POS_SOFT = Object.fromEntries(LETTERS5.map((L) => [L, `var(--t-${L})`]));
 // Nut-substitute hatch: cut in v0.60 (audit item 104 a; neck.jsx draws a dashed ring). The --h-* tokens stay in design.css
 // for now, unused, so the token read-back is unchanged; they go with the next token pass.
 // The All view's 12 % column tint, per position colour.

@@ -1,17 +1,18 @@
 // FretViz · Chord → Voicing (Build C, E9 model; mock-up of 25 Nov): one voicing on the neck, the panel under it
 // (what is on the neck, ▲ ▼, the chord's tones) and the list of every voicing of the chord under that: Rows | Cards (cards
-// by default, TC 25 Nov), sortable columns, the filters Type, Strings and Inversion. The bar's Frets range keeps the voicings
-// that fit inside it, every copy (TC 25 Nov); Lay out by, Open strings, Max span, Card size and the type definitions went
+// by default, TC 25 Nov), sortable columns, the filters Type, Strings and Inversion. The list covers the whole neck, every copy
+// (v0.64, item 191 a; it kept what fitted Frets to v0.63); Lay out by, Open strings, Max span, Card size and the type definitions went
 // (TC 25 Nov: as mocked). Shapes come from chordshapes.js; the tuning is an input.
 import React, { useState, useMemo, useEffect } from "../../core/react.js";
 import { THEME } from "../../core/theme.js";
 import { SegCtl, Sel, Btn, Bar, Grp, LabelsGrp, ArrowBtn, PaneTabs, Icon, CHORD_LABELS } from "../../core/ui.jsx";
 import { ListFilter } from "./listfilter.jsx";
-import { MARKERS, inlayAt, neckOf, neckCols, inRange, FULL_RANGE, labelPx } from "./guitar.js";
+import { ListFoot } from "./listfoot.jsx";
+import { MARKERS, inlayAt, neckOf, neckCols, inRange, labelPx } from "./guitar.js";
 import { POS_COLOR, POS_MAJOR, POS_MINOR, formFill, formName, voicingWins } from "./caged.js";
 import { TILE, ROOT, labOn } from "../../core/marker.js";
 import { chordQ } from "./url.js";
-import { FretsGrp, rulerSpans, rulerCells, StrLab } from "./neck.jsx";
+import { FretsGrp, rulerSpans, rulerCells, StrLab, useFit } from "./neck.jsx";
 import { CH_TYPES, CH_TYPE_KEYS, INV_LABEL, chAvail, chIvs, chName, chTon, chordCards, strLabel, openRows } from "./chordshapes.js";
 import { DESC } from "./desc.jsx";
 
@@ -78,10 +79,10 @@ export function frame(tuning, cells) {
   return { cols, start: Math.max(0, Math.min(tuning.frets - cols + 1, lo - Math.floor((cols - span) / 2))) };
 }
 
-// Every voicing of the chord that fits the fret range: each shape of every voicing type the quality has, its lowest copy and
-// its copy 12 frets up (TC, 25 Nov: every copy inside the range is a row, as on Scale), with the list's columns.
-export function voicingRows(tuning, root, q, range) {
-  return chordCards(tuning, root, q, CH_TYPE_KEYS, true).filter((c) => inRange(range, c.cells)).map((c) => {
+// Every voicing of the chord on the neck: each shape of every voicing type the quality has, its lowest copy and its copy 12 frets
+// up (TC, 25 Nov), with the list's columns.
+export function voicingRows(tuning, root, q) {
+  return chordCards(tuning, root, q, CH_TYPE_KEYS, true).map((c) => {
     const ss = c.cells.map((x) => x.s + 1);
     const no5 = c.tags.includes("No 5th");
     return {
@@ -215,7 +216,7 @@ export function VoicingView({ tuning, cfg, at, setAt, globals, onAll, lead }) {
   useEffect(() => { if (ctype !== at.ctype || cinv !== at.cinv) set({ ctype, cinv }); });
   const boardRef = React.useRef(null);
 
-  const base = useMemo(() => voicingRows(tuning, croot, cq, range), [tuning, croot, cq, range.key]);
+  const base = useMemo(() => voicingRows(tuning, croot, cq), [tuning, croot, cq]);
   const byType = useMemo(() => base.filter((c) => (ctype === "all" || c.kind === ctype) && (cinv === null || c.inv === cinv)), [base, ctype, cinv]);
   const rows = useMemo(() => sortVoicings(byType.filter((c) => cset === null || c.tok === cset), csort, cdesc), [byType, cset, csort, cdesc]);
   // Strings on offer: the string sets of the chosen type and inversion, plus the chosen one.
@@ -223,12 +224,15 @@ export function VoicingView({ tuning, cfg, at, setAt, globals, onAll, lead }) {
     const toks = [...new Set(byType.map((c) => c.tok).concat(cset ? [cset] : []))];
     return toks.sort((a, b) => +a[0] - +b[0] || a.length - b.length || +a[a.length - 1] - +b[b.length - 1]);
   }, [byType, cset]);
-  // The voicing on the neck: the chosen one if the list holds it, else the first row.
-  const onNeck = rows.find((c) => c.id === clit) || rows[0] || null;
+  // The voicing on the neck: the chosen one if the list holds it, else the first row in the frets shown, else the first row. One
+  // outside the frets shown moves them (v0.64, item 191 a).
+  const onNeck = rows.find((c) => c.id === clit) || rows.find((c) => inRange(range, c.cells)) || rows[0] || null;
+  useFit(globals, onNeck ? [onNeck.id, croot, cq].join("|") : null, onNeck ? [onNeck.cells] : []);
 
   // Paging (Build B's rule): a new list starts at its first page; the chosen row is always shown.
   const [shown, setShown] = useState(PAGE[view]);
-  const listKey = [croot, cq, ctype, cinv, cset, csort, cdesc, view, range.key].join("|");
+  const body = React.useRef(null);
+  const listKey = [croot, cq, ctype, cinv, cset, csort, cdesc, view].join("|");
   useEffect(() => { setShown(PAGE[view]); }, [listKey]);
   const ci = onNeck ? rows.findIndex((r) => r.id === onNeck.id) : -1;
   const limit = Math.max(shown, ci + 1);
@@ -236,6 +240,7 @@ export function VoicingView({ tuning, cfg, at, setAt, globals, onAll, lead }) {
   // A row tap puts it on the neck; when the neck is off screen it comes into view (Build B call 9).
   const pick = (c, scroll = false) => {
     set({ clit: c.id });
+    globals.askFit();
     const el = boardRef.current;
     if (!scroll || !el) return;
     const r = el.getBoundingClientRect();
@@ -243,7 +248,6 @@ export function VoicingView({ tuning, cfg, at, setAt, globals, onAll, lead }) {
   };
 
   const nm = chName(croot, cq);
-  const filtered = ctype !== "all" || cinv !== null || cset !== null;
   // The list's filters (v0.63, item 178 a): Type, Strings and Inversion in the Filter sheet, each one on as a chip beside the
   // funnel in the list's header row.
   const clear = () => set({ ...CH_FILTER_DEFAULT });
@@ -260,7 +264,7 @@ export function VoicingView({ tuning, cfg, at, setAt, globals, onAll, lead }) {
   };
   const sortName = COLS.find(([k]) => k === csort)[1];
 
-  // Empty state: why nothing matches, a Remove for each filter and, under a narrower fret range, the whole neck.
+  // Empty state: why nothing matches, and a Remove for each filter.
   const removes = [
     ctype !== "all" && [`Type: ${CH_TYPES.find(([k]) => k === ctype)[1]}`, () => set({ ctype: "all" })],
     cset !== null && [`Strings ${strLabel(cset)}`, () => set({ cset: null })],
@@ -269,8 +273,7 @@ export function VoicingView({ tuning, cfg, at, setAt, globals, onAll, lead }) {
   const why = ctype === "open" && !openRows(tuning, croot, cq).length ? `The open-position list has no ${nm} voicing.`
     : cinv !== null && cinv > 0 && (ctype === "caged" || ctype === "shell")
       ? <React.Fragment>{ctype === "shell" ? "Shells always have" : "CAGED forms always have"} the root in the bass, so <b className="text-body" style={{ fontWeight: 600 }}>Inversion: {INV_SEG.find(([v]) => v === cinv)[1]}</b> leaves none.</React.Fragment>
-      : !filtered ? `No ${nm} voicing fits frets ${range.label}.`
-        : `The filters leave none${range.full ? "" : ` inside frets ${range.label}`}.`;
+      : "The filters leave none.";
 
   const pane = globals.pane || 1;
   return (
@@ -311,13 +314,13 @@ export function VoicingView({ tuning, cfg, at, setAt, globals, onAll, lead }) {
           </div>
         </div>
 
+        <div ref={body}>
         {rows.length === 0 ? (
           <div role="status" className="card empty" data-empty>
             <h2>No {nm} voicings match</h2>
             <p className="text-sm text-muted" style={{ margin: 0, lineHeight: 1.45, maxWidth: 560 }}>{why}</p>
             <div className="flex flex-wrap" style={{ gap: 8 }}>
               {removes.map(([t, rm]) => <Btn quiet key={t} onClick={rm}>Remove {t}</Btn>)}
-              {!range.full && <Btn quiet onClick={() => globals.setRange(FULL_RANGE)}>Frets 0–{tuning.frets}</Btn>}
             </div>
           </div>
         ) : view === "rows" ? (
@@ -356,9 +359,8 @@ export function VoicingView({ tuning, cfg, at, setAt, globals, onAll, lead }) {
             </div>
           </React.Fragment>
         )}
-        {rows.length > limit && (
-          <p style={{ margin: "10px 0 0" }}><Btn quiet data-showmore onClick={() => setShown(limit + PAGE[view])}>Show {Math.min(PAGE[view], rows.length - limit)} more ({rows.length - limit} left)</Btn></p>
-        )}
+        </div>
+        <ListFoot body={body} total={rows.length} limit={limit} page={PAGE[view]} onMore={() => setShown(limit + PAGE[view])} />
       </section>
       </div>
     </div>

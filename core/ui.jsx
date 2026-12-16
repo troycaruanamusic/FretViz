@@ -88,7 +88,8 @@ export function Sel({ label, value, onChange, options, gold, cls = "", ...rest }
     </select>
   );
 }
-// Labels on the Chord tab: Degrees are named Intervals (labels round, TC 26 Nov).
+// Labels on a chord view (Chord, Chord finder, Harmony): Degrees are named Intervals (labels round, TC 26 Nov; Chord finder since
+// v0.64, item 198 a). A scale's are Degrees.
 export const CHORD_LABELS = [["degree", "Intervals"], ["name", "Notes"], ["none", "None"]];
 // In key adds NNS (TC, 26 Nov).
 export const INKEY_LABELS = [["degree", "Intervals"], ["name", "Notes"], ["nns", "NNS"], ["none", "None"]];

@@ -4,6 +4,15 @@ FretViz was Fretboard Trainer to v0.61.
 
 One entry per round, newest first. Rounds before this file was created (v0.21 to v0.50) are recorded in the claude.ai Project "Guitar Fretboard Trainer App" (`claude/fretboard-trainer-*.md`) and in the pull requests.
 
+## v0.64 · Device-feedback round 2 (2026-12-15) — branch `device-feedback-2-2026-12-15`, on `main` 5837f89 (PR #50 merged; #51 closed)
+TC's phone notes on v0.63; 191–201 as recommended, 202 a with the scale-position rule, 172 b. Record `docs/reviews/Device_Feedback_2_2026-12-15.md`; scripts, measures and boards in `docs/reviews/device_feedback_2_2026-12-15/`.
+- Frets zooms the neck only; lists cover the whole neck; a row outside the frets shown moves them (191 a; `guitar.js` `fitKey`, `neck.jsx` `useFit`, `main.jsx` `fitTo` `askFit` `hold`; `fitted`, `winFits` gone). Reverses half of Build C (25 Nov).
+- Tint (202): `neck.jsx` `posTint`, `chordshapes.js` `formCells`, `caged.js` `POS_SOFT`, `core/marker.js` `flat`, tokens `--t-C` … `--t-D`, `--t-lab` (`tint_tokens.py`); position cards too.
+- View holds Strings (dropdown), Highlight (degree tiles) and Other notes; the Show sheet, its chips and Clear all gone (195 a, 196 a, 197 a). `more` left the state; `more=1` is read past.
+- List foot (192 a, 193 a; `listfoot.jsx`). Harmony tiles without the form name (194 a). Intervals on Chord finder (198 a). Scale menu: Modes; singular counts (199 a).
+- Welcome card and tour (200 a; `intro.jsx`, `ft:welcome`); Help: Take the tour, Show the welcome card; the Legend with its marks drawn (172 b); Rules and Privacy lines. Change list v0.64.
+- Checks: `check_feedback2.py` 79 / 79 (tint model: 1,200 positions, 0 differences; contrast in four themes × two sets); `check_device.py` 46 / 46; `check_round.py` 54 / 54; `check_behavior.py` 30 / 30; `check_over.py` 46 / 46 against v0.63; `linkcheck.js` 38 links; 158 frames, 0 errors, 0 label wraps or cuts. DEVICE_CHECKLIST D48–D58. HANDOFF §4: 170–173, 184–202 settled; new 203–207.
+
 ## v0.63 · Device-feedback round (2026-12-14) — PR #50, branch `device-feedback-2026-12-14`, on `main` 1a17f42 (PRs #48 and #49 merged)
 TC's device run; items 174–183 all as recommended and 13 a (home-screen install, the current favicon). Record `docs/reviews/Device_Feedback_2026-12-14.md`; scripts, measures and boards in `docs/reviews/device_feedback_2026-12-14/`.
 - Pinned neck (174 a; `main.jsx`, `neck.jsx`, `atlaschords.jsx`, `chords.jsx`, `app.css` `.rdx` `.rdx-p` `[data-compact]`): the neck and the readout's title line always pinned in Rows; the rest with them while both take 60 % of the window, else it scrolls; refit by ResizeObserver and on the faces arriving. Cards unpin (176 a; `data-list`), a card tap scrolls up to the neck. Harmony's title line gains ‹ › (item 184).

@@ -63,8 +63,9 @@ export function neckCols(tuning, g, lo = 0, hi = tuning.frets) {
 // 24 px (p-3).
 export const NECK_PAD = 32 + 24;
 export const neckMinWidth = (tuning, g, lo = 0, hi = tuning.frets) => g.labW + colMins(tuning, g, lo, hi).reduce((a, c) => a + c.min, 0);
-// Frets (Build C, E9 model; mock-up of 25 Nov): the part of the neck shown. The necks draw only these frets and the lists under
-// them keep only what fits inside (TC, 25 Nov). One setting for the Scale and Chord tabs, in the link.
+// Frets (Build C, E9 model; mock-up of 25 Nov): the part of the neck shown. The necks draw only these frets; the lists under them
+// cover the whole neck since v0.64 (item 191 a; they kept only what fits inside from Build C to v0.63). One setting for the Scale
+// and Chord tabs, in the link.
 // v0.50 (TC 29 Nov): Full neck, 0–15, or a window of 5 or 7 frets that slides a fret at a time (key w5-3 = frets 3–7). The
 // v0.44–v0.49 ranges read as 0–15 (0-12) or Full (the rest).
 export const FULL_RANGE = "0-21";
@@ -118,6 +119,15 @@ export function screenView(tuning) {
     const fine = window.matchMedia("(pointer: fine)").matches;
     return firstView(tuning, document.documentElement.clientWidth - (fine ? 17 : 0), window.innerHeight, window.innerWidth);
   } catch (e) { return { range: FULL_RANGE, size: "L", kind: "unknown" }; }
+}
+// v0.64 (item 191 a, TC 15 Dec; reverses Build C's other half): Frets zooms the neck only, and the lists cover the whole neck. A
+// row (a run, a position, a voicing) that lies outside the frets shown moves them: a window slides to the lowest place that holds
+// it, or, where the row is wider than the window, Frets widens to 0–15, else to the full neck. null: the row is already in view.
+export function fitKey(r, cells) {
+  if (!cells.length || inRange(r, cells)) return null;
+  const fs = cells.map((c) => c.f), lo = Math.min(...fs), hi = Math.max(...fs);
+  if (r.n && hi - lo < r.n) return windowKey(r.n, hi - r.n + 1);
+  return hi <= 15 ? "0-15" : FULL_RANGE;
 }
 // Cells inside the range.
 export const inRange = (r, cells) => cells.every((c) => c.f >= r.lo && c.f <= r.hi);

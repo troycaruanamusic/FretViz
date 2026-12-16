@@ -35,6 +35,17 @@
      theme blocks so it wins at equal specificity. Unchanged by the design build (spec 4). */
   :root[data-dots="cb"]{--c-C:#E57697;--c-A:#FFC08B;--c-G:#9E9001;--c-E:#6B9CF9;--c-D:#6FDDDC;--h-C:color-mix(in srgb,var(--c-C) 55%,#fff);--h-A:color-mix(in srgb,var(--c-A) 55%,#fff);--h-G:color-mix(in srgb,var(--c-G) 55%,#fff);--h-E:color-mix(in srgb,var(--c-E) 55%,#fff);--h-D:color-mix(in srgb,var(--c-D) 55%,#fff)}
 
+  /* The tint of each window color (v0.64, FretViz item 202): a position's notes outside its root-to-root span. Made by
+     docs/reviews/device_feedback_2_2026-12-15/tint_tokens.py. Dark and Stage: mixed toward the neck to one luminance, 3.3 : 1 or
+     more against it on the fill alone, the label white at 4.8 : 1. Light and High contrast: a pale mix, where a paler fill cannot
+     reach 3 : 1 on a light neck, so the tile's edge (--dot-edge) carries it at 3.9 : 1 or more. */
+  :root,:root[data-theme="dark"],:root[data-theme="stage"]{--t-C:#A75D57;--t-A:#906A46;--t-G:#767440;--t-E:#57739B;--t-D:#4F7B5F;--t-lab:#FFFFFF}
+  :root[data-theme="light"]{--t-C:#E5B3AB;--t-A:#E3C19A;--t-G:#D8CF8E;--t-E:#B0C4E1;--t-D:#A5CEAD;--t-lab:#12181E}
+  :root[data-theme="contrast"]{--t-C:#F3ADA6;--t-A:#F8CA8C;--t-G:#F2E48C;--t-E:#AEC9F5;--t-D:#A1DBAF;--t-lab:#000000}
+  :root[data-dots="cb"]{--t-C:#A45B74;--t-A:#866D58;--t-G:#7C740C;--t-E:#4F71B0;--t-D:#427A7E;}
+  :root[data-theme="light"][data-dots="cb"]{--t-C:#E9B8C4;--t-A:#F5D9BF;--t-G:#C9C481;--t-E:#B2C9F0;--t-D:#B4E6E3;}
+  :root[data-theme="contrast"][data-dots="cb"]{--t-C:#F3C1D0;--t-A:#FFE3CB;--t-G:#D3CD8D;--t-E:#BCD2FC;--t-D:#BEF0EF;}
+
   /* Base. */
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--bg);color:var(--text);font:400 14px/1.4 var(--fs);-webkit-text-size-adjust:100%}

@@ -3,7 +3,7 @@
 // identify.js.
 import React, { useMemo, useEffect } from "../../core/react.js";
 import { THEME } from "../../core/theme.js";
-import { Btn, Bar, Grp, LabelsGrp, Icon, useMedia, PHONE_Q } from "../../core/ui.jsx";
+import { Btn, Bar, Grp, LabelsGrp, CHORD_LABELS, Icon, useMedia } from "../../core/ui.jsx";
 import { CardGrid, AtlasCard } from "../../core/atlas.jsx";
 import { TILE, ROOT, labOn } from "../../core/marker.js";
 import { MARKERS, colPx, inlayAt } from "./guitar.js";
@@ -102,8 +102,7 @@ function NameList({ list, chosen, onPick }) {
   );
 }
 
-// range (Build C): the fret range, so the count on the link to Chord is the Voicing list's.
-export function IdentifyPage({ tuning, at, setAt, labelMode, setLabelMode, onOpen, toVoicings, range, hand = "right" }) {
+export function IdentifyPage({ tuning, at, setAt, labelMode, setLabelMode, onOpen, toVoicings, hand = "right" }) {
   const { ishape: shape, iname } = at;
   const set = (p) => setAt((a) => ({ ...a, ...p }));
   // Every change of shape is one undo step and drops the chosen name, so the new shape opens on its first name.
@@ -130,8 +129,8 @@ export function IdentifyPage({ tuning, at, setAt, labelMode, setLabelMode, onOpe
     if (!chosen) return null;
     const { root, q, gen, ctx } = chosen, nm = ctx.rn + ctx.sfx;
     const all = chordCards(tuning, root, q, CH_TYPE_KEYS, false);
-    // The Voicing list's count for the chord with its filters cleared (Build C: every copy inside the fret range).
-    const total = voicingRows(tuning, root, q, range).length;
+    // The Voicing list's count for the chord with its filters cleared.
+    const total = voicingRows(tuning, root, q).length;
     if (gen) {
       const fam = chordCards(tuning, root, q, [gen.kind], false);
       if (gen.k) fam.push(gen);
@@ -140,7 +139,7 @@ export function IdentifyPage({ tuning, at, setAt, labelMode, setLabelMode, onOpe
     const mine = shapeCard(tuning, root, q, info.cells);
     const lowest = [...all].sort(chSort).slice(0, LOWEST);
     return { head: `${nm} · your shape and the lowest ${lowest.length}`, note: chAvail(q).includes("caged") ? "" : `${nm} has no CAGED form; these come from its other voicing types.`, count: null, lit: mine.id, cards: [mine, ...lowest], total };
-  }, [tuning, chosen && chosen.id, shape.join(","), range.key]);
+  }, [tuning, chosen && chosen.id, shape.join(",")]);
 
   const toChords = () => toVoicings(chosen.root, chosen.q);
   const plainNotes = info.pcs.map((p) => PLAIN[p]).join(" ");
@@ -170,7 +169,8 @@ export function IdentifyPage({ tuning, at, setAt, labelMode, setLabelMode, onOpe
             <Btn quiet onClick={undo} disabled={!HIST.length} data-undo>Undo</Btn>
             <Btn quiet onClick={clearShape} disabled={empty} data-clear>Clear</Btn>
           </Grp>
-          <LabelsGrp value={labelMode} set={setLabelMode} />
+          {/* Intervals, as on every chord view (item 198 a; Degrees to v0.63). */}
+          <LabelsGrp value={labelMode} set={setLabelMode} opts={CHORD_LABELS} />
         </Bar>
 
       {chosen && (
