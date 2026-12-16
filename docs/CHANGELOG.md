@@ -4,7 +4,7 @@ FretViz was Fretboard Trainer to v0.61.
 
 One entry per round, newest first. Rounds before this file was created (v0.21 to v0.50) are recorded in the claude.ai Project "Guitar Fretboard Trainer App" (`claude/fretboard-trainer-*.md`) and in the pull requests.
 
-## v0.64 · Device-feedback round 2 (2026-12-15) — branch `device-feedback-2-2026-12-15`, on `main` 5837f89 (PR #50 merged; #51 closed)
+## v0.64 · Device-feedback round 2 (2026-12-15) — PR #52, branch `device-feedback-2-2026-12-15`, on `main` 5837f89 (PR #50 merged; #51 closed)
 TC's phone notes on v0.63; 191–201 as recommended, 202 a with the scale-position rule, 172 b. Record `docs/reviews/Device_Feedback_2_2026-12-15.md`; scripts, measures and boards in `docs/reviews/device_feedback_2_2026-12-15/`.
 - Frets zooms the neck only; lists cover the whole neck; a row outside the frets shown moves them (191 a; `guitar.js` `fitKey`, `neck.jsx` `useFit`, `main.jsx` `fitTo` `askFit` `hold`; `fitted`, `winFits` gone). Reverses half of Build C (25 Nov).
 - Tint (202): `neck.jsx` `posTint`, `chordshapes.js` `formCells`, `caged.js` `POS_SOFT`, `core/marker.js` `flat`, tokens `--t-C` … `--t-D`, `--t-lab` (`tint_tokens.py`); position cards too.
