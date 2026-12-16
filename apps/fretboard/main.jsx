@@ -21,6 +21,7 @@ import { rangeOf, storedNeckSize, saveNeckSize, screenView } from "./guitar.js";
 import { stateToQuery, queryToState, URL_INIT, qualPatch } from "./url.js";
 import { chTon } from "./chordshapes.js";
 import { CH_FILTER_DEFAULT } from "./atlaschords.jsx";
+import { Welcome, Tour, TOUR, welcomeSeen, saveWelcome } from "./intro.jsx";
 
 // The screen at load (v0.51): the first-run Frets and Neck size.
 const SCREEN = screenView(STANDARD);
@@ -56,33 +57,41 @@ function FretboardTrainer() {
   const hv = "chords";
   const [labelMode, setLabelMode] = useState(URL_INIT.top.labelMode);
   const [ghost, setGhost] = useState(URL_INIT.top.ghost);
-  // Filter (design build): a sheet, opened from the View pane; not kept in links (an old link's more=1 no longer opens it).
-  const [more, setMore] = useState(false);
   // The pane tab on a phone (design build, item 132 a: the tab's name · View): 1 the tab's own controls, 2 View.
   const [paneTab, setPaneTab] = useState(1);
   // Frets (Build C): the part of the neck shown on Scale and Chord, in the link. Neck size: per browser, as Theme (Settings).
   // Phone fit (v0.51): a bare address opens Frets for the screen, and Neck size follows the screen until one is picked. v0.60
   // (item 100 a): a link with no Frets value fits the screen too (URL_INIT's null).
   const [rangeKey, setRangeRaw] = useState(() => URL_INIT.top.range || SCREEN.range);
-  // Fitted: Frets came from the screen (a bare address or a link with no Frets), not from the reader or the link. While it is,
-  // a window slides to hold the link's Position rather than drop it (neck.jsx); any Frets the reader picks ends it.
-  const [fitted, setFitted] = useState(() => !URL_INIT.top.range);
-  const setRange = (v) => { setFitted(false); setRangeRaw(v); };
-  const fitTo = (v) => setRangeRaw(v);
+  // Frets follows what is on the neck (v0.64, item 191 a; neck.jsx useFit): fitTo moves it, askFit asks for it again when the row
+  // already chosen is tapped. hold: a view just opened from a link or Back that names its Frets keeps them as written; the
+  // effect below ends it after that first draw (a child's effects run before its parent's).
+  const [fitN, setFitN] = useState(0);
+  const askFit = () => setFitN((n) => n + 1);
+  const hold = React.useRef(!!URL_INIT.top.range);
+  useEffect(() => { hold.current = false; });
   const [neckSize, setNeckSizeRaw] = useState(() => storedNeckSize() || SCREEN.size);
   const setNeckSize = (v) => { saveNeckSize(v); setNeckSizeRaw(v); };
   const range = rangeOf(tuning, rangeKey);
   // Help (a page in place of the tab); null: the tab.
   const [pane, setPane] = useState(null);
   const help = pane === "help";
+  // The intro cards (v0.64, item 200 a; intro.jsx). welcome: the card over the neck, on the first run or from Help ("help": focus
+  // moves to it). tour: on or off, its card always the open tab's; tourFrom, the view it began in, comes back at Done. A tour's tab changes are no
+  // history steps (noPush), so Back does not walk through it.
+  const [welcome, setWelcome] = useState(() => (welcomeSeen() ? null : "first"));
+  const [tour, setTour] = useState(false);
+  const tourFrom = React.useRef(null);
+  const noPush = React.useRef(false);
   // Phone on its side (v0.52, HANDOFF §4 item 7 a): the head and bar take most of a screen under 500 px tall, so the page
   // scrolls the neck's block (the neck and its readout) to the top once at load: a bare address and, since v0.60 (audit item
   // 100 a: the lesson pilot sends links to phones), a link too. Every later visit to the tab stays put.
+  // On the first run it waits until the welcome card is closed (v0.64), as the card sits above the neck.
   useEffect(() => {
-    if (SCREEN.kind !== "phone on its side") return undefined;
+    if (SCREEN.kind !== "phone on its side" || welcome || tour) return undefined;
     const id = requestAnimationFrame(() => { const b = document.querySelector(".boardwrap"); if (b) b.scrollIntoView({ block: "start" }); });
     return () => cancelAnimationFrame(id);
-  }, []);
+  }, [!!welcome]);
   // Pinned neck (v0.57, TC 30 Nov; v0.63, item 174 a, TC 14 Dec). Each view draws the neck's block in two parts: .boardwrap
   // (the neck and the readout's title line: ‹ ›, the title, Whole neck or Arpeggio) and .rdx (the rest of the readout: the
   // filters named, Over's relation line, Degree in key, a run's notes, Harmony's chord strip). In Rows (and on views with no
@@ -139,23 +148,25 @@ function FretboardTrainer() {
   // neck fits a phone; any other Frets is written. Reloads and Back keep the view, as no value reads as this screen's fit.
   const linkRange = (r) => (r === fitRange() ? null : r);
   useEffect(() => {
-    const st = { top: { page, cshow, hv, labelMode, ghost, more: false, range: linkRange(rangeKey) }, cfg, ch, at };
+    const st = { top: { page, cshow, hv, labelMode, ghost, range: linkRange(rangeKey) }, cfg, ch, at };
     const url = location.pathname + stateToQuery(st) + location.hash;
-    const push = lastView.current !== view;
+    const push = lastView.current !== view && !noPush.current;
     lastView.current = view;
     if (url === location.pathname + location.search + location.hash && !push) return;
     try { history[push ? "pushState" : "replaceState"](null, "", url); } catch (e) { /* a sandboxed frame: the URL stays */ }
   }, [page, cshow, hv, labelMode, ghost, rangeKey, cfg, ch, at]);
+  useEffect(() => { noPush.current = false; });
   // The whole state at once, as a link reads it (Back and Forward, an Example). Help closes.
   const applyState = (st) => {
-    setPage(st.top.page); setCshow(st.top.cshow); setLabelMode(st.top.labelMode); setGhost(st.top.ghost); setMore(false); setRangeRaw(st.top.range || fitRange()); setFitted(!st.top.range);
+    setPage(st.top.page); setCshow(st.top.cshow); setLabelMode(st.top.labelMode); setGhost(st.top.ghost); setRangeRaw(st.top.range || fitRange()); hold.current = !!st.top.range;
     setCfgRaw(st.cfg); setCh(st.ch); setAt(st.at); setPane(null);
   };
-  const liveState = () => ({ top: { page, cshow, hv, labelMode, ghost, more: false, range: linkRange(rangeKey) }, cfg, ch, at });
+  const liveState = () => ({ top: { page, cshow, hv, labelMode, ghost, range: linkRange(rangeKey) }, cfg, ch, at });
   useEffect(() => {
     const onPop = () => {
       const st = readLink(location.search);
       lastView.current = viewOf(st);
+      setTour(false);
       applyState(st);
     };
     window.addEventListener("popstate", onPop);
@@ -183,7 +194,7 @@ function FretboardTrainer() {
   // NNS labels (TC, 26 Nov) exist on Harmony · Chords only (Chord → In key to v0.58); every other neck reads a stored NNS as
   // Degrees / Intervals, and the setting comes back when Harmony · Chords is opened again.
   const lm = labelMode === "nns" && !(page === "harmony" && hv === "chords") ? "degree" : labelMode;
-  const globals = { labelMode: lm, ghost, more, setLabelMode, setGhost, setMore, range, setRange, fitted, fitTo, neckSize, hand, pane: paneTab, setPane: setPaneTab };
+  const globals = { labelMode: lm, ghost, setLabelMode, setGhost, range, setRange: setRangeRaw, fitTo: setRangeRaw, askFit, fitN, hold, neckSize, hand, pane: paneTab, setPane: setPaneTab };
   // Key and Major / Minor (state.js keyPatch): a carried root letter goes with another key (Round 9); the Chord tab's chord
   // follows the key only when it is picked from the key (In key degrees).
   // Build B: a chosen path belongs to its key and scale, and takes Position's place, so a Key, Major / Minor, Scale or Mode
@@ -194,7 +205,12 @@ function FretboardTrainer() {
     setCfg((c) => ({ ...c, ...p, ...(p.keyRoot !== undefined && p.keyRoot !== c.keyRoot && p.keySpell === undefined ? { keySpell: null } : {}) }));
   };
   // cv: the Chord view.
-  const go = (pg, cv) => { setPane(null); setMore(false); setPage(pg); if (cv && pg === "chord") setCshow(cv); };
+  const go = (pg, cv) => { setPane(null); setPage(pg); if (cv && pg === "chord") setCshow(cv); };
+  // The tour: each card opens its tab at the top of the page (Chord on Voicing); a tab opened meanwhile takes the tour there.
+  const closeWelcome = () => { saveWelcome(); setWelcome(null); };
+  const goTour = (i) => { noPush.current = true; setTour(true); go(TOUR[i][0], "voicing"); window.scrollTo(0, 0); };
+  const startTour = () => { closeWelcome(); tourFrom.current = { page, cshow }; goTour(0); };
+  const endTour = () => { noPush.current = true; setTour(false); go(tourFrom.current.page, tourFrom.current.cshow); };
 
   // Examples (Help): trainer state only, Strings included; Labels, View and Other notes stay (examples.js).
   const applyPreset = (p) => applyState(exampleState(liveState(), p));
@@ -215,7 +231,7 @@ function FretboardTrainer() {
 
   const body = page === "scale" ? <ScalePage tuning={tuning} cfg={cfg} update={up} globals={globals} at={at} setAt={setAt} />
     : page === "chord" ? <ChordPage tuning={tuning} cfg={cfg} update={up} globals={globals} cshow={cshow} setCshow={setCshow} ch={ch} setCh={setCh} at={at} setAt={setAt} onAll={openChord} />
-    : page === "identify" ? <IdentifyPage tuning={tuning} at={at} setAt={setAt} labelMode={lm} setLabelMode={setLabelMode} onOpen={openChord} toVoicings={toVoicings} range={range} hand={hand} />
+    : page === "identify" ? <IdentifyPage tuning={tuning} at={at} setAt={setAt} labelMode={lm} setLabelMode={setLabelMode} onOpen={openChord} toVoicings={toVoicings} hand={hand} />
     : <HarmonyPage tuning={tuning} cfg={cfg} update={up} globals={globals} ch={ch} setCh={setCh} onArp={(root, q) => openChord({ root, q, pos: null })} />;
   return (
     <div className="page">
@@ -226,14 +242,16 @@ function FretboardTrainer() {
         <header className="head">
           <h1 className="hname">FretViz</h1>
           <div className="hicons">
-            <MoreMenu onCopy={copyLink} onHelp={() => setPane((p) => (p === "help" ? null : "help"))} help={help} />
+            <MoreMenu onCopy={copyLink} onHelp={() => { setTour(false); setPane((p) => (p === "help" ? null : "help")); }} help={help} />
             <SettingsMenu theme={theme} setTheme={setTheme} hand={hand} setHand={setHand} neckSize={neckSize} setNeckSize={setNeckSize} palette={palette} setPalette={setPalette} />
           </div>
         </header>
         <nav aria-label="Tabs"><Tabs label="Tabs" items={TABS} value={help ? null : page} onChange={(k) => go(k)} fit={narrow} className="xtabs" /></nav>
+        {welcome && !help && <Welcome focus={welcome === "help"} onTour={startTour} onClose={closeWelcome} />}
       </div>
+      {tour && !help && <Tour i={TOUR.findIndex(([t]) => t === page)} onGo={goTour} onSkip={() => setTour(false)} onDone={endTour} />}
       {copied && <div className="toast" role="status" data-copied><span>{copied}</span></div>}
-      {help ? <div className="cw"><Help onExample={applyPreset} /></div> : body}
+      {help ? <div className="cw"><Help onExample={applyPreset} onTour={startTour} onWelcome={() => { setPane(null); setWelcome("help"); window.scrollTo(0, 0); }} /></div> : body}
     </div>
   );
 }

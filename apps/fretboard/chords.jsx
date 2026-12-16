@@ -66,8 +66,8 @@ function seventhLadder(tuning, keyRoot, keyMode, g, inv, drop = 2, harm = false)
 const MINOR_Q = new Set(["min", "dim", "m7", "m7b5", "mmaj7", "dim7"]);
 // Characters after a name's break point in the strip (Round 10): C♯m | (maj7), G♭ | maj7♯5.
 const STRIP_BREAK = { mmaj7: 6, maj7s5: 6 };
-// The chord strip (design build: pick tiles with a ‹ › stepper, selector table): numeral, name and CAGED form per chord, the
-// form's color as a bar under it (split for two); the chosen chord lit. A radio group; arrow keys move and choose inside it; on
+// The chord strip (design build: pick tiles with a ‹ › stepper, selector table): numeral and name per chord, its CAGED
+// form's color as a bar under it (split for two; the form's name is in the readout and the tile's label since v0.64, item 194 a); the chosen chord lit. A radio group; arrow keys move and choose inside it; on
 // the page, ← and → step the chord when focus is not in another control group (Round 5). Pinned under the readout.
 function ChordStrip({ ladder, deg, setDeg, nameOf, forms }) {
   const ref = React.useRef(null);
@@ -94,7 +94,6 @@ function ChordStrip({ ladder, deg, setDeg, nameOf, forms }) {
               const n = nameOf(c), i = n.length - STRIP_BREAK[c.q];
               return <small data-name style={{ whiteSpace: "normal", textAlign: "center" }}><span style={{ whiteSpace: "nowrap" }}>{n.slice(0, i)}</span><wbr /><span style={{ whiteSpace: "nowrap" }}>{n.slice(i)}</span></small>;
             })() : <small data-name>{nameOf(c)}</small>}
-            <small data-form className="sform">{formName(forms[k]) || "\u00a0"}</small>
           </button>
         ))}
       </div>
@@ -255,7 +254,7 @@ export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabel
         </div>
       </div>
       <div className="rdx">
-        <div className="rdx-p"><span className="rd-s" data-named>{`${keyName} ${hm ? "harmonic minor" : keyMode} · ${d3 ? "drop 3, " : ""}strings ${(sev ? (d3 ? SET_NAME3 : SET_NAME7) : SET_NAME)[g]}, ${(sev ? INV_NAME7 : INV_NAME)[iv]}`}</span></div>
+        <div className="rdx-p"><span className="rd-s" data-named>{`${keyName} ${hm ? "harmonic minor" : keyMode} · ${d3 ? "drop 3, " : ""}strings ${(sev ? (d3 ? SET_NAME3 : SET_NAME7) : SET_NAME)[g]}, ${(sev ? INV_NAME7 : INV_NAME)[iv]}${forms[deg].length ? " · " + formName(forms[deg]) : ""}`}</span></div>
         <ChordStrip ladder={ladder} deg={deg} setDeg={setDeg} nameOf={nameOf} forms={forms} />
       </div>
       <div className="cw">

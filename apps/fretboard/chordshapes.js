@@ -43,6 +43,12 @@ const CAGED = {
   maj7: { C: [X, 3, 2, 0, 0, 0], A: [X, 0, 2, 1, 2, 0], G: [3, 2, 0, 0, 0, 2], E: [0, 2, 1, 1, 0, 0], D: [X, X, 0, 2, 2, 2] },
   min7: { C: [X, 3, 1, 3, 1, X], A: [X, 0, 2, 0, 1, 0], G: [3, 1, 3, 0, 3, 3], E: [0, 2, 0, 0, 0, 0], D: [X, X, 0, 2, 1, 1] },
 };
+// The CAGED form of a window (item 202, v0.64): the frets of form L, major or minor, in the copy of its window that starts at fret
+// base: [{ s, f }], frets below the nut included. The form starts on the window's first fret or the one after it.
+export function formCells(tuning, root, ton, L, base) {
+  const d = (((root - CAGED_HOME[L] - base) % 12) + 12) % 12;
+  return CAGED[ton][L].map((f, i) => (f === null ? null : { s: tuning.strings - 1 - i, f: f + base + d })).filter(Boolean);
+}
 // CAGED form of any voicing (Round 15): the windows of the chord's root that hold the whole shape (cagedForms). Where two
 // hold it, the form whose standard grip shares the most notes with the shape wins; a tie keeps both. Qualities with no
 // grip of their own compare with the nearest one (GRIP_Q), else the grip of their Major / Minor.

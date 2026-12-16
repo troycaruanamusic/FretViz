@@ -1,0 +1,232 @@
+[
+ {
+  "check": "174. Rows, run chosen, 390 × 844: neck, title line and notes pinned together while scrolling",
+  "pass": true,
+  "info": "({'list': 'rows', 'compact': False, 'b': True, 'x': True, 'bt': 116, 'bh': 379, 'xt': 493, 'xh': 84, 'H': 844}, {'list': 'rows', 'compact': False, 'b': True, 'x': True, 'bt': 0, 'bh': 379, 'xt': 379, 'xh': 84, 'H': 844})"
+ },
+ {
+  "check": "174. the run's notes row is in the pinned part",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "174. ‹ › on the pinned title line step the list while scrolled",
+  "pass": true,
+  "info": "('2-0-222', 'http://localhost:8871/?key=G&path=2-0-312')"
+ },
+ {
+  "check": "174. no errors (Rows)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "check": "174. Over on and a run, 390 × 844: past 60 %, compact: neck and title line pinned, the rest scrolls",
+  "pass": true,
+  "info": "({'list': 'rows', 'compact': True, 'b': True, 'x': False, 'bt': 116, 'bh': 429, 'xt': 543, 'xh': 181, 'H': 844}, {'list': 'rows', 'compact': True, 'b': True, 'x': False, 'bt': 0, 'bh': 429, 'xt': -357, 'xh': 181, 'H': 844})"
+ },
+ {
+  "check": "174. the pinned title line holds ‹ ›, the title and Over's set",
+  "pass": true,
+  "info": "{'nav': True, 'title': 'E Major / Ionian · ', 'over': 'over A major pentatonic', 'h': 107}"
+ },
+ {
+  "check": "174. Over on, no run: everything pinned while it fits",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "174. Over on, no run, 390 × 844: all pinned",
+  "pass": true,
+  "info": "{'list': 'rows', 'compact': False, 'b': True, 'x': True, 'bt': 116, 'bh': 381, 'xt': 495, 'xh': 107, 'H': 844}"
+ },
+ {
+  "check": "174. Harmony at 360 × 780: compact; the title line's › steps the chord while the strip is scrolled away",
+  "pass": true,
+  "info": "({'list': None, 'compact': True, 'b': True, 'x': False, 'bt': 116, 'bh': 405, 'xt': 519, 'xh': 153, 'H': 780}, '3', 'http://localhost:8871/?p=harmony&key=Cs&mode=minor&deg=4&chords=7&minor=harmonic&hv=chords')"
+ },
+ {
+  "check": "174. no errors (Harmony)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "check": "174. phone on its side 844 × 390: pinned only if the neck and title line take 85 % or less",
+  "pass": true,
+  "info": "{'list': 'rows', 'compact': False, 'b': False, 'x': False, 'bt': 0, 'bh': 342, 'xt': 340, 'xh': 28, 'H': 390}"
+ },
+ {
+  "check": "175. pane tabs: no frame or fill; a 3 px bar under the open one only; a rule under both; 44 px",
+  "pass": true,
+  "info": "([{'t': 'Scale', 'sel': 'true', 'bw': '0px', 'bg': 'rgba(0, 0, 0, 0)', 'bar': '3px', 'col': 'rgb(233, 237, 239)', 'h': 44}, {'t': 'View', 'sel': 'false', 'bw': '0px', 'bg': 'rgba(0, 0, 0, 0)', 'bar': None, 'col': 'rgb(154, 166, 174)', 'h': 44}], 'rgb(58, 70, 79) 0px -1px 0px 0px inset')"
+ },
+ {
+  "check": "175. View tab opens the View bar",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "177. no Dot color control in View",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "196. no Show button; Strings, Highlight and Other notes sit in View",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "196. no Show sheet",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "176. Voicing cards: neck not pinned; a card tap puts it on the neck and scrolls up to it",
+  "pass": true,
+  "info": "({'list': 'cards', 'compact': False, 'b': False, 'x': False, 'bt': 116, 'bh': 379, 'xt': 493, 'xh': 28, 'H': 844}, {'list': 'cards', 'compact': False, 'b': False, 'x': False, 'bt': 0, 'bh': 379, 'xt': 377, 'xh': 28, 'H': 844}, 't4562', 't4562')"
+ },
+ {
+  "check": "176. Voicing rows: pinned again",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "176. no errors (Voicing)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "check": "176. Scale cards: neck not pinned; a card tap chooses it and scrolls up to the neck",
+  "pass": true,
+  "info": "({'list': 'cards', 'compact': False, 'b': False, 'x': False, 'bt': 116, 'bh': 379, 'xt': 493, 'xh': 28, 'H': 844}, {'list': 'cards', 'compact': False, 'b': False, 'x': False, 'bt': 0, 'bh': 379, 'xt': 377, 'xh': 84, 'H': 844}, '5-3-123', 'http://localhost:8871/?key=G&path=5-3-123&view=cards')"
+ },
+ {
+  "check": "177. ?key=G&dots=neutral: CAGED dots, no Dot color, link without dots",
+  "pass": true,
+  "info": "(['rgba(0, 0, 0, 0) linear-gradient(135deg, rgb(233, 161, 92) 0px, rgb(233, 161, 92) 50%, rgb(221, 208, 90) 50%, rgb(221, 208, 90) 100%)', 'rgba(0, 0, 0, 0) linear-gradient(135deg, rgb(221, 208, 90) 0px, rgb(221, 208, 90) 50%, rgb(127, 168, 230) 50%, rgb(127, 168, 230) 100%)', 'rgba(0, 0, 0, 0) linear-gradient(135deg, rgb(127, 168, 230) 0px, rgb(127, 168, 230) 50%, rgb(124, 198, 141) 50%, rgb(124,"
+ },
+ {
+  "check": "177. ?p=chord&cv=all&dots=neutral: CAGED dots, no Dot color, link without dots",
+  "pass": true,
+  "info": "(['rgba(0, 0, 0, 0) linear-gradient(135deg, rgb(124, 198, 141) 0px, rgb(124, 198, 141) 50%, rgb(229, 118, 107) 50%, rgb(229, 118, 107) 100%)', 'rgba(0, 0, 0, 0) linear-gradient(135deg, rgb(229, 118, 107) 0px, rgb(229, 118, 107) 50%, rgb(233, 161, 92) 50%, rgb(233, 161, 92) 100%)', 'rgba(0, 0, 0, 0) linear-gradient(135deg, rgb(221, 208, 90) 0px, rgb(221, 208, 90) 50%, rgb(127, 168, 230) 50%, rgb(12"
+ },
+ {
+  "check": "177. ?key=G&pos=all&dots=neutral: CAGED dots, no Dot color, link without dots",
+  "pass": true,
+  "info": "(['rgba(0, 0, 0, 0) linear-gradient(135deg, rgb(233, 161, 92) 0px, rgb(233, 161, 92) 50%, rgb(221, 208, 90) 50%, rgb(221, 208, 90) 100%)', 'rgba(0, 0, 0, 0) linear-gradient(135deg, rgb(221, 208, 90) 0px, rgb(221, 208, 90) 50%, rgb(127, 168, 230) 50%, rgb(127, 168, 230) 100%)', 'rgba(0, 0, 0, 0) linear-gradient(135deg, rgb(127, 168, 230) 0px, rgb(127, 168, 230) 50%, rgb(124, 198, 141) 50%, rgb(124,"
+ },
+ {
+  "check": "178. funnel in the list's header row, badge 3, chips for the three filters",
+  "pass": true,
+  "info": "{'inHead': True, 'badge': '3', 'chips': ['2 octaves', 'Strings any 5', 'Octave up'], 'label': 'Filter runs, 3 on', 'w': 44}"
+ },
+ {
+  "check": "178. a chip's ✕ clears its filter",
+  "pass": true,
+  "info": "http://localhost:8871/?key=G&show=scale&pstr=n5&oct=2"
+ },
+ {
+  "check": "178. the Filter sheet holds Octaves, Strings, Span, Octave up",
+  "pass": true,
+  "info": "['Octaves', 'Strings', 'Span', 'Copies 12 frets up']"
+ },
+ {
+  "check": "178. Clear all in the sheet clears them",
+  "pass": true,
+  "info": "http://localhost:8871/?key=G&show=scale"
+ },
+ {
+  "check": "178. no filter on: no badge, no chips",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "178. Positions: the sheet holds Octave up only",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "178. no errors (runs)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "check": "178. Voicings: badge 2, chips Type and Inversion, no filter bar left in the list",
+  "pass": true,
+  "info": "{'badge': '2', 'chips': ['Type: Drop 2 voicings', 'Inversion: 1st'], 'bars': 0}"
+ },
+ {
+  "check": "178. Voicings' Filter sheet: Type, Strings, Inversion",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "181. 360 px: Whole neck on the title line at its right (or under it when the row is full); title on one line; no ☆",
+  "pass": true,
+  "info": "{'inLine': False, 'under': True, 'right': 6, 'star': 0, 'lineH': 105, 'titleLines': 1, 'title': 'G major pentatonic'}"
+ },
+ {
+  "check": "181. 390 px: Whole neck on the title line at its right; title on one line; no ☆",
+  "pass": true,
+  "info": "{'inLine': True, 'under': False, 'right': 6, 'star': 0, 'lineH': 57, 'titleLines': 1, 'title': 'G major pentatonic'}"
+ },
+ {
+  "check": "181. 1280 px: Whole neck on the title line at its right; title on one line; no ☆",
+  "pass": true,
+  "info": "{'inLine': True, 'under': False, 'right': 6, 'star': 0, 'lineH': 56, 'titleLines': 1, 'title': 'G major pentatonic'}"
+ },
+ {
+  "check": "182. a shape in two forms: both letters in the spoken label, the split under it and on the neck",
+  "pass": true,
+  "info": "('C', '13', '2', [0, 'D/C form', 'linear-gradient(90deg, rgb(124, 198, 141) 0px, rgb(124, 198, 141) 50%, rgb(229, 118, 107) 50%, rgb(229, 118, 107) 100%)'], ['linear-gradient(135deg, rgb(124, 198, 141) 0px, rgb(124, 198, 141) 50%, rgb(229, 118, 107) 50%, rgb(229, 118, 107) 100%)'])"
+ },
+ {
+  "check": "183. Harmony: no Harmony view control, no Modes chart; hv=modes rewritten to hv=chords",
+  "pass": true,
+  "info": "('http://localhost:8871/?p=harmony&hv=chords', [])"
+ },
+ {
+  "check": "13. Chrome installability: no errors",
+  "pass": true,
+  "info": "{'installabilityErrors': []}"
+ },
+ {
+  "check": "13. manifest: standalone, start_url and scope ./, id ./, name FretViz, Dark colors",
+  "pass": true,
+  "info": "{'id': './', 'name': 'FretViz', 'short_name': 'FretViz', 'description': 'Scales, chords, chord identification and the chords of a key on the guitar neck, in standard tuning.', 'start_url': './', 'scope': './', 'display': 'standalone', 'orientation': 'any', 'background_color': '#12181E', 'theme_color': '#12181E', 'icons': [{'src': 'icons/icon-192.png', 'sizes': '192x192', 'type': 'image/png', 'purp"
+ },
+ {
+  "check": "13. service worker registered (offline after one visit)",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "13. Apple: touch icon 180 × 180, web-app capable, title FretViz",
+  "pass": true,
+  "info": "['icons/apple-touch-icon.png', '180x180', 'yes', 'FretViz']"
+ },
+ {
+  "check": "13. offline launch (network off after one visit): the page opens and draws the neck; icons from the cache",
+  "pass": true,
+  "info": "(24, True)"
+ },
+ {
+  "check": "13. icon sizes 180, 192, 512, maskable 512",
+  "pass": true,
+  "info": "{'apple-touch-icon.png': (180, 180), 'icon-192.png': (192, 192), 'icon-512.png': (512, 512), 'icon-maskable-512.png': (512, 512)}"
+ },
+ {
+  "check": "13. Apple touch icon opaque (iOS fills a clear one with black)",
+  "pass": true,
+  "info": "(255, 255)"
+ },
+ {
+  "check": "13. maskable: the marker inside the 80 % safe circle (farthest marker pixel 175 of 204.8 px from the center), full bleed",
+  "pass": true,
+  "info": "(174.79845537074976, (18, 24, 30))"
+ },
+ {
+  "check": "13. \"any\" icon: the split marker on a clear ground (G yellow over E blue)",
+  "pass": true,
+  "info": "((221, 208, 90, 255), (127, 168, 230, 255))"
+ }
+]

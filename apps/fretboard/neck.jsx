@@ -1,16 +1,17 @@
 // FretViz · the board: gap fill, nut substitutes, the neck with its summary row, and the bar's filter groups. The
 // Scale tab draws it with the scale layers, the Chord tab's All positions with the chord (Build A).
-import React, { useMemo, useEffect, useState } from "../../core/react.js";
+import React, { useMemo, useEffect } from "../../core/react.js";
 import { THEME } from "../../core/theme.js";
 import { toggle } from "../../core/util.js";
 import { NOTES_SHARP, NOTES_FLAT, LETTERS } from "../../core/notes.js";
 import { DEG_LABEL, DEG_OVERRIDE, MODE_NAME, modeTitle, KEY_DEG, MODE_IV, MODE_Q, scaleCT, scopeIntervals } from "../../core/scales.js";
 import { accs, spellAt, keySpelling, autoLetter, neckLetter } from "../../core/spelling.js";
 import { QUAL_NAME } from "../../core/chords.js";
-import { Seg, Track, SegCtl, Btn, Bar, Grp, Sel, LabelsGrp, Chip, ClearAll, Toggle, ArrowBtn, Sheet, PaneTabs, Icon } from "../../core/ui.jsx";
-import { MARKERS, inlayAt, neckOf, neckCols, fretKind, windowKey, labelPx, rangeOf } from "./guitar.js";
-import { NEUTRAL_CT, NEUTRAL_OTHER, POS_COLOR, POS_TINT, POS_MAJOR, POS_MINOR, CAGED_ANCHOR } from "./caged.js";
-import { TILE, ROOT, labOn } from "../../core/marker.js";
+import { Seg, Track, SegCtl, Bar, Grp, Sel, LabelsGrp, Toggle, ArrowBtn, PaneTabs } from "../../core/ui.jsx";
+import { MARKERS, SET_NAME, inlayAt, inRange, neckOf, neckCols, fretKind, fitKey, windowKey, labelPx } from "./guitar.js";
+import { NEUTRAL_CT, NEUTRAL_OTHER, POS_COLOR, POS_SOFT, POS_TINT, POS_MAJOR, POS_MINOR, CAGED_ANCHOR } from "./caged.js";
+import { formCells } from "./chordshapes.js";
+import { TILE, ROOT, labOn, flat } from "../../core/marker.js";
 import { isMirrored } from "../../core/hand.js";
 import { keyPatch } from "./state.js";
 import { DESC } from "./desc.jsx";
@@ -54,21 +55,20 @@ export function FretsGrp({ globals }) {
 }
 // Dot color (v0.57–v0.62, CAGED · Neutral) is gone (v0.63, item 177, TC 14 Dec): the dots always carry the CAGED colors
 // (Standard or Color-safe, in Settings); Over still draws its membership view. A link's dots=neutral opens as CAGED (url.js).
-// A group of the Show sheet (Filter to v0.62; renamed by item 178 a, as Filter now names the list's own filters): the caption,
-// the control, anything under it (Pick's tiles) and one muted line on what it does.
-function FGrp({ cap, id, desc, children, under = null }) {
-  return (
-    <div className="bgrp" role="group" aria-label={cap} aria-describedby={id}>
-      <p className="cap" aria-hidden="true">{cap}</p>
-      <div className="bctl">{children}</div>
-      {under}
-      <p id={id} className="fdesc">{desc}</p>
-    </div>
-  );
+// Frets follows a row (v0.64, item 191 a): when what is on the neck (id) changes, or its row is tapped again (globals.fitN), and it
+// lies outside the frets shown, Frets moves to hold it (guitar.js fitKey). Frets changed by hand never moves back, so the window
+// slides freely past a chosen row. A link or Back that names its Frets opens as written (globals.hold). copies: the cells of each
+// copy on the neck, the lowest first; any one in view will do.
+export function useFit(globals, id, copies) {
+  useEffect(() => {
+    if (!id || !copies.length || globals.hold.current || copies.some((c) => inRange(globals.range, c))) return;
+    const k = fitKey(globals.range, copies[0]);
+    if (k && k !== globals.range.key) globals.fitTo(k);
+  }, [id, globals.fitN]);
 }
 // Position as pick tiles (selector table: musical objects by sight): Off, the five windows (letter over number, the window
 // color as a bar under them) and All. A radio group; arrow keys move and choose.
-export function PosTiles({ posList, pos, onPick, fits }) {
+export function PosTiles({ posList, pos, onPick }) {
   const ref = React.useRef(null);
   const items = [[null, "Off", null], ...posList.map((p) => [p.num, p.letter, p]), ["all", "All", null]];
   const onKeyDown = (e) => {
@@ -82,7 +82,7 @@ export function PosTiles({ posList, pos, onPick, fits }) {
   return (
     <div ref={ref} className="postiles" role="radiogroup" aria-label="Position" onKeyDown={onKeyDown}>
       {items.map(([v, l, p]) => (
-        <button key={String(v)} type="button" role="radio" aria-checked={pos === v} tabIndex={pos === v ? 0 : -1} disabled={p !== null && !fits(p)}
+        <button key={String(v)} type="button" role="radio" aria-checked={pos === v} tabIndex={pos === v ? 0 : -1}
           className="ptile" data-pos={p ? "1" : undefined} style={p ? { "--pos": POS_COLOR[p.letter] } : undefined} aria-label={p ? `${p.num} ${p.letter}` : l} onClick={() => onPick(v)}>
           {l}{p && <small aria-hidden="true">{p.num}</small>}
         </button>
@@ -144,9 +144,6 @@ export function windowCopies(tuning, root, set, p, fill) {
   const base = (((root - CAGED_ANCHOR + p.off) % 12) + 12) % 12;
   return [0, 12].filter((k) => base + k + p.w <= tuning.frets).map((k) => ({ k, cells: windowCells(tuning, root, set, p, fill, k) }));
 }
-// A window shows in the fret range when one of its copies, added notes included, lies wholly inside it (Build C). The Scale
-// list's window rows and the board's Position use this one rule.
-export const winFits = (tuning, root, set, p, fill, r) => windowCopies(tuning, root, set, p, fill).some((c) => c.cells.every((x) => x.f >= r.lo && x.f <= r.hi));
 
 // Octave up: Hidden (v0.49, TC 29 Nov). The start of a window's lowest copy that lies wholly inside frets lo to hi: copies
 // above it are not shown (the part copy at the nut, below it, stays). With no such copy, nothing is left out (Infinity).
@@ -223,6 +220,33 @@ function nutSubs(tuning, root, set, p, gaps) {
   return out;
 }
 
+// The tint (v0.64, item 202 and TC's answers of 15 Dec; SteelViz's "lighter: outside the root-to-root path"). In a scale position,
+// per copy of window p on the neck: every note below the copy's lowest root, and above its highest root every note but those of the
+// window's chord form (the open C shape's high E stays full; D, F and G are tinted), so the chord stays whole inside the scale. The
+// form is the major or minor CAGED form (ton). A chord's own views (Arpeggio, Voicing, Harmony) are never tinted. gaps and subs:
+// the window's added notes (gapCells, nutSubs), which count as part of it. A copy cut off by the nut or the last fret counts the
+// roots it has there; with none, where they would be. Returns keys s * 100 + fret.
+export function posTint(tuning, root, set, p, ton, gaps = null, subs = null) {
+  const base0 = (((root - CAGED_ANCHOR + p.off) % 12) + 12) % 12, out = new Set();
+  const iv = (s, f) => (((tuning.openAbs[s] + f - root) % 12) + 12) % 12;
+  const away = (f, b) => (f < b ? b - f : f > b + p.w ? f - b - p.w : 0);
+  for (const b of [base0 - 12, base0, base0 + 12]) {
+    const near = (f) => away(f, b) < away(f, b - 12) && away(f, b) < away(f, b + 12);
+    const cells = [], isSub = (s, f) => b < 0 && subs !== null && subs.has(s * 100 + f);
+    for (let s = 0; s < tuning.strings; s++) for (let f = 0; f <= tuning.frets; f++) {
+      if (!set.has(iv(s, f))) continue;
+      if (!away(f, b) || isSub(s, f) || (gaps !== null && near(f) && (gaps.has(s * 12 + (f % 12)) || gaps.cut.has(s * 100 + f)))) cells.push([s, f, tuning.openAbs[s] + f]);
+    }
+    if (!cells.length) continue;
+    let roots = cells.filter(([s, f]) => iv(s, f) === 0).map((c) => c[2]);
+    if (!roots.length) for (let s = 0; s < tuning.strings; s++) for (let f = b; f <= b + p.w; f++) if (iv(s, f) === 0) roots.push(tuning.openAbs[s] + f);
+    const lo = Math.min(...roots), hi = Math.max(...roots);
+    const form = formCells(tuning, root, ton, p.letter, b), inForm = new Set(form.map((c) => c.s * 100 + c.f)), formM = new Set(form.map((c) => tuning.openAbs[c.s] + c.f));
+    for (const [s, f, m] of cells) if (m < lo || (m > hi && !inForm.has(s * 100 + f) && !(isSub(s, f) && formM.has(m)))) out.add(s * 100 + f);
+  }
+  return out;
+}
+
 // Position ruler (DS-03): each window copy on the neck as a labelled span. In All, spans take two lanes so that overlapping
 // windows never share one; a single position uses the first lane. Spans are cut at the fret range (Build C). Shared by the
 // board and, since Round E, the Voicing neck.
@@ -274,10 +298,10 @@ export function rulerCells(tuning, ruler, lo, hi, on) {
 // The board (design build, 13 Dec 2026; family spec 3.8 and the 12 Dec conformity mock-up): the neck first, pinned with its
 // readout directly under it (one panel line: what is on the neck, the active filters named, the readout's buttons); then the
 // view's sentence and, on a phone, the pane tabs (the tab's name · View); then the two control bars, Choose (lead: the tab's
-// own groups) and View (Position on the Chord tab, Frets, Labels, Show); the list under all of them (children).
-// Show (Filter to v0.62) is a sheet; its filters are named in the readout and cleared in the sheet (TC 13 Dec, item 124 a).
+// own groups) and View (Position on the Chord tab, Frets, Labels, then Strings, Highlight and Other notes, which were the Show
+// sheet to v0.63; item 196 a, TC 15 Dec); the list under all of them (children). The readout names each one that is on.
 // Build B (Scale tab): path, a chosen path on the neck ({ set of s * 100 + fret, wins, lo, hi, chip }); stepCell, the note ‹ ›
-// stands on (ringed); onClearPath clears it. foot: the buttons at the right of the readout's title line (Whole neck; ☆ left in v0.63); under: a row pinned under
+// stands on (ringed). foot: the buttons at the right of the readout's title line (Whole neck; ☆ left in v0.63); under: a row pinned under
 // the readout (the chosen path's notes). desc: the view's sentence (desc.jsx); paneName: the first pane tab's name.
 // labelOpts: the Labels control's options (the Chord tab names Degrees Intervals).
 // nav (v0.61, TC 13 Dec): the readout's ‹ › through the list, at its left end directly under the neck, so stepping sits where
@@ -290,9 +314,9 @@ export function rulerCells(tuning, ruler, lo, hi, on) {
 // The readout (v0.63, items 174 a and 181): its title line (‹ ›, the title, the foot's buttons) stays with the neck in
 // .boardwrap; the rest (the filters named, Over's relation line, Degree in key, the run's notes) is .rdx, pinned with it while
 // both fit 60 % of the window, else scrolling with the page.
-export function Board({ tuning, cfg, update, globals, lead = null, boardRef = null, children = null, posInBar = true, path = null, stepCell = null, onClearPath = null, foot = null, under = null, labelOpts, lowCopies = false, desc = "scale", paneName = "Scale", nav = null, over: overIn = null, overRow = null, list = null }) {
+export function Board({ tuning, cfg, update, globals, lead = null, boardRef = null, children = null, posInBar = true, path = null, stepCell = null, foot = null, under = null, labelOpts, lowCopies = false, desc = "scale", paneName = "Scale", nav = null, over: overIn = null, overRow = null, list = null }) {
   const { scope, arp, pos, focus, keyRoot, keyMode, arpMode, diaLabel, strGroup, mode } = cfg;
-  const { labelMode, ghost, more, setLabelMode, setGhost, setMore, range, neckSize } = globals;
+  const { labelMode, ghost, setLabelMode, setGhost, range, neckSize } = globals;
   // Frets and Neck size (Build C): the neck draws frets lo to hi at the chosen size.
   const { lo, hi } = range;
   const G = neckOf(neckSize);
@@ -323,40 +347,27 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
   // Nut substitutes apply to every layer in a single position; All is unchanged.
   const subs = useMemo(() => (activePos ? nutSubs(tuning, root, scopeSet, activePos, gaps) : null), [tuning, activePos, root, scopeSet, gaps]);
   // Focus keeps only degrees that can be lit in the current position, and strings; one that leaves is dropped (UX-13). Interlock ignores focus (UX-14).
+  // Read on the whole neck (v0.64, item 191 a): Frets zooms, so sliding the window drops no picked degree.
   const litSet = new Set();
-  for (let s = 0; s < tuning.strings; s++) for (let f = lo; f <= hi; f++) {
+  for (let s = 0; s < tuning.strings; s++) for (let f = 0; f <= tuning.frets; f++) {
     const iv = (((tuning.open[s] + f - root) % 12) + 12) % 12;
     if (scopeSet.has(iv) && (strGroup === null || (s >= strGroup && s <= strGroup + 2)) && (!(activePos || path) || inWin(s, f))) litSet.add(iv);
   }
   const activeFocus = interlock ? [] : focus.filter((iv) => litSet.has(iv));
   useEffect(() => { if (!interlock && activeFocus.length !== focus.length) update({ focus: activeFocus }); });
-  // A Position none of whose copies lies inside the fret range is dropped (Build C), as Focus drops a degree. v0.60 (audit item
-  // 100 a): while Frets is fitted to the screen (a link with no Frets value), a window slides up to the lowest place that holds
-  // the link's Position instead, so a lesson link's position opens whole on a phone.
-  const posFits = (p) => range.full || winFits(tuning, root, scopeSet, p, FILL_LAYERS.includes(scope), range);
-  useEffect(() => {
-    if (!activePos || posFits(activePos)) return;
-    if (globals.fitted && range.n) {
-      for (let l = 0; l + range.n - 1 <= range.top; l++) {
-        const r = rangeOf(tuning, windowKey(range.n, l));
-        if (winFits(tuning, root, scopeSet, activePos, FILL_LAYERS.includes(scope), r)) { globals.fitTo(r.key); return; }
-      }
-    }
-    update({ pos: null });
-  });
+  // A Position outside the frets shown moves them (v0.64, item 191 a; Build C to v0.63 dropped it). Any copy in view will do; else
+  // the lowest comes into view, its added notes with it.
+  const posCopies = useMemo(() => (activePos ? windowCopies(tuning, root, scopeSet, activePos, FILL_LAYERS.includes(scope)).map((c) => c.cells) : []), [tuning, activePos, scope, root, scopeSet]);
+  useFit(globals, activePos ? [activePos.num, root, tonality, scope, arp, mode].join("|") : null, posCopies);
+  // The tint (item 202): a scale position's notes outside its root-to-root span. Off while Over is on (no window colors then).
+  const tints = useMemo(() => (activePos && scope !== "arpeggio" && !overIn ? posTint(tuning, root, scopeSet, activePos, tonality, gaps, subs) : null), [tuning, activePos, scope, root, scopeSet, tonality, gaps, subs, !overIn]);
   const focusSet = new Set(activeFocus);
   const anyFocus = activeFocus.length > 0;
-  // Highlight (v0.57, TC 30 Nov, HANDOFF §4 items 32–33): All · Pick (the picked degrees are the link's focus); Pick with
-  // nothing picked yet is this board's own state. v0.61 (items 45–48): Chord tones left Highlight on the Scale tab for Over's
-  // Scale's chord (an old notes=ct link opens as that, url.js), as the Chord tab already had no Chord tones. Off while Over is on.
-  const [pickOn, setPickOn] = useState(false);
-  const hasCT = scope !== "arpeggio";
-  const hl = interlock || overIn ? "all" : anyFocus || pickOn ? "pick" : "all";
-  const setHl = (v) => {
-    setPickOn(v === "pick");
-    if (v !== "pick" && focus.length) update({ focus: [] });
-  };
-  const pickDeg = (iv) => { setPickOn(true); update({ focus: toggle(activeFocus, iv) }); };
+  // Highlight (v0.57; v0.64, item 195 a): a row of degree tiles. None lit: every note shows; a tile, or a dot on the neck, picks a
+  // degree or drops it (the link's focus). The All · Pick switch is gone. Chord tones live in Over as Scale's chord (v0.61). Off
+  // while Over is on, and in All.
+  const hlOff = overIn ? "Off while Over is on." : interlock ? "Off while all positions show." : null;
+  const pickDeg = (iv) => update({ focus: toggle(activeFocus, iv) });
   // Degree names follow the scale or chord formula (TH-05); note names follow the key signature (TH-01).
   const degKey = scope === "scale" ? mode : scope === "arpeggio" ? arp : scope;
   const fdeg = (iv) => (DEG_OVERRIDE[degKey] && DEG_OVERRIDE[degKey][iv]) || DEG_LABEL[iv];
@@ -469,7 +480,9 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
       // Fill: the position colour inside a single position. With no position and in All, Dot colour decides (Round 6b):
       // CAGED gives each note its window's colour, half and half on a diagonal where two windows share it, the lower window
       // top left (as v0.25); Neutral gives the value step (DS-05). The root (Build A) is the same tile with an ink frame inside its edge.
-      let posFill = activePos && inWin(s, f) && !ov ? POS_COLOR[activePos.letter] : null;
+      // A scale position's note outside its root-to-root span (item 202): the window color's tint on a flat tile.
+      const soft = tints !== null && !dim && tints.has(s * 100 + f);
+      let posFill = activePos && inWin(s, f) && !ov ? (soft ? POS_SOFT : POS_COLOR)[activePos.letter] : null;
       if (!activePos && caged) {
         const hits = posList.filter((p) => inPos(f, p)).sort((a, b) => phase(f, b) - phase(f, a)).map((p) => POS_COLOR[p.letter]);
         posFill = hits.length > 1 ? `linear-gradient(var(--d135), ${hits[0]} 0 50%, ${hits[1]} 50% 100%)` : hits[0] || null;
@@ -503,9 +516,9 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
         if (hits.length) tint = hits.length > 1 ? `linear-gradient(var(--d90), ${hits[0]} 0 50%, ${hits[1]} 50% 100%)` : `linear-gradient(${hits[0]}, ${hits[0]})`;
       }
       const cellBg = [tint, f === 0 && THEME.track].filter(Boolean).join(", ") || undefined;
-      // The whole fret cell is the dot's hit area (A11y-W2); dots leave the tab order, the Focus chips do the same job (A11y-W5).
+      // The whole fret cell is the dot's hit area (A11y-W2); dots leave the tab order, Highlight's tiles do the same job (A11y-W5).
       const tappable = inScope && !interlock && !ov;
-      const title = `${noteName(pc)} · ${fdeg(iv)}`;
+      const title = `${noteName(pc)} · ${fdeg(iv)}${soft ? " · outside root to root" : ""}`;
       cells.push(
         <div key={f} data-fret={s === 0 ? f : undefined} onClick={tappable ? () => pickDeg(iv) : undefined} className="fc relative flex items-center justify-center" style={{ height: cellH, borderInlineEnd: f === 0 ? `5px solid ${THEME.nut}` : `2px solid ${THEME.fret}`, borderInlineStart: f === lo && lo > 0 ? `2px solid ${THEME.fret}` : undefined, background: cellBg, cursor: tappable ? "pointer" : undefined }}>
           {inlayAt(tuning.strings, s, f) && <span className="inlay" style={{ width: G.inlay, height: G.inlay }} />}
@@ -513,7 +526,7 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
           {inScope && (isRoot && !dim ? (
             <button tabIndex={-1} disabled={interlock} data-root="1" data-step={stepOn ? "1" : undefined} className={"fdot mk " + ROOT + " relative flex items-center justify-center transition-all"} style={{ width: sz, height: sz, background: face.background, color: face.color, outline: face.outline, outlineOffset: face.outlineOffset, fontSize: fontPx, zIndex: 5, cursor: interlock ? "default" : "pointer", ...ringStyle }} data-sub={isSub ? "1" : undefined} title={title}>{lab}</button>
           ) : (
-            <button tabIndex={-1} disabled={interlock} data-step={stepOn ? "1" : undefined} className={(dim ? "mk " : "fdot mk ") + TILE + " relative flex items-center justify-center transition-all"} style={{ width: sz, height: sz, fontSize: fontPx, fontWeight: isRoot || big ? 600 : 500, ...face, zIndex: stepOn ? 6 : isRoot ? 5 : big ? 3 : 2, cursor: interlock ? "default" : "pointer", ...ringStyle }} data-sub={isSub && !dim ? "1" : undefined} title={title}>{lab}</button>
+            <button tabIndex={-1} disabled={interlock} data-step={stepOn ? "1" : undefined} className={(dim ? "mk " : "fdot mk ") + TILE + " relative flex items-center justify-center transition-all"} style={{ width: sz, height: sz, fontSize: fontPx, fontWeight: isRoot || big ? 600 : 500, ...face, ...(soft ? flat(sz) : null), zIndex: stepOn ? 6 : isRoot ? 5 : big ? 3 : 2, cursor: interlock ? "default" : "pointer", ...ringStyle }} data-sub={isSub && !dim ? "1" : undefined} data-soft={soft ? "1" : undefined} title={title}>{lab}</button>
           ))}
           {/* Chromatic notes are bare labels with no circle, so a circle always means "in the set" (DS-06). */}
           {oIn && <div data-overonly="1" className={"mk " + TILE + " relative flex items-center justify-center"} style={{ width: dotBig, height: dotBig, boxSizing: "border-box", border: `2px dashed ${THEME.text}`, color: THEME.text, fontSize: fontPx, zIndex: 2 }} title={`${overName(pc)} · Over only`}>{labelMode === "name" ? overName(pc) : lab}</div>}
@@ -531,7 +544,7 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
     );
   };
 
-  // Focus chips: a chord's tones in formula order (Round E: Cadd9 R 3 5 9), which is low to high for every chord but the
+  // Highlight's tiles: a chord's tones in formula order (Round E: Cadd9 R 3 5 9), which is low to high for every chord but the
   // add9 and add11 chords; a scale's degrees low to high.
   const degrees = scope === "arpeggio" ? [...scopeSet] : [...scopeSet].sort((a,b) => a-b);
   // One plain summary line (UX-07): "G7", "B diminished", "A minor pentatonic".
@@ -542,18 +555,14 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
     : scope === "blended" ? `${rootName} major and minor pentatonic`
     : `${rootName} ${tonality} ${scope}`;
 
-  // Active filters as chips, each with ✕, and Clear all beside them while any is on (UX-12; Build A, streamline item 3).
-  // Focus shows here too (UX-17).
-  const chips = [
-    path && [path.chip, onClearPath],
-    interlock ? ["All positions", () => update({ pos: null })] : activePos && [`Position ${activePos.num} ${activePos.letter}`, () => update({ pos: null })],
-    strGroup !== null && [`Strings ${["1–3","2–4","3–5","4–6"][strGroup]}`, () => update({ strGroup: null })],
-    anyFocus && !ov && [`Picked ${activeFocus.slice().sort((a,b) => degrees.indexOf(a) - degrees.indexOf(b)).map((iv) => degLabel((root + iv) % 12, iv)).join(" ")}`, () => update({ focus: [] })],
-  ].filter(Boolean);
-  // The Show sheet's own filters (Filter to v0.62): Strings, Highlight (All or Pick) and Other notes. Its Clear all clears them;
-  // a path or a Position is cleared where it was chosen (Whole neck, Position: Off).
-  const fcount = (strGroup !== null ? 1 : 0) + (anyFocus && !ov ? 1 : 0) + (ghost ? 1 : 0);
-  const clearFilters = () => { update({ strGroup: null, focus: [] }); setPickOn(false); setGhost(false); };
+  // What is on, named in the readout (item 124 a): the run or position, then View's Strings, Highlight and Other notes. Each is
+  // cleared where it is set (item 196 a: the Show sheet, its chips and its Clear all are gone).
+  const named = [
+    path ? path.chip : interlock ? "All positions" : activePos && `Position ${activePos.num} ${activePos.letter}`,
+    strGroup !== null && `Strings ${SET_NAME[strGroup]}`,
+    anyFocus && !ov && `Picked ${activeFocus.slice().sort((a,b) => degrees.indexOf(a) - degrees.indexOf(b)).map((iv) => degLabel((root + iv) % 12, iv)).join(" ")}`,
+    ghost && "Other notes",
+  ].filter(Boolean).join(" · ");
   // Over in the readout (item 124 a; the 2 Dec relation line): the title names the set ("E major pentatonic · over A major
   // pentatonic"); a line under the title and buttons, the readout's full width, lists shared, scale only and Over only, each led
   // by its mark, the names spelled as on the neck and the degrees numbered from the root Numbers from names (call 5).
@@ -585,9 +594,7 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
       </div>
     </div>
   );
-  const named = [...chips.map(([t]) => t), ghost && "Other notes"].filter(Boolean).join(" · ");
   const pane = globals.pane || 1;
-  const filterChips = chips.filter(([t]) => !(path && t === path.chip) && !/^Position |^All positions$/.test(t));
   return (
     <div className="view" data-pane={pane} data-list={list || undefined}>
       {/* The neck and the readout's title line, pinned in Rows (main.jsx); the rest of the readout under it (.rdx) is pinned with
@@ -632,50 +639,23 @@ export function Board({ tuning, cfg, update, globals, lead = null, boardRef = nu
         </div>
         <Bar label="Choose" pane={1}>{lead}</Bar>
         <Bar label="View" pane={2}>
-          {posInBar && <Grp cap="Position"><PosTiles posList={posList} pos={interlock ? "all" : pos} fits={posFits} onPick={(v) => update({ pos: v })} /></Grp>}
+          {posInBar && <Grp cap="Position"><PosTiles posList={posList} pos={interlock ? "all" : pos} onPick={(v) => { update({ pos: v }); globals.askFit(); }} /></Grp>}
           <FretsGrp globals={globals} />
           <LabelsGrp value={labelMode} set={setLabelMode} opts={labelOpts} />
-          <Grp cap="Strings, highlight, other notes">
-            <Btn onClick={() => setMore(true)} aria-haspopup="dialog" aria-expanded={!!more} data-filterbtn>Show{fcount > 0 && <span className="badge" aria-label={`${fcount} on`}>{fcount}</span>}</Btn>
+          {/* Strings (item 197 a): one three-string set; notes on the other strings turn to open squares. A dropdown, as the lists'
+              own Strings filters are; Harmony's, stepped often as a main choice of four, stays segmented. */}
+          <Grp cap="Strings" data-strings><Sel label="Strings" value={strGroup === null ? "" : strGroup} options={[["", "All strings"], ...SET_NAME.map((l, g) => [g, l])]} onChange={(v) => update({ strGroup: v === "" ? null : +v })} /></Grp>
+          <Grp cap="Highlight" data-highlight under={hlOff && <p className="fdesc">{hlOff}</p>}>
+            <div className="picks" data-pick style={{ "--n": degrees.length > 7 ? Math.ceil(degrees.length / 2) : degrees.length, "--nw": degrees.length }}>
+              {degrees.map((iv) => (
+                <button key={iv} type="button" disabled={!!hlOff || !litSet.has(iv)} aria-pressed={!hlOff && focusSet.has(iv)} onClick={() => pickDeg(iv)} className={"ptile" + (ctSet.has(iv) ? " ct" : "")}>
+                  {degLabel((root + iv) % 12, iv)}<small>{noteName((root + iv) % 12, root)}</small>
+                </button>
+              ))}
+            </div>
           </Grp>
+          <Grp cap="Other notes"><Toggle on={ghost} onClick={() => setGhost(!ghost)} data-ghost>Show other notes</Toggle></Grp>
         </Bar>
-        {more && (
-          <Sheet title="Show" id="filter" onDone={() => setMore(false)} head={fcount > 0 ? <ClearAll onClick={clearFilters} /> : null}>
-            {filterChips.length > 0 && <div className="schips" data-fchips>{filterChips.map(([t, clear]) => <Chip key={t} text={t} onClear={clear} />)}</div>}
-            <Bar label="Show">
-              <FGrp cap="Strings" id="fd-str" desc="One three-string set; notes on the other strings turn to open squares.">
-                <Track label="Strings">
-                  <Seg active={strGroup === null} onClick={() => update({ strGroup: null })}>All</Seg>
-                  {[[0,"1–3"],[1,"2–4"],[2,"3–5"],[3,"4–6"]].map(([g,l]) => <Seg key={g} active={strGroup === g} onClick={() => update({ strGroup: g })}>{l}</Seg>)}
-                </Track>
-              </FGrp>
-              {/* Pick shows the degrees as toggle tiles (chord tones in ink, the rest muted); a tile or a dot on the neck picks
-                  or releases a degree. In All, Highlight is off, as Tones and Focus were (IA-01). */}
-              <FGrp cap="Highlight" id="fd-hl"
-                desc={ov ? "Off while Over is on." : interlock ? "Off in All: every window's notes are shown." : hasCT ? "Pick: degrees chosen below or by tapping dots; the rest turn to open squares." : "Pick: chord tones chosen below or by tapping dots; the rest turn to open squares."}
-                under={hl === "pick" && (
-                  <div className="picks" data-pick>
-                    {degrees.map((iv) => {
-                      const focused = focusSet.has(iv), ct = ctSet.has(iv), off = !litSet.has(iv);
-                      return (
-                        <button key={iv} type="button" disabled={off} aria-pressed={focused} onClick={() => pickDeg(iv)} className={"ptile" + (ct ? " ct" : "")}>
-                          {degLabel((root + iv) % 12, iv)}<small>{noteName((root + iv) % 12, root)}</small>
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}>
-                <Track label="Highlight">
-                  <Seg active={hl === "all"} disabled={interlock || !!ov} onClick={() => setHl("all")}>All</Seg>
-                  <Seg active={hl === "pick"} disabled={interlock || !!ov} onClick={() => setHl("pick")}>Pick</Seg>
-                </Track>
-              </FGrp>
-              <FGrp cap="Other notes" id="fd-oth" desc={`Notes outside the ${hasCT ? "scale" : "chord"}, as plain labels.`}>
-                <Toggle on={ghost} onClick={() => setGhost(!ghost)} data-ghost>Show other notes</Toggle>
-              </FGrp>
-            </Bar>
-          </Sheet>
-        )}
         {/* The list under the neck and the controls, full width (spec 3.8.5). */}
         {children}
       </div>

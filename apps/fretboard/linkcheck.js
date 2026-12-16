@@ -31,7 +31,8 @@ export const LINKS = [
   ["?p=chord&cv=all&num=chord&key=G", "v0.42–v0.58 (Numbers from: Chord; the chord is croot, C, as v0.58 drew it)", "Chord · Arpeggio", { "cfg.root": 0, "cfg.keyRoot": 7 }],
   ["?p=chord&cv=all&chord=any&croot=E&q=min7&pos=2", "v0.42–v0.58", "Chord · Arpeggio", { "cfg.root": 4, "cfg.arp": "min7", "cfg.pos": 2 }],
   ["?p=identify&ishape=x.3.2.0.1.0", "v0.42–v0.58 (Identify)", "Chord finder", { "at.ishape": [0, 1, 0, 2, 3, null] }],
-  ["?p=scale&more=1", "v0.57", "Scale", {}],
+  ["?p=scale&more=1", "v0.57 (the Filter sheet open; its filters are in View since v0.64)", "Scale", {}],
+  ["?key=G&str=24&focus=0.4&other=shown", "v0.57–v0.63 (Strings, Pick and Other notes, set in the Show sheet)", "Scale", { "cfg.strGroup": 1, "cfg.focus": [0, 4], "top.ghost": true }],
   ["?p=harmony&hv=modes&key=G", "v0.59–v0.62", "Harmony · Chords", { "cfg.keyRoot": 7 }],
   ["?p=harmony&hv=modes&key=D&mode=minor&mview=numbers&hit=2&open=1.4", "v0.59–v0.62 (Modes' own fields)", "Harmony · Chords", { "cfg.keyRoot": 2, "cfg.keyMode": "minor" }],
   ["?p=harmony", "v0.59 (no view named)", "Harmony · Chords", {}],
@@ -40,6 +41,9 @@ export const LINKS = [
   ["?key=G&show=scale", "v0.41–v0.59 (no Frets: fits the screen)", "Scale", { "top.range": null }],
   ["?key=G&show=scale&range=0-21", "v0.60 (Full neck, written)", "Scale", { "top.range": "0-21" }],
   ["?key=G&range=w7-5&pos=2", "v0.50–v0.60 (a window)", "Scale", { "top.range": "w7-5", "cfg.pos": 2 }],
+  // v0.64 (item 191 a): a run or position outside the link's Frets stays chosen (v0.44–v0.63 dropped it); Frets stay as written.
+  ["?key=G&path=4-10-123&range=w7-0", "v0.50–v0.63 (a run outside its Frets, hand-edited)", "Scale", { "at.pid": "4-10-123", "top.range": "w7-0" }],
+  ["?p=chord&cv=voicing&clit=cEu&range=w5-0", "v0.50–v0.63 (a voicing outside its Frets, hand-edited)", "Chord · Voicing", { "at.clit": "cEu", "top.range": "w5-0" }],
   // v0.61 (Over, items 46 and 48): Highlight: Chord tones (notes=ct) opens as Over: Scale's chord; Over's own fields.
   ["?key=E&show=scale&notes=ct", "v0.57–v0.60 (Highlight: Chord tones)", "Scale", { "cfg.over": "ct", "cfg.overNum": "scale" }],
   ["?notes=ct&focus=4", "v0.21–v0.60 (Chord tones and a hand-added focus)", "Scale", { "cfg.over": "ct", "cfg.focus": [] }],
@@ -66,7 +70,7 @@ export function linkProblems() {
     // The link the app writes for it reads back to the same view and writes the same link again.
     const w = stateToQuery(st), st2 = queryToState(w);
     if (placeOfState(st2) !== place || stateToQuery(st2) !== w) p.push(`linkcheck: ${q} rewritten as ${w} does not read back the same`);
-    if (/[?&](p=modes|cv=inkey|p=chords|num=|parent=|notes=|dots=|hv=modes|mview=|find=|findmode=|hit=|open=)/.test(w)) p.push(`linkcheck: ${q} is rewritten as ${w}, which still holds an old word`);
+    if (/[?&](p=modes|cv=inkey|p=chords|num=|parent=|notes=|dots=|hv=modes|mview=|find=|findmode=|hit=|open=|more=)/.test(w)) p.push(`linkcheck: ${q} is rewritten as ${w}, which still holds an old word`);
   }
   return p;
 }

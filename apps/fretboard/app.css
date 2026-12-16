@@ -78,18 +78,16 @@
   .stripcell{padding:4px 2px 8px;gap:2px;min-width:0}
   .stripcell .snum{font:600 16px/1.1 var(--fc)}
   .stripcell small{white-space:nowrap;line-height:1.15}
-  .stripcell .sform{font-size:11px}
   /* Position as pick tiles: seven equal tiles. */
-  .postiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;width:100%;max-width:520px}
+  .postiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;width:100%;max-width:520px}
   .postiles .ptile{padding:4px 2px 8px;min-width:0}
-  /* Pick (Filter): the degrees as toggle tiles; chord tones in the text color, the others muted. */
-  .picks{display:flex;flex-wrap:wrap;gap:6px}
-  .picks .ptile{min-width:52px}
+  /* Highlight (View; v0.64, item 195 a): the degrees as toggle tiles; chord tones in the text color, the others muted. Up to
+     seven on one row; eight or more on two equal rows on a phone (--n), on one from 861 px (--nw). The 3 px gap keeps seven
+     tiles 44 px wide at 360 px. */
+  .picks{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;width:100%;max-width:520px}
+  .picks .ptile{min-width:0;padding:4px 2px}
+  @media (min-width:861px){.picks{width:auto;grid-template-columns:repeat(var(--nw),48px)}}
   .picks .ptile:not(.ct):not([aria-pressed="true"]){color:var(--muted)}
-  .schips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 4px}
-  .bclr{justify-content:flex-end}
-  .bclr .btn{align-self:flex-start}
-  @media (min-width:861px){.bclr{padding:0}}
 
   /* Lists (spec 3.8.5): the heading, its count and the list's own controls; rows on the bench with rules. */
   .plist{margin-top:20px}
@@ -105,6 +103,8 @@
   .lfbtn .badge{position:absolute;top:-8px;right:-8px}
   .pall{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;width:100%;min-height:44px;margin:0 0 12px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);color:var(--text);font:400 14px/1.4 var(--fs);text-align:left}
   .pall.lit{border-color:transparent;box-shadow:0 0 0 2px var(--text);background:var(--band)}
+  /* A list's foot (v0.64, items 192 a, 193 a): Show more and Back to top. */
+  .lfoot{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   .ptable-w{overflow-x:auto;margin-top:8px}
   .ptable{width:100%;border-collapse:collapse;font:400 14px/1.4 var(--fs);color:var(--text)}
   .ptable th{text-align:left;padding:0;white-space:nowrap;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -199,11 +199,35 @@
     .mtab .mdet td{padding-top:8px}.mdl{background:var(--bg)}
   }
 
+  /* The intro cards (v0.64, item 200 a; SteelViz's .welcome and .tour on this app's type): the welcome card over the neck; the
+     tour's card low on the screen, clear of the neck on an upright phone. */
+  .welcome,.tour{border:var(--ew) solid var(--text);border-radius:12px;background:var(--panel);color:var(--text)}
+  .welcome{display:flex;flex-direction:column;gap:8px;max-width:760px;margin:0 0 12px;padding:14px 16px}
+  .welcome h2{margin:0;font:600 20px/1.2 var(--fc)}
+  .welcome p{margin:0;font:400 14px/1.4 var(--fs)}.welcome b{font-weight:600}
+  .welcome ol{margin:0;padding-left:20px;font:400 14px/1.5 var(--fs)}
+  .introw{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .tour{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;width:min(420px,calc(100vw - 32px));padding:12px 16px 14px;box-shadow:0 10px 32px var(--shadow)}
+  .tourh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .tourh h2{margin:0;font:600 20px/1.2 var(--fc)}
+  .tour p{margin:6px 0 10px;font:400 14px/1.4 var(--fs)}
+  .tour .introw{justify-content:flex-end}.tour [data-tourskip]{margin-right:auto}
+  @media (max-height:499px){.tour{left:auto;right:16px;width:min(360px,calc(100vw - 32px));padding:8px 14px 10px}}
+
   /* Help: a page in place of the view. */
   .helpw{max-width:760px;padding:4px 0 24px}
   /* v0.62 Help cut: TheoryViz's .lede / .lede.tip and .hint (14 px, muted); the Legend and Rules lines as its Legend rows. */
   .hlede{margin:0 0 2px;font:400 14px/1.4 var(--fs);color:var(--muted)}.hlede.tip{margin-bottom:10px}
   .hl{margin:0;padding:0;list-style:none}.hl li{margin:0 0 6px;font:400 14px/1.4 var(--fs);color:var(--muted)}
+  /* The Legend (v0.64, item 172 b): each line with its mark drawn beside it, in one column, by the neck's own tile classes. */
+  .hleg{margin:0;padding:0;list-style:none}
+  .hleg li{display:flex;align-items:center;gap:12px;margin:0 0 8px;font:400 14px/1.4 var(--fs);color:var(--muted)}
+  .hlm{flex:none;width:44px;display:flex;align-items:center;justify-content:center;gap:6px}
+  .hlt{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:26px;height:26px;font-size:13px}
+  .hlt.sm{width:20px;height:20px}
+  .hlr{position:relative;width:40px;height:20px;display:flex;align-items:center;justify-content:center;border:2px solid var(--pos);border-top:0;font:600 12px/1 var(--fc);color:var(--text)}
+  .hlb{position:relative;display:flex;align-items:center;justify-content:center;width:34px;height:26px;padding-bottom:5px;font:600 14px/1 var(--fc);color:var(--text)}
+  .hlb::after{content:"";position:absolute;left:4px;right:4px;bottom:0;height:3px;border-radius:2px;background:var(--pos)}
   .hhd{margin:20px 0 6px;font:600 16px/1.2 var(--fc);color:var(--text);scroll-margin-top:12px}
   /* Help sections (v0.60, audit item 104 a): a disclosure per section, its summary a 44 px row with the family chevron at the
      right, turned while open, as Harmony · Modes' row details. */
