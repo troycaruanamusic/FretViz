@@ -4,7 +4,7 @@ FretViz was Fretboard Trainer to v0.61.
 
 One entry per round, newest first. Rounds before this file was created (v0.21 to v0.50) are recorded in the claude.ai Project "Guitar Fretboard Trainer App" (`claude/fretboard-trainer-*.md`) and in the pull requests.
 
-## v0.65 · Streamline round (2026-12-17) — branch `streamline-2026-12-17`, on `main` 0493321 (PR #52 merged)
+## v0.65 · Streamline round (2026-12-17) — PR #53, branch `streamline-2026-12-17`, on `main` 0493321 (PR #52 merged)
 The blind review of 16 Dec: items 209–225, 211 as its section 4c, F1 a. Record `docs/reviews/Streamline_2026-12-17.md` (reversals, Claude's calls, counts); scripts, measures and boards in `docs/reviews/streamline_2026-12-17/`.
 - Cut: Over (`over.js`, `over.jsx` kept, unimported), Frets (`guitar.js` ranges, `FretsGrp`, `useFit`), pane tabs (`PaneTabs`, `.ptabs`), the Strings dimmer, Highlight's tiles, Octave up, Rows / Cards and the voicings' sorting, Labels' NNS, the Chord finder's Undo, the tour.
 - Scale (`scale.jsx`, `pathlist.jsx`): one Scale menu (`scalePatch`), Key beside it; Positions first as cards, Runs as rows with the Filter; shapes named (`caged.js` `shapeName`). Minor opens on E.
