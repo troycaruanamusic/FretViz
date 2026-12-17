@@ -1,3 +1,4 @@
+// OUT OF THE BUILD since v0.65 (item 209): kept for its return, imported by nothing (over.js).
 // FretViz · Over's controls (v0.61). In the Scale pane (item 125 a): Over, one dropdown with None first; Root and
 // Numbers from appear while Over is on, Root grayed out for Scale's chord (its root is the scale's, call 10 of 3 Dec). Pinned
 // under the readout while Over is on (items 82 a, 129 a): Degree in key, seven equal segments, a tap sets Over to that triad.

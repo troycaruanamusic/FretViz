@@ -13,7 +13,7 @@ import { OPEN_ROWS } from "./openvoicings.js";
 
 // Voicing types: key, label, short name (the phone's Type filter). Labels use the standard terms in full (TC, 19 Nov); the
 // definitions are in Help.
-export const CH_TYPES = [["caged", "CAGED forms", "CAGED"], ["open", "Open position", "Open"], ["triad", "Closed triads", "Triads"], ["drop2", "Drop 2 voicings", "Drop 2"], ["drop3", "Drop 3 voicings", "Drop 3"], ["shell", "Shells (R 3 7)", "Shells"]];
+export const CH_TYPES = [["caged", "CAGED shapes", "CAGED"], ["open", "Open position", "Open"], ["triad", "Closed triads", "Triads"], ["drop2", "Drop 2 voicings", "Drop 2"], ["drop3", "Drop 3 voicings", "Drop 3"], ["shell", "Shells (1 3 7)", "Shells"]];
 export const CH_TYPE_KEYS = CH_TYPES.map(([k]) => k);
 const CARD_NAME = { open: "Open position", triad: "Closed triad", drop2: "Drop 2 voicing", drop3: "Drop 3 voicing", shell: "Shell voicing" };
 export const INV_LABEL = INV_NAME7.map((s) => s[0].toUpperCase() + s.slice(1));
@@ -143,8 +143,9 @@ function cardOf(tuning, x, r, cells, k) {
     lo: Math.min(...fs), hi: Math.max(...fs), span: fretted.length ? Math.max(...fretted) - Math.min(...fretted) + 1 : 0,
     open: fs.some((f) => f === 0), root, q, title,
     sub: [...frets].reverse().map((f) => (f === null ? "x" : f)).join(" "),
-    mark: r.kind === "caged" ? `CAGED ${r.form} form` : r.kind === "shape" ? "Your shape" : CARD_NAME[r.kind],
-    tags: r.kind === "caged" ? [`Window ${pos}`] : r.kind === "shape" ? [INV_LABEL[inv], ...(pos ? [`Window ${pos}`] : [])] : [INV_LABEL[inv], `Strings ${strLabel(tok)}`, ...(no5 ? ["No 5th"] : [])],
+    // An open-position shape moved 12 frets up is not in open position (v0.65, item 225).
+    mark: r.kind === "caged" ? `${r.form} shape` : r.kind === "shape" ? "Your shape" : r.kind === "open" && k ? "Open shape, 12 frets up" : CARD_NAME[r.kind],
+    tags: r.kind === "caged" ? [] : r.kind === "shape" ? [INV_LABEL[inv]] : [INV_LABEL[inv], `Strings ${strLabel(tok)}`, ...(no5 ? ["No 5th"] : [])],
     deg, name,
   };
 }
@@ -183,8 +184,6 @@ export function chordCards(tuning, root, q, types, up) {
   return out;
 }
 
-// v0.43's Frets filter values (Build C: the bar's fret range took its place), so an old link is still read.
-export const CH_FRETS = [["any", "Any"], ["open", "Open"], ["1-5", "1–5"], ["5-9", "5–9"], ["9-13", "9–13"], ["12", "12+"]];
 const KIND_ORD = Object.fromEntries(CH_TYPE_KEYS.map((k, i) => [k, i]));
 // Card order (Identify's shapes): low fret to high, then the lower bass string, then type, then
 // inversion.

@@ -30,7 +30,9 @@ Planned and proposed work, in order. Source for §1–§3: `docs/reviews/Competi
 
 ## 4. Carried from the round records
 - Runs-list cut (Round G): revisit.
-- 9th / 11th / 13th chords.
+- 9th / 11th / 13th chords: named in the Chord finder since v0.65 (item 211). Still no voicings for them: the Chord tab's menu holds 19 types, and more need voicing rules of their own (item 211 b).
+- **Over, back in** (out of the build since v0.65, item 209; only on grade B evidence, Review_Process §7): `over.js` (data) and `over.jsx` (controls) are kept; the neck's marks, the relation line and the pinned Degree in key row are in `neck.jsx` and `app.css` at 0493321, the link fields (`over`, `oroot`, `onum`) in `url.js` there. TheoryViz compares a scale with a chord as lanes.
+- **The look** (L1 a, TC 16 Dec): one style mock-up round for the three apps after the cuts, two directions side by side (blind review §5). Docs only first.
 - Notation-display audit.
 - More themes beyond the four, if wanted.
 - Color-safe check by a red-green color-blind player (hands-on test, review §7); the figures are a simulation only.

@@ -16,7 +16,8 @@ export const QUAL_NAME = { maj7:"maj7", dom7:"7", min7:"m7", m7b5:"m7♭5", dim7
 
 export const DIATONIC = {
   major: [["I",0,"maj"],["ii",2,"min"],["iii",4,"min"],["IV",5,"maj"],["V",7,"maj"],["vi",9,"min"],["vii°",11,"dim"]],
-  minor: [["i",0,"min"],["ii°",2,"dim"],["III",3,"maj"],["iv",5,"min"],["v",7,"min"],["VI",8,"maj"],["♭VII",10,"maj"]],
+  // Minor keys (v0.65, item 225): ♭III, ♭VI and ♭VII, as the neck numbers them (1 2 ♭3 4 5 ♭6 ♭7); III and VI stood beside ♭VII to v0.64.
+  minor: [["i",0,"min"],["ii°",2,"dim"],["♭III",3,"maj"],["iv",5,"min"],["v",7,"min"],["♭VI",8,"maj"],["♭VII",10,"maj"]],
 };
 export const INV_NAME = ["root position", "1st inversion", "2nd inversion"];
 const TRIAD_Q = { maj: ["major", ""], min: ["minor", "m"], dim: ["diminished", "°"] };
@@ -31,8 +32,8 @@ export const CH_Q = { ...TRIAD_Q, ...SEV_Q };
 // Triads stay natural minor.
 export const DIATONIC7 = {
   major: [["Imaj7","maj7"],["ii7","m7"],["iii7","m7"],["IVmaj7","maj7"],["V7","dom7"],["vi7","m7"],["viiø7","m7b5"]],
-  minor: [["i7","m7"],["iiø7","m7b5"],["IIImaj7","maj7"],["iv7","m7"],["v7","m7"],["VImaj7","maj7"],["♭VII7","dom7"]],
-  harmonic: [["i(maj7)","mmaj7"],["iiø7","m7b5"],["III+maj7","maj7s5"],["iv7","m7"],["V7","dom7"],["VImaj7","maj7"],["vii°7","dim7"]],
+  minor: [["i7","m7"],["iiø7","m7b5"],["♭IIImaj7","maj7"],["iv7","m7"],["v7","m7"],["♭VImaj7","maj7"],["♭VII7","dom7"]],
+  harmonic: [["i(maj7)","mmaj7"],["iiø7","m7b5"],["♭III+maj7","maj7s5"],["iv7","m7"],["V7","dom7"],["♭VImaj7","maj7"],["vii°7","dim7"]],
 };
 export const DROP2 = [[0,2,3,1],[1,3,0,2],[2,0,1,3],[3,1,2,0]];
 // Drop-3 (Round 10): a close voicing with its third note from the top dropped an octave, on strings 5 3 2 1 or 6 4 3 2

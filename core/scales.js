@@ -1,21 +1,17 @@
 // Shared core · scales, modes, degree names and the NNS modal reference data.
-export const DEG_LABEL = {0:"R",1:"♭2",2:"2",3:"♭3",4:"3",5:"4",6:"♭5",7:"5",8:"♭6",9:"6",10:"♭7",11:"7"};
+// The root reads 1 (v0.65, TC 16 Dec, F1 a: Numbers in all three apps; R to v0.64).
+export const DEG_LABEL = {0:"1",1:"♭2",2:"2",3:"♭3",4:"3",5:"4",6:"♭5",7:"5",8:"♭6",9:"6",10:"♭7",11:"7"};
 // Degrees the formula names differently from the semitone default (TH-05). Keys: scale mode or chord quality.
-// Build D (TC 26 Nov): Lydian dominant ♯4; altered as a dominant scale, R ♭2 ♯2 3 ♭5 ♯5 ♭7; diminished half-whole
-// R ♭2 ♯2 3 ♯4 5 6 ♭7; whole tone R 2 3 ♯4 ♯5 ♭7. Phrygian dominant and diminished whole-half (R 2 ♭3 4 ♭5 ♭6 6 7) take the
+// Build D (TC 26 Nov): Lydian dominant ♯4; altered as a dominant scale, 1 ♭2 ♯2 3 ♭5 ♯5 ♭7; diminished half-whole
+// 1 ♭2 ♯2 3 ♯4 5 6 ♭7; whole tone 1 2 3 ♯4 ♯5 ♭7. Phrygian dominant and diminished whole-half (1 2 ♭3 4 ♭5 ♭6 6 7) take the
 // defaults. Note names follow these labels (the neck spells each note on its label's letter).
 // Round E (TC 26 Nov): the added notes of add9, add11, m(add9) and m(add11) read 9 and 11, the chord's own intervals (Cadd9:
-// R 3 5 9); sus2 and sus4 keep 2 and 4, which name the chord, and scales keep 2 and 4. A label's number may have two digits.
+// 1 3 5 9); sus2 and sus4 keep 2 and 4, which name the chord, and scales keep 2 and 4. A label's number may have two digits.
 export const DEG_OVERRIDE = { lydian: {6:"♯4"}, aug: {8:"♯5"}, aug7: {8:"♯5"}, dim7: {9:"𝄫7"}, maj7s5: {8:"♯5"},
   lyddom: {6:"♯4"}, altered: {3:"♯2", 8:"♯5"}, dimhw: {3:"♯2", 6:"♯4"}, whole: {6:"♯4", 8:"♯5"},
   add9: {2:"9"}, madd9: {2:"9"}, add11: {5:"11"}, madd11: {5:"11"} };
 export const MODE_NAME = { ionian:"Ionian", dorian:"Dorian", phrygian:"Phrygian", lydian:"Lydian", mixolydian:"Mixolydian", aeolian:"Aeolian", locrian:"Locrian", harmonic:"harmonic minor", melodic:"melodic minor",
   lyddom:"Lydian dominant", altered:"altered", phrdom:"Phrygian dominant", dimhw:"diminished (half-whole)", dimwh:"diminished (whole-half)", whole:"whole tone" };
-
-export const KEY_DEG = {
-  major: { 0: "1", 2: "2", 4: "3", 5: "4", 7: "5", 9: "6", 11: "7" },
-  minor: { 0: "1", 2: "2", 3: "♭3", 5: "4", 7: "5", 8: "♭6", 10: "♭7" },
-};
 
 // The seven modes of major in parent order (IA-review decision 4), in any key, numbered from the mode root; harmonic and
 // melodic minor under Other scales. A mode sets Major or Minor by its 3rd (Round 4b), so windows and chord tones follow it.
@@ -71,7 +67,6 @@ export function scopeIntervals(t, scope, arp, mode) {
   if (scope === "scale") return MODE_IV[mode] || (t === "major" ? [0,2,4,5,7,9,11] : [0,2,3,5,7,8,10]);
   return [0,2,3,4,5,7,9,10];
 }
-export const KEY_DEG_HM = { 0: "1", 2: "2", 3: "♭3", 5: "4", 7: "5", 8: "♭6", 11: "7" };
 
 // Modes page (Round 6, IA-review mock-up F): the seven modes of one parent major key, each with its characteristic tone,
 // a reverse lookup that finds the parent key, and a link from each row to that mode on the Neck page.

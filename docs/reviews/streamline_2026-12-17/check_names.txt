@@ -1,0 +1,3 @@
+shapes of 3+ strings, frets 0-7, four-fret span: 138,920; without a name: 0; by kind {'chord': 93192, 'interval': 1827, 'numbers': 1122, 'note': 36, 'add': 29627, 'over': 13116}
+note sets over every bass: 24,576; names read back: 27,396; names over a bass note read back: 2,772; problems: 0
+against SteelViz's identify: 24,576 sets, 0 differences

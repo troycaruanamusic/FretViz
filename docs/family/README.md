@@ -39,6 +39,7 @@ From the spec's section 7.2 (the audit = `docs/reviews/Function_Design_Audit.md`
 **Keep specific:** section 4. **Not changed by this pass and still the audit's:** neck first on phones (A), Present (B), the first-run view (C), links that fit the screen, 44 px widths, the small cues, string numbers.
 
 ## Proposed to the spec (v0.63, 14 Dec 2026)
+- **Pane tabs left FretViz in v0.65 (item 215, TC 16 Dec),** as they left TheoryViz on 13 Dec: a tab's few controls show together. The next line is history.
 - **Pane tabs, 3.8.3 (FretViz item 175 a, TC 14 Dec, "family-wide"):** underline tabs: the labels in text on a 1 px full-width rule, the open one in ink with a 3 px ink bar under it, the other muted; no frame, no fill; 44 px tall. [F] On a phone the four levels (the Explore tabs, a tab's views, the pane tabs, the options) shared one segmented look in v0.58–v0.62 (TC's device run, 14 Dec). Built in this repo's `core/design.css` (`.ptabs`) and `core/ui.jsx` (`PaneTabs`). [I] Not yet in the spec (ChordCharts repo) nor in TheoryViz (`troycaruanamusic/TheoryViz`) or SteelViz: those repos are outside this round (HANDOFF §4 item 187).
 
 ## Keep specific to this app

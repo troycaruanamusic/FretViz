@@ -4,6 +4,17 @@ FretViz was Fretboard Trainer to v0.61.
 
 One entry per round, newest first. Rounds before this file was created (v0.21 to v0.50) are recorded in the claude.ai Project "Guitar Fretboard Trainer App" (`claude/fretboard-trainer-*.md`) and in the pull requests.
 
+## v0.65 · Streamline round (2026-12-17) — branch `streamline-2026-12-17`, on `main` 0493321 (PR #52 merged)
+The blind review of 16 Dec: items 209–225, 211 as its section 4c, F1 a. Record `docs/reviews/Streamline_2026-12-17.md` (reversals, Claude's calls, counts); scripts, measures and boards in `docs/reviews/streamline_2026-12-17/`.
+- Cut: Over (`over.js`, `over.jsx` kept, unimported), Frets (`guitar.js` ranges, `FretsGrp`, `useFit`), pane tabs (`PaneTabs`, `.ptabs`), the Strings dimmer, Highlight's tiles, Octave up, Rows / Cards and the voicings' sorting, Labels' NNS, the Chord finder's Undo, the tour.
+- Scale (`scale.jsx`, `pathlist.jsx`): one Scale menu (`scalePatch`), Key beside it; Positions first as cards, Runs as rows with the Filter; shapes named (`caged.js` `shapeName`). Minor opens on E.
+- Chord (`chord.jsx`, `atlaschords.jsx`): `familiar`, one list order; Position tiles with Arpeggio's chord. Harmony (`harmony.jsx`, `chords.jsx`): Play this chord, a fold (`core/ui.jsx` `Fold`), ♭III ♭VI ♭VII.
+- Chord finder (`core/naming.js`, `identify.js`, `atlasidentify.jsx`): the 74-type list and the naming order of SteelViz's PR #52; Also, More, If the bass plays.
+- Neck (`neck.jsx`): always 0–21; `centerFrets`; picked notes as a chip; root 1 (`core/scales.js` `DEG_LABEL`). Settings: Show all notes (`settings.js`, `ft:allnotes`). Start over (`main.jsx` `startOver`). Welcome card one sentence (`intro.jsx`).
+- Links (`url.js`): `range`, `str`, `over`, `oroot`, `onum`, `notes`, `other`, `octup`, `view`, `cview`, `csort`, `cdesc`, `num` and `labels=nns` read past; `list` defaults to Positions, and an older link with a run or a run filter opens Runs; `iname` takes every type. `linkcheck.js` 41 links.
+- Docs: `Review_Process.md`, `User_Test_Script.md` new; `DEVICE_CHECKLIST.md` rewritten (D59–D83).
+- Checks: `check_streamline.py` 75 / 75; `check_names.py` 138,920 shapes, 0 without a name, 0 wrong; 192 frames, 0 errors, 0 label wraps or cuts.
+
 ## v0.64 · Device-feedback round 2 (2026-12-15) — PR #52, branch `device-feedback-2-2026-12-15`, on `main` 5837f89 (PR #50 merged; #51 closed)
 TC's phone notes on v0.63; 191–201 as recommended, 202 a with the scale-position rule, 172 b. Record `docs/reviews/Device_Feedback_2_2026-12-15.md`; scripts, measures and boards in `docs/reviews/device_feedback_2_2026-12-15/`.
 - Frets zooms the neck only; lists cover the whole neck; a row outside the frets shown moves them (191 a; `guitar.js` `fitKey`, `neck.jsx` `useFit`, `main.jsx` `fitTo` `askFit` `hold`; `fitted`, `winFits` gone). Reverses half of Build C (25 Nov).
