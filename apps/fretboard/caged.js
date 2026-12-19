@@ -9,8 +9,6 @@ export const POS_COLOR = Object.fromEntries(LETTERS5.map((L) => [L, `var(--c-${L
 export const POS_SOFT = Object.fromEntries(LETTERS5.map((L) => [L, `var(--t-${L})`]));
 // Nut-substitute hatch: cut in v0.60 (audit item 104 a; neck.jsx draws a dashed ring). The --h-* tokens stay in design.css
 // for now, unused, so the token read-back is unchanged; they go with the next token pass.
-// The All view's 12 % column tint, per position colour.
-export const POS_TINT = Object.fromEntries(LETTERS5.map((L) => [L, `color-mix(in srgb, var(--c-${L}) 12%, transparent)`]));
 // Window offsets count from the pitch class of standard tuning's low E (4). Kept as a CAGED constant, not read from the
 // tuning; the app is standard tuning only (TC, 25 Nov: build plan step 8, other tunings, dropped).
 export const CAGED_ANCHOR = 4;
@@ -52,7 +50,9 @@ export function cagedForms(root, ton, cells) {
 export const formFill = (forms, neutral = NEUTRAL_CT) => forms.length > 1
   ? `linear-gradient(var(--d135), ${POS_COLOR[forms[0]]} 0 50%, ${POS_COLOR[forms[1]]} 50% 100%)`
   : forms.length ? POS_COLOR[forms[0]] : neutral;
-export const formName = (forms) => forms.length ? forms.join("/") + " form" : "";
+// Named by its shape (v0.65, item 222: "E shape", the word players use; "E form" and "Position 4 E" to v0.64).
+export const formName = (forms) => forms.length ? forms.join("/") + " shape" : "";
+export const shapeName = (p) => `${p.letter} shape`;
 // The windows a voicing sits in, for the Voicing neck's ruler (Round E, TC 26 Nov): every window of the chord's own Major /
 // Minor set that holds the whole shape (two where two do); where none does, the fewest that hold it together, as the Scale
 // list covers a path. Returns window numbers.

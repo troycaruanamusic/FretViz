@@ -1,3 +1,5 @@
+// OUT OF THE BUILD since v0.65 (item 209, TC 16 Dec): kept for its return, imported by nothing. The neck's marks and the relation line
+// are in v0.64 (main 0493321, neck.jsx); BACKLOG §4 says what to bring back. It returns only if users ask (grade B, Review_Process §7).
 // FretViz · Over (v0.61; HANDOFF §4 items 45–48, 82–85, 125, 129; mock-ups of 2, 3 and 12 Dec): one reference set
 // against the Scale tab's scale, a chord or a second scale on its own root. Every note on the neck is then shared, scale only,
 // Over only or neither (the membership view, item 47). This file holds the data: the menu, each set's intervals and names,

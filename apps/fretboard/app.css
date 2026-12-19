@@ -15,6 +15,8 @@
   .rdx[data-stick]{position:sticky;z-index:10}
   .rdx-p{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;padding:0 6px 8px 14px;margin-top:-2px;background:var(--panel);border-radius:0 0 12px 12px}
   .rdx-p>.rd-s{flex:1 1 100%;min-width:0}
+  /* Picked notes (v0.65, item 212): what is on the neck, then the notes picked by a tap with their ✕, on one line. */
+  .rdx-p.picked>.rd-s{flex:1 1 0}
   /* Compact (the neck and the title line pinned alone): the title line's panel closes, and the rest is a panel of its own as it
      scrolls under it. Corners only: no size changes, so the measure (main.jsx) reads the same in both states. */
   .view[data-compact] > .boardwrap > .readout{border-radius:0 0 12px 12px}
@@ -26,25 +28,6 @@
      its right one, so the arrows sit at the neck's edge. */
   .rd-n{display:flex;align-items:center;gap:4px;flex:none}
   .readout:has(>.rd-n){padding-left:6px}
-  /* Over (v0.61): the relation line, the readout's full width under its title and buttons; each part led by its mark, the
-     marks as on the neck (shared: the large light tile; scale only: the small gray one; Over only: the dashed outline). */
-  /* The Over title line: the set, 14 px under the scale's 16 px title (a qualifier of it), one line on a 390 px phone. */
-  .rd-o{font-size:14px}
-  .rd-rel{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:2px 16px;margin:0;padding:0 0 4px;font:500 14px/1.35 var(--fc);color:var(--text)}
-  .relseg{display:inline-flex;align-items:baseline;gap:6px}
-  .relseg b{font-weight:600}
-  .reldeg{color:var(--muted)}
-  .relsw{flex:none;align-self:center;width:12px;height:12px;border-radius:20%;box-sizing:border-box}
-  .relsw-both{background:var(--n-ct);box-shadow:inset 0 0 0 1px var(--dot-edge)}
-  .relsw-so{width:9px;height:9px;background:var(--n-other);box-shadow:inset 0 0 0 1px var(--dot-edge)}
-  .relsw-oo{border:2px dashed var(--text)}
-  /* Degree in key (items 82 a, 129 a): seven equal segments pinned under the readout while Over is on; the caption on its own
-     line on a phone. */
-  .degrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:8px}
-  .degrow .track{display:grid;flex:1 1 320px;max-width:560px}
-  .degrow .seg{min-width:0;padding:0 4px}
-  /* Over's root in the Scale pane: a short menu beside the set's. */
-  .bar .bctl>.sel.oroot{flex:0 0 96px;min-width:96px}
   /* The neck drawing (spec 4, values re-pointed, 7.2): string labels, fret numbers and marker labels in Condensed. */
   .slab{font:600 12px/1 var(--fc);color:var(--muted)}
   /* String labels on a neck (v0.60, audit item 103 a; item 155 c): the number and the open note on one line, 12 px. */
@@ -81,20 +64,14 @@
   /* Position as pick tiles: seven equal tiles. */
   .postiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;width:100%;max-width:520px}
   .postiles .ptile{padding:4px 2px 8px;min-width:0}
-  /* Highlight (View; v0.64, item 195 a): the degrees as toggle tiles; chord tones in the text color, the others muted. Up to
-     seven on one row; eight or more on two equal rows on a phone (--n), on one from 861 px (--nw). The 3 px gap keeps seven
-     tiles 44 px wide at 360 px. */
-  .picks{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;width:100%;max-width:520px}
-  .picks .ptile{min-width:0;padding:4px 2px}
-  @media (min-width:861px){.picks{width:auto;grid-template-columns:repeat(var(--nw),48px)}}
-  .picks .ptile:not(.ct):not([aria-pressed="true"]){color:var(--muted)}
-
   /* Lists (spec 3.8.5): the heading, its count and the list's own controls; rows on the bench with rules. */
   .plist{margin-top:20px}
   .plist-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:8px}
   .lhead{margin:0;font:600 14px/1.4 var(--fs);color:var(--text);display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
   .plist-c{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-left:auto}
-  @media (max-width:699px){.plist-c{margin-left:0;width:100%}}
+  @media (max-width:699px){.plist-c{margin-left:0;width:100%}
+    /* A list with a Filter and no switch (Voicing): the funnel ends the heading's row until a chip needs the next one. */
+    .plist-c:not(:has(.track,.chip)){margin-left:auto;width:auto}}
   /* The list's Filter (v0.63, item 178 a): the funnel, a square button with the count badge at its corner, then the filters on
      as chips; they wrap with the header's controls. */
   .lfilt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
@@ -125,6 +102,7 @@
   .atag.pyours{background:var(--sel);color:var(--on-sel)}
   .pcards{margin-top:8px}
   .ctitle{font:600 16px/1.1 var(--fc);color:var(--text);white-space:nowrap}
+  .ctags{margin:0 auto 0 8px}
   .vform{display:inline-flex;align-items:center;gap:6px}
   .vsw{display:inline-block;width:11px;height:11px;border-radius:20%;flex:none}
   .vfrets{letter-spacing:.5px}
@@ -141,7 +119,9 @@
   .mn-d{position:relative;display:inline-flex;align-items:center;justify-content:center;border-radius:20%;box-sizing:border-box;flex:none;line-height:1}
 
   /* Identify: the tap board (a neck drawing; string buttons stay at the edge), its readout, the names as list rows. */
-  .finder>.boardwrap{padding-bottom:0}
+  /* A long name (B♭13sus4 (no 5)/A♭) takes a second line: it is the answer, so it is never cut. */
+  .finder .rd-d{white-space:normal;overflow:visible}
+  .finder .fold{margin-top:12px;border-bottom:1px solid var(--line)}
   .itb{border-radius:12px 12px 0 0;background:var(--panel2);overflow-x:auto}
   .itb-g{display:grid;min-width:min-content;padding:8px 8px 4px}
   .itb-str{position:sticky;inset-inline-start:0;z-index:6;background:var(--panel2);display:flex;align-items:center;justify-content:space-between;gap:4px;padding-block:0;padding-inline:4px 8px;font:600 12px/1 var(--fc);color:var(--text)}
@@ -150,18 +130,15 @@
   .itb-c{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;padding:0}
   .itb-n{height:22px}
   .inames{display:flex;flex-direction:column}
-  .iname{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;width:100%;min-height:56px;padding:8px 12px;text-align:left;color:var(--text);border-bottom:1px solid var(--line)}
+  .iname{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;width:100%;min-height:44px;padding:6px 12px;text-align:left;color:var(--text);border-bottom:1px solid var(--line)}
   .iname:first-child{border-top:1px solid var(--line)}
   @media (hover:hover){.iname:hover{background:var(--panel)}}
-  .iname.on{background:var(--band);box-shadow:inset 4px 0 0 var(--text)}
-  .iname-big{font:600 20px/1.2 var(--fc);min-width:80px}
-  .iname-mid{display:flex;flex-direction:column;gap:2px;min-width:0}
-  .iname-full{font:600 14px/1.3 var(--fs)}
-  .iname-tags{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+  .iname-big{font:600 16px/1.2 var(--fc);min-width:80px}
+  .ibass{margin:0;padding:0 0 12px;list-style:none;font:400 14px/1.4 var(--fs);color:var(--text)}
+  .ibass li{display:flex;gap:12px;padding:6px 0}
+  .ibass b{flex:none;width:28px;font:600 14px/1.4 var(--fc)}
   .card.inl{margin-top:20px}
   .ito{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px}
-  .iover{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-  .iover .atag{height:30px;gap:6px;font-size:13px}
 
   /* Modes: the status line and the chart (below 1,024 px each mode is a card). Out of the build since v0.63 (item 183,
      modes.jsx); kept for its return. */
@@ -199,20 +176,11 @@
     .mtab .mdet td{padding-top:8px}.mdl{background:var(--bg)}
   }
 
-  /* The intro cards (v0.64, item 200 a; SteelViz's .welcome and .tour on this app's type): the welcome card over the neck; the
-     tour's card low on the screen, clear of the neck on an upright phone. */
-  .welcome,.tour{border:var(--ew) solid var(--text);border-radius:12px;background:var(--panel);color:var(--text)}
-  .welcome{display:flex;flex-direction:column;gap:8px;max-width:760px;margin:0 0 12px;padding:14px 16px}
-  .welcome h2{margin:0;font:600 20px/1.2 var(--fc)}
-  .welcome p{margin:0;font:400 14px/1.4 var(--fs)}.welcome b{font-weight:600}
-  .welcome ol{margin:0;padding-left:20px;font:400 14px/1.5 var(--fs)}
-  .introw{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-  .tour{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;width:min(420px,calc(100vw - 32px));padding:12px 16px 14px;box-shadow:0 10px 32px var(--shadow)}
-  .tourh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-  .tourh h2{margin:0;font:600 20px/1.2 var(--fc)}
-  .tour p{margin:6px 0 10px;font:400 14px/1.4 var(--fs)}
-  .tour .introw{justify-content:flex-end}.tour [data-tourskip]{margin-right:auto}
-  @media (max-height:499px){.tour{left:auto;right:16px;width:min(360px,calc(100vw - 32px));padding:8px 14px 10px}}
+  /* The welcome card (v0.64, item 200 a; one sentence and one button since v0.65): over the neck. */
+  .welcome{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;max-width:760px;margin:0 0 12px;padding:12px 16px;border:var(--ew) solid var(--text);border-radius:12px;background:var(--panel);color:var(--text)}
+  .welcome p{flex:1 1 260px;margin:0;font:400 14px/1.4 var(--fs)}
+  /* The name in the head is Start over (v0.65, item 220). */
+  .hname button{height:44px;padding:0;font:inherit;color:inherit}
 
   /* Help: a page in place of the view. */
   .helpw{max-width:760px;padding:4px 0 24px}

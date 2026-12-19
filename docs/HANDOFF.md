@@ -1,8 +1,11 @@
 # FretViz · handoff
 
+**Read first: `docs/Review_Process.md`** (how rounds, decisions and reversals work in FretViz, SteelViz and TheoryViz; it wins over older plans, this file included).
+
 FretViz was Fretboard Trainer to v0.61 (renamed in v0.62, item 169 a). State carried between chats. Created 29 Nov 2026 (the repo had no handoff file; round records up to Round G live in the claude.ai Project "Guitar Fretboard Trainer App" as `claude/fretboard-trainer-*.md`). Keep this file short; detail goes in the round record or the review it names.
 
-## 1. State (15 Dec 2026, the v0.64 device-feedback round 2)
+## 1. State (17 Dec 2026, the v0.65 streamline round)
+- 17 Dec 2026, **v0.65 · streamline round** (blind review of 16 Dec; items 209–225 and F1, all as approved): PR #53 into `main`, branch `streamline-2026-12-17`, on `main` 0493321 (PR #52 merged). Over, Frets, pane tabs, Strings, Highlight's tiles, Octave up, Rows / Cards and the tour are gone; one Scale menu; Positions first, named by shape; familiar chord shapes; Start over; every shape named in the Chord finder (`core/naming.js`, SteelViz's list and rule). Controls on a phone: Scale 11 → 3, Voicing 7 → 4, Arpeggio 11 → 5, Harmony 7 → 5, Chord finder 3 → 2. Record `docs/reviews/Streamline_2026-12-17.md`; scripts in `docs/reviews/streamline_2026-12-17/`. Device pass: not run (the checklist is rewritten, D59–D83). User test: `docs/User_Test_Script.md`, not run.
 - 15 Dec 2026, **v0.64 · device-feedback round 2** (TC's phone notes on v0.63; items 191–202, and 172 b): PR #52 into `main`, branch `device-feedback-2-2026-12-15`, on `main` 5837f89 (PR #50 merged by TC, #51 closed unmerged). Frets zooms only and lists cover the whole neck; a position's notes outside root to root tinted and flat; Strings, Highlight and Other notes in View, no Show sheet; list foot with Back to top; welcome card and tour; Legend with drawn marks. Record `docs/reviews/Device_Feedback_2_2026-12-15.md`; scripts in `docs/reviews/device_feedback_2_2026-12-15/`. Device pass: not run (D48–D58 added).
 - 14 Dec 2026, **v0.63 · device-feedback round** (TC's device run; items 174–183 and 13, TC "all as recommended"; 13 a with the current favicon): PR #50 into `main`, branch `device-feedback-2026-12-14`, on `main` 1a17f42 (PRs #48 and #49 merged; repo now `troycaruanamusic/FretViz`). Pinned neck in Rows with a compact title line past 60 % (174 a); underline pane tabs, family-wide in this repo's core (175 a); Cards unpin (176 a); Dot color gone (177); list filters behind a funnel, the bar's Filter is Show (178 a); a run's notes underlined in their window color (179); Saved views gone (180); Whole neck on the title line (181); Harmony's split shapes kept (182 a); Harmony · Modes out of the build (183); home-screen icons from favicon A, manifest colors to the Dark tokens, install lines in Help (13 a). Record `docs/reviews/Device_Feedback_2026-12-14.md`; scripts in `docs/reviews/device_feedback_2026-12-14/`. Device pass: not run (D36–D47 added).
 - 14 Dec 2026, **v0.62 · Help cut and FretViz** (HANDOFF §3 Help; item 169 a): PR into `main`, branch `help-cut-2026-12-14`, stacked on PR #48 (v0.61, still open: Claude's merge was blocked by the session's auto mode; the PR shows #48's commit until #48 merges). Help in TheoryViz's form: a lede and tip line, Legend, Rules, Examples, Links, saving and offline, Feedback, Privacy, Changes; jump links cut; 2,418 → 590 words, one phone screen closed. The app is FretViz in the head, page title, manifest, Help, share title, mail, export, README and docs; folder, storage keys, cache and package name kept (item 173). The Netlify site is already `fretviz` (Deploy Previews at `deploy-preview-<n>--fretviz.netlify.app`); the GitHub repo keeps its name until TC renames it. Record `docs/reviews/Help_Cut_2026-12-14.md`; scripts in `docs/reviews/help_cut_2026-12-14/`. Device pass: not run (D31–D35 added).
@@ -21,6 +24,8 @@ FretViz was Fretboard Trainer to v0.61 (renamed in v0.62, item 169 a). State car
 - 3 Dec 2026, docs only: Harmony tab and Over update mock-up on the same branch (PR #40; `main` = b85ab1c, PR #39 merged). Record `docs/reviews/Harmony_Mockup_2026-12-03.md`; canvas pages "Over · 3 Dec" and "Harmony · 3 Dec" on the same canvas. Decisions 46–48 and 73–85 settled; the curriculum outline's 74–77 renumbered 86–89; new 90–92 in §4.
 
 ## 2. Where things are
+- Streamline round (17 Dec, v0.65): `docs/reviews/Streamline_2026-12-17.md`; its folder `docs/reviews/streamline_2026-12-17/` (`check_streamline.py`: the items, the tint model, links, screens, offline; `names_dump.mjs` + `check_names.py`: the Chord finder's names; `core_tasks.py`: taps and control counts, v0.64 beside v0.65; `capture_streamline.py`; boards). App: `core/naming.js` (chord list and naming rule), `identify.js` (a shape to names, link tokens), `settings.js` (Show all notes), `neck.jsx` `centerFrets`, `scale.jsx` `scalePatch`, `atlaschords.jsx` `familiar`, `core/ui.jsx` `LABELS` `Fold`. Out of the build, kept: `over.js`, `over.jsx`, `modes.jsx`.
+- Process: `docs/Review_Process.md`. User test: `docs/User_Test_Script.md`.
 - Device-feedback round 2 (15 Dec, v0.64): `docs/reviews/Device_Feedback_2_2026-12-15.md`; its folder `docs/reviews/device_feedback_2_2026-12-15/` (`check_feedback2.py`: the tint model, contrast and this round's items; `tint_tokens.py` makes the `--t-*` tokens; the four earlier checks re-run and updated; `capture_feedback2.py`; measures and boards). Checks mark the welcome card seen (`ft:welcome`). App: `intro.jsx`, `listfoot.jsx`, `neck.jsx` `posTint` and `useFit`.
 - Device-feedback round (14 Dec, v0.63): `docs/reviews/Device_Feedback_2026-12-14.md`; its folder `docs/reviews/device_feedback_2026-12-14/` (`check_device.py`: this round's items, Chrome's installability check, the icons; `check_round.py`, `check_behavior.py`, `check_over.py` re-run and updated; `capture_device.py` with scrolled frames; measures and boards). App: `apps/fretboard/listfilter.jsx` (the list's funnel and sheet); pinning in `main.jsx`; icons `apps/fretboard/icons/` (`icon.svg`, `icon-maskable.svg`, `apple-touch.svg` sources).
 - Help cut (14 Dec, v0.62): `docs/reviews/Help_Cut_2026-12-14.md`; its folder `docs/reviews/help_cut_2026-12-14/` (`check_round.py`, `check_behavior.py`, `check_over.py` copies with Help and name expectations moved; `measure_help.py`; `capture_round.py` with `help_open`; boards). App: `apps/fretboard/help.jsx`.
@@ -35,6 +40,18 @@ FretViz was Fretboard Trainer to v0.61 (renamed in v0.62, item 169 a). State car
 - Changes by round: `docs/CHANGELOG.md`. Planned work: `docs/BACKLOG.md`. Device pass: `docs/DEVICE_CHECKLIST.md`.
 
 ## 3. Scope and standing decisions (TC)
+**Since v0.65 (TC 16 Dec, items 209–225, F1; these win over the lines below):**
+- At most four controls a tab on a phone; no new control before beta. Arpeggio and Harmony have five (item 228).
+- The neck is always whole (0–21) and swipes on a phone. No Frets, no zoom but Neck size.
+- Labels: Numbers · Letters · None on every tab, on the page; the root reads 1. No NNS.
+- Scale: Key and one Scale menu (Common · Modes · More), Labels; Positions (cards) first, Runs (rows, Filter) second, each listed once. A bare address opens C major pentatonic on the C shape; minor scales open on the E shape. A position is named by its shape and frets; no numbers.
+- Chord: Voicing (cards) · Arpeggio (Position tiles), Root, type, Labels. A chord opens on its familiar shape.
+- Chord finder: every shape has a name; the order is the top of `core/naming.js`. SteelViz's Identify holds the same rule: change both or neither. The Chord menu stays at 19 types.
+- Harmony: Key, Major / Minor, Triads / Sevenths, Labels; the rest under one fold. Play this chord. Minor numerals ♭III ♭VI ♭VII.
+- A tap on a note lights it everywhere; ✕ in the readout clears. Show all notes is in Settings.
+- Start over (⋯, the name) keeps Labels and Settings; Back undoes it. The welcome card is one sentence and one button.
+- Gone, to return only on grade B evidence: Over, Frets, Strings on the neck, Octave up, Rows / Cards.
+
 - Fingered guitar, standard tuning only (25 Nov; restated 29 Nov). Open and slide tunings go to the steel and dobro app.
 - Tuner and metronome are separate apps (26 and 29 Nov).
 - Names (TC 13 Dec): this app becomes **FretViz**, the steel app **SteelViz**, the theory app (chords, scales and chord movements; Chord Paths + Moves) **TheoryViz**, now in the repo `troycaruanamusic/TheoryViz`; repos and Netlify connections are renamed too; ChordCharts stays separate. Applied in this app in v0.62 (169 a): the app's name inside; TC renames the repo and Netlify site; folder `apps/fretboard`, `ft:` storage keys, cache and package name kept (item 173).
@@ -74,6 +91,12 @@ FretViz was Fretboard Trainer to v0.61 (renamed in v0.62, item 169 a). State car
 - Earlier decisions: the Project's round records.
 
 ## 4. Decisions needed (cumulative; answered items are removed, except 45–92, kept with their status at TC's request, 2 Dec; 93–106 added 5 Dec)
+**Open from the streamline round (17 Dec), recommended first:**
+226. Names a player says first, in the Chord finder and SteelViz's Identify alike: a) three exceptions to the naming order: an added 9th or 11th heard only in the bass reads as the triad over it (C/D, F/G; now Cadd9/D, Fadd9/G), E7♯9 before E7alt, maj7♯11 before maj7♭5 · b) the order as approved, with no exception. Case against a: each exception is one more rule to keep equal in two apps.
+227. Voicings still list their copy 12 frets up (C major: 33 cards; TC 25 Nov, Build C). a) listed once, as scales are since 217 · b) keep. a reverses 25 Nov. Case against a: the copy at fret 12 is how players find the shape higher up.
+228. Five controls where the limit is four: Arpeggio (Position, 215 a) and Harmony (the fold, 221). a) two logged exceptions until users say otherwise · b) Arpeggio loses Labels to Settings, Harmony loses the fold.
+229. Start over here and in TheoryViz, Reset view in SteelViz: a) Start over in all three (a change in SteelViz) · b) as built.
+Answered 16 Dec (TC): 209–225 and F1 as approved, built in v0.65 (record `docs/reviews/Streamline_2026-12-17.md`); 203, 204, 206, 207 stay as built (a). 72 (the Scale list review) settled by 216 and 218. Fallen away with the controls they were about: 205, 208; 8, 39, 41 in part (Frets; the 60 % rule now only for Runs and Harmony); 82–84, 160–166 (Over).
 Answered 15 Dec (TC, "all as recommended"): 170–173 (172 b built in v0.64; 170, 171, 173 a as built), 184–190 a (187 a: the family spec and TheoryViz in their next rounds, not done), 191–201 a, 202 a with TC's rule; all built in v0.64 unless marked (record `docs/reviews/Device_Feedback_2_2026-12-15.md`). Superseded: 40 (Highlight's tiles, item 195), 142 (no sheet to open).
 Answered 14 Dec, second round (TC, "all as recommended"; item 13 "a", "use current favicon"): 174 a, 175 a, 176 a, 177, 178 a, 179, 180, 181, 182 a, 183 and 13 a, all built in v0.63 (the items: Project doc `claude/fretviz-device-feedback-2026-12-14.md`; record `docs/reviews/Device_Feedback_2026-12-14.md`). Closed with them: 15 and 42 (no ☆, no Undo), 13 (the placeholder icon).
 Answered 14 Dec (TC, "all as recommended"): 159–169 a (169 a built in v0.62).
@@ -128,7 +151,7 @@ Settled = TC answered; Open = needs TC; Parked = TC will decide later. Detail: t
 69. The workbook is the only Harmony Trainer material; it starts the Harmony lab. **Settled**.
 70. Arpeggios as Scale-menu entries under an Arpeggios heading. **Superseded** by 73 a (3 Dec): Chord · Arpeggio (was All positions) is the arpeggio home; the arpeggio round adds the runs list under it; first set unchanged (BACKLOG §4).
 71. Arpeggio round after the overlay round (overlay mock-up → overlay build → arpeggios with the scale list review). **Settled**.
-72. Scale list review: a) the Scale menu · b) the runs list under the neck · c) both. **Open**.
+72. Scale list review: a) the Scale menu · b) the runs list under the neck · c) both. **Settled** (16 Dec, by 216 and 218: one grouped menu, Positions first).
 Numbering (3 Dec): three chats of 2 Dec each numbered from 73. The Harmony concept keeps 73–81; the Over mock-up's 73–76 are 82–85 here; the curriculum outline's 73 is settled by 77 a and its 74–77 are 86–89.
 
 73. Arpeggio home: Chord · All positions; the arpeggio round adds the runs list under it; no Scale-menu entries (a). **Settled** (3 Dec).

@@ -1,0 +1,216 @@
+{
+ "v0.64": {
+  "tasks": {
+   "a major scale (G)": [
+    4,
+    "G Major / Ionian | Position 1 C"
+   ],
+   "a familiar chord (open G)": [
+    4,
+    "opens on x x 0 0 0 x; the open G is card 3, 1518 px down"
+   ],
+   "switch to note names": [
+    2,
+    "root reads C"
+   ],
+   "name a shape (x32210)": [
+    6,
+    "C6; x3233x: No name"
+   ],
+   "start over": [
+    null,
+    "no control; undoing each change by hand took 4 taps"
+   ]
+  },
+  "controls": {
+   "Scale · Positions": {
+    "page": [
+     "Controls",
+     "Key",
+     "Major or minor",
+     "Scale",
+     "Over: chord or scale",
+     "Frets",
+     "Window",
+     "Labels",
+     "Strings",
+     "Highlight",
+     "Show other notes"
+    ],
+    "list": [
+     "List",
+     "Show as",
+     "Filter positions"
+    ],
+    "height": 1435
+   },
+   "Scale · Runs": {
+    "page": [
+     "Controls",
+     "Key",
+     "Major or minor",
+     "Scale",
+     "Over: chord or scale",
+     "Frets",
+     "Window",
+     "Labels",
+     "Strings",
+     "Highlight",
+     "Show other notes"
+    ],
+    "list": [
+     "List",
+     "Show as",
+     "Filter runs"
+    ],
+    "height": 2819
+   },
+   "Chord · Voicing": {
+    "page": [
+     "Controls",
+     "Chord view",
+     "Root",
+     "Quality",
+     "Frets",
+     "Window",
+     "Labels"
+    ],
+    "list": [
+     "Show as",
+     "Filter voicings"
+    ],
+    "height": 7819
+   },
+   "Chord · Arpeggio": {
+    "page": [
+     "Controls",
+     "Chord view",
+     "Root",
+     "Quality",
+     "Position",
+     "Frets",
+     "Window",
+     "Labels",
+     "Strings",
+     "Highlight",
+     "Show other notes"
+    ],
+    "list": [],
+    "height": 853
+   },
+   "Chord finder": {
+    "page": [
+     "Undo",
+     "Clear",
+     "Labels"
+    ],
+    "list": [],
+    "height": 1424
+   },
+   "Harmony": {
+    "page": [
+     "Controls",
+     "Key",
+     "Major or minor",
+     "Chords",
+     "Strings",
+     "Inversion",
+     "Labels"
+    ],
+    "list": [],
+    "height": 1134
+   }
+  }
+ },
+ "v0.65": {
+  "tasks": {
+   "a major scale (G)": [
+    4,
+    "G Major / Ionian | C shape, frets 7–10"
+   ],
+   "a familiar chord (open G)": [
+    3,
+    "opens on it"
+   ],
+   "switch to note names": [
+    1,
+    "root reads C"
+   ],
+   "name a shape (x32210)": [
+    6,
+    "Am/C; x3233x: C9 (no 5)"
+   ],
+   "start over": [
+    1,
+    "C major pentatonic | C shape, frets 0–3"
+   ]
+  },
+  "controls": {
+   "Scale · Positions": {
+    "page": [
+     "Key",
+     "Scale",
+     "Labels"
+    ],
+    "list": [
+     "List"
+    ],
+    "height": 2258
+   },
+   "Scale · Runs": {
+    "page": [
+     "Key",
+     "Scale",
+     "Labels"
+    ],
+    "list": [
+     "List",
+     "Filter runs"
+    ],
+    "height": 2650
+   },
+   "Chord · Voicing": {
+    "page": [
+     "Chord view",
+     "Root",
+     "Chord type",
+     "Labels"
+    ],
+    "list": [
+     "Filter voicings"
+    ],
+    "height": 7770
+   },
+   "Chord · Arpeggio": {
+    "page": [
+     "Chord view",
+     "Root",
+     "Chord type",
+     "Position",
+     "Labels"
+    ],
+    "list": [],
+    "height": 991
+   },
+   "Chord finder": {
+    "page": [
+     "Labels",
+     "fold: If the bass plays"
+    ],
+    "list": [],
+    "height": 2843
+   },
+   "Harmony": {
+    "page": [
+     "Key",
+     "Major or minor",
+     "Chords",
+     "Labels",
+     "fold: Strings and inversion"
+    ],
+    "list": [],
+    "height": 1010
+   }
+  }
+ }
+}

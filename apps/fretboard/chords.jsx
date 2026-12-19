@@ -3,16 +3,16 @@
 import React, { useMemo, useEffect } from "../../core/react.js";
 import { THEME } from "../../core/theme.js";
 import { KEY_NAME } from "../../core/notes.js";
-import { DEG_LABEL, DEG_OVERRIDE, KEY_DEG, MODE_IV, KEY_DEG_HM } from "../../core/scales.js";
+import { DEG_LABEL, DEG_OVERRIDE, MODE_IV } from "../../core/scales.js";
 import { accs, keySpelling, uniAcc, hmSpelling } from "../../core/spelling.js";
 import { DIATONIC, INV_NAME, INV_NAME7, CH_Q, DIATONIC7, DROP2, DROP3 } from "../../core/chords.js";
-import { Seg, Track, SegCtl, Btn, Bar, Grp, ArrowBtn, PaneTabs } from "../../core/ui.jsx";
+import { SegCtl, Bar, Grp, ArrowBtn, Fold, LabelsGrp } from "../../core/ui.jsx";
 import { MARKERS, SET_NAME, inlayAt, neckOf, neckCols, labelPx } from "./guitar.js";
 import { POS_COLOR, formFill, formName } from "./caged.js";
 import { chordForms } from "./chordshapes.js";
 import { TILE, ROOT, outlineMask, labOn } from "../../core/marker.js";
 import { DESC } from "./desc.jsx";
-import { StrLab } from "./neck.jsx";
+import { StrLab, centerFrets } from "./neck.jsx";
 
 const SET_NAME7 = ["1–4", "2–5", "3–6"];
 const SET_NAME3 = ["5 3 2 1", "6 4 3 2"];
@@ -104,12 +104,13 @@ function ChordStrip({ ladder, deg, setDeg, nameOf, forms }) {
 
 const formUnderline = (fs) => (fs.length > 1 ? `linear-gradient(90deg, ${POS_COLOR[fs[0]]} 0 50%, ${POS_COLOR[fs[1]]} 50% 100%)` : `linear-gradient(${POS_COLOR[fs[0]]}, ${POS_COLOR[fs[0]]})`);
 
-// lead: the Harmony views and the Key. Scale behind is cut (streamline cut 16, TC 25 Nov). tail: the View bar (Labels); size:
-// the neck size. paneName: the first pane tab's name (the tab's name · View, item 132 a). extra(cur, name): buttons at the
-// right of the readout's title line (Harmony's Arpeggio, decision 76; ☆ left in v0.63, item 180).
+// lead: the Key. extra(cur, name): the button at the right of the readout's title line (Harmony's Play this chord).
 // v0.63 (item 174 a): the title line stays with the neck; the key line and the chord strip under it are .rdx, pinned with it
 // while both fit 60 % of the window, else they scroll.
-export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabelMode, lead = null, tail = null, size = "L", hand = "right", globals = {}, paneName = "Harmony", extra = null }) {
+// v0.65 (item 221 and the blind review's result): Key, Major / Minor, Triads / Sevenths and Labels on the page; the string set, the
+// inversion and, for sevenths, Type and Minor scale under one fold.
+export function ChordsPage({ tuning, cfg, update, ch, setCh, globals, lead = null, extra = null }) {
+  const { labelMode, setLabelMode, neckSize: size, hand } = globals;
   const { keyRoot, keyMode } = cfg;
   const { deg, strSet, inv, sev, strSet7, inv7, drop3, strSet3, inv3, harm } = ch;
   // Triads, drop-2 and drop-3 sevenths each keep their own string set and inversion (Rounds 8 and 10).
@@ -123,24 +124,11 @@ export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabel
   const cur = ladder[deg];
   // Each shape's CAGED form (Round 15), from its own root.
   const forms = useMemo(() => ladder.map((c) => chordForms(c.root, MINOR_Q.has(c.q) ? "minor" : "major", c.q, c.cells)), [ladder]);
-  const kDeg = hm ? KEY_DEG_HM : KEY_DEG[keyMode];
-  // Labels (Round 15, shared with the other boards): Degrees from the chord's own root (R 3 5, ♭3, ♭5; ♯5 in maj7♯5,
-  // 𝄫7 in dim7), note names, or none. The numerals above the neck carry the key function.
-  // NNS (TC, 26 Nov): the note's Nashville number in the key, its number from the letters and its ♭ / ♯ against the major
-  // scale. Minor keys number from the relative major (6 is the tonic), as ChordCharts does.
-  const nnsT = keyMode === "major" ? keyRoot : (keyRoot + 3) % 12;
-  const nns = (pc) => {
-    const n = keySp[pc], t = keySp[nnsT];
-    if (!n || !t) return "";
-    const k = (((n.letter - t.letter) % 7) + 7) % 7;
-    let d = (((pc - nnsT - MODE_IV.ionian[k]) % 12) + 12) % 12;
-    if (d > 6) d -= 12;
-    return accs((d > 0 ? "#".repeat(d) : "b".repeat(-d)) + (k + 1));
-  };
+  // Labels (Round 15, shared with the other boards): Numbers from the chord's own root (1 3 5, ♭3, ♭5; ♯5 in maj7♯5, 𝄫7 in dim7),
+  // Letters, or none. The numerals above the neck carry the key function (NNS labels left in v0.65, item 214).
   const label = (pc, chordRoot, q) => {
     if (labelMode === "none") return "";
     if (labelMode === "name") return accs(keySp[pc].name);
-    if (labelMode === "nns") return nns(pc);
     const d = (((pc - chordRoot) % 12) + 12) % 12;
     return (DEG_OVERRIDE[q] && DEG_OVERRIDE[q][d]) || DEG_LABEL[d];
   };
@@ -151,15 +139,7 @@ export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabel
 
   // Scroll the chosen shape into view when the neck scrolls, as the Neck page does for a position.
   const scrollRef = React.useRef(null);
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (!el || el.scrollWidth <= el.clientWidth) return;
-    const lo = el.querySelector(`[data-fret="${Math.max(0, Math.min(...cur.frets) - 1)}"]`), hi = el.querySelector(`[data-fret="${Math.min(tuning.frets, Math.max(...cur.frets) + 1)}"]`);
-    if (!lo || !hi) return;
-    const box = el.getBoundingClientRect(), l = lo.getBoundingClientRect().left - box.left + el.scrollLeft, r = hi.getBoundingClientRect().right - box.left + el.scrollLeft;
-    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollTo({ left: (l + r) / 2 - el.clientWidth / 2, behavior: smooth ? "smooth" : "auto" });
-  }, [tuning, deg, sev, g, iv, d3, hm, keyRoot, keyMode, size, hand]);
+  useEffect(() => { centerFrets(scrollRef.current, tuning.frets, Math.min(...cur.frets), Math.max(...cur.frets)); }, [tuning, deg, sev, g, iv, d3, hm, keyRoot, keyMode, size, hand]);
 
   // ← and → step the chord from anywhere on the page except inside a control group, which keeps its own arrow keys.
   useEffect(() => {
@@ -225,11 +205,10 @@ export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabel
   const keyName = uniAcc(KEY_NAME[keyMode][keyRoot]);
   const opt = (k, v) => setCh((c) => ({ ...c, [k]: v }));
 
-  const pane = globals.pane || 1;
   return (
-    <div className="view" data-pane={pane}>
+    <div className="view">
       <div className="boardwrap">
-        <div ref={scrollRef} className="neck overflow-x-auto" style={{ background: THEME.panel2 }}>
+        <div ref={scrollRef} tabIndex={0} role="group" aria-label="Neck" className="neck overflow-x-auto" style={{ background: THEME.panel2 }}>
           <div className="grid ngrid" style={{ gridTemplateColumns: COLS, width: "100%", minWidth: "min-content" }}>
             {/* Roman numerals above the neck, each centred over its shape's frets; the chosen one in ink. */}
             {ladder.map((c, k) => (
@@ -258,22 +237,21 @@ export function ChordsPage({ tuning, cfg, update, ch, setCh, labelMode, setLabel
         <ChordStrip ladder={ladder} deg={deg} setDeg={setDeg} nameOf={nameOf} forms={forms} />
       </div>
       <div className="cw">
-        <div className="pane">
-          <p className="vdesc" data-desc="inkey">{DESC.inkey}</p>
-          <PaneTabs names={[paneName, "View"]} value={pane} onChange={globals.setPane || (() => {})} />
-        </div>
-        {/* The Harmony pane: the Harmony views and the Key (lead), then the ladder's own controls; View: Labels. */}
-        <Bar label="Choose" pane={1}>
+        <div className="pane"><p className="vdesc" data-desc="inkey">{DESC.inkey}</p></div>
+        <Bar>
           {lead}
           <Grp cap="Chords"><SegCtl label="Chords" items={[[false, "Triads"], [true, "Sevenths"]]} value={sev} onChange={(v) => opt("sev", v)} /></Grp>
-          {/* Round 10: Type (Drop 2 / Drop 3; "Voicing" until v0.58, renamed by decision 80 so it does not repeat the Chord tab's
-            Voicing view) and, in a minor key, Minor scale (Natural / Harmonic), for Sevenths only. */}
-          {sev && <Grp cap="Type"><SegCtl label="Type" items={[[false, "Drop 2"], [true, "Drop 3"]]} value={drop3} onChange={(v) => opt("drop3", v)} /></Grp>}
-          {sev && keyMode === "minor" && <Grp cap="Minor scale"><SegCtl label="Minor scale" items={[[false, "Natural"], [true, "Harmonic"]]} value={harm} onChange={(v) => opt("harm", v)} /></Grp>}
-          <Grp cap="Strings"><SegCtl label="Strings" items={(sev ? (drop3 ? SET_NAME3 : SET_NAME7) : SET_NAME).map((l, j) => [j, l])} value={g} onChange={(j) => opt(sev ? (drop3 ? "strSet3" : "strSet7") : "strSet", j)} /></Grp>
-          <Grp cap="Inversion"><SegCtl label="Inversion" items={["Root", "1st", "2nd", "3rd"].slice(0, sev ? 4 : 3).map((l, i) => [i, l])} value={iv} onChange={(i) => opt(sev ? (drop3 ? "inv3" : "inv7") : "inv", i)} /></Grp>
+          <LabelsGrp value={labelMode} set={setLabelMode} />
         </Bar>
-        <Bar label="View" pane={2}>{tail}</Bar>
+        <Fold title={sev ? "Strings, inversion and type" : "Strings and inversion"} data-fold>
+          <Bar label="Strings and inversion">
+            <Grp cap="Strings"><SegCtl label="Strings" items={(sev ? (drop3 ? SET_NAME3 : SET_NAME7) : SET_NAME).map((l, j) => [j, l])} value={g} onChange={(j) => opt(sev ? (drop3 ? "strSet3" : "strSet7") : "strSet", j)} /></Grp>
+            <Grp cap="Inversion"><SegCtl label="Inversion" items={["Root", "1st", "2nd", "3rd"].slice(0, sev ? 4 : 3).map((l, i) => [i, l])} value={iv} onChange={(i) => opt(sev ? (drop3 ? "inv3" : "inv7") : "inv", i)} /></Grp>
+            {/* Round 10: Type (Drop 2 / Drop 3) and, in a minor key, Minor scale (Natural / Harmonic), for Sevenths only. */}
+            {sev && <Grp cap="Type"><SegCtl label="Type" items={[[false, "Drop 2"], [true, "Drop 3"]]} value={drop3} onChange={(v) => opt("drop3", v)} /></Grp>}
+            {sev && keyMode === "minor" && <Grp cap="Minor scale"><SegCtl label="Minor scale" items={[[false, "Natural"], [true, "Harmonic"]]} value={harm} onChange={(v) => opt("harm", v)} /></Grp>}
+          </Bar>
+        </Fold>
       </div>
     </div>
   );

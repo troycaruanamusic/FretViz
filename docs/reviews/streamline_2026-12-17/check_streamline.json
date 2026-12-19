@@ -1,0 +1,495 @@
+{
+ "passed": 75,
+ "of": 75,
+ "checks": [
+  [
+   "202. tint model: 600 positions, 3442 tinted notes, the same notes as the app",
+   true,
+   ""
+  ],
+  [
+   "202. no tint: Arpeggio",
+   true,
+   ""
+  ],
+  [
+   "202. no tint: Voicing",
+   true,
+   ""
+  ],
+  [
+   "202. no tint: Harmony",
+   true,
+   ""
+  ],
+  [
+   "202. no tint: All",
+   true,
+   ""
+  ],
+  [
+   "202. no tint: a run",
+   true,
+   ""
+  ],
+  [
+   "223. the welcome card: one sentence, one button",
+   true,
+   ""
+  ],
+  [
+   "223. Start closes it for good; no tour",
+   true,
+   ""
+  ],
+  [
+   "218, 222. first view: C major pentatonic, C shape, frets 0–3; list on Positions",
+   true,
+   ""
+  ],
+  [
+   "209–216. Scale: Scale (Key and the one menu) and Labels, nothing else",
+   true,
+   ""
+  ],
+  [
+   "F1. Labels: Numbers · Letters · None; the root reads 1",
+   true,
+   ""
+  ],
+  [
+   "215. no pane tabs on any tab",
+   true,
+   ""
+  ],
+  [
+   "216. one Scale menu: Common · Modes · More",
+   true,
+   ""
+  ],
+  [
+   "216. every choice sets its scale",
+   true,
+   ""
+  ],
+  [
+   "216. the menu shows the choice",
+   true,
+   ""
+  ],
+  [
+   "no errors (Scale menu)",
+   true,
+   ""
+  ],
+  [
+   "222. A, Minor pentatonic: E shape, frets 5–8, centered on the phone",
+   true,
+   ""
+  ],
+  [
+   "222. back to major: C shape; a shape picked by hand (G) stays",
+   true,
+   ""
+  ],
+  [
+   "222. cards named by shape; no position numbers",
+   true,
+   ""
+  ],
+  [
+   "217. each position once; no Filter on Positions",
+   true,
+   ""
+  ],
+  [
+   "212. a tap lights one degree everywhere, named in the readout with an ✕",
+   true,
+   ""
+  ],
+  [
+   "212. Letters names it by note; ✕ clears it",
+   true,
+   ""
+  ],
+  [
+   "213. Show all notes: in Settings, kept in the browser, not in the link, named under the neck",
+   true,
+   ""
+  ],
+  [
+   "224. Runs are rows, with sorting and a Filter; no Rows / Cards switch",
+   true,
+   ""
+  ],
+  [
+   "217. the Runs Filter holds Octaves, Strings and Span",
+   true,
+   ""
+  ],
+  [
+   "210. a run high on the neck swipes into view",
+   true,
+   ""
+  ],
+  [
+   "210. a tap on the chosen row brings it back",
+   true,
+   ""
+  ],
+  [
+   "210. a one-string run (1–13): each step of ‹ › stays in view",
+   true,
+   ""
+  ],
+  [
+   "174. Runs: the neck is pinned; 176. Positions: it is not",
+   true,
+   ""
+  ],
+  [
+   "176. a card tap lights it on the neck and scrolls up to it",
+   true,
+   ""
+  ],
+  [
+   "219. 24 chords open on their familiar shape, its card lit",
+   true,
+   ""
+  ],
+  [
+   "219. all 228 chords open on a voicing",
+   true,
+   ""
+  ],
+  [
+   "224. Chord: cards only, the filter kept; Chord view, Chord, Labels",
+   true,
+   ""
+  ],
+  [
+   "219. the known shapes lead the list",
+   true,
+   ""
+  ],
+  [
+   "225. an open shape 12 frets up is not called Open position",
+   true,
+   ""
+  ],
+  [
+   "215. Arpeggio: its Position tiles join the chord controls",
+   true,
+   ""
+  ],
+  [
+   "222. the tiles name shapes",
+   true,
+   ""
+  ],
+  [
+   "220. a tap on the name: the first view; Labels stays",
+   true,
+   ""
+  ],
+  [
+   "220. Back undoes it",
+   true,
+   ""
+  ],
+  [
+   "220. ⋯ holds Start over, Copy link, Help; Start over from another tab",
+   true,
+   ""
+  ],
+  [
+   "220. Settings stay",
+   true,
+   ""
+  ],
+  [
+   "221. Harmony: Key, Chords, Labels; the rest under one closed fold",
+   true,
+   ""
+  ],
+  [
+   "221. Play this chord: IV in G is C, x 3 2 0 1 0, on Chord · Voicing",
+   true,
+   ""
+  ],
+  [
+   "221. Back returns to Harmony",
+   true,
+   ""
+  ],
+  [
+   "225. minor-key numerals: ♭III, ♭VI, ♭VII",
+   true,
+   ""
+  ],
+  [
+   "221. a chord outside the 19 types (maj7♯5): the button is off",
+   true,
+   ""
+  ],
+  [
+   "links. ?key=E&show=scale&over=pmaj&oroot=A&onum=over opens, rewritten without over",
+   true,
+   ""
+  ],
+  [
+   "links. ?key=G&range=w7-5&pos=2&str=24&other=shown opens, rewritten without range",
+   true,
+   ""
+  ],
+  [
+   "links. ?p=harmony&labels=nns&key=D opens, rewritten without labels",
+   true,
+   ""
+  ],
+  [
+   "links. ?p=chord&cview=rows&csort=span&croot=A&cmode=minor&chord=any opens, rewritten without cview",
+   true,
+   ""
+  ],
+  [
+   "links. ?notes=ct&key=E opens, rewritten without notes",
+   true,
+   ""
+  ],
+  [
+   "links. ?dots=neutral&key=G opens, rewritten without dots",
+   true,
+   ""
+  ],
+  [
+   "links. ?p=atlas&atlas=identify opens, rewritten without atlas",
+   true,
+   ""
+  ],
+  [
+   "218. an old link to a run opens the Runs list with the run lit",
+   true,
+   ""
+  ],
+  [
+   "210. 390 × 844: 21 frets, marker 26 px, the neck swipes",
+   true,
+   ""
+  ],
+  [
+   "210. 834 × 1194: 21 frets, marker 23 px, the whole neck fits",
+   true,
+   ""
+  ],
+  [
+   "210. 1024 × 768: 21 frets, marker 26 px, the whole neck fits",
+   true,
+   ""
+  ],
+  [
+   "210. 1280 × 800: 21 frets, marker 30 px, the whole neck fits",
+   true,
+   ""
+  ],
+  [
+   "210. 1600 × 900: 21 frets, marker 34 px, the whole neck fits",
+   true,
+   ""
+  ],
+  [
+   "left-handed: a position swipes into view on the mirrored neck",
+   true,
+   ""
+  ],
+  [
+   "a phone on its side opens with the neck at the top",
+   true,
+   ""
+  ],
+  [
+   "211, 225. x32210 reads Am/C, C6 (no 5) under Also",
+   true,
+   ""
+  ],
+  [
+   "211. a tap on another name makes it the name, and links hold it",
+   true,
+   ""
+  ],
+  [
+   "Chord finder: Clear by the name, Labels; no Undo",
+   true,
+   ""
+  ],
+  [
+   "211. nothing tapped: an instruction, not a name",
+   true,
+   ""
+  ],
+  [
+   "211. one note its name; two the interval; G B D is G",
+   true,
+   ""
+  ],
+  [
+   "211. If the bass plays: E gives Em7, C gives Cmaj7sus2 and Cmaj9 (no 3), A gives A9sus4",
+   true,
+   ""
+  ],
+  [
+   "211. 54 common grips named; 41 as the usual name, 13 differ (listed for TC)",
+   true,
+   ""
+  ],
+  [
+   "211. long names wrap, never cut",
+   true,
+   ""
+  ],
+  [
+   "211. \"No chord\", \"No name\" and \"No match\" are gone",
+   true,
+   ""
+  ],
+  [
+   "211. a chord outside the 19 types has no voicing list (C9)",
+   true,
+   ""
+  ],
+  [
+   "no errors (Chord finder)",
+   true,
+   ""
+  ],
+  [
+   "Help matches: no Over, Frets zoom, Octave up, tour, Degrees, window",
+   true,
+   ""
+  ],
+  [
+   "Help: its three Examples open",
+   true,
+   ""
+  ],
+  [
+   "offline after one visit",
+   true,
+   ""
+  ]
+ ],
+ "grips_that_differ": [
+  [
+   "302210",
+   "Am/G",
+   "Am7/G",
+   [
+    "C6/G"
+   ]
+  ],
+  [
+   "x7678x",
+   "E7♯9",
+   "E7alt",
+   [
+    "E7♯9 (no 5)"
+   ]
+  ],
+  [
+   "5x553x",
+   "Am11",
+   "D7sus4/A",
+   [
+    "Am7add11 (no 5)"
+   ]
+  ],
+  [
+   "x53533",
+   "Dm11",
+   "G7sus4/D",
+   [
+    "Dm7add11 (no 5)"
+   ]
+  ],
+  [
+   "x00033",
+   "A9sus or G/A",
+   "Gsus2/A",
+   [
+    "Dsus4/A",
+    "A7sus4 (no 5)"
+   ]
+  ],
+  [
+   "x3445x",
+   "Cmaj7♯11",
+   "Cmaj7♭5",
+   [
+    "Cmaj7♯11 (no 5)"
+   ]
+  ],
+  [
+   "1x2200",
+   "Fmaj7♯11",
+   "Fmaj7♭5",
+   [
+    "Fmaj7♯11 (no 5)"
+   ]
+  ],
+  [
+   "3x344x",
+   "G7♯5",
+   "Gaug7",
+   [
+    "G7alt",
+    "F9♭5 (no 3)/G"
+   ]
+  ],
+  [
+   "xx0010",
+   "C/D",
+   "Cadd9/D",
+   [
+    "D9sus4 (no 5)"
+   ]
+  ],
+  [
+   "3x3211",
+   "F/G",
+   "Fadd9/G",
+   [
+    "G9sus4 (no 5)"
+   ]
+  ],
+  [
+   "xx0210",
+   "Am7/D",
+   "D7sus2",
+   [
+    "Am(add11)/D",
+    "D9 (no 3)",
+    "C6/9 (no 5)/D"
+   ]
+  ],
+  [
+   "x02100",
+   "Amaj9",
+   "Amaj7sus2",
+   [
+    "Eadd11/A",
+    "Amaj9 (no 3)",
+    "B13sus4 (no 5)/A"
+   ]
+  ],
+  [
+   "x02000",
+   "Em(add11)/A or A9sus",
+   "A7sus2",
+   [
+    "Em(add11)/A",
+    "A9 (no 3)",
+    "G6/9 (no 5)/A"
+   ]
+  ]
+ ]
+}

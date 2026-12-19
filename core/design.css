@@ -183,19 +183,17 @@
   }
   .fdesc{margin:0;font:400 14px/1.4 var(--fs);color:var(--muted);white-space:normal}
 
-  /* The view's sentence and, on a phone, the pane tabs (3.8.3): equal 44 px buttons, a quiet edge, the open one lit. */
+  /* The view's sentence over its controls. Pane tabs (3.8.3) left in v0.65 (FretViz item 215). */
   .pane{margin:12px 0 0}
   .vdesc{margin:0 0 12px;font:400 14px/1.4 var(--fs);color:var(--muted)}
-  /* v0.63 (item 175 a): underline tabs. The labels in text on a 1 px full-width rule; the open one in ink with a 3 px ink bar
-     under it over the rule, the other muted. No frame and no fill, so the four levels (tabs, views, pane tabs, options) no longer
-     share one look. Proposed to the family spec, 3.8.3. */
-  .ptabs{display:grid;grid-template-columns:1fr 1fr;gap:0;box-shadow:inset 0 -1px 0 var(--line)}
-  .ptabs>button{position:relative;height:44px;color:var(--muted);font:600 16px/1.1 var(--fc);padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ptabs>button[aria-selected="true"]{color:var(--text)}
-  .ptabs>button[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px 2px 0 0;background:var(--text)}
-  @media (hover:hover){.ptabs>button:not([aria-selected="true"]):hover{color:var(--text)}}
-  @media (min-width:861px){.ptabs{display:none}.pane .vdesc{margin:0}}
-  @media (max-width:860px){[data-pane="1"] .bar[data-pane2],[data-pane="2"] .bar[data-pane1]{display:none}}
+  .pane .vdesc{margin:0}
+  @media (min-width:861px){.pane .vdesc{margin:0 0 10px}}
+  /* A fold under the bar: a 44 px row with the family chevron, turned while open. */
+  .fold{border-top:1px solid var(--line)}
+  .fold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer;list-style:none;border-radius:8px;font:600 16px/1.1 var(--fc);color:var(--text)}
+  .fold>summary::-webkit-details-marker{display:none}
+  .fold>summary::after{content:"";flex:none;width:16px;height:16px;margin-right:6px;background:var(--chev) no-repeat center/16px 16px}
+  .fold[open]>summary::after{transform:rotate(180deg)}
 
   /* Sheets (3.7): from the foot, at most 72 % of the visible height, top corners 12, a 1.5 px ink top edge, a sticky head with
      Done, a black scrim at 0.18; from 861 px, 600 px wide and centered. */

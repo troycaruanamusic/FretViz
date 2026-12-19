@@ -1,6 +1,6 @@
 // Shared core · the family control kit (design build, 13 Dec 2026; spec 3.6–3.8 in the ChordCharts repo's
 // docs/family/Family_Design_System.md): drawn icons, the segmented control (Track + Seg), buttons, the dropdown, the toggle,
-// round arrow buttons, the steppers, pick tiles, chips, the sheet, tabs, pane tabs and the media queries. Styles: design.css.
+// round arrow buttons, the steppers, pick tiles, chips, the sheet, tabs and the media queries. Styles: design.css.
 import React, { useState, useEffect } from "./react.js";
 import { createPortal } from "react-dom";
 
@@ -73,9 +73,11 @@ export const ArrowBtn = ({ icon, label, onClick, disabled = false, sq = false, .
 // An icon button in the head: a 34 px ring in a 44 px tap area.
 export const IconBtn = ({ icon, label, onClick, ...rest }) => <button type="button" className="ibtn" aria-label={label} onClick={onClick} {...rest}><span><Icon name={icon} /></span></button>;
 
-// The control bar: captioned groups. Under a picture on a phone they stack, one per row of the pane; from 861 px they wrap in
-// rows. pane (1 or 2): which pane tab shows the bar on a phone.
-export const Bar = ({ label = "Controls", children, pane = 0 }) => <section className="bar" aria-label={label} data-pane1={pane === 1 ? "" : undefined} data-pane2={pane === 2 ? "" : undefined}>{children}</section>;
+// The control bar: captioned groups. Under a picture on a phone they stack, one per row; from 861 px they wrap in rows. Pane tabs
+// (v0.58–v0.64) are gone (v0.65, item 215): a tab's few controls show together.
+export const Bar = ({ label = "Controls", children }) => <section className="bar" aria-label={label}>{children}</section>;
+// A fold under the bar (v0.65, item 221): the controls a first look does not need, closed until asked for.
+export const Fold = ({ title, children, ...rest }) => <details className="fold" {...rest}><summary>{title}</summary>{children}</details>;
 // One captioned group. The caption labels a single control; a group of several names itself with role="group".
 export const Grp = ({ cap, children, under = null, ...rest }) => <div className="bgrp" role="group" aria-label={cap} {...rest}><p className="cap" aria-hidden="true">{cap}</p><div className="bctl">{children}</div>{under}</div>;
 // A dropdown (3.7): a native menu with the family chevron. options: [value, label] or { group, items: [[value, label]] }.
@@ -88,16 +90,10 @@ export function Sel({ label, value, onChange, options, gold, cls = "", ...rest }
     </select>
   );
 }
-// Labels on a chord view (Chord, Chord finder, Harmony): Degrees are named Intervals (labels round, TC 26 Nov; Chord finder since
-// v0.64, item 198 a). A scale's are Degrees.
-export const CHORD_LABELS = [["degree", "Intervals"], ["name", "Notes"], ["none", "None"]];
-// In key adds NNS (TC, 26 Nov).
-export const INKEY_LABELS = [["degree", "Intervals"], ["name", "Notes"], ["nns", "NNS"], ["none", "None"]];
-// Labels as a group: a segmented control at every width (selector table: three or four short values).
-export function LabelsGrp({ value, set, opts = [["degree", "Degrees"], ["name", "Notes"], ["none", "None"]], cap = "Labels" }) {
-  const v = opts.some(([k]) => k === value) ? value : opts[0][0];
-  return <Grp cap={cap} data-labels><SegCtl label={cap} items={opts} value={v} onChange={set} /></Grp>;
-}
+// Labels (v0.65, items 214 and F1 a, TC 16 Dec): one control, one set of names on every tab, as in SteelViz and TheoryViz:
+// Numbers · Letters (None is this app's third). Degrees (Scale), Intervals (chord views), Notes and NNS (Harmony) to v0.64.
+export const LABELS = [["degree", "Numbers"], ["name", "Letters"], ["none", "None"]];
+export const LabelsGrp = ({ value, set }) => <Grp cap="Labels" data-labels><SegCtl label="Labels" items={LABELS} value={value} onChange={set} /></Grp>;
 // The joined stepper (an amount): − value +.
 export function Stepper({ label, value, values, onChange }) {
   const i = values.findIndex(([v]) => v === value), cur = i < 0 ? null : values[i];
@@ -127,16 +123,6 @@ export function Tabs({ label, items, value, onChange, fit = false, className = "
     </div>
   );
 }
-// Pane tabs (3.8.3): on a phone, the controls under the picture in two tabs (the tab's name · View). v0.63 (item 175 a, TC 14
-// Dec): underline tabs, text on a full-width rule with an ink bar under the open one, so they no longer look like the segmented
-// controls above and below them (proposed to the family spec, 3.8.3).
-export function PaneTabs({ names, value, onChange }) {
-  return (
-    <div className="ptabs" role="tablist" aria-label="Controls">
-      {names.map((n, i) => <button key={n} type="button" role="tab" data-ptab={i + 1} aria-selected={value === i + 1} onClick={() => onChange(i + 1)}>{n}</button>)}
-    </div>
-  );
-}
 // A chip with its ✕ (3.7): items added and removed.
 export const Chip = ({ text, onClear }) => (
   <button type="button" onClick={onClear} aria-label={`Remove ${text}`} className="chip">{text}<span aria-hidden="true" className="chipx"><Icon name="x" size={16} /></span></button>
@@ -156,8 +142,6 @@ export function useMedia(q) {
   return m;
 }
 export const PHONE_Q = "(max-width:699px)";
-// The family's one layout breakpoint (spec 1.4): under 861 px the controls sit under the picture in pane tabs.
-export const PANE_Q = "(max-width:860px)";
 
 // Focus kept inside a modal surface; Escape closes it; focus goes back to the control that opened it.
 function useModal(ref, onClose) {
